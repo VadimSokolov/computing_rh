@@ -62,32 +62,8 @@ We have not found Theorem~\ref{ap:thm:remove} in the literature. It, the splitti
 
 \subsection{Splitting the zeros in half}\label{ap:sec:split}
 
-We computed $P_S(t)$ for $0\le t\le260$ from the $1545$ zeros below height $2030$, and inverted it numerically. The products and the variances in Table~\ref{ap:tab:split} include the tail of the zeros beyond $2030$, which is shared among the sets in proportion to their density; the variances over the $1545$ zeros alone are smaller by $0.0004$ to $0.0011$. All entries are computed in double precision and not certified.
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{lcccc}
-\toprule
-set $S$ & $\sup|P_S|$ & variance & positive & decreasing\\
-\midrule
-odd indexed zeros & $1$ & $0.02685$ & yes & yes\\
-even indexed zeros & $1$ & $0.01936$ & yes & yes\\
-a random half & $1$ & $0.02977$ & yes & yes\\
-every third zero & $1$ & $0.02029$ & yes & no, two modes\\
-all but the first $100$ & $1$ & $0.00622$ & yes & yes\\
-every tenth zero, offset $0$ & $1.20$ & & no & \\
-every tenth zero, offsets $1$ to $9$ & $1.00$ & & no, barely & \\
-\bottomrule
-\end{tabular}
-\caption{Subsets of the ordinates of $\zeta$ and the inverse transform of $P_S$ (computed). The variance of the random half is not independently checked. Offset $0$ means the zeros of indices $1,11,21,\dots$. For offsets $1$ to $9$ the minimum of the inverse transform is between $-7\times10^{-6}$ and $-3\times10^{-7}$.}\label{ap:tab:split}
-\end{table}
-% UNVERIFIED: variance 0.02977 of the random half (not in the verification list); all other rows reproduced by independent code.
-So, numerically, $V\overset{d}{=}V_{\mathrm{odd}}+V_{\mathrm{even}}$ and $H=H_{\mathrm{odd}}+H_{\mathrm{even}}$ with both Wald couples in place. Every tenth zero fails for all ten offsets, for offset $0$ because $\sup|P_S|>1$ and for the other nine only by a negative minimum between $-7\cdot10^{-6}$ and $-3\cdot10^{-7}$. Nothing here shows that a positive proportion is necessary, since a nondegenerate factor needs only positive exponential type, which a set of zero density can have.
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{fig/v3/ap_splits.pdf}
-\caption{Left: $|P_S(t)|$ for all zeros and for the odd and even indexed halves. Right: their inverse transforms, positive and decreasing on $x>0$ (computed).}\label{ap:fig:split}
-\end{figure}
+From the $1545$ zeros below height $2030$, with the tail of the zeros shared in proportion, $P_S$ inverts to a positive density, decreasing on $x>0$, for the odd indexed and for the even indexed zeros, for all but the first $100$ and for a random half; for every third zero it is positive with two modes, and every tenth zero fails at all ten offsets, at offset $0$ because $\sup|P_S|=1.20>1$ and at the others by a negative minimum between $-7\times10^{-6}$ and $-3\times10^{-7}$ (computed in double precision, not certified). So, numerically, $V\overset{d}{=}V_{\mathrm{odd}}+V_{\mathrm{even}}$ and $H=H_{\mathrm{odd}}+H_{\mathrm{even}}$ with both Wald couples in place. Nothing here shows that a positive proportion is necessary, since a nondegenerate factor needs only positive exponential type, which a set of zero density can have.
+
 \begin{remark}[conjecture]\label{ap:rem:conj}
 We conjecture that there is a proportion $\theta_0<\frac13$ such that for every set $S$ of ordinates that is spread out in proportion at least $\theta_0$, $P_S$ is a characteristic function. We cannot define the class of sets precisely, and the conjecture is open.
 \end{remark}
@@ -104,76 +80,7 @@ In the notation of Theorem~\ref{fm:thm:bessel} and Proposition~\ref{fm:prop:bess
 
 We read the zero sets with care. For $\nu=0$ the zeros of $\varphi_{c,0,a}$ are $\tau_n/c$, where $K_{i\tau_n}(2a)=0$; since $K_{i\tau}(2ae^y)$ solves $-f''+4a^2e^{2y}f=\tau^2f$ on the half line, the numbers $\tau_n^2$ are the Dirichlet eigenvalues of the Schr\"odinger operator with exponential potential (see the proof of Theorem~\ref{fm:thm:bessel}). For $\nu\ne0$ the zero set is the zero set of $z\mapsto K_{\nu+iz}(2a)+K_{\nu-iz}(2a)$ at $z=ct$. It is not $\{\tau_n/c\}$, and it is not a Dirichlet spectrum of that operator. Every fitted component below has $\nu$ between $0.52$ and $1.05$. By Corollary~\ref{fm:cor:coupled} at $J=0$ and Remark~\ref{fm:rem:besselcount} a product $\prod_j\varphi_{c_j,\nu_j,a_j}$ has the main term of the Riemann von Mangoldt count of $\Xi$ exactly when $\sum_jc_j=\frac12$ and a second, logarithmic condition on the $a_j$ holds. We test only the first.
 
-\subsection{The fits}\label{ap:sec:fits}
-
-Components were fitted by least squares to $\Xi(t)/\Xi(0)$ on a window $0\le t\le T$, with weight $e^{\pi t/4}(1+t)^{-7/4}$. Nothing was imposed on $\sum c_j$. The error in Table~\ref{ap:tab:fits} is the weighted root mean square residual.
-\begin{table}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lcccl}
-\toprule
-fit & $T$ & $\sum c_j$ & error & zeros\\
-\midrule
-P\'olya, one component & $32$ & $0.5$ & $9.1$ & $8.99,\ 19.07,\ 24.47$\\
-$1$ component & $32$ & $0.483$ & $0.99$ & $14.18,\ 20.86,\ 25.69$\\
-$2$ components & $32$ & $0.487$ & $6\times10^{-4}$ & first $5$ to $0.001$\\
-$3$ components & $32$ & $0.496$ & $1\times10^{-5}$ & first $5$ to $0.001$\\
-$4$ components & $44$ & $0.495$ & $1\times10^{-4}$ & first $8$ to $0.001$\\
-$5$ components & $44$ & $0.499$ & $1\times10^{-5}$ & first $8$ to $0.001$\\
-\bottomrule
-\end{tabular}
-\caption{Least squares fits of products of $\mathcal K$ to $\Xi/\Xi(0)$ (computed in double precision, not certified). The first two rows and the four component row are reproduced by independent code (the refit of the four component row gives error $5\times10^{-5}$ and $\sum c_j=0.496$); the two, three and five component rows are not independently checked.}\label{ap:tab:fits}
-\end{table}
-% UNVERIFIED: rows with 2, 3 and 5 components of the fits table (parameters not printed in the draft).
-The sums of the scales come out near $\frac12$ although nothing imposed it. The fits are flexible, with three parameters per component against about two zeros per component in the window, and they leave the window badly (Table~\ref{ap:tab:carry}). They are computed, not certified, and not a statement about total variation.
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{fig/v3/ap_gigfit.pdf}
-\caption{Left: $\Xi$, P\'olya's approximant and the four component fit, rescaled; the window ends at the dotted line. Right: density error for two, four and five components (computed).}\label{ap:fig:gigfit}
-\end{figure}
-% UNVERIFIED: right panel of ap_gigfit (two and five component errors). The left panel uses the four component fit, reproduced.
-
-\subsection{Longer windows}\label{ap:sec:long}
-
-The window can be extended in double precision if the target is computed in multiple precision, because each factor decays only like $e^{-\pi c_jt/2}$. On $0\le t\le60$, which holds $13$ zeros, the fits of Table~\ref{ap:tab:long} match all thirteen at the rate of about two zeros per component.
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{ccccc}
-\toprule
-components & $\sum c_j$ & error & zero error & next zeros ($60.83$, $65.11$)\\
-\midrule
-$6$ & $0.499$ & $0.036$ & $0.013$ & $61.57$, $66.44$\\
-$7$ & $0.509$ & $0.025$ & $0.017$ & $60.51$, $65.45$\\
-$8$ & $0.491$ & $0.006$ & $0.010$ & $61.60$, $61.71$\\
-\bottomrule
-\end{tabular}
-\caption{Fits on $0\le t\le60$ (computed, double precision, not independently checked). The zero errors are of the order of the grid resolution $0.01$.}\label{ap:tab:long}
-\end{table}
-% UNVERIFIED: whole of the longer windows table (parameters not printed in the draft); the entry 61.71 for the eight component fit is probably a misprint or a spurious zero.
-The errors of the predicted zeros just outside the window are $0.3$ to $1.3$ (leaving out the entry $61.71$, probably a misprint or a spurious zero of the fit), worse than at the shorter window. On $0\le t\le76$, with $19$ zeros, our search with nine and eleven components did not find a good fit in ten starts (weighted error above $1$; computed, not verified); we cannot say whether that is a failure of the optimiser or of the family.
-
-\subsection{Who carries which zero}\label{ap:sec:carry}
-
-The zeros of a product are the union of the zeros of its factors, so a fit assigns the zeros of $\zeta$ in the window to its components. The two digit parameters printed with a fit are too coarse to reuse (they give error $0.19$ instead of $5\times10^{-5}$), so Table~\ref{ap:tab:carry} gives a refit with four components, whose parameters we round to two or three digits.
-\begin{table}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{ccccll}
-\toprule
-$c$ & $\nu$ & $a$ & zeros carried & next zero of the component & nearest zero of $\zeta$\\
-\midrule
-$0.095$ & $0.96$ & $0.27$ & $14.135,\ 30.425,\ 43.327$ & $54.92$ & $56.45$\\
-$0.151$ & $1.13$ & $1.13$ & two & $49.59$ & $49.77$\\
-$0.104$ & $0.52$ & $0.52$ & two & $54.27$ & $52.97$\\
-$0.145$ & $0.61$ & $1.37$ & two & $48.02$ & $48.005$\\
-\bottomrule
-\end{tabular}
-\caption{A refit with four components on $0\le t\le44$ (computed). The fit is not unique: the draft's fit had another local minimum, with the split $3,2,2,1$ of the first eight zeros.}\label{ap:tab:carry}
-\end{table}
-Each component is tuned to pass through two or three zeros of $\zeta$ inside the window, and its later zeros, which it cannot choose, miss by $0.02$ to $1.5$ (the five component fit shows the same pattern, not verified). This is the split of Proposition~\ref{ap:prop:factor} attempted with GIG spectra. It works for as many zeros as there are free parameters, and no further.
+Least squares fits of products of two to eight components to $\Xi(t)/\Xi(0)$ on the windows $0\le t\le32$, $44$ and $60$, with nothing imposed on $\sum c_j$, give $\sum c_j$ between $0.487$ and $0.509$ and match the zeros inside the window at about two zeros per component, the thirteen zeros below $60$ with six to eight components; the next zeros of the components miss those of $\zeta$ by $0.02$ to $1.5$, and on $0\le t\le76$ nine and eleven components gave no good fit in ten starts (computed in double precision, not certified, not all rows independently checked). Each component is tuned to two or three zeros inside the window: this is the split of Proposition~\ref{ap:prop:factor} attempted with GIG spectra, and it works for as many zeros as there are free parameters, and no further.
 
 \section{The closure, and what it says}\label{ap:sec:closure}
 
@@ -250,7 +157,7 @@ Prove that the density of Lemma~\ref{ap:lem:remove} is again nonincreasing on $(
 Show unconditionally that the multiset of ordinates of the zeros of $\zeta$ is not a disjoint union of complete zero sets of nondegenerate members of $\overline{\mathcal K}$. By Corollary~\ref{ap:cor:rigid} this would prove $\Xi/\Xi(0)\notin\mathcal G$. It needs the zero sets of every member of $\overline{\mathcal K}$, including those with $\nu\ne0$.
 \end{problem}
 \begin{problem}\label{ap:prob:window}
-Settle the window $0\le t\le76$ and beyond with a better optimiser (continuation in $T$, or assigning zeros to components as in Table~\ref{ap:tab:carry}). If $\Xi/\Xi(0)\notin\mathcal G$, as we expect, the corollary predicts that the error at fixed points cannot tend to zero as the window grows; measure how the number of components must grow with $T$.
+Settle the window $0\le t\le T$ for $T=76$ and beyond with a better optimiser (continuation in $T$, or assigning zeros to components). If $\Xi/\Xi(0)\notin\mathcal G$, as we expect, the corollary predicts that the error at fixed points cannot tend to zero as the window grows; measure how the number of components must grow with $T$.
 \end{problem}
 \begin{problem}\label{ap:prob:string}
 Identify the string of the Wald partner of a GIG component and compare its mass distribution with the string of $H$ computed from the first $1545$ zeros (Section~\ref{c:sec:string}).

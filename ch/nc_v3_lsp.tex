@@ -1,0 +1,170 @@
+% Section ls: lattice stochastic processes and the Dirichlet beta function. Source: misc/reviews/nick-chebyshev-v33/source/chebyshev_definitive/chebyshev_and_rh.tex, v33 lines 1977 to 2605 and 2845 to 2969, fixes of review/opus_U3, U4, U6 and astra_U3, U4, U6. Numbers marked V33-CHECK are recomputed on Hopper (review/checks_W3.md).
+\section{Lattice stochastic processes}\label{ls:sec:proc}
+Can the probability theory of lattices prove the lattice inequality of Theorem~\ref{lt:thm:clean}? We put the question to renewal theory, to coupling, to positive association, and to the transfer operator of the Gauss map. Nothing here proves the bound. Write $\Delta(x)=\psi(x)-x$, let $\kappa(u)=e^{-|u|/2}\big(\mathcal G(e^{|u|})-\log2\pi+\tau(e^{|u|})\big)$ be the function $f$ of Theorem~\ref{qt:thm:sharp}(2), with $\tau(y)=1-\tfrac12\log(1-y^{-2})-y\,\mathrm{artanh}(1/y)$ the trivial zero term (denoted $\mathrm{tr}$ there), and $V(u)=2(F_0-\kappa(u))=2\Phi(u)$ in the notation of Theorem~\ref{st:thm:phi}.
+
+Let $\mu=\sum_{n\ge2}\Lambda(n)\delta_{\log n}$ and $\nu=\sum_{n\ge1}\delta_{\log n}$ be the prime measure and the integer measure on $[0,\infty)$, so that $\psi(e^u)=\mu[0,u]$ and $\lfloor e^u\rfloor=\nu[0,u]$. For $\sigma>1$ let $P_\sigma(n)=n^{-\sigma}/\zeta(\sigma)$, the zeta law. By the Euler product, under $P_\sigma$ the exponents $v_p(N)$ are independent and geometric.
+
+\begin{proposition}[Steutel form of Chebyshev's identity]\label{ls:prop:steutel}
+As measures on $[0,\infty)$, $u\,\nu(du)=(\mu*\nu)(du)$. Integrated over $[0,\log x]$ this is $\log\lfloor x\rfloor!=\sum_{k\ge1}\psi(x/k)$. For $\sigma>1$ the law of $\log N$ under $P_\sigma$ is infinitely divisible, with L\'evy measure $\sum_n\frac{\Lambda(n)}{\log n}n^{-\sigma}\delta_{\log n}$ and canonical measure $e^{-\sigma u}\mu(du)$.
+\end{proposition}
+
+\begin{proof}
+The mass of $\mu*\nu$ at $\log n$ is $\sum_{d\mid n}\Lambda(d)=\log n$. A law $p$ on $[0,\infty)$ is infinitely divisible exactly when $u\,p(du)=(p*K)(du)$ for a positive measure $K$, and then $K(du)=u\,\Pi(du)$ for the L\'evy measure $\Pi$ \cite{Steutel73}. Multiply the identity by $e^{-\sigma u}/\zeta(\sigma)$.
+\end{proof}
+
+\section{The cofactor form of the lattice inequality}\label{ls:sec:cofactor}
+Chebyshev's identity is a size bias coupling, and in that coupling the lattice sum is a distribution function.
+
+\begin{theorem}[Cofactor form]\label{ls:thm:cofactor}
+Fix $x\ge2$, put $T(x)=\log\lfloor x\rfloor!$ and $\Omega_x=\{(m,k):mk\le x\}$. Choose $(M,K)\in\Omega_x$ with probability $\Lambda(M)/T(x)$.
+\begin{enumerate}
+\item $N^*=MK$ has the size biased uniform law $\mathbb P(N^*=n)=\log n/T(x)$, $n\le x$, and given $N^*=n$ the factor $M$ is a prime power dividing $n$, chosen with probability $\Lambda(m)/\log n$.
+\item $\mathbb P(K=k)=\psi(x/k)/T(x)$, and given $K=k$ the law of $M$ is $\Lambda(m)/\psi(x/k)$ on $m\le x/k$.
+\item For every integer $q\ge1$, $\mathbb P(K\le q)=\frac1{T(x)}\sum_{j\le q}\psi(x/j)$.
+\item At $x=n^6$ and $q=n^2$, the integer $n$ is a success of the lattice inequality of Theorem~\ref{lt:thm:clean} exactly when
+\[
+\mathbb P\big(K\le x^{1/3}\big)\ \ge\ \frac{x\,(\tfrac13\log x+\gamma)}{\log x!}=\frac13+\frac{\gamma+\tfrac13}{\log x-1}+O\Big(\frac1x\Big).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The weight of the fibre over $n$ is $\sum_{m\mid n}\Lambda(m)=\log n$. (2) The weight of the row $k$ is $\psi(x/k)$. (3) Sum (2) over $k\le q$. (4) is (3) at $q=n^2$ with Stirling's formula.
+\end{proof}
+
+Hence RH holds if and only if, for all large sixth powers $x$, the cofactor of a size biased integer below $x$ is at most $x^{1/3}$ with at least the probability displayed. The event has probability about one third, and under RH, by Proposition~\ref{lt:prop:deficit} and Theorem~\ref{qt:thm:sharp}, the two sides differ by between $(\tfrac12-F_0-o(1))$ and $(\tfrac12+F_0+o(1))$ times $x^{-1/3}/\log x$, where $\tfrac12-F_0=0.4538$: a coupling proof must resolve the law of $K$ to relative accuracy $x^{-1/3}$.
+
+\section{Coupling and positive association}\label{ls:sec:coupling}
+Random walks on the exponent lattice with step law $\Lambda(m)m^{-\sigma}/c_\sigma$, $c_\sigma=-\zeta'(\sigma)/\zeta(\sigma)$, give total variation distances of exact order $n^{-1/2}$ between $N_n$ and $rN_n$ for rational $r\ne1$ (Lindvall \cite{Lindvall92}, Chapter II), a square root that lives in the number of steps and not in $\log N_n$. Positive association (Harris \cite{Harris60}; Fortuin, Kasteleyn and Ginibre \cite{FKG71}) is one sided, but it is an inequality between Dirichlet series on the real axis, and independence does not give the sharp bound. For the true primes there is no measure to which the inequality applies, because Proposition~\ref{ls:prop:steutel} determines $\mu$ from $\nu$.
+\section{Where the square root is: $\mathcal G$ is a covariance}\label{ls:sec:cov}
+The central limit theorem inside Chebyshev's identity gives $\tfrac12\log x$ and no more. The $\sqrt x$ of the Riemann Hypothesis is a second moment, and the one sided bound for $\mathcal G$ is the inequality of Cauchy and Schwarz for it. Put $\delta(v)=e^{-v/2}\Delta(e^v)$, the Chebyshev error on the scale $\sqrt x$ in logarithmic time.
+
+\begin{theorem}[$\mathcal G$ is a covariance]\label{ls:thm:cov}
+Assume RH, write the zeros as $\tfrac12+i\gamma$ with multiplicity $m_\gamma$, and put $C_U(u)=\frac1U\int_0^U\delta(v)\delta(v+u)\,dv$.
+\begin{enumerate}
+\item As $U\to\infty$, $C_U(u)\to C(u)=\sum_\gamma m_\gamma^2\cos(\gamma u)/(\tfrac14+\gamma^2)$ uniformly for $u$ in compact sets, the sum over distinct ordinates.
+\item $C=\kappa+D$ with $D(u)=\sum_\gamma m_\gamma(m_\gamma-1)\cos(\gamma u)/(\tfrac14+\gamma^2)$, and both $\kappa$ and $D$ are positive definite. In particular the mean square of $\delta$ is $C(0)\ge F_0=\sum_\rho1/(\rho(1-\rho))$, with equality if and only if every zero is simple.
+\item If every zero is simple then for every $\lambda\ge1$, $\lim_{X\to\infty}\frac1{\log X}\int_1^X\Delta(x)\Delta(\lambda x)\frac{dx}{x^2}=\mathcal G(\lambda)-\log2\pi+\tau(\lambda)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Fix $u_0>0$ and truncate the explicit formula at $T=e^{2(U+u_0)}$ (\cite{Titchmarsh}, Section 3.12; \cite{Davenport}, Chapter 17): $\delta=P_T+E$ on $[0,U+u_0]$, with $P_T(v)=-\sum_{|\gamma|\le T}e^{i\gamma v}/\rho$ and $|E(v)|\ll(1+v)e^{-v/2}$ square integrable. The pairs with $\gamma=\gamma'$ in $\frac1U\int_0^UP_T(v)\overline{P_T(v+u)}\,dv$ give $\sum m_\gamma^2e^{-i\gamma u}/|\rho|^2$, which converges to $C(u)$ uniformly because $\sum1/|\rho|^2<\infty$. The off diagonal pairs tend to $0$ uniformly in $u$ by dominated convergence, since $\sum_{\gamma\ne\gamma'}\frac{m_\gamma m_{\gamma'}}{|\rho||\rho'|}\min\{1,|\gamma-\gamma'|^{-1}\}$ converges, and the terms involving $E$ are $O(U^{-1/2})$ by Cauchy and Schwarz.
+
+(2) $m^2=m+m(m-1)$. The cosine series for $\kappa$ is Theorem~\ref{qt:thm:sharp}(2), and a cosine series with nonnegative summable coefficients is positive definite. (3) Put $\lambda=e^u$. Then $\delta(v)\delta(v+u)\,dv=\Delta(x)\Delta(\lambda x)x^{-2}\lambda^{-1/2}dx$, and $\sqrt\lambda\,\kappa(\log\lambda)=\mathcal G(\lambda)-\log2\pi+\tau(\lambda)$.
+\end{proof}
+
+At $u=0$ statement (1) is Cram\'er's mean value theorem \cite{Cramer}. When the zeros are simple, $\mathcal G(\lambda)$ is, up to two elementary terms, the covariance of the prime error at $x$ and at $\lambda x$ per unit of $x$ in the logarithmic mean, and the mean square of $\Delta(x)/\sqrt x$ is $F_0=0.0461914$.
+
+\begin{corollary}[The Chebyshev bound is the inequality of Cauchy and Schwarz]\label{ls:cor:cs}
+Assume RH and simple zeros. In the logarithmic mean $\Delta(x)$ has variance $F_0x$ and $\Delta(\lambda x)$ has variance $F_0\lambda x$, and their covariance is at most the geometric mean: $\mathcal G(\lambda)-\log2\pi+\tau(\lambda)\le F_0\sqrt\lambda$.
+\end{corollary}
+
+This is the sharp bound of Theorem~\ref{qt:thm:sharp}. The argument is circular as a proof only in needing the covariance to exist and the zeros to be simple.
+
+\begin{theorem}[Bochner form of RH]\label{ls:thm:bochner}
+The following are equivalent, with no hypothesis. (1) RH. (2) There is a stationary process $Z$ with mean zero and finite variance whose covariance function is $\kappa$. (3) The mean square of $\delta$ is finite: $\limsup_U\frac1U\int_0^U\delta(v)^2dv<\infty$. (4) For every $a>0$ and real $\xi$, $\int_{-a}^a\kappa(u)(1-|u|/a)\cos\xi u\,du\ge0$, a condition on the primes up to $e^a$. Moreover RH with simple zeros holds if and only if the limit $C(u)$ exists for every $u$ and $C(u)=-\int_0^\infty\delta(u+w)e^{-w/2}dw-e^{-u/2}(\log2\pi-\tau(e^u))$ for $u\ge0$.
+\end{theorem}
+
+\begin{proof}
+(1) and (2): $\kappa$ is positive definite exactly under RH (Theorem~\ref{qt:thm:sharp}(2) and Theorem~\ref{st:thm:pd}), and Bochner's theorem applies. (1) gives (3) by Theorem~\ref{ls:thm:cov}. (3) gives (1): a bounded mean square gives $\int_1^\infty|\Delta(x)|x^{-s-1}dx<\infty$ for $\Re\,s>\tfrac12$ by Cauchy and Schwarz on dyadic blocks, so $-\zeta'(s)/(s\zeta(s))-1/(s-1)$ is analytic there. In the last statement the right side is $\kappa(u)$, so if $C=\kappa$ then $C(0)=\kappa(0)$ is finite, so RH holds, and comparing Bohr coefficients gives $m_\gamma^2=m_\gamma$. (1) gives (4) because $\kappa$ and the triangle $(1-|u|/a)_+$ are positive definite, hence so is their product. (4) gives (1): the product is continuous and integrable with nonnegative Fourier transform, hence positive definite (Fej\'er summability at $u=0$), so $|\kappa(u)|(1-|u|/a)\le\kappa(0)=F_0$, and letting $a\to\infty$ gives $|\kappa|\le F_0$, which is RH by Theorem~\ref{qt:thm:sharp}(1). Criterion (4) is from an unrefereed note of Polson (November 2026).
+\end{proof}
+
+
+\begin{proposition}[Local law]\label{ls:prop:local}
+Assume RH and simple zeros. The mean square of $\delta(v+u)-\delta(v)$ is $V(u)=2(\kappa(0)-\kappa(u))$. For $0<u<\log2$ it is elementary and involves no prime: $\kappa(u)=(1+\gamma-u)e^{u/2}-(\log2\pi-\tau(e^u))e^{-u/2}$. Without hypothesis, as $u\to0$,
+\[
+V(u)=u\Big(\log\frac1u+1-\gamma-\log2\pi\Big)+O\big(u^2\log(1/u)\big).
+\]
+\end{proposition}
+
+\begin{proof}
+The first statement is $C=\kappa$. The formula for $\kappa$ is the definition of $\mathcal G$ on $1\le y<2$. One finds $\tau(e^u)=1-\log2-\tfrac u2\log\tfrac1u+\tfrac u2(1-\log2)+O(u^2\log\tfrac1u)$, and expanding the other terms gives $\kappa(u)=F_0-\tfrac u2\log\tfrac1u+\tfrac u2(\gamma-1+\log2\pi)+O(u^2\log\tfrac1u)$.
+\end{proof}
+
+The constant $1-\gamma-\log2\pi$ is the one of Montgomery and Soundararajan \cite{MontgomerySoundararajan04} and the GUE value of Result~\ref{wt:res:rig}. At $u=0.01$ the two terms give $0.0319$ and $V(0.01)=0.03207$ (computed, 30 digits). % V33-CHECK:ls_local V(0.01) at 30 digits and V(u) against the two term law on a grid in (0,log 2), the u^2 coefficient
+
+Under RH the spectral measure of $\delta$ is pure point, with mass $m_\gamma^2/(\tfrac14+\gamma^2)$ at each $\gamma$, so $C$ is almost periodic, $\limsup_{u\to\infty}C(u)=C(0)$, and the correlations of the prime error never decay.
+
+\section{Theorems about the variogram $V$}\label{ls:sec:V}
+The variogram $V=2(F_0-\kappa)$ is defined without hypothesis from the primes, and $\kappa(0)=F_0$ exactly. Criteria (1), (2) and (4) below are Theorems~\ref{st:thm:phi} and~\ref{st:thm:hier} (with $\Phi=V/2$; (4) is $E_1\ge0$ there), (3) is Theorem~\ref{mq:thm:window}, (5) with $u_0=0$ is a case of Theorem~\ref{st:thm:family}, and $D_k$ is the function $D_n$ of Theorem~\ref{st:thm:hier}; new are (6) and the forms of (5) and (7) that need only large $u$.
+
+\begin{theorem}[Variogram criteria]\label{ls:thm:V}
+The following are equivalent.
+\begin{enumerate}
+\item RH.
+\item $V(u)\ge0$ for all $u\ge0$.
+\item For some $\delta>0$, $V(u)\ge0$ for all $u$ in windows $[U,(1+\delta)U]$ with $U$ arbitrarily large.
+\item $V(u)\le4F_0$ for all $u\ge0$.
+\item For some integer $m\ge2$ there is $u_0$ with $V(mu)\le m^2V(u)$ for all $u\ge u_0$.
+\item For some integer $m\ge2$ and every $\varepsilon>0$ there are $u_0$ and $K$ with $V(mu)\le m^2V(u)+Ke^{\varepsilon u}$ for all $u\ge u_0$.
+\item For some integer $k\ge1$ and all large $u$, $D_k(u)=\sum_{j=-k}^k(-1)^j\binom{2k}{k+j}\kappa(ju)\ge0$.
+\end{enumerate}
+Under RH, (5) holds for every $m\ge2$ and every $u\ge0$, (7) holds for every $k\ge1$ and every $u$, and $D_k(u)=2\sum_{\gamma>0}m_\gamma\frac{(4\sin^2(\gamma u/2))^k}{1/4+\gamma^2}$.
+\end{theorem}
+
+\begin{proof}
+Under RH, $\kappa(u)=\sum_{\gamma>0}2m_\gamma\cos(\gamma u)/(\tfrac14+\gamma^2)$, so
+\[
+V(u)=\sum_{\gamma>0}\frac{8m_\gamma\sin^2(\gamma u/2)}{\tfrac14+\gamma^2}.
+\]
+This gives (2), and (4) because $|\kappa|\le\kappa(0)$. It gives (5) because $|\sin mx|\le m|\sin x|$ for integers $m$, and the formula for $D_k$ because $\sum_j(-1)^j\binom{2k}{k+j}\cos(j\theta)=(2-2\cos\theta)^k$, so (7) holds. (2) gives (3), and (5) gives (6). For the converses, (2) gives (1) by Theorem~\ref{st:thm:phi}. For (3), $V\ge0$ is $\kappa\le F_0$, which on the windows is the window bound of Theorem~\ref{mq:thm:window} for $\mathcal G$, and (1) follows. For (4), $\kappa\ge-F_0$ is the matching lower bound for $\mathcal G$, and Proposition~\ref{qt:prop:riesz}(3) at $\theta=\frac12$ gives (1).
+
+For (6) and (7) we use Landau's theorem again. Suppose RH fails, $\Theta=\sup\Re\rho>\tfrac12$. The transform $\widehat\kappa(s)=\int_0^\infty\kappa(u)e^{-su}du$ equals $\widehat{\mathcal G}(s+\tfrac12)$ up to elementary terms, so it is meromorphic in $\Re\,s>-\tfrac12$ with poles exactly at $\rho-\tfrac12$ and analytic on the real axis there, and $u\mapsto\kappa(ju)$ has transform $\frac1j\widehat\kappa(s/j)$ with poles at $j(\rho-\tfrac12)$. For (6) choose $0<\varepsilon<m(\Theta-\tfrac12)/2$ and a zero $\rho_0$ with $m(\beta_0-\tfrac12)>\max\{\varepsilon,\Theta-\tfrac12\}$, possible because $m\ge2$. The function $f(u)=Ke^{\varepsilon u}-V(mu)+m^2V(u)$ is nonnegative for $u\ge u_0$, and its transform is $\frac K{s-\varepsilon}$ plus constants over $s$ plus $\frac2m\widehat\kappa(s/m)-2m^2\widehat\kappa(s)$. By Landau's theorem it is analytic in $\Re\,s>\varepsilon$, but at $s=m(\rho_0-\tfrac12)$ the term $\frac2m\widehat\kappa(s/m)$ has a pole and no pole of $\widehat\kappa(s)$ lies there. Contradiction. (7) is the same argument with $f=D_k$, $\varepsilon=0$ and a zero with $k(\beta_0-\tfrac12)>(k-1)(\Theta-\tfrac12)$.
+\end{proof}
+
+
+\begin{corollary}[A quadratic inequality between scales]\label{ls:cor:quad}
+Assume RH. Then for every $u$, $\kappa(2u)\ge2\kappa(u)^2/F_0-F_0$, that is $4V(u)-V(2u)\ge V(u)^2/F_0$.
+\end{corollary}
+
+\begin{proof}
+Under RH, $\kappa(u)=\sum_{\gamma>0}a_\gamma\cos\gamma u$ with $a_\gamma=2m_\gamma/(\tfrac14+\gamma^2)\ge0$ and $\sum a_\gamma=F_0$. Then $\kappa(2u)=\sum a_\gamma(2\cos^2\gamma u-1)\ge2(\sum a_\gamma\cos\gamma u)^2/\sum a_\gamma-F_0$ by Cauchy and Schwarz. For the second form substitute $\kappa=F_0-V/2$.
+\end{proof}
+
+\emph{Numerical check} (computed, on a sieve to $6\cdot10^7$, so $u\le8.95$, double precision): $V>0$ on $10^{-4}\le u\le8.95$, with least value $0.00078$ at the left end; $D_2=4V(u)-V(2u)\ge2.25\,V$ for $u>0.05$; the quadratic inequality holds on $10^{-3}\le u\le8.95$; and $|\kappa(u)|<F_0$ on $0<u\le17.9$. These prove nothing beyond the range. % V33-CHECK:ls_variogram minima on [1e-4,8.95], [0.05,8.95] and [log 2,8.95]; D_2/V ratio; the quadratic margin on the stated grids; |kappa|<F_0 on (0,17.9]; double precision with compensated sums, sieve to 6e7.
+
+\section{How close is the window bound?}\label{ls:sec:ladder}
+Fourier inversion gives $e^{-u}\mathcal G(e^u)=O_k(u^{-k})$ from $\zeta(1+it)\ne0$ and the classical bounds for $\zeta^{(j)}$ and $1/\zeta$ on $\Re s\ge1$, while the window bound of Theorem~\ref{mq:thm:window} needs $e^{-(1/2-\varepsilon)u}$ on arbitrarily late proportional windows. An exponential rate with exponent $\eta$ is a zero free half plane $\Re\,s>1-\eta$ and conversely (Proposition~\ref{qt:prop:riesz}); the unconditional exponent is $\eta=\tfrac18$ \cite{OAI26a}, and RH is $\eta=\tfrac12$.
+
+\section{Lalley's method and Mayer's transfer operator}\label{ls:sec:mayer}
+Renewal theorems for the transfer operator $\mathcal L_sf(x)=\sum_{n\ge1}(n+x)^{-2s}f(1/(n+x))$ of the Gauss map \cite{Lalley89} give the leading asymptotic from positivity and no sharp exponent. Mayer \cite{Mayer91} proved $\det(1-\mathcal L_s^2)=Z(s)$, the Selberg zeta function of $\mathrm{PSL}(2,\mathbb Z)$, and its zeros include $s=\rho/2$ for the zeros $\rho$ of $\zeta$ (Efrat \cite{Efrat93}; Lewis and Zagier \cite{LewisZagier97}). In the basis $(x-1)^k$ truncated to $N=32$ (computed, mpmath, 50 digits) the secant roots of the discretised determinant lie within $1.1\cdot10^{-11}$, $7.7\cdot10^{-7}$ and $1.6\cdot10^{-4}$ of $\rho_1/2$, $\rho_2/2$ and $\rho_3/2$. % V33-CHECK:ls_mayer_roots roots of det(I-M(s)) near rho_k/2, k=1,2,3, errors at N=32, mpmath 50 digits.
+
+\section{The Dirichlet beta function as a test case without prime positivity}\label{ls:sec:beta}
+The weights $\chi(n)\Lambda(n)$ are signed, so the positivity $\Lambda\ge0$ of the lattice chapter is absent and $\beta$ tests a zero side argument. Let $G_\chi(y)=\sum_{n\le y}\chi(n)\Lambda(n)(\frac yn-1)+y\frac{\beta'}\beta(1)$, $\tau_\chi(y)=\mathrm{artanh}\frac1y+\frac y2\log(1-\frac1{y^2})$ (so $\tau_\chi(1)=\log2$), and $\kappa_\chi(u)=e^{-|u|/2}(G_\chi(e^{|u|})-\frac{\beta'}\beta(0)+\tau_\chi(e^{|u|}))$. The constant is the $c_{\chi_4}$ of equation~\eqref{mq:eq:cchi}.
+
+\begin{theorem}[Sharp Chebyshev bound for $\beta$]\label{ls:thm:beta}
+Unconditionally $\kappa_\chi(u)=\sum_\rho e^{(\rho-\frac12)|u|}/(\rho(1-\rho))$ over the nontrivial zeros of $\beta$, and
+\[
+\kappa_\chi(0)=c_{\chi_4}=\log\tfrac4\pi-\gamma+2\tfrac{\beta'}\beta(1)=0.1555680.
+\]
+GRH for $\beta$ holds if and only if $\kappa_\chi$ is positive definite, and then $|G_\chi(y)-\frac{\beta'}\beta(0)+\tau_\chi(y)|\le c_{\chi_4}\sqrt y$ for all $y\ge1$, with equality at $y=1$.
+\end{theorem}
+
+\begin{proof}
+Perron's formula with the kernel $y^s/(s(s-1))$ gives the expansion, with $\tau_\chi(y)=\sum_{k\ge1}y^{1-2k}/((2k-1)2k)$ from the trivial zeros $-1,-3,\dots$. The zeros are symmetric under $\rho\mapsto1-\rho$ and $\rho\mapsto\bar\rho$, so $\kappa_\chi(0)=\sum_\rho1/(\rho(1-\rho))$, and $y=1$ gives $\frac{\beta'}\beta(1)-\frac{\beta'}\beta(0)+\log2$, the closed form by the functional equation. The equivalence is the Landau argument of Theorem~\ref{qt:thm:sharp} applied to $-L'/L(s,\chi_4)$, using $\beta(\sigma)>0$ for $\sigma>0$ (an alternating series).
+\end{proof}
+
+For $|u|<\log3$ the sum in $G_\chi$ is empty, since $\chi(2)=0$, so $\kappa_\chi(u)=e^{-|u|/2}(e^{|u|}\frac{\beta'}\beta(1)-\frac{\beta'}\beta(0)+\tau_\chi(e^{|u|}))$ involves no prime.
+
+\begin{theorem}[Positive definiteness near the origin]\label{ls:thm:betapd}
+$\kappa_\chi$ is positive definite on every finite set of points of diameter at most $\log3$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+On half of a circle of length $2\log3$ the cosine coefficients $I_n=\int_0^{\log3}\kappa_\chi(t)\cos\frac{n\pi t}{\log3}dt$ involve only Gamma values. Test polynomials $\cos x+\frac12\cos3x$ and $\sin x+\sin3x$ reduce the claim to the scalar inequalities $I_0>0.00188$, $I_1>-0.00270$, $I_2>0.028$, $I_3>0.0074$, and analytic bounds for $I_n$, $n\ge4$. All four are verified in ball arithmetic at $256$ bits.
+\end{proof}
+% V33-CHECK:ls_betapd slacks 1.80e-5 to 6.23e-4 results_T5.md
+\begin{theorem}[Sharp bound for $\beta$ on a long range]\label{ls:thm:betarange}
+The sharp bound $|\kappa_\chi(u)|\le c_{\chi_4}$ holds unconditionally for $1\le y=e^u\le3.81\cdot10^{11}$. With the zero free half plane $\re s>\frac78$ for Dirichlet $L$ functions \cite{OAI26a} it holds for $y\le3.85\cdot10^{15}$, and the bound with constant $2c_{\chi_4}$ for $y\le2.4\cdot10^{16}$.
+\end{theorem}
+% V33-CHECK:ls_betarange 3.82e11 results_T5.md
+% V33-CHECK:ls_betarange 3.86e15 results_T5.md
+% V33-CHECK:ls_betarange 2.4e16 results_T5.md
+% V33-CHECK:ls_betarange S=2.24e-7 results_T5.md
+
+\begin{proof}
+Platt verified GRH for $\chi_4$ up to height $T_0=2.5\cdot10^7$ \cite{Platt16}. Split the expansion of Theorem~\ref{ls:thm:beta} at $T_0$. Fifty one zeros $\frac12+i\gamma_j$ with $0<\gamma_j<101$ are enclosed in ball arithmetic at $256$ bits by sign changes; every other zero with $|\gamma|\le T_0$ lies on the line and only adds a nonnegative term to the deficit, so the list need not be complete, and since $\mathrm{tail}(0)\ge0$, $\pm\kappa_\chi(u)\le c_{\chi_4}-\sum_ja_j(1\mp\cos\gamma_ju)+\mathrm{tail}$ with $a_j=2/(\frac14+\gamma_j^2)$. For the zeros with $|\gamma|>T_0$, $|\rho(1-\rho)|\ge\gamma^2$, so $|\mathrm{tail}(u)|\le S\cosh(u/2)$ ($S\cosh(3u/8)$ under the half plane, which also gives $2c_{\chi_4}$), $S=\sum_{|\gamma|>T_0}\gamma^{-2}$. By partial summation and the zero count of Bennett, Martin, O'Bryant and Rechnitzer \cite{BMOR21}, $|N(t,\chi)-\frac t\pi\log\frac{qt}{2\pi e}|\le0.247\log qt+6.894$ for $q=4$, $t\ge\frac57$, counting zeros with $|\gamma|\le t$, we get $S\le2.24\cdot10^{-7}$. Ball arithmetic on dyadic cells verifies the inequality on $[\frac1{256},26.667]$ ($[\frac1{256},35.888]$ under the half plane), and $(0,\log3]$ is Theorem~\ref{ls:thm:betapd}.
+\end{proof}
+
+The Thorin form of GRH for $\beta$ is Proposition~\ref{rz:prop:lpthorin} applied to the completed $\beta$ (Proposition~\ref{prop:dbeta:thorin}).

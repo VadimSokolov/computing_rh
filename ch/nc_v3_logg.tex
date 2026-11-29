@@ -1,7 +1,7 @@
-% Volume III chapter: The Thorin measure in terms of the log gamma function. Sources: misc/reviews/nick-loggamma/loggamma/loggamma_chapter.tex (432 lines; sections on the Gamma term, psi(x)-x, Chebyshev's windows, the rung, Yamazato's split, the theta kernel, Binet and Poisson; the setup, the Chebyshev identity, the threshold proof, the dilations section and the code section reduced to pointers); referee report misc/research/directions/opus/vol3/LOGG.md (M1 to M8); numbers misc/vol3/verify/LOGG/results.md. Date 17 Nov 2026.
+% Volume III chapter: The Thorin measure in terms of the log gamma function. Sources: misc/reviews/nick-loggamma/loggamma/loggamma_chapter.tex; referee report misc/research/directions/opus/vol3/LOGG.md (M1 to M8); numbers misc/vol3/verify/LOGG/results.md. Date 17 Nov 2026.
 % Coordinator notes: label prefix lg:; no bibliography file (Binet 1839, Stieltjes 1889, Chebyshev 1852, Diamond and Erdos 1980, Berg, Koumandos and Pedersen (now cited as BKP19, key in ch/nc_v3_bn_bib.tex) are named in the text; Diamond and Erdos has no entry and is not named). Figure fig/v3/lg_fig.pdf copied from the draft folder: its right panel shows psi(x)-x, the Moebius sum and E(x) up to 1e5, and the endpoint values agree with the table (psi-x = 51.56, sum 5.31, E 46.25 at 1e5), the left panel R(y) is checked at y = 1, 2 by hand; the intermediate plotted values are not in results.md. Normalisation: book chart (u = w^2, atoms gamma^2, rates gamma^2, Riemann's factor 1/2 in xi); every rate and mean taken from the draft (which used rates gamma^2/2) is halved, and K = sum over gamma > 0 of gamma^{-2} = 0.0231050 is half the draft's K.
 \label{lg:ch:logg}
-The function $\log\Gamma$ enters the Thorin measure of the reciprocal Xi function twice. On a rung $\alpha>1$ it appears as $\log\Gamma(\frac s2)$, the Gamma factor of $\xi$. In Chebyshev's identity it appears as $\log[x]!=\log\Gamma([x]+1)$, which carries the primes. In both readings the zeros are not in the Stirling main term, and what is left is the Stirling remainder, which is built from one function, the sawtooth $\frac12-\{y\}$. This chapter rewrites objects of Volumes I and III with that function in view. The additions are elementary: $\psi(x)-x$ as a Möbius sum of Stirling remainders (Theorem~\ref{lg:thm:psi}), the exact mass of Chebyshev's windows (Theorem~\ref{lg:thm:window}), the uncompensated Yamazato split of a rung and the limit of its integer crossings under RH (Theorem~\ref{lg:thm:cross}), a splitting of a sum of exponentials into the critical points plus one picked exponential (Lemma~\ref{lg:lem:pick}, Theorem~\ref{lg:thm:split}), and the theta kernel as a sawtooth mixture of Gamma$(2)$ densities (Theorem~\ref{lg:thm:pk}). They are from an unrefereed note of Polson (November 2026). The chapter is a change of language, and nothing in it proves RH or improves the half plane $\frac78$ of \cite{OAI26a}: RH becomes a statement of square root cancellation in Möbius sums of the sawtooth.
+The function $\log\Gamma$ enters the Thorin measure of the reciprocal Xi function twice. On a rung $\alpha>1$ it appears as $\log\Gamma(\frac s2)$, the Gamma factor of $\xi$. In Chebyshev's identity it appears as $\log[x]!=\log\Gamma([x]+1)$, which carries the primes. In both readings the zeros are not in the Stirling main term, and what is left is the Stirling remainder, which is built from one function, the sawtooth $\frac12-\{y\}$. The additions are elementary: $\psi(x)-x$ as a Möbius sum of Stirling remainders (Theorem~\ref{lg:thm:psi}), the mass of Chebyshev's windows (Theorem~\ref{lg:thm:window}), the uncompensated Yamazato split of a rung and, under RH, the limit of its integer crossings (Theorem~\ref{lg:thm:cross}), a split of a sum of exponentials into the critical points plus one picked exponential (Lemma~\ref{lg:lem:pick}, Theorem~\ref{lg:thm:split}) and the theta kernel as a sawtooth mixture (Theorem~\ref{lg:thm:pk}). They are from an unrefereed note of Polson (November 2026). The chapter is a change of language, and nothing in it proves RH or improves the half plane $\frac78$ of \cite{OAI26a}: RH becomes a statement of square root cancellation in Möbius sums of the sawtooth.
 
 \section{Log gamma, read twice}\label{lg:sec:twice}
 Fix $\alpha>1$ and write $r=\sqrt z$. By Theorem~\ref{ct:thm:dictionary} the Thorin density of rung $\alpha$ is $t_\alpha(z)=D^\xi(r)/(2\pi r)$ with
@@ -23,7 +23,7 @@ and Binet's kernel is $t$ times the Laplace transform of the sawtooth:
 \[
 \frac1{e^t-1}-\frac1t+\frac12=t\int_0^\infty\bigl(\tfrac12-\{y\}\bigr)e^{-ty}\dd y ,
 \]
-because $\frac1{e^t-1}=t\int_0^\infty[y]e^{-ty}\dd y$ (integrate $\int e^{-ty}\dd[y]$ by parts) and $\frac1t=t\int_0^\infty y\,e^{-ty}\dd y$. So the archimedean part of the Thorin measure is the integers minus their mean density, seen through a Laplace transform. The same device gives the Gamma term as Stirling's main term plus a positive mixture of atoms.
+because $\frac1{e^t-1}=t\int_0^\infty[y]e^{-ty}\dd y$ (integrate $\int e^{-ty}\dd[y]$ by parts) and $\frac1t=t\int_0^\infty y\,e^{-ty}\dd y$. The same device gives the Gamma term as Stirling's main term plus a positive mixture of atoms.
 \begin{proposition}[the Gamma term as a mixture]\label{lg:prop:rung}
 For $\alpha>0$ and $r>0$,
 \[
@@ -34,7 +34,7 @@ and every integrand is positive. For $\alpha>1$, $D^\xi(r)=\sum_{k\ge1}d(r;\alph
 \begin{proof}
 The function $v\mapsto d(r;\alpha+2v)$ decreases, so each cell $[k,k+1]$ gives a positive term, and $\int_0^\infty d(r;\alpha+2v)\dd v=\frac14\log(1+r^2/\alpha^2)$. In the second display the atom $k=0$ of $D^\Gamma$ cancels $-d(r;\alpha)$ of $D^{\mathrm{el}}$.
 \end{proof}
-The threshold at which the Gamma atoms alone dominate the pole atom is not new here. By Proposition~\ref{pol:prop:primes}, $\sum_{k\ge1}d(r;\alpha+2k)\ge d(r;\alpha-1)$ for all $r$ if and only if $\alpha\ge\alpha_1=7.78918\ldots$, the root of $(\alpha-1)^3\zeta(3,1+\frac\alpha2)=8$; the proof compares the ratios at $r\to0$ and uses that the sum increases in $\alpha$. For $1<\alpha<\alpha_1$ the primes must make up the deficit, and they do for every $\alpha\ge1$ by Proposition~\ref{bp:prop:valpha}, which is proved in ball arithmetic. For $\alpha\le1$ the prime mixture diverges. It combines with the pole atom into the $2\sin^2$ transform of $\dd[\psi(e^x)-e^x]$, Chebyshev's error, which by Theorem~\ref{lg:thm:psi} below is $\dd[\sum_k\mu(k)R(e^x/k)+E(e^x)]$, a signed measure. By Proposition~\ref{ct:prop:qrh} positivity of the rung below $1$ is a zero free half plane, and the mixture representation does not decide it.
+By Proposition~\ref{pol:prop:primes}, $\sum_{k\ge1}d(r;\alpha+2k)\ge d(r;\alpha-1)$ for all $r$ if and only if $\alpha\ge\alpha_1=7.78918\ldots$, the root of $(\alpha-1)^3\zeta(3,1+\frac\alpha2)=8$. For $1<\alpha<\alpha_1$ the primes must make up the deficit, and they do for every $\alpha\ge1$ by Proposition~\ref{bp:prop:valpha}, which is proved in ball arithmetic. For $\alpha\le1$ the prime mixture diverges. It combines with the pole atom into the $2\sin^2$ transform of $\dd[\psi(e^x)-e^x]$, Chebyshev's error, which by Theorem~\ref{lg:thm:psi} below is $\dd[\sum_k\mu(k)R(e^x/k)+E(e^x)]$, a signed measure. By Proposition~\ref{ct:prop:qrh} positivity of the rung below $1$ is a zero free half plane, and the mixture representation does not decide it.
 
 \subsection*{Second reading: Chebyshev's identity}
 With $\psi(x)=\sum_{p^k\le x}\log p$, Chebyshev's identity is $T(x)=\log[x]!=\sum_{k\ge1}\psi(x/k)$, equation~\eqref{ct:eq:cheb}. Möbius inversion (Theorem~\ref{ct:thm:mobius}(1)) gives the primes from $\log\Gamma$,
@@ -48,7 +48,7 @@ Let $R$ be the Stirling remainder of $\log[y]!$,
 \[
 R(y)=\log\Gamma([y]+1)-(y\log y-y),\qquad y>0,
 \]
-and put $m(x)=\sum_{k\le x}\mu(k)/k$, $\ell(x)=\sum_{k\le x}\mu(k)\log k/k$. The theorem rewrites the Möbius inversion of Chebyshev's identity with the main terms moved out.
+and put $m(x)=\sum_{k\le x}\mu(k)/k$, $\ell(x)=\sum_{k\le x}\mu(k)\log k/k$.
 \begin{theorem}[proved: Möbius sum of Stirling remainders]\label{lg:thm:psi}
 For every $x\ge1$,
 \[
@@ -81,7 +81,7 @@ $10^6$ & $-413.403$ & $-198.949$ & $-214.453$ & $-413.403$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The sum over $k\le x$ has $x$ terms of size about $\log$; with absolute values it is of order $x$, and with the signs of $\mu$ it is of order $\sqrt x$ in this range. The tail $E(x)$ is of the same size as the sum over $k\le x$: it is the tail of the same series, and the series converges only at the rate of the prime number theorem.
+The sum over $k\le x$ has $x$ terms of size about $\log$; with absolute values it is of order $x$, and with the signs of $\mu$ it is of order $\sqrt x$ in this range. The tail $E(x)$ is of the same size as the sum over $k\le x$, since the series converges only at the rate of the prime number theorem.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{fig/v3/lg_fig.pdf}
@@ -106,10 +106,10 @@ remainder & $-0.2$ & $-8.9$ & $-44.3$\\
 \bottomrule
 \end{tabular}
 \end{center}
-Here $M(x)=\sum_{k\le x}\mu(k)$ is the Mertens function, $M(10^7)=1037$. Every row is a Möbius weighted sum of the same order as the error, and the rows nearly cancel. So a finer Stirling expansion does not give a finer error: each Stirling term, summed against $\mu$, becomes a weighted Mertens sum. Under RH these are $O(x^{1/2+\varepsilon})$; that they are no smaller is a heuristic, not a result. The $\sqrt x$ fluctuation is arithmetic, set by the zeros and equivalently by $M$, and not by the analytic expansion of $\log\Gamma$. So one sawtooth drives both parts of the Thorin measure. For the Gamma term it is smoothed by a Laplace transform and positivity is free. For the primes it is multiplied by $\log y$ and sieved by $\mu$, and the whole difficulty is there.
+Here $M(x)=\sum_{k\le x}\mu(k)$ is the Mertens function, $M(10^7)=1037$. Every row is a Möbius weighted sum of the same order as the error, and the rows nearly cancel. So a finer Stirling expansion does not give a finer error: each Stirling term, summed against $\mu$, becomes a weighted Mertens sum. Under RH these are $O(x^{1/2+\varepsilon})$; that they are no smaller is a heuristic, not a result. So one sawtooth drives both parts of the Thorin measure. For the Gamma term it is smoothed by a Laplace transform and positivity is free. For the primes it is multiplied by $\log y$ and sieved by $\mu$, and the whole difficulty is there.
 
 \section{Chebyshev's windows}\label{lg:sec:windows}
-A sum minus its integral is a mixture over the unit cells, $\sum_{n\ge1}f(n)-\int_0^\infty f(v)\dd v=\sum_{n\ge1}\int_{n-1}^n(f(n)-f(v))\dd v$, and if $f$ is monotone every cell has the same sign. This is the device of Lemma~\ref{ct:lem:split} and of Proposition~\ref{lg:prop:rung}. Here it is used for Chebyshev's combination of floors. Let $c=(1,-1,-1,-1,1)$ on $k=1,2,3,5,30$, so that $\sum c_k/k=0$ and $A=-\sum c_k\log k/k=0.92129$ (Proposition~\ref{ct:prop:cheb1850}), and
+A sum minus its integral is a mixture over the unit cells, $\sum_{n\ge1}f(n)-\int_0^\infty f(v)\dd v=\sum_{n\ge1}\int_{n-1}^n(f(n)-f(v))\dd v$, and if $f$ is monotone every cell has the same sign. This is the device of Lemma~\ref{ct:lem:split} and of Proposition~\ref{lg:prop:rung}. Let $c=(1,-1,-1,-1,1)$ on $k=1,2,3,5,30$, so that $\sum c_k/k=0$ and $A=-\sum c_k\log k/k=0.92129$ (Proposition~\ref{ct:prop:cheb1850}), and
 \[
 U(y)=[y]-\bigl[\tfrac y2\bigr]-\bigl[\tfrac y3\bigr]-\bigl[\tfrac y5\bigr]+\bigl[\tfrac y{30}\bigr].
 \]
@@ -117,7 +117,7 @@ By Proposition~\ref{ct:prop:cheb1850}, $U$ takes only the values $0$ and $1$. It
 \[
 K(s)=\sum_kc_k\frac1{e^{ks}-1}=\sum_j\bigl(e^{-a_js}-e^{-b_js}\bigr),\qquad e^{-s}-e^{-6s}\le K(s)\le e^{-s}
 \]
-(the bounds hold on a grid $0.001\le s\le8$, computed). The first six weights are $p_j=0.9175$, $0.0141$, $0.0034$, $0.0041$, $0.0028$, $0.0016$ at the rates $a_j=1,7,11,13,17,19$; they are the first six of infinitely many, with the rates $23,29,31,\dots$ following, and they sum to $0.9435$ (computed).
+(the bounds hold on a grid $0.001\le s\le8$, computed). The first six weights are $p_j=0.9175$, $0.0141$, $0.0034$, $0.0041$, $0.0028$, $0.0016$ at the rates $a_j=1,7,11,13,17,19$; they are the first six of infinitely many, and they sum to $0.9435$ (computed).
 \begin{theorem}[proved: the Chebyshev error on the windows]\label{lg:thm:window}
 Let $W(x)=\bigcup_j(\frac x{b_j},\frac x{a_j}]$. Then $W(x)$ has length exactly $Ax$ and
 \[
@@ -147,7 +147,7 @@ $10^6$ & $-7.059$ & $-413.403$\\
 \end{center}
 The windows have density $0.921$ in $(0,x]$, and the error integrated over them is close to $-\frac12\log x$ (computed values above, against $-3.45$ to $-6.91$). The whole of the $\sqrt x$ fluctuation lives on the complementary windows, of density $7.9\%$: with $e(x)=\psi(x)-x$, $e(x)=\sum_kc_kR(x/k)+\sum_j[e(x/b_j)-e(x/a_{j+1})]$. The smoothed error is $-1.1343$, $-0.9523$, $-0.9224$, $-0.9196$ at $t=0.1,0.01,0.001,0.0002$ (computed), against the limit $-0.9189$: against the positive kernel $K$ the Chebyshev error is bounded, with no logarithm. With Robbins' bounds \cite{Robbins55}, $\frac1{12n+1}<J(n)<\frac1{12n}$, the window error can be bounded: at $x=10^6$ the elementary part is $-7.0591684$ (floating point) and the $J$ part lies in $[1.750018,1.750025]\times10^{-6}$ (computed).
 
-That the windows do not see the zeros is Proposition~\ref{ct:prop:mellincheb} and the remark after it: the zeros of $\zeta$ cancel in $-\zeta'P$. What the log gamma reading adds is a convergent expansion with no zero terms.
+That the windows do not see the zeros is Proposition~\ref{ct:prop:mellincheb} and the remark after it: the zeros of $\zeta$ cancel in $-\zeta'P$.
 \begin{proposition}[proved: the windows are blind to the zeros]\label{lg:prop:blind}
 The kernel $K$ has Mellin transform $\Gamma(s)\zeta(s)C(s)$ with $C(s)=\sum_kc_kk^{-s}$, so that this transform vanishes at every zero of $\zeta$. Hence $\sum_m\Lambda(m)K(mt)$ has Mellin transform $-\Gamma(s)\zeta'(s)C(s)$, with no pole at any zero, and
 \[
@@ -160,7 +160,7 @@ $L(t)=\sum_k\log k\,e^{-kt}$ has Mellin transform $-\Gamma(s)\zeta'(s)$. Moving 
 \end{proof}
 The Möbius combination of Theorem~\ref{ct:thm:mobius} has kernel $e^{-s}$ itself, and then the zeros return, each damped by $\Gamma(\rho)$: $\sum_m\Lambda(m)e^{-m/X}=X-\sum_\rho\Gamma(\rho)X^\rho-\log2\pi+1.98505/X+\cdots$.
 \section{Yamazato's split of a rung}\label{lg:sec:split}
-Two distribution functions are in use for the same rung, and they must not be confused. Let $v_\alpha(r)=\Re\frac{\xi'}{\xi}(\alpha+ir)$ and $b_\alpha=\frac{\xi'}{\xi}(\alpha)$. The compensated function of Section~\ref{ct:sec:yamazato}, used in Proposition~\ref{ct:prop:yamxi} and Conjecture~\ref{ct:conj:canonical}, is
+Let $v_\alpha(r)=\Re\frac{\xi'}{\xi}(\alpha+ir)$ and $b_\alpha=\frac{\xi'}{\xi}(\alpha)$. The compensated function of Section~\ref{ct:sec:yamazato}, used in Proposition~\ref{ct:prop:yamxi} and Conjecture~\ref{ct:conj:canonical}, is
 \[
 F_\alpha(R)=\frac1\pi\bigl(\arg\xi(\alpha+iR)-R\,b_\alpha\bigr),
 \]
@@ -262,12 +262,12 @@ By the sawtooth trick, $\sum_ne^{-\pi n^2y}-\frac1{2\sqrt y}=-\sum_n\int_{n-1}^n
 
 Two remarks on what this does and does not give.
 \begin{itemize}
-\item Because the mixing measure has infinite mass there is no law and no Wald partner of the mixture, and Kristiansen's theorem, which concerns scale mixtures of Gamma$(2)$ laws, does not apply to $y\kappa(y)$ as a density. What survives is the transform statement above: the Laplace transform is a generalised Stieltjes function of order $2$, hence logarithmically completely monotone, and it says nothing about a law. Compare Result~\ref{res:maxexp:zetaq}, where $Q=G_2/(\pi N^2)$ has an integrable density proportional to $x\,\omega(x)$ and Kristiansen's theorem does apply.
+\item Because the mixing measure has infinite mass there is no law and no Wald partner of the mixture, and Kristiansen's theorem, which concerns scale mixtures of Gamma$(2)$ laws, does not apply to $y\kappa(y)$ as a density. The transform statement above says nothing about a law. Compare Result~\ref{res:maxexp:zetaq}, where $Q=G_2/(\pi N^2)$ has an integrable density proportional to $x\,\omega(x)$ and Kristiansen's theorem does apply.
 \item The positivity statement controls the Laplace transform in $y$. The zeros belong to the Mellin transform of the same measure, and positivity of a mixing measure does not pass from one transform to the other.
 \end{itemize}
 
 \section{Dilations, Binet's function and what RH says}\label{lg:sec:rh}
-The identities of this chapter are combinations of dilations $y\mapsto x/k$ of a function built from the sawtooth, and Volume I treats the dilation families. The Möbius inversion of Lai and Vere-Jones is Proposition~\ref{rz:prop:lvj}, and their completeness question for the integer dilates $\mathrm{sech}(nx)$ is answered in Chapter~\ref{chap:lv}: complete unconditionally in one weight, and tied to a zero free half plane of $L(s,\chi_4)$ only in two weights at once. A different statement, by Wiener's Tauberian theorem on the multiplicative group, is that the dilations $\{\mathrm{sech}\,\theta x:\theta>0\}$ over all real $\theta$ span a dense set of $L^1((0,\infty),x^{\sigma-1}\dd x)$ if and only if $\Gamma(s)L(s,\chi_4)$ has no zero on $\Re s=\sigma$. So completeness of all real dilations in $L^1(x^{\sigma-1}\dd x)$ for every $\sigma\in(\frac12,1)$ is the generalised Riemann hypothesis for $\chi_4$; in the same way the dilations of the Binet kernel $\frac1{e^x-1}-\frac1x$, whose Mellin transform is $\Gamma(s)\zeta(s)$ for $0<\sigma<1$, are complete for every $\sigma\in(\frac12,1)$ if and only if RH holds. The classical form is the criterion of Nyman \cite{Nyman50} and Beurling \cite{Beurling55}, in the form of Báez-Duarte \cite{BaezDuarte03} (the range $0<\theta\le1$ is that of Nyman and Beurling; Báez-Duarte uses $\theta=1/n$): RH holds if and only if the functions $x\mapsto\{\theta/x\}-\theta\{1/x\}$, $0<\theta\le1$, span $L^2(0,1)$ (Section~\ref{ch:riesz}). Theorem~\ref{lg:thm:psi} has the same shape, a Möbius combination of dilations of a sawtooth term. Signed Möbius weights do not preserve Thorin positivity, so we do not expect an inversion to carry positivity from a model with atoms on a progression to $1/\Xi$ (a heuristic); this is the obstruction of Theorem~\ref{lg:thm:psi}, the sign of $\mu$.
+The Möbius inversion of Lai and Vere-Jones is Proposition~\ref{rz:prop:lvj}, and their completeness question for the integer dilates $\mathrm{sech}(nx)$ is answered in Chapter~\ref{chap:lv}: complete unconditionally in one weight, and tied to a zero free half plane of $L(s,\chi_4)$ only in two weights at once. A different statement, by Wiener's Tauberian theorem on the multiplicative group, is that the dilations $\{\mathrm{sech}\,\theta x:\theta>0\}$ over all real $\theta$ span a dense set of $L^1((0,\infty),x^{\sigma-1}\dd x)$ if and only if $\Gamma(s)L(s,\chi_4)$ has no zero on $\Re s=\sigma$. So completeness of all real dilations in $L^1(x^{\sigma-1}\dd x)$ for every $\sigma\in(\frac12,1)$ is the generalised Riemann hypothesis for $\chi_4$; in the same way the dilations of the Binet kernel $\frac1{e^x-1}-\frac1x$, whose Mellin transform is $\Gamma(s)\zeta(s)$ for $0<\sigma<1$, are complete for every $\sigma\in(\frac12,1)$ if and only if RH holds. The classical form is the criterion of Nyman \cite{Nyman50} and Beurling \cite{Beurling55}, in the form of Báez-Duarte \cite{BaezDuarte03} (the range $0<\theta\le1$ is that of Nyman and Beurling; Báez-Duarte uses $\theta=1/n$): RH holds if and only if the functions $x\mapsto\{\theta/x\}-\theta\{1/x\}$, $0<\theta\le1$, span $L^2(0,1)$ (Section~\ref{ch:riesz}). Signed Möbius weights do not preserve Thorin positivity, so we do not expect an inversion to carry positivity from a model with atoms on a progression to $1/\Xi$ (a heuristic); this is the obstruction of Theorem~\ref{lg:thm:psi}, the sign of $\mu$.
 
 Stieltjes' representation of Binet's function,
 \[

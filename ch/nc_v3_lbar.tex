@@ -1,0 +1,238 @@
+% Section lb: barriers and partial theorems for the lattice inequality (Chapter 13, after nc_v3_lattice). Source: misc/reviews/nick-chebyshev-v33/source/chebyshev_definitive/chebyshev_and_rh.tex lines 1392 to 1975 (Part VI), with the fixes of review/opus_U2.md and review/astra_U2.md, 27 Nov 2026. Notation of nc_v3_lattice: \Sigma(n) for S(n), F_0 for c_*, \mathcal G for G, \vartheta for Chebyshev's theta. Numbers marked V33-CHECK are to be recomputed.
+\section{Barriers and partial theorems for the lattice inequality}\label{lb:sec:setting}
+
+The preceding sections reduced RH to the inequality $\Sigma(n)\ge n^6(2\log n+\gamma)$, called (LI) here. This part proves two barriers (the positivity of $\Lambda$ is exhausted, and the systems of Beurling), one obstruction (no positive combination of factorial ratios proves a descent) and four partial theorems, and reads (LI) as a relaxed minor of Weil's form. None gives a zero free half plane. Here $\Theta=\sup_\rho\Re\rho$, $B(q)=I_q(q^2)$ is the cube scale of the identity before Theorem~\ref{lt:thm:mult} ($B(n^2)=\Sigma(n)-n^6(2\log n+\gamma)$), and $\bar F=\sum_\rho|\rho(1-\rho)|^{-1}$.
+
+\subsection*{Three lemmas}
+
+By~\eqref{qt:eq:riesz}, $|\mathcal G(z)|\le\bar Fz^{\Theta}+\log2\pi+1$ for $z\ge1$, and by the liminf of Theorem~\ref{mq:thm:window} (both signs), for every $b<\Theta$ both $\pm\mathcal G(y)>y^{b}$ occur for arbitrarily large $y$.
+
+\begin{lemma}[The constant]\label{lb:lem:K}
+$\bar F<0.0464$, and $\bar F=F_0$ under RH.
+\end{lemma}
+
+\begin{proof}
+With $w=\rho(1-\rho)$, $\Re w\ge\gamma_\rho^2$ and $|\Im w|\le|\gamma_\rho|$, so $|w|^{-1}\le(1+\gamma_\rho^{-2})^{1/2}\Re(1/w)$; all $|\gamma_\rho|>14$ and $\sum_\rho\Re(1/w)=F_0$ (an exact identity), so $\bar F\le\sqrt{1+1/196}\,F_0=0.046309$ by hand arithmetic. This is weaker than item (4) of Proposition~\ref{qt:prop:riesz}, where $\bar F=C_0\le F_0(1+10^{-24})$.\end{proof}
+% V33-CHECK:lbK recompute (1+1/196)^(1/2)*F_0 < 0.0464 and F_0 = 2+gamma-log(4 pi), ball arithmetic, 30 digits
+
+\begin{lemma}[Modulus in the logarithmic scale]\label{lb:lem:mod}
+For $z\ge3$ and $|h|\le1$, $|\mathcal G(ze^{h})-\mathcal G(z)|\le C_1z^{\Theta}|h|\log^2(2/|h|)+1$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{qt:eq:riesz} the difference is $\sum_\rho z^\rho(e^{h\rho}-1)/(\rho(1-\rho))+O(1)$. Use $|e^{h\rho}-1|\le e\min(|h\rho|,2)$ and split at $T=2/|h|$.\end{proof}
+
+\begin{lemma}[Lower bound for $Q_q$]\label{lb:lem:Qlower}
+Fix $0<\alpha<1$, $z=z_q=q^{1/\alpha}$. As $q\to\infty$, $Q_q(z_q)\ge(\frac{1-\alpha}{4}-o(1))z_q$.
+\end{lemma}
+
+\begin{proof}
+The proof of Proposition~\ref{lt:prop:deficit} at general multiplicity, with the interval length $Y_a\ge\tau z/(2q\log^2z)$ and \cite{MV73}.\end{proof}
+
+Moreover $Q_q(q^2)=\tfrac12\psi(q^2)+O_\varepsilon(q^{5/3+\varepsilon})$ for every integer $q$, by Proposition~\ref{lt:prop:deficit} at $x=q^3$ (Proposition~4.1 of \cite{LWY21}).
+
+\section{The prime power layer}\label{lb:sec:layer}
+
+Write $\Sigma_q=\sum_{j\le q}\psi(q^3/j)=\sum_m\Lambda(m)\min(q,\lfloor q^3/m\rfloor)$, let $S_{\ge2}(q)$ be the part over proper prime powers $p^k$, $k\ge2$, and $\epsilon(y)=\sup_{t\ge y}|\vartheta(t)-t|/t$.
+
+\begin{theorem}[Prime power layer]\label{lb:thm:layer}
+For integers $q\to\infty$, $S_{\ge2}(q)=2q^2+\tfrac32q^{5/3}(1+o(1))+O(q^2\epsilon(q))$. The error is $O(q^2e^{-c\sqrt{\log q}})$ unconditionally, $O(q^{15/8}\log^2q)$ by \cite{OAI26a}, and $O(q^{3/2}\log^2q)$ under RH.
+\end{theorem}
+
+\begin{proof}
+Squares: primes $p\le q$ give $q\vartheta(q)=q^2(1+O(\epsilon(q)))$; for $q<p\le q^{3/2}$ the weight is $q^3/p^2+O(1)$ and $\sum_{p>y}\log p/p^2=\frac1y(1+O(\epsilon(y)))$ gives $q^2(1+O(\epsilon(q)))+O(q^{3/2})$. Cubes: primes $p\le q^{2/3}$ give $q\vartheta(q^{2/3})\sim q^{5/3}$ and $p>q^{2/3}$ give $q^3\sum_{p>q^{2/3}}\log p/p^3\sim\frac12q^{5/3}$, with the stated errors by the same partial summation. Powers $k\ge4$ give $O(q^{3/2}\log q)$.\end{proof}
+
+\begin{corollary}[Primes alone fail]\label{lb:cor:theta}
+Let $B^\vartheta(q)=\sum_{j\le q}\vartheta(q^3/j)-q^3(\log q+\gamma)=B(q)-S_{\ge2}(q)$. Then $B(q)=(\tfrac12+o(1))q^2-q\mathcal G(q^2)$, so under RH $\limsup_q|B^\vartheta(q)/q^2+\tfrac32|\le F_0$ and $B^\vartheta(q)<0$ for all large $q$.
+\end{corollary}
+
+\begin{proof}
+$B(q)=Q_q(q^2)+E(q^3)-q\mathcal G(q^2)$ with $Q_q(q^2)=\tfrac12q^2(1+o(1))$ by the remark above, and under RH $|\mathcal G(z)|\le F_0\sqrt z+\log2\pi+1$.\end{proof}
+
+\section{No positive counting minorant for the descent}\label{lb:sec:binom}
+
+Let $r=\lfloor q/2\rfloor$. The descent target is
+\begin{equation}\label{lb:eq:descent}
+B(q)\ \ge\ 2B(r)+\frac{q^2}{10}\qquad\text{for all }q\ge q_0.
+\end{equation}
+
+\begin{proposition}[What the descent is worth]\label{lb:prop:descent}
+If~\eqref{lb:eq:descent} holds for all $q\ge q_0\ge10$, then $B(q)\ge q^2/6-Cq$ for all $q$, hence (LI) and RH. Conversely, under RH, $B(q)-2B(r)=(\tfrac14+e_q)q^2$ with $\limsup|e_q|\le\tfrac32F_0<0.07$, so $\liminf(B(q)-2B(r))/q^2\ge\tfrac14-\tfrac32F_0>0.18$.
+\end{proposition}
+% V33-CHECK:lbdesc recompute 3*F_0/2 < 0.07 and 1/4 - 3*F_0/2 > 0.18, ball arithmetic, 30 digits
+
+\begin{proof}
+Choose $C$ covering $q<q_0$ and induct: from $2r\ge q-1$, $B(q)\ge\frac{(q-1)^2}{12}-Cq+\frac{q^2}{10}\ge\frac{q^2}6-Cq$ once $q^2/60\ge q/6$. Then $B(n^2)>0$ for large $n$, which is (LI), so RH holds by Theorem~\ref{lt:thm:clean}. Conversely $B(q)=\tfrac12q^2(1+o(1))-q\mathcal G(q^2)$ gives main terms $\tfrac14q^2$ and zero terms at most $\tfrac32F_0q^2$.\end{proof}
+
+\subsection*{The obstruction}
+
+By the identity before Theorem~\ref{lt:thm:mult}, $B(q)-2B(r)=\sum_m\Lambda(m)w(m)-L(q)$, where $w(m)=\min(q,\lfloor q^3/m\rfloor)-2\min(r,\lfloor r^3/m\rfloor)$ and $L(q)=q^3(\log q+\gamma)-2r^3(\log r+\gamma)=(\tfrac34+o(1))q^3\log q$. Here $w\ge0$, $w(m)\le1$ for $m\le r^2$ and $w(m)=0$ for $m>q^3$.
+
+\begin{definition}\label{lb:def:minorant}
+A factorial ratio function is $f(u)=\sum_i\epsilon_i\lfloor b_iu\rfloor$ with positive integers $b_i$, integers $\epsilon_i$, $\sum_i\epsilon_ib_i=0$, $f\ge0$ and $f\not\equiv0$. Fix a finite family $\mathfrak F$ of them. A positive mixture is a finite sum $\Xi(m)=\sum_kc_kf_k(a_k/m)$, $c_k>0$, $f_k\in\mathfrak F$, $a_k\in\mathbb N$. It is a minorant at $q$ if $\Xi\le w$ at every prime power, with mass $\sum_kc_k\sum_m\Lambda(m)f_k(a_k/m)$.
+\end{definition}
+
+Such an $f$ has period $1$ and vanishes on $[0,1/b)$, $b=\max b_i$. By Chebyshev's identity $\sum_m\Lambda(m)f(a/m)=\log R_f(a)$ with $R_f(a)=\prod_i((b_ia)!)^{\epsilon_i}$ a positive integer, and by Stirling $\log R_f(a)=h(f)a+O(\log(2a))$, $h(f)=\sum_i\epsilon_ib_i\log b_i=\int_0^\infty f(u)u^{-2}du>0$.
+
+\begin{theorem}[No positive factorial ratio minorant]\label{lb:thm:nobinom}
+Let $\mathfrak F$ be finite and $\varepsilon>0$. For $q\ge q_0(\mathfrak F,\varepsilon)$ every positive minorant for the descent at $q$ has mass at most $(\tfrac16+\varepsilon)q^3\log q$, while $L(q)=(\tfrac34+o(1))q^3\log q$; under RH the mass is at most $\varepsilon q^3\log q$. So no such minorant proves~\eqref{lb:eq:descent}, or even $B(q)-2B(r)\ge-\tfrac12q^3\log q$.
+\end{theorem}
+
+\begin{proof}
+Let $\sigma_H$ be an exponent with $\vartheta(y+h)-\vartheta(y)\sim h$ uniformly for $y^{\sigma_H}\le h\le y$: any $\sigma_H>\tfrac7{12}$ by Huxley \cite{Huxley72}, any $\sigma_H>\tfrac12$ under RH. Fix $0<\eta<1-\sigma_H$ and a large $U$, and put $M_0=r^2$, $A=M_0^{1+\eta}$. There are constants $f^\ast\ge\sup f$, $0<h_-\le h(f)\le h_+$ and for each $f$ an interval $[u_0,u_1)\subset[1/b,1)$ of length at least $\lambda>0$ on which $f\ge1$. Constants $c,C$ depend on $\mathfrak F$ and $U$.
+
+Step 1: every $a_k<q^3$, else a prime $p\in(a_k/u_1,a_k/u_0]$ has $\Xi(p)>0=w(p)$.
+
+Step 2: summing $\Xi\le w\le1$ against $\Lambda$ over $m\le M_0$ gives $\sum_kc_k\sigma_k\le\psi(M_0)$, $\sigma_k=\sum_{m\le M_0}\Lambda(m)f_k(a_k/m)\ge0$. If $a_kb\le M_0$ then $\sigma_k=\log R_{f_k}(a_k)$, so these terms have total mass $O(q^2)$.
+
+Step 3: let $M_0/b<a\le UA$ and $J=\lceil a/(u_0M_0)\rceil$. The disjoint intervals $I_j=(a/(j+u_1),a/(j+u_0)]$, $j\in[J,2J]$, lie in $[cM_0,M_0]$, have length at least $cM_0^{1-\eta}>M_0^{\sigma_H}$, and every prime in $I_j$ has $f(a/p)\ge1$, so $\sigma\ge ca/J\ge cM_0$. By Step 2 the coefficients of these terms sum to at most $C$, so their mass is $O(UA)=O(q^{2+2\eta})$, and $2+2\eta<3$.
+
+Step 4: let $a>UA$. By the prime number theorem $\sum_{p>a/U}\log p\,f(a/p)\ge a(h(f)-f^\ast/U-o(1))$, and these primes exceed $A$. Summing $\Xi\le w$ against $\log p$ over $p>A$, the left side is at least $(1-\delta_U-o(1))\sum_{a_k>UA}c_ka_kh(f_k)$ with $\delta_U=f^\ast/(Uh_-)$ and the right side is at most $q^3\sum_{A<p\le q^3}\frac{\log p}p=(1-2\eta+o(1))q^3\log q$ by Mertens, so these terms have mass at most $(1-2\eta)(1-\delta_U)^{-1}(1+o(1))q^3\log q$.
+
+Add the three bounds, let $U\to\infty$ and $\eta\to1-\sigma_H$: the constant is $2\sigma_H-1$, equal to $\tfrac16$ for Huxley and $0$ under RH.\end{proof}
+
+\section{Positivity of $\Lambda$ is exhausted}\label{lb:sec:exhaust}
+
+The only positivity in the reduction to (LI) is $\Lambda\ge0$ (convexity of the ramp sum). With a power saving prime number theorem and agreement with $\Lambda$ on a finite prefix it does not give the analogue of (LI).
+
+Fix $s_0=\beta+i\tau$ with $\tfrac12<\beta<1$, $\tau\ne0$, a real $c\ne0$ with $|c||s_0|<1$, and $m_0\ge1$. Put $\Phi(t)=t+c\Re(t^{s_0})$, so $\Phi'>0$ for $t\ge1$, and $a(m)=\Lambda(m)$ for $m\le m_0$, $a(m)=\Phi(m)-\Phi(m-1)>0$ for $m>m_0$. Then $a\ge0$ and $A_a(t)=\sum_{m\le t}a(m)=t+c\Re(t^{s_0})+O(1)$. Changing finitely many values $a(m)$, $m>m_0$, by amounts $t_m$ with $|t_m|<a(m)$, keeps this and shifts the constant $c_1$ of Theorem~\ref{lb:thm:defect} (stated below) by $\sum t_m/m$, which can be any real number. For a general weight write $T_a(x)=\sum_ma(m)\lfloor x/m\rfloor$, $Q_a=\sum_{m\le z}a(m)\{qz/m\}$, $R_a(t)=A_a(t)-t$, $\kappa_a=\int_1^\infty R_a(t)t^{-2}dt$ and $\mathcal G_a(z)=-z\int_z^\infty R_a(t)t^{-2}dt$. The proof of the identity before Theorem~\ref{lt:thm:mult} uses nothing about $\Lambda$ and gives
+\begin{equation}\label{lb:eq:identitya}
+\sum_{j\le q}A_a\Big(\frac{qz}j\Big)=T_a(qz)-q\big(z\log z+\kappa_az+\mathcal G_a(z)\big)+Q_a.
+\end{equation}
+
+\begin{theorem}[Chebyshev defect]\label{lb:thm:defect}
+For the model, $T_a(x)=x\log x+c_1x+c\Re\big(\zeta(s_0)x^{s_0}\big)+O(x^{1/2})$ with a constant $c_1$ depending on the model.
+\end{theorem}
+
+\begin{proof}
+Write $a(m)=1+c\Re(s_0m^{s_0-1})+e(m)$ for $m>m_0$ with $e(m)=O(m^{\beta-2})$. The part $1$ gives $x\log x+(2\gamma-1)x+O(x^{1/2})$, and $e$ and the finite change on $m\le m_0$ give a multiple of $x$ plus $O(1)$. The hyperbola method with $y=\sqrt x$ for $\sum_{mk\le x}m^{w}$, $w=s_0-1$, gives $\zeta(1-w)x+\zeta(1+w)\frac{x^{1+w}}{1+w}+O(x^{\beta/2})$, the terms in $y^{2+w}$ cancelling as $\frac1w-\frac1{w(1+w)}-\frac1{1+w}=0$. Multiply by $cs_0$, take real parts.\end{proof}
+
+Put $\gamma_a=c_1-\kappa_a$ and $I_a(n)=\sum_{j\le n^2}A_a(n^6/j)-n^6(2\log n+\gamma_a)$.
+
+\begin{theorem}[Exhaustion of $\Lambda\ge0$]\label{lb:thm:exhaust}
+For the model,
+\[
+I_a(n)=c\,n^{2+4\beta}\Re\Big(\frac{n^{4i\tau}}{1-s_0}\Big)+O\big(n^{\max(4,6\beta)}\big),
+\]
+and $2+4\beta>\max(4,6\beta)$. Hence $\liminf I_a(n)/n^{2+4\beta}=-|c|/|1-s_0|<0<|c|/|1-s_0|=\limsup$, and the analogue of {\rm(LI)} fails for infinitely many $n$, for every prefix $m_0$.
+\end{theorem}
+
+\begin{proof}
+$R_a(t)=c\Re(t^{s_0})+O(1)$ gives $\mathcal G_a(z)=-c\Re(z^{s_0}/(1-s_0))+O(1)$. By~\eqref{lb:eq:identitya} and Theorem~\ref{lb:thm:defect}, $I_a(n)=E_a(n^6)+Q_a-n^2\mathcal G_a(n^4)$ with $E_a(x)=O(x^\beta)$ and $0\le Q_a\le A_a(n^4)\le2n^4$. The sequence $4\tau\log n$ is dense modulo $2\pi$. Also $A_a(t)=t+O(t^\beta)$ gives $\sum_{j\le n^2}A_a(n^6/j)=n^6(2\log n+\gamma)+o(n^6)$, while $I_a(n)=o(n^6)$ forces $\gamma_a=\gamma$.\end{proof}
+
+\begin{proposition}[Model supported on prime powers]\label{lb:prop:modelII}
+Since $\Theta\le\frac78$ \cite{OAI26a}, take $\max(\Theta,\tfrac12)<\beta<1$, $0<\varepsilon<\beta-\Theta$, and $a(m)=\Lambda(m)(1+c\Re(s_0m^{s_0-1}))$ with $|c||s_0|<1$. Then $a\ge0$ is supported on prime powers, $A_a(t)=t+c\Re(t^{s_0})+O(t^{\Theta+\varepsilon})$, $T_a(x)=\log\lfloor x\rfloor!+c_1'x+c\Re(\zeta(s_0)x^{s_0})+O(x^b)$ for some $b<\beta$, and
+\[
+I_a(n)=c\,n^{2+4\beta}\Re\Big(\frac{n^{4i\tau}}{1-s_0}\Big)+O\big(n^4+n^{6\beta}+n^{2+4\Theta+4\varepsilon}\big),
+\]
+so the signed limits and infinite failures of Theorem~\ref{lb:thm:exhaust} hold. By \cite{OAI26a} this covers every $\beta>\tfrac78$, and under RH every $\beta>\tfrac12$.
+\end{proposition}
+
+\begin{proof}
+Integrating by parts, $A_a(t)=t+c\Re(t^{s_0})+O(t^{\Theta+\varepsilon})$, so $\mathcal G_a(z)=-c\Re(z^{s_0}/(1-s_0))+O(z^{\Theta+\varepsilon})$, which times $n^2$ at $z=n^4$ is the third error term. For $T_a$ apply the hyperbola method to $\Lambda(m)m^{s_0-1}$, with summatory function $t^{s_0}/s_0+C+O(t^{\Theta+\beta-1+\varepsilon})$: the main terms cancel as in Theorem~\ref{lb:thm:defect}.\end{proof}
+
+\begin{corollary}[Precision requirement]\label{lb:cor:precision}
+Suppose an argument for {\rm(LI)} uses the weight $\Lambda$ only: (i) $\Lambda\ge0$; (ii) any finite list of values of $\Lambda$; (iii) $\psi(t)=t+O(t^{\beta'})$ for some $\beta'>\tfrac12$; (iv) Chebyshev's identity as $T(x)=x\log x-x+O(x^{\beta''})$ for some $\beta''>\tfrac12$. Then the argument is wrong. Under RH the same holds if it uses in addition (v) that $\Lambda$ is supported on prime powers.
+\end{corollary}
+
+\begin{proof}
+Take the model with $\tfrac12<\beta<\min(\beta',\beta'')$ and $c_1=-1$ (by finite changes). It satisfies (i) to (iv) by Theorem~\ref{lb:thm:defect} and fails (LI) with the same centring by Theorem~\ref{lb:thm:exhaust}. For (v) take the model of Proposition~\ref{lb:prop:modelII}, reset $a(m)=\Lambda(m)$ for $m\le m_0$, and change finitely many later prime power values to make $c_1'=0$, which is possible because $\sum_{p>P}\log p/p=\infty$.\end{proof}
+
+\section{The Beurling barrier}\label{lb:sec:beurling}
+
+Let $\mathcal P$ be a Beurling system with integers $n_i$, counting function $N_{\mathcal P}(x)=Ax+O(x^\theta)$, $A>0$, $0\le\theta<1$, von Mangoldt function $\Lambda_{\mathcal P}$, and zeta function $\zeta_{\mathcal P}$ meromorphic in $\Re s>\theta$ with a single simple pole at $1$. Chebyshev's identity $\sum_{n_i\le x}\psi_{\mathcal P}(x/n_i)=T_{\mathcal P}(x):=\sum_{n_i\le x}\log n_i$ holds. By the prime number theorem with de la Vall\'ee Poussin remainder for such systems $\psi_{\mathcal P}(t)\ll t$ and $\kappa_{\mathcal P}=\int_1^\infty(\psi_{\mathcal P}(t)-t)t^{-2}dt$ exists; put $\mathcal G_{\mathcal P}(z)=-z\int_z^\infty(\psi_{\mathcal P}(t)-t)t^{-2}dt$ and, for real $q\ge1$,
+\[
+I_{\mathcal P}(q)=\sum_{n_i\le q}\psi_{\mathcal P}\Big(\frac{q^3}{n_i}\Big)-\Big[T_{\mathcal P}(q^3)-Aq^3(2\log q+\kappa_{\mathcal P})\Big].
+\]
+For the ordinary integers the bracket is $q^3(\log q+\gamma)+E(q^3)$, so $I_{\mathcal P}=B(q)-E(q^3)$ at integers and $I_{\mathcal P}\ge0$ is (LI) at the cube scale up to $O(\log q)$.
+
+\begin{theorem}[Beurling barrier]\label{lb:thm:beurling}
+For any such system, $I_{\mathcal P}(q)=-Aq\,\mathcal G_{\mathcal P}(q^2)+O(q^{2+\theta})$. If $\zeta_{\mathcal P}$ has zeros with real parts arbitrarily close to $1$, then for every $b<1$ there are arbitrarily large $z$ with $\mathcal G_{\mathcal P}(z)>z^b$, and $I_{\mathcal P}(q)<-q^{3-\varepsilon}$ for arbitrarily large real $q$, for every $\varepsilon>0$.
+\end{theorem}
+
+\begin{proof}
+As in the identity before Theorem~\ref{lt:thm:mult}, with $x=qz$, $\sum_{n_i\le q}\psi_{\mathcal P}(x/n_i)=T_{\mathcal P}(x)-\sum_{m\le z}\Lambda_{\mathcal P}(m)(N_{\mathcal P}(x/m)-N_{\mathcal P}(q))$ with $N_{\mathcal P}(x/m)-N_{\mathcal P}(q)=Aq(z/m-1)+O((x/m)^\theta)$, and $\psi_{\mathcal P}(t)\ll t$ makes the error $O(q^\theta z)$. Take $z=q^2$. For the oscillation repeat the Landau argument behind Theorem~\ref{mq:thm:window}: if $\mathcal G_{\mathcal P}(z)\le z^b$ eventually with $\theta<b<1$, the Mellin transform of $z^b-\mathcal G_{\mathcal P}$ is analytic to the right of $\sigma^\ast<1$, so no zero has real part above $\sigma^\ast$. Choose $b>\max((1+\theta)/2,1-\varepsilon/2)$.\end{proof}
+
+\begin{corollary}\label{lb:cor:dmv}
+For every $\theta\in(\tfrac12,1)$ there is a Beurling system with $N_{\mathcal P}(x)=Ax+O(x^\theta)$ for which the analogue of {\rm(LI)} fails by $q^{3-\varepsilon}$ infinitely often.
+\end{corollary}
+
+\begin{proof}
+Diamond, Montgomery and Vorhauer \cite{NCDMV06}, Theorem~1: for $\tfrac12<\theta<1$ and $a>\tfrac4e(1-\theta)$ there is a system with $N_{\mathcal P}(x)=Ax+O(x^\theta)$ whose $\zeta_{\mathcal P}$ is analytic in $\sigma\ge\theta$ but for the pole, with infinitely many zeros on $\sigma=1-a/\log t$.\end{proof}
+
+So an argument for (LI) that uses of the integers only $\Lambda\ge0$, Chebyshev's identity in its exact form and $N(x)=Ax+O(x^\theta)$ for some $\theta>\tfrac12$ proves a false statement. It reaches only zeros to the right of $(1+\theta)/2$, because without integrality $Q$ is replaced by an error $O(q^{2+\theta})$; for the integers $0\le Q\le\psi$ already gives threshold $\tfrac12$.
+
+\begin{question}[Barrier gap]\label{lb:q:gap}
+Is there a Beurling system with $N_{\mathcal P}(x)=Ax+O(x^\theta)$ for some $\theta<\tfrac12$ and a zero of $\zeta_{\mathcal P}$ with real part above $(1+\theta)/2$?
+\end{question}
+
+
+\section{Runs and boundary density}\label{lb:sec:runs}
+
+Call $n$ a success if $\Sigma(n)\ge n^6(2\log n+\gamma)$ and a failure otherwise. By Theorem~\ref{lt:thm:clean}, under RH every large $n$ is a success.
+
+\begin{theorem}[Runs in every window]\label{lb:thm:runs}
+Suppose RH fails and let $\varepsilon>0$. There are $C_\varepsilon$ and $N_0$ such that every window $[N,C_\varepsilon N]$, $N\ge N_0$, contains a run of at least $N^{1-\varepsilon}$ consecutive successes and a run of at least $N^{1-\varepsilon}$ consecutive failures.
+\end{theorem}
+
+\begin{proof}
+Fix $0<\delta<\min(\varepsilon/8,(\Theta-\tfrac12)/2)$ and a zero $\rho_0$ with $\beta_0>\Theta-\delta$. By Corollary~\ref{mq:cor:logwindow} (with $\theta=\Theta-2\delta$) and the liminf of Theorem~\ref{mq:thm:window} there are $D_*$ and $c_0>0$ such that for each sign $\epsilon_0$ and large $Y$ the window $[Y,e^{D_*}Y]$ contains $y$ with $\epsilon_0\mathcal G(y)\ge c_0y^{\beta_0}$. By Lemma~\ref{lb:lem:mod} with $|h|\le h_0=y^{-2\delta}$, $\mathcal G$ keeps that sign on $[ye^{-h_0},ye^{h_0}]$. The success quantity $Q(n)+E(n^6)-n^2\mathcal G(n^4)$ (Proposition~\ref{lt:prop:deficit}) has $0\le Q\le2n^4$ and $E=O(\log n)$, so it is positive for $\epsilon_0=-1$ and negative for $\epsilon_0=+1$, since $n^2\mathcal G(n^4)\ge\tfrac12c_0n^{2+4\beta_0}>2n^4+O(\log n)$ for $\beta_0>\tfrac12$. Take $Y=(2N)^4$ and $C_\varepsilon\ge3e^{D_*/4}$: at least $\tfrac14y^{1/4-2\delta}\ge N^{1-\varepsilon}$ integers have $n^4\in[ye^{-h_0},ye^{h_0}]$.\end{proof}
+\begin{theorem}[A boundary zero gives positive density]\label{lb:thm:attained}
+Suppose RH fails and some zero has $\Re\rho=\Theta$. Then there are $\eta>0$, $\ell>0$ and $L$ such that every interval $[U,U+L]$, $U$ large, contains an interval of length $\ell$ on which $\mathcal G(e^u)\le-\eta e^{\Theta u}$ and another on which $\mathcal G(e^u)\ge\eta e^{\Theta u}$. Hence with $\varrho=e^{L/4}$ every late window $[N,\varrho N]$ contains a run of at least $cN$ consecutive successes and one of at least $cN$ consecutive failures, and both sets have positive lower natural density.
+\end{theorem}
+
+\begin{proof}
+By~\eqref{qt:eq:riesz}, $e^{-\Theta u}\mathcal G(e^u)=P(u)+r(u)$ with $P(u)=\sum_{\Re\rho=\Theta}e^{i\gamma_\rho u}/(\rho(1-\rho))$ and $r(u)\to0$ by dominated convergence. $P$ is real, uniformly almost periodic, of mean $0$ (no $\gamma_\rho$ vanishes) and $P\not\equiv0$ (its Bohr coefficient at a boundary ordinate is the multiplicity over $\rho(1-\rho)$), so it takes values $-3\eta<0$ and $>0$. Almost periods and uniform continuity give the intervals, and positive lower density. Where $\mathcal G(e^u)\le-\eta e^{\Theta u}$ every $n$ with $4\log n$ in the interval succeeds, and where $\mathcal G(e^u)\ge\eta e^{\Theta u}$ every such $n$ fails since $2+4\Theta>4$.\end{proof}
+
+When $\Theta$ is not attained, Theorem~\ref{lb:thm:runs} still gives runs of both signs in every late window, but whether they are linear or of positive density is open.
+
+\section{The multiplicity family}\label{lb:sec:mult}
+
+Here the exponent varies (Theorem~\ref{lt:thm:mult} varies the coefficient at a fixed exponent): fix $0<\alpha<1$ and put $z_q=q^{1/\alpha}$, so that $q=z_q^\alpha$ and $\alpha=\tfrac12$ is the cube scale.
+
+\begin{theorem}[Multiplicity family]\label{lb:thm:multfamily}
+{\rm(i)} If $I_q(z_q)\ge0$ for all large integers $q$, then $\zeta(s)\ne0$ for $\Re s>1-\alpha$. In particular for $\alpha>\tfrac12$ the inequality fails infinitely often.
+
+{\rm(ii)} If $0<\alpha\le\tfrac12$ and $\zeta(s)\ne0$ for $\Re s>1-\alpha$, then $I_q(z_q)>0$ for all large $q$.
+For $\alpha<\frac18$ both statements hold unconditionally by \cite{OAI26a}, since $\Theta\le\frac78$.
+\end{theorem}
+
+\begin{proof}
+(i) Suppose $\Theta>1-\alpha$ and take $1-\alpha<b<\Theta$ with $\Theta-b<\alpha$. There are arbitrarily large $y$ with $\mathcal G(y)>y^b$. For $q=\lceil y^\alpha\rceil$, $z_q=ye^h$ with $0\le h\ll y^{-\alpha}$, and Lemma~\ref{lb:lem:mod} gives $\mathcal G(z_q)\ge y^b-O(y^{\Theta-\alpha}\log^2y)\ge\tfrac13z_q^b$. So $I_q(z_q)\le\psi(z_q)+O(\log z_q)-\tfrac13z_q^{\alpha+b}<0$.
+
+(ii) By Lemma~\ref{lb:lem:K} and~\eqref{qt:eq:riesz}, $q\mathcal G(z_q)\le\bar Fz_q+O(q)$, and $E(qz_q)=O(\log z_q)$ at the real argument $qz_q$. By Lemma~\ref{lb:lem:Qlower}, $Q_q(z_q)\ge(\frac{1-\alpha}4-o(1))z_q$ and $\frac{1-\alpha}4\ge\tfrac18>\bar F$. So $I_q(z_q)=Q_q+E-q\mathcal G\ge(\tfrac18-\bar F-o(1))z_q>0$.\end{proof}
+
+\begin{corollary}[The family of half planes]\label{lb:cor:family}
+For every $0<\alpha\le\tfrac12$: $I_q(q^{1/\alpha})\ge0$ for all large integers $q$ if and only if $\zeta(s)\ne0$ for $\Re s>1-\alpha$. At $\alpha=\tfrac12$ this is RH.
+\end{corollary}
+
+\section{The Weil form and the support gap}\label{lb:sec:weil}
+
+For $u\ge0$ let $\tau(z)=\sum_{k\ge1}z^{-2k}/(2k(2k+1))$ and
+\[
+\kappa(u)=e^{-u/2}\big[\mathcal G(e^u)-\log2\pi+\tau(e^u)\big]=\sum_\rho\frac{e^{(\rho-1/2)u}}{\rho(1-\rho)},
+\]
+extended evenly to $\mathbb R$ (the second equality is~\eqref{qt:eq:riesz}; $\kappa$ is the function $f$ of Theorem~\ref{qt:thm:sharp}). The global equivalences (RH if and only if $\kappa$ is positive definite, if and only if $|\kappa|\le\kappa(0)=F_0$) are Theorems~\ref{qt:thm:sharp} and~\ref{st:thm:pd} and Chapter~\ref{chap:yoshida}. The lattice inequality is the two point instance: $n$ is a success if and only if
+\[
+\kappa(4\log n)\ \le\ \frac{Q(n)+E(n^6)}{n^4}-\frac{\log2\pi}{n^2}+\frac{\tau(n^4)}{n^2},
+\]
+by Proposition~\ref{lt:prop:deficit} divided by $n^4$. The right side is $\tfrac12+o(1)$, so (LI) is a relaxed $2\times2$ minor of the Weil form: positivity of the matrix with entries $\kappa(0),\kappa(u),\kappa(u),\kappa(0)$ gives $\kappa(u)\le F_0$, while (LI) asks $\kappa(u)\le\tfrac12+o(1)$ (a relaxation by the factor $10.8$) on the sparse set $u=4\log n$.
+
+\begin{question}[Rung zero]\label{lb:q:rung}
+Prove without any hypothesis that $\kappa$ is positive definite on $(-\log2,\log2)$, where no prime enters. The analogue for $\chi_4$ is proved: Theorem~\ref{ls:thm:betapd}.
+\end{question}
+
+For a smooth $\varphi$ with compact support write $\tilde\varphi(s)=\int\varphi(u)e^{(s-1/2)u}du$, $\mathcal Q(\varphi)=\iint\kappa(u-v)\varphi(u)\overline{\varphi(v)}\,du\,dv$, and $\mathcal W(g)=\sum_\rho\tilde g(\rho)\overline{\tilde g(1-\bar\rho)}$ (Weil's functional of $g*g^\ast$).
+
+\begin{theorem}[Transfer]\label{lb:thm:transfer}
+Let $g$ be smooth with support in an interval $I$ and $\varphi=\tfrac12g-g'$. Then, with no hypothesis, $\mathcal Q(\varphi)=\mathcal W(g)$, and the $\varphi$ that arise are exactly those supported in $I$ with $\int\varphi(u)e^{-u/2}du=0$. Hence, at each support length $S$, $\mathcal Q\ge0$ implies that Weil's form is nonnegative, and nonnegativity of Weil's form implies that $\kappa$ has at most one negative square at spread $S$.
+\end{theorem}
+
+\begin{proof}
+The series for $\kappa$ gives $\mathcal Q(\varphi)=\sum_\rho\tilde\varphi(\rho)\overline{\tilde\varphi(1-\bar\rho)}/(\rho(1-\rho))$, and $\tilde\varphi(s)=s\tilde g(s)$ by parts turns each term into that of $\mathcal W(g)$. The equation $\tfrac12g-g'=\varphi$ has a solution supported in $I$ exactly when $\tilde\varphi(0)=0$.\end{proof}
+
+\section{What the barriers leave}\label{lb:sec:missing}
+
+The exclusions are relative to the listed hypotheses: (i) to (iv) of Corollary~\ref{lb:cor:precision} (Theorem~\ref{lb:thm:exhaust}); $\Lambda\ge0$ and Chebyshev's identity in its exact form with only the regularity $N(x)=Ax+O(x^\theta)$, $\theta>\tfrac12$, of the integers (Theorem~\ref{lb:thm:beurling}); positive finite factorial ratio combinations (Theorem~\ref{lb:thm:nobinom}); and the primes alone (Corollary~\ref{lb:cor:theta}). Nothing here says what every proof must use.
+
+Open: the descent~\eqref{lb:eq:descent} itself (RH with margin $\tfrac14$ against $\tfrac1{10}$), and Questions~\ref{lb:q:rung} and~\ref{lb:q:gap}.

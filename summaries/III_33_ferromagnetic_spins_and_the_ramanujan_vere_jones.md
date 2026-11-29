@@ -1,7 +1,7 @@
 # Chapter III.33. Ferromagnetic spins and the Ramanujan Vere-Jones laws as instruments
 
 <!-- cite:begin -->
-From *Computing the Riemann Hypothesis, Volume III: Is There a Path? Routes to RH from the Thorin Programme* by Nicholas G. Polson and Vadim Sokolov (2026), chapter 33. Cite as Polson and Sokolov (2026), *Computing the Riemann Hypothesis, Volume III: Is There a Path? Routes to RH from the Thorin Programme*, edition 2, https://doi.org/10.5281/zenodo.24565633. Book page: https://vsokolov.org/books/computing_rh/. Source: https://github.com/VadimSokolov/computing_rh.
+From *Computing the Riemann Hypothesis, Volume III: Is There a Path? Routes to RH from the Thorin Programme* by Nicholas G. Polson and Vadim Sokolov (2026), chapter 33. Cite as Polson and Sokolov (2026), *Computing the Riemann Hypothesis, Volume III: Is There a Path? Routes to RH from the Thorin Programme*, edition 2, https://doi.org/10.5281/zenodo.24653135. Book page: https://vsokolov.org/books/computing_rh/. Source: https://github.com/VadimSokolov/computing_rh.
 <!-- cite:end -->
 
 This chapter of Volume III tests finite approximations to the Riemann Hypothesis through ferromagnetic spins and the Ramanujan and Vere-Jones laws. A law is ferromagnetic (Lee and Yang) when its moment generating function has only imaginary zeros, and RH asks that Pólya's law for the Xi function be ferromagnetic. The chapter works the dictionary between ferromagnetic spins and hitting times (generalised gamma convolutions, Thorin atoms) on two coupled spins, computes the chain of Pólya's cosh spin (the approximant Xi star) against the smooth zeros of zeta, gives a four step protocol for testing a spin system built from the primes, and describes the de Bruijn and Newman heat flow as Gaussian tilted spins with Newman's constant. It then collects the Ramanujan series, the Lai and Vere-Jones hyperbolic secant sums and the exit time of Brownian motion in its three roles, proves that the size biased law of an exit time functional tied to the Dirichlet L function of the character modulo 4 is the law of its reciprocal, and compares four finite instruments. Material beyond Volumes I and II is from an unrefereed note of Polson (November 2026).
@@ -13,7 +13,7 @@ the Lee and Yang theorem (Lee and Yang 1952); Pólya's representation of Xi and 
 ## New results
 
 One result of this chapter is catalogued. <!-- results:begin -->
-- [Size biased law of the Brownian exit time functional is the law of its reciprocal (Dirichlet beta)](../RESULTS.md#chi4_exit_time_size_biased_law_is_law_of_reciprocal) (Volume III, Proposition 33.6.1, page 680; proved): For the exit time of Brownian motion from (-1,1), the variable Y equal to the inverse square root of (pi tau/2) has mean one and its size biased law is the law of 1/Y, which is the functional equation of the Dirichlet L function of the character modulo 4 in probabilistic form. New in this book.
+- [Size biased law of the Brownian exit time functional is the law of its reciprocal (Dirichlet beta)](../RESULTS.md#chi4_exit_time_size_biased_law_is_law_of_reciprocal) (Volume III, Proposition 33.6.1, page 678; proved): For the exit time of Brownian motion from (-1,1), the variable Y equal to the inverse square root of (pi tau/2) has mean one and its size biased law is the law of 1/Y, which is the functional equation of the Dirichlet L function of the character modulo 4 in probabilistic form. New in this book.
 <!-- results:end -->
 
 ## Key terms

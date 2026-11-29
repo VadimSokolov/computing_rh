@@ -140,7 +140,7 @@ VOLUMES = {
             (r"The classical sources: von Mangoldt, Hardy, Littlewood, Ramanujan and P\'olya", r"The classical sources", ["nc_v3_classics"], None),
             (r"Chebyshev's error, L\'evy measures and the Thorin ladder", r"Chebyshev's error and the ladder", ["nc_v3_cheb"], None),
             (r"Zeros from the primes: positive definiteness, the truncation bound and blind location", r"Zeros from the primes", ["nc_v3_xfp"], None),
-            (r"The one sided bound as a lattice inequality", r"The lattice inequality", ["nc_v3_lattice"], None),
+            (r"The one sided bound as a lattice inequality", r"The lattice inequality", ["nc_v3_lattice", "nc_v3_lbar", "nc_v3_lsp"], None),
             (r"Chebyshev's error, Wiener's spectrum and the level criterion", r"Wiener's spectrum and the level criterion", ["nc_v3_cw"], None),
             (r"Ma\'slanka, Haglund and the missing positivity", r"Ma\'slanka and Haglund", ["nc_v3_mh"], None),
             (r"The Thorin measure in terms of the log gamma function", r"The Thorin measure and log gamma", ["nc_v3_logg"], None),

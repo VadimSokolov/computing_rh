@@ -1,7 +1,7 @@
 % Chapter 12 of Volume III: Kernels, splines and Hankel ladders: two candidate mechanisms. Sources: misc/reviews/nick-volume3/vol3/ch5_candidates.tex (lines per misc/vol3/STRUCTURE.md, Chapter 12); reports U05 M1 to M12 (misc/research/directions/opus/vol3/U05.md) and referee_candidates.md (V3D); verification W2 (V5, V6, V18) and W5 (V7); 17 Nov 2026.
 \label{c:ch:cand}
 
-Chapter~\ref{p:ch:path} reduced RH to one statement: the Riemann density $F$, the law with characteristic function $\xi(\frac12)/\xi(\frac12+\tau)$ at real $\tau$, is a P\'olya frequency function. It asked for a mechanism, a construction from the primes and the gamma function that makes total positivity visible. Two candidates are worked through here. The first is Jackson's $q$ Gamma function: it writes $\Gamma(s/2)$ as a limit of products of Euler factors at a fake prime $P\downarrow1$, each factor having a total positivity property. The second is the B spline of Curry and Schoenberg: every P\'olya frequency function is a limit of B splines, and the knots of $F$ are the reciprocal zeros. A mechanism that cannot tell $\zeta$ from the Davenport and Heilbronn control cannot prove RH, and this chapter works both candidates through against that test. The kernel, knot and ladder computations are from an unrefereed note of Polson (November 2026) and were recomputed here where stated. The outcome is negative for both in their naive form, and the reasons are precise.
+Chapter~\ref{p:ch:path} reduced RH to one statement: the Riemann density $F$, the law with characteristic function $\xi(\frac12)/\xi(\frac12+\tau)$ at real $\tau$, is a P\'olya frequency function. It asked for a mechanism, a construction from the primes and the gamma function that makes total positivity visible. Two candidates are worked through here. The first is Jackson's $q$ Gamma function: it writes $\Gamma(s/2)$ as a limit of products of Euler factors at a fake prime $P\downarrow1$, each factor having a total positivity property. The second is the B spline of Curry and Schoenberg: every P\'olya frequency function is a limit of B splines, and the knots of $F$ are the reciprocal zeros. A mechanism that cannot tell $\zeta$ from the Davenport and Heilbronn control cannot prove RH. The kernel, knot and ladder computations are from an unrefereed note of Polson (November 2026) and were recomputed here where stated.
 
 Unless a proof is given or a source cited, numerical statements are computed in floating point, and ``certified'' is not used: the verification of this chapter did not run interval arithmetic.
 
@@ -37,8 +37,6 @@ Let $K$ be a positive integrable function whose two sided Laplace transform $M(t
 \begin{proof}
 By Schoenberg's theorem \cite{Schoenberg51} the transform of an integrable P\'olya frequency function is $1/\Psi$ on its strip, with $\Psi(t)=Ce^{-ct^2+bt}\prod(1+a_\nu t)e^{-a_\nu t}$, $c\ge0$, $a_\nu$ real, $\sum a_\nu^2<\infty$. If $M=1/\Psi$ is entire then $\Psi$ has no zeros, so $M(t)=C^{-1}e^{ct^2-bt}$ and $K$ is a Gaussian. The transform \eqref{c:eq:kernel} has zeros, so $\Phi$ is not of this form.
 \end{proof}
-
-On the kernel side the ladder must break, and the questions are where and whether the place carries information about the zeros.
 
 \section{Candidate one: the fake prime and the kernel side}\label{c:sec:kernel}
 
@@ -86,7 +84,7 @@ Put $g(u)=2(2\pi^2e^{9u/2}-3\pi e^{5u/2})e^{-\pi e^{2u}}$. Then
 \[
 \Phi(u)=\sum_{n\ge1}n^{-1/2}\,g(u+\log n),
 \]
-the summand $g$ convolved with the product over primes of the lattice measures $\sum_mp^{-m/2}\delta_{-m\log p}$, and $\int g(u)e^{tu}\,\mathrm{d}u=\frac12s(s-1)\pi^{-s/2}\Gamma(s/2)$ at $s=\frac12+t$. Only the factor $\pi^{-s/2}\Gamma(s/2)$, the transform of the positive kernel $2e^{u/2}e^{-\pi e^{2u}}$, is totally positive. The factor $\frac12s(s-1)$ is a differential operator, and $g$ itself is negative for $u<\frac12\log\frac3{2\pi}=-0.37$, so it fails even total positivity of order one. The lattices of the primes are incommensurable, and Proposition~\ref{c:prop:gauss} shows that the product cannot be totally positive of every order. We computed how far it gets.
+the summand $g$ convolved with the product over primes of the lattice measures $\sum_mp^{-m/2}\delta_{-m\log p}$, and $\int g(u)e^{tu}\,\mathrm{d}u=\frac12s(s-1)\pi^{-s/2}\Gamma(s/2)$ at $s=\frac12+t$. Only the factor $\pi^{-s/2}\Gamma(s/2)$, the transform of the positive kernel $2e^{u/2}e^{-\pi e^{2u}}$, is totally positive. The factor $\frac12s(s-1)$ is a differential operator, and $g$ itself is negative for $u<\frac12\log\frac3{2\pi}=-0.37$, so it fails even total positivity of order one. The lattices of the primes are incommensurable, and Proposition~\ref{c:prop:gauss} shows that the product cannot be totally positive of every order.
 
 We compare with the kernels of four real primitive characters and of the control. For a real primitive character $\chi$ modulo $q$ of parity $a\in\{0,1\}$ ($a=0$ for $\chi(-1)=1$) the kernel of the completed $L$ function is, up to a constant,
 \[
@@ -134,13 +132,13 @@ The statement is computed and not proved. The failure at order $5$ rests on two 
 \[
 \frac{W_p}{K^p}=(4y)^{p(p-1)/2}\prod_{k=1}^{p-1}k!\,.
 \]
-For $u\ge4$, that is $y\ge\pi e^8$, the kernel is this Poisson kernel times $1-\frac3{2y}$ up to the terms $n\ge2$ (of relative size below $10^{-6000}$), and the first term gives corrections $\delta_j$ to $L_j=-2^jy(1+\delta_j)$ of absolute value about $1.7\times10^{-8}$ for $2\le j\le6$. The normalised ratios $G_p=W_p/(\Phi^p(4y)^{p(p-1)/2})$ are then $1.0000000$, $2.0000001$ and $12.000001$ at $u=4$, and $1$, $2$, $12$ at larger $u$ (computed). The remaining step, a rigorous enclosure of $G_p$ over the window and the tail in ball arithmetic, is a finite computation that has not been run. Karlin's theorem that an extended totally positive kernel is strictly totally positive then gives the minors.
+For $u\ge4$, that is $y\ge\pi e^8$, the kernel is this Poisson kernel times $1-\frac3{2y}$ up to the terms $n\ge2$ (of relative size below $10^{-6000}$), and the first term gives corrections $\delta_j$ to $L_j=-2^jy(1+\delta_j)$ of absolute value about $1.7\times10^{-8}$ for $2\le j\le6$. The normalised ratios $G_p=W_p/(\Phi^p(4y)^{p(p-1)/2})$ are then $1.0000000$, $2.0000001$ and $12.000001$ at $u=4$, and $1$, $2$, $12$ at larger $u$ (computed); a rigorous enclosure of $G_p$ over the window and the tail has not been run. Karlin's theorem that an extended totally positive kernel is strictly totally positive then gives the minors.
 
 \begin{proposition}[computed]\label{c:thm:lk}
 The kernels $K_\chi$ for $\chi_3$, $\chi_5$ and $\chi_8$ are strictly totally positive of order $3$ and not of order $4$. The kernels $K_\chi$ for $\chi_4$ and $K_f$ for the control are strictly totally positive of order $2$ and not of order $3$.
 \end{proposition}
 
-The negative entries of Table~\ref{c:tab:kernel} are the failures. The positive directions, order $3$ for $\chi_3,\chi_5,\chi_8$ and order $2$ for $\chi_4$ and the control, are grid evidence on $[0,3]$ together with the tail formula for the Poisson type kernel $e^{\kappa u-y}$, $y=\pi e^{2u}/q$ (some $\kappa$ depending on the parity), for which $W_p/K^p=(4y)^{p(p-1)/2}\prod_{k<p}k!$; they are not proved.
+The negative entries of Table~\ref{c:tab:kernel} are the failures. The positive directions, order $3$ for $\chi_3,\chi_5,\chi_8$ and order $2$ for $\chi_4$ and the control, are grid evidence on $[0,3]$ together with the tail formula for the Poisson type kernel $e^{\kappa u-y}$, $y=\pi e^{2u}/q$ (some $\kappa$ depending on the parity); they are not proved.
 % UNVERIFIED: the minors -2.29e-3 (control, order 3), -6.03e-11 (chi_3, order 4) and -0.012 of the earlier draft were not recomputed (V5 note); they are not printed except the last, which is marked as not recomputed.
 
 Table~\ref{c:tab:kernel} and Figure~\ref{c:fig:qkernel} (right) give the verdict on candidate one.
@@ -160,7 +158,7 @@ first negative order & none & $12$ & $8$ & $6$ & $6$ & $5$ & $4$\\
 \bottomrule
 \end{tabular}
 \end{center}
-This is the local order at the origin and not the global order of total positivity of $K_t$. As $t\to-\infty$ the kernel approaches a Gaussian and the local order grows through the range computed, while on the density side the ladder of $F_t$ breaks ever lower. As $t$ increases the density side improves, to all orders for $t\ge\Lambda$ (the de Bruijn Newman constant), and the kernel side degrades. The flow moves total positivity from one side to the other, and RH is the statement that at $t=0$ it has all arrived on the density side.
+This is the local order at the origin and not the global order of total positivity of $K_t$. As $t\to-\infty$ the kernel approaches a Gaussian and the local order grows through the range computed, while on the density side the ladder of $F_t$ breaks ever lower. As $t$ increases the density side improves, to all orders for $t\ge\Lambda$ (the de Bruijn Newman constant), and the kernel side degrades.
 
 \section{Candidate two: spline knots from primes}\label{c:sec:knots}
 
@@ -186,7 +184,7 @@ $F^{\rm ord}$ is a P\'olya frequency function unconditionally, and $F=F^{\rm ord
 The ordinates are real and $\sum\gamma_n^{-2}<\infty$, which gives the first claim. If RH holds the two characteristic functions agree by the Hadamard product. If $F=F^{\rm ord}$ then $F$ is a P\'olya frequency function, which is RH.
 \end{proof}
 
-This sharpens the candidate. Knots that converge to the ordinates produce $F^{\rm ord}$, with or without RH. Any construction that inverts the counting function $N(T)=\theta(T)/\pi+1+S(T)$ produces ordinates. The content of RH along this route is the identity $F=F^{\rm ord}$, and that identity compares a function built from knots with the real axis data $\xi(\frac12)/\xi(\frac12+\tau)$.
+Knots that converge to the ordinates produce $F^{\rm ord}$, with or without RH. The content of RH along this route is the identity $F=F^{\rm ord}$, and that identity compares a function built from knots with the real axis data $\xi(\frac12)/\xi(\frac12+\tau)$.
 
 \subsection{Knots from the gamma factor}
 
@@ -286,7 +284,7 @@ In the language of Lukacs \cite{Lukacs68} the characteristic functions of $X$ an
 Item 1 is Theorem~\ref{thm:ch12:idsd}, Remark~\ref{mw:rem:waldT} and Bernstein's theorem applied to $\E\,e^{i\tau W}=\E\,e^{-\tau^2H/2}$. Item 2 is Corollary~\ref{ev:cor:rh} with the change $H=2T$: under RH the Hadamard product gives $\xi(\frac12)/\xi(\frac12+\sqrt{2s})=\prod_n(1+2s/\gamma_n^2)^{-1}$, and conversely the Laplace transform of a generalised gamma convolution is $\exp(-as-\int\log(1+s/x)\,U(\mathrm dx))$, analytic and free of zeros on the plane cut along the negative axis \cite{Bondesson}, so every zero is on the line.
 \end{proof}
 
-The existence of the partner is a theorem of Volume I, and it is the reason that complete monotonicity cannot separate $\zeta$ from a function that merely behaves like it. How to cross from $\xi$ to $1/\xi$ therefore has the precise form: find the Wald partner of the kernel and show that it is a generalised gamma convolution. The total positivity ladder for $F$ is the same statement after mixing with the normal.
+The existence of the partner is a theorem of Volume I, and it is the reason that complete monotonicity cannot separate $\zeta$ from a function that merely behaves like it. How to cross from $\xi$ to $1/\xi$ therefore has the precise form: find the Wald partner of the kernel and show that it is a generalised gamma convolution.
 
 \paragraph{No wall on the side of $H$} Under RH with simple zeros the density of $H$ is
 \[
@@ -318,7 +316,7 @@ Riemann's kernel & $\xi(\frac12+t)/\xi(\frac12)$ & $H=2T$, exists unconditionall
 \label{c:tab:wald}
 \end{table}
 
-These are the test functions other than the Gaussian. They show what does and does not cross.
+They show what does and does not cross.
 \begin{itemize}
 \item Total positivity of the kernel does not. We computed the first order $p$ at which $W_p(u)<0$ somewhere on $[0,1.5]$, for smooth kernels whose transforms are known to have only real zeros, in series arithmetic for $p\le9$ (computed, 120 digits, reproduced independently):
 \begin{center}
@@ -400,7 +398,7 @@ against $44$ for the ladder of $F$ and consistent with the positivity to $N=50$.
 \subsection{The Thorin string}\label{c:sec:string}
 % Figure fig_string.pdf of the draft (alpha_n of zeta and the control against the Brownian values) is NOT included: it plots the draft's rates alpha_n = 2 c_n and must be redrawn with the halved rates c_n (Brownian values 1/(4n^2-1)) before use.
 
-The verdict of this chapter asks for the Wald partner $H$ as a hitting time of a string built from the primes. The object that can be computed from real axis data is the Stieltjes continued fraction of $G'/G$, with $G(u)=\xi(\frac12+\sqrt u)/\xi(\frac12)$, which is the birth and death chain of Chapter~\ref{b:ch:chain}. This section reaches it from the Wald couple, and its coefficients agree with those of Section~\ref{sec:ch21:hankel} and of that chapter. Let
+The object that can be computed from real axis data is the Stieltjes continued fraction of $G'/G$, with $G(u)=\xi(\frac12+\sqrt u)/\xi(\frac12)$, which is the birth and death chain of Chapter~\ref{b:ch:chain}. This section reaches it from the Wald couple, and its coefficients agree with those of Section~\ref{sec:ch21:hankel} and of that chapter. Let
 \[
 \frac{G'}G(u)=\sum_n\frac{b_n}{1+b_nu}=\sum_{k\ge0}(-1)^kp_{k+1}u^k=\cfrac{m_0}{1+\cfrac{c_1u}{1+\cfrac{c_2u}{1+\cdots}}},
 \]
@@ -479,7 +477,7 @@ with the last ratio between $0.88$ and $1.15$ (computed). The mean is the same t
 
 \section{What the two candidates leave}\label{c:sec:verdict}
 
-Neither candidate is a mechanism in the sense of Milestone Four of Chapter~\ref{p:ch:path} (Section~\ref{p:sec:milestones}), and each failure leaves a sharper requirement. From candidate one: the arithmetic gives total positivity on the kernel side, where it cannot be complete and where it does not track the zeros, since the control and $L(s,\chi_4)$ stop at the same rung. The crossing from $\xi$ to $1/\xi$ is the Wald couple, and what crosses is the Lee Yang property. The test kernels of Table~\ref{c:tab:wald} cross because their transforms are cosines and Bessel functions with a product structure over zeros. For $\xi$ the product structure is over primes, on the wrong side. From candidate two: constructing P\'olya frequency approximants proves nothing, because the ordinates of zeros always supply one. A mechanism must prove $F=F^{\rm ord}$ by an identity, since the two sides can agree to $10^{-7}$ and differ.
+Neither candidate is a mechanism in the sense of Milestone Four of Chapter~\ref{p:ch:path} (Section~\ref{p:sec:milestones}), and each failure leaves a sharper requirement. From candidate one: the arithmetic gives total positivity on the kernel side, where it cannot be complete and where it does not track the zeros, since the control and $L(s,\chi_4)$ stop at the same rung. The crossing from $\xi$ to $1/\xi$ is the Wald couple, and what crosses is the Lee Yang property. The test kernels of Table~\ref{c:tab:wald} cross because their transforms are cosines and Bessel functions with a product structure over zeros. For $\xi$ the product structure is over primes, on the wrong side. From candidate two: constructing P\'olya frequency approximants proves nothing, because the ordinates of zeros always supply one.
 
 From the Wald couple: the target can be moved from $F$ to its mixing variable $H$, where there is no wall at $\pi/4$ and where RH is the positivity of a Thorin measure. A partner $H$ that is a hitting time of a diffusion built from the primes would be a mechanism. Every classical example in Table~\ref{c:tab:wald} has that form, in the boundary to boundary version of the Brownian row (a hitting time of a reflected diffusion need not be a convolution of exponentials \cite{Kent80}). For $\xi$ the Stieltjes fraction exists as a formal object and its first $98$ coefficients are computed and positive (Section~\ref{c:sec:string}); what is missing is a formula for them that is visibly positive, as $1/(4n^2-1)$ is. The path of Chapter~\ref{p:ch:path} is unchanged: the sharper requirement is a positive formula for the Stieltjes coefficients of $\xi$.
 

@@ -377,8 +377,59 @@ the right inequality holding for all large $n$ by Cauchy and Hadamard (an upper 
 
 \paragraph{The case $d=7$.} Take $f=x^3-35x-98=(x-7)(x^2+7x+14)$ and $P=(7,0)$, a point of order two. This is a model of the curve with $j$ invariant $1728\cdot4(-35)^3/(4(-35)^3+27\cdot98^2)=-3375$ (the curve 49a1), the singular modulus of discriminant $-7$, so it has CM by $\mathbb Z[\frac{1+\sqrt{-7}}2]$. Here $X''=6X^2-70$ is even, every odd $a_n$ vanishes, and $a_0,a_2,\dots,a_{10}=7,\ 224,\ 18816,\ 3386880,\ 1043159040,\ 491233075200$ (recomputed). For $n\le900$ and primes below $300$ (recomputed): the split congruence $a_{n+p-1}\equiv(p-N_p)a_n\pmod p$ holds in all $10297$ tests with $n\ge2$ even (it fails at $n=0$), $a_n\equiv0\pmod p$ for $n\ge p$ at the inert primes in all $12600$ tests, and the bound of Theorem~\ref{mql:thm:height} holds in all $14850$ cases and is attained after rounding up in $13618$ of them.
 
-\begin{remark}[Gamma products for $d=7$, a numerical observation]\label{mql:prop:seven}
-For the model curve $y^2=x^3-35x-98$ the ratio $a_n(n+1)(n+2)/a_{n+2}$ estimates $\rho^2$, and its square root estimates $\rho$. With Richardson extrapolation the estimate is $0.48332679$ (from $n=798,1596$), which agrees to about six digits with $\frac{\Gamma(1/7)\Gamma(2/7)\Gamma(4/7)}{8\pi\sqrt7}=0.483327926404$, without a rigorous error bound. The period lattice and the nearest translate of the pole were not derived, so this is an observation and not a proof; it has the shape of the theorem of Chowla and Selberg \cite{ChowlaSelberg67}, and the constant $8\pi\sqrt7$ is not derived. Separately, for the seven primes $p\equiv1\pmod7$, $p\in\{29,43,71,113,127,197,211\}$, the unit root $u_p$ of $T^2-t_pT+p$ satisfies $u_p\equiv-\Gamma_p(\frac17)\Gamma_p(\frac27)\Gamma_p(\frac47)\pmod{p^2}$ (seven finite congruences, recomputed); this has the shape of the theorem of Gross and Koblitz \cite{GrossKoblitz79}, and the sign $-1$, which depends on the model since the quadratic twist flips it, is not derived. At a prime not dividing $7$ each $\Gamma_p(a/7)$ is a $p$ adic unit, so no claim about inert valuations follows from these products.
+\begin{remark}[Inert divisibility for $\wp$]\label{mql:rem:inertwp}
+Theorem~\ref{mql:thm:div} has a form for the Weierstrass function used in the descriptions of the claimed argument \cite{ZhangR26}. Let $\wp(z)=z^{-2}+\sum_{m\ge1}a_mz^{2m}$ with $g_2=4$, $g_3=0$ ($p\equiv3\pmod4$) or $g_2=0$, $g_3=4$ ($p\equiv2\pmod3$, $p\ge5$). For $a=2m$ the derivative $X_m=a!\,a_m$ satisfies
+\[
+v_p(X_m)\ \ge\ \Big\lceil v_p(a!)-\frac{a+2}{p^2-1}\Big\rceil\ \ge\ \sum_{k\text{ odd}}\Big\lfloor\frac a{p^k}\Big\rfloor-\Big\lfloor\tfrac12\log_pa\Big\rfloor-1,
+\]
+and if $p^2>a+3$ then $v_p(X_m)\ge v_p(a!)$. Indeed, $\wp=t^{-2}u(t)$ with $u$ a unit power series in the parameter of the formal group, of height $2$ at $p$, and the bound $v_p(c_n)\ge-(n-1)/(p^2-1)$ for the coefficients $c_n$ of $\exp_{\mathcal F}$ from Lemma~\ref{mql:lem:log} survives products, inverses and substitution, so $v_p(a_m)\ge-(2m+2)/(p^2-1)$, the first inequality after rounding up. For the second, $v_p(a!)$ is the odd power sum plus $\sum_{k\ge1}\lfloor a/p^{2k}\rfloor\ge a/(p^2-1)-\lfloor\tfrac12\log_pa\rfloor-\tfrac98$, and integrality finishes; if $p^2>a+3$ the even sum vanishes.
+\end{remark}
+
+Let $\chi=\chi_{-4}$ and $\mathrm{ASK}(a)=\sum_n\Lambda(n)(1-\chi(n))\lfloor a/n\rfloor$, which counts each inert prime with weight $2$ at odd powers and $0$ at even powers. The lemniscate constant is $\varpi=\Gamma(\frac14)^2/(2\sqrt{2\pi})$, as in Theorem~\ref{mql:thm:period}.
+
+\begin{proposition}[The base case, exact]\label{mql:prop:base}
+Let $X_m=(2m)!\,a_m$ be as in Remark~\ref{mql:rem:inertwp} for $g_2=4$, $g_3=0$, and $a=2m$ with $m$ odd (these are the nonzero $X_m$).
+\begin{enumerate}
+\item $\log|X_m|=\log a!+\log\big(4(a+1)\big)-(a+2)\log\varpi+O(2^{-a/2})$.
+\item $\frac{L'}L(1,\chi)=\gamma+2\log2+3\log\pi-4\log\Gamma(\tfrac14)=0.2456096$ (computed, 15 digits).
+\item With $\mathrm{MAIN}(a)=\log|X_m|-\log\big(4(a+1)\big)+(a+2)\log\varpi+a\frac{L'}L(1,\chi)$,
+\[
+\mathrm{ASK}(a)-\mathrm{MAIN}(a)=-\sum_n\chi(n)\Lambda(n)\Big\lfloor\frac an\Big\rfloor-a\,\frac{L'}L(1,\chi)+O(2^{-a/2}),
+\]
+the Chebyshev error of $L(s,\chi)$. For every admissible $a\le800$, $|\mathrm{ASK}(a)-\mathrm{MAIN}(a)|\le1.5\sqrt a$ (computed, 256 bit ball arithmetic).
+\end{enumerate}
+For $K=\mathbb Q(\sqrt{-3})$, $g_2=0$, $g_3=4$ and $a=2m$ with $3\mid m+1$ the same holds with $\log(6(a+1))$ in place of $\log(4(a+1))$, the shortest period $r_3=\Gamma(\frac13)^3/(2\pi\,2^{1/3})=2.4286506$ in place of $\varpi$, and $\chi_{-3}$:
+\[
+\frac{L'}L(1,\chi_{-3})=\gamma-2\log r_3+\tfrac43\log2-\tfrac32\log3+2\log\pi=0.3682816,
+\]
+and $|\mathrm{ASK}-\mathrm{MAIN}|\le1.7\sqrt a$ for $60\le a\le800$ (all computed, 256 bit ball arithmetic).
+\end{proposition}
+
+\begin{proof}
+The lattice is $\varpi\,\mathbb Z[i]$ (half period $\int_0^1ds/\sqrt{1-s^4}=\varpi/2$) and $a_m=(2m+1)\sum_{\omega\ne0}\omega^{-2m-2}$; the four shortest vectors give $4\varpi^{-2m-2}$ and the next shell $O(2^{-m-1}\varpi^{-2m-2})$, which is (1). Part (2) is from the proof of Theorem~\ref{mql:thm:period}. For (3), Chebyshev's identity splits $\log a!$ as $\mathrm{ASK}(a)+\sum_n\chi(n)\Lambda(n)\lfloor a/n\rfloor$. The second field is the same with six shortest vectors \cite{ChowlaSelberg67}. The bounds $1.5\sqrt a$ and $1.7\sqrt a$ are finite observations, and (1) agrees with exact values for $a\ge200$ to $10^{-28}$ (computed, 256 bit ball arithmetic).
+\end{proof}
+% V33-CHECK:base1 recompute log|X_m| exactly from the recurrence a_m=3/((2m+3)(m-2))*sum a_k a_{m-1-k} (a_1=1/5, a_2=0), all odd m with 2m<=800 (200 values), at 256 bit ball arithmetic: absolute error of (1) for a>=200 (claimed below 1e-28), and 133 nonzero degrees (3 | m+1) for g2=0, g3=4.
+% V33-CHECK:base2 recompute L'/L(1,chi_-4)=0.2456096 and L'/L(1,chi_-3)=0.3682816 to 15 digits, r_3=2.4286506, varpi=2.6220576, both closed forms against an independent evaluation of L'/L(1,chi) by Hurwitz zeta derivatives.
+% V33-CHECK:base3 for every admissible a<=800 compute ASK(a) with exact prime power weights, MAIN(a), and the maximum of |ASK-MAIN|/sqrt(a): claims 1.5 (field Q(i), a<=800) and 1.7 (Q(sqrt-3), 60<=a<=800); report the maximizing a and enclosures.
+
+\begin{proposition}[Ordinary primes: no growing uniform divisibility]\label{mql:prop:ordinary}
+Let $\mathcal F$ be a formal group of height $1$ over $\mathbb Z_p$ (ordinary reduction) and $W$ the ring of integers of the completed maximal unramified extension of $\mathbb Q_p$. There are $u\in W^\times$ and an isomorphism $\phi:\mathcal F\to\widehat{\mathbb G}_m$ over $W$ with $\phi(t)=ut+\cdots$, and then $\phi(\exp_{\mathcal F}(z))=e^{uz}-1$. For $f=\sum_kc_k\phi(t)^k\in W[[t]]$ and the invariant derivation $D$, $D^af(0)=u^a\sum_kc_k\,k!\,S(a,k)$ with $S(a,k)$ the Stirling numbers of the second kind; for $f=\phi(t)$ and $a\ge1$ this is the unit $u^a$.
+\end{proposition}
+
+\begin{proof}
+Over $\overline{\mathbb F}_p$ there is one formal group of height $1$, and by Lubin and Tate its deformation space is a point, so $\mathcal F\cong\widehat{\mathbb G}_m$ over $W$. Then $\log_{\mathcal F}=u^{-1}\log(1+\phi)$, which gives the identity, and $D^a(e^{uz}-1)^k(0)=u^ak!\,S(a,k)$.
+\end{proof}
+
+So at an ordinary prime some local function has all positive derivatives $p$ adic units, and no lower bound growing with $a$ holds uniformly over local functions; this bounds nothing for a fixed global derivative. At an inert prime (height $2$) the exponential loses only about $a/(p^2-1)$ powers of $p$ from $a!$, at a split prime all of $v_p(a!)$. As $\mathrm{ASK}(a)=\log|X_m|+O(a)$ while Remark~\ref{mql:rem:inertwp} accounts for about half, the rest must come from primes one derivative does not control; as described in \cite{ZhangR26} the claimed argument uses a chain of theta lifts, which we could not reproduce, and nothing here relies on it.
+
+\begin{remark}[Torsion points of the square lattice and $\psi_K$]\label{mql:rem:farey}
+Let $K=\mathbb Q(i)$, $\mathfrak o=\mathbb Z[i]$, and let $\mathcal U$ be the Green function of the torus $\mathbb C/\mathfrak o$, of area $1$: $\Delta\mathcal U=2\pi\delta_0-2\pi$ and $\int_{\mathbb C/\mathfrak o}\mathcal U=0$ (classically $\mathcal U(z)=\log|g_z(i)|$ for the Siegel function $g_z$). For a nonzero ideal $\mathfrak f\ne(1)$ let $T(\mathfrak f)\subset\mathbb C/\mathfrak o$ be the points whose annihilator is exactly $\mathfrak f$, and let $T_X$ be the union of the $T(\mathfrak f)$ with $N\mathfrak f\le X$. Then for every $X\ge1$
+\[
+\sum_{z\in T_X}\mathcal U(z)=\tfrac12\,\psi_K(X),\qquad \psi_K(X)=\sum_{N\mathfrak a\le X}\Lambda_K(\mathfrak a)=\psi(X)+\psi(X,\chi_{-4}),
+\]
+the elliptic analogue of $\frac12\sum_{2\le n\le X}\sum_{(j,n)=1}\log(4\sin^2\frac{\pi j}n)=\psi(X)$, which comes from $\Phi_n(1)$. The proof is the distribution relation, which is classical \cite{KubertLang81,Robert73}: for $\mathfrak f=(\alpha)$ and $H=\alpha^{-1}\mathfrak o/\mathfrak o$ the functions $\sum_{t\in H}\mathcal U(z+t)$ and $\mathcal U(\alpha z)$ have the same Laplacian, because $|H|=|\alpha|^2$, and both have mean zero, so they are equal; letting $z\to0$ gives $\sum_{t\in H\setminus\{0\}}\mathcal U(t)=\log|\alpha|=\frac12\log N\mathfrak f$. The nonzero points of $H$ are the disjoint union of the $T(\mathfrak d)$ with $\mathfrak d\mid\mathfrak f$, $\mathfrak d\ne(1)$, and $\log N\mathfrak f=\sum_{\mathfrak d\mid\mathfrak f}\Lambda_K(\mathfrak d)$, so M\"obius inversion over ideals gives $\sum_{T(\mathfrak f)}\mathcal U=\frac12\Lambda_K(\mathfrak f)$; summing over $N\mathfrak f\le X$ gives the identity, and $\zeta_K=\zeta\,L(\cdot,\chi_{-4})$ gives the last equality.
+Consequently, for $0<\theta<1$, the bound $\sum_{T_X}\mathcal U-\frac X2\le CX^\theta$ for all large $X$, or the opposite bound alone, excludes zeros of $\zeta(s)L(s,\chi_{-4})$ in $\Re s>\theta$, and RH for both functions gives $\psi_K(X)=X+O(\sqrt X\log^2X)$, hence both bounds for every $\theta>\frac12$. For the one sided statement, the Mellin transform $-\zeta_K'(s)/(s\zeta_K(s))-1/(s-1)$ of $\psi_K(x)-x$ is regular at $s=1$, and $\zeta_K$ has no zero in $(0,1)$, since there $\zeta(s)<0$ by the alternating series for $(1-2^{1-s})\zeta(s)$ and $L(s,\chi_{-4})=1-3^{-s}+5^{-s}-\cdots>0$; Landau's theorem \cite[Ch.~II, Theorem~5b]{Widder41}, applied to the eventually nonnegative $2Cx^\theta\mp(\psi_K(x)-x)$, then puts every singularity in $\Re s\le\theta$.
+The identity forces each prime power of $K$ with its exact weight by multiplicity alone, so it is an exact reformulation and gives no bound by itself: the sum runs over about $\pi X^2/(8\zeta_K(2))\approx0.26X^2$ points and has to cancel to relative accuracy $X^{-3/2}$.
 \end{remark}
 
 \begin{proposition}[Uniform divisibility at torsion points]\label{mql:prop:uniform}
@@ -456,7 +507,7 @@ By the explicit formula $S_w-c_0x\log x-A_wx=\sqrt x\sum_\chi \varepsilon_\chi H
 For the weight $w=(1+\chi_q)(1-\chi_d)=1+\chi_q-\chi_d-\chi_q\chi_d$ of (M), the characters $1$ and $\chi_q$ enter through $2\sin^2$ and $\chi_d$ and $\chi_q\chi_d=\chi_{qd}$ through $2\cos^2$. The constant $M_w=\sum|\varepsilon_\chi|H_\chi(0)$ is the envelope of the identity; it is not claimed sharp, since that would need the zeros of the different characters to align in phase simultaneously. For a negative coefficient the spectral slack $\Psi_\chi$ does not vanish at $u=0$ ($\Psi_\chi(0)=2H_\chi(0)$, against $\Phi_\chi(0)=0$).
 
 \begin{remark}[What Landau gives for a signed weight]\label{mql:rem:landau}
-The signed Landau theorem for a fixed weight $w$ is Proposition~\ref{mq:prop:onesided} of Part A and is not restated here; for $w=1$ it is Proposition~\ref{qt:prop:riesz}, and the original is Landau \cite{Landau05}. As there, it does not give GRH for any single one of the four functions, since an off line zero of one factor that coincides with a zero of a factor of opposite sign is invisible. GRH for the four functions implies the one sided bound for the weight of (M), with slack given by Proposition~\ref{mql:prop:twosided}; the converse is not known, since the bound controls only net multiplicities.
+The signed Landau theorem for a fixed weight $w$ is Proposition~\ref{mq:prop:onesided} of Part A, for $w=1$ Proposition~\ref{qt:prop:riesz}, after Landau \cite{Landau05}. For a fixed pair it sees only net multiplicities and does not give GRH for any one of the four functions; GRH for the four gives the one sided bound with the slack of Proposition~\ref{mql:prop:twosided}, and the converse is not known. For the progression family of Proposition~\ref{mq:prop:family}, a different weight, varying $d$ over a set of positive density does give GRH.
 \end{remark}
 
 \paragraph{Frobenius angles and $z$ laws.} Over $\mathbb F_q$ the Thorin half of the van Dantzig pair can be written out. Let $C$ have genus $g$ over $\mathbb F_q$ with Frobenius angles $\pm\theta_j$, $1\le j\le g$, all $\theta_j\ne0$, put $a=\log q$ and $\Lambda_C(z)=\prod_j(2\cosh(az)-2\cos\theta_j)$, which is $q^{gz}$ times the numerator of the zeta function at $T=q^{-1/2-z}$.
