@@ -67,36 +67,6 @@ The second formula comes from $\E\cosh(x|X_n|/m_n)=\cosh x\,(1+x^2\sigma_n^2/(2m
 \[
 \sigma_n^2\approx-\frac1{\ell_n''(u_n)},\qquad\kappa_n\approx\ell_n'''(u_n)\,\sigma_n^6,
 \]
-and to leading order $\sigma_n^2\approx u_n/(4n)$ and $\kappa_n\approx-u_n^2/(8n^2)$. The low atoms then move by $O\bigl(1/(n^2\log n)\bigr)$ while the Laplace transform converges at rate $O\bigl(1/(n\log n)\bigr)$. The leading forms are poor at the computed $n$ (at $n=10^4$ they exceed the computed $\sigma_n^2$ by $15$ percent and $|\kappa_n|$ by $57$ percent, and the logarithmic factors are not visible), so the numbers below use the full saddle forms.
+and to leading order $\sigma_n^2\approx u_n/(4n)$ and $\kappa_n\approx-u_n^2/(8n^2)$. The low atoms then move by $O\bigl(1/(n^2\log n)\bigr)$ while the Laplace transform converges at rate $O\bigl(1/(n\log n)\bigr)$. The leading forms are poor at the computed $n$ (at $n=10^4$ they exceed the computed $\sigma_n^2$ by $15$ percent and $|\kappa_n|$ by $57$ percent, and the logarithmic factors are not visible).
 
-\subsection{Numerical evidence}\label{ki:sec:numbers}
-
-The tilted law is computed, in mpmath at 40 and 50 digits with two windows and steps for each $n$, by the trapezoid rule on a window around $u_n$ (using $\log\Phi$ to avoid underflow), and so are its cumulants, the first six zeros of $\int u^{2n}\Phi(u)\cos(\theta u)\,du$, and the Laplace transform error on $0\le s\le20$. This is done for the normalisation of this book ($n=10,10^2,10^4$) and, for the chapter source's normalisation $\Phi_{\rm dBN}$ of Section~\ref{sec:ch21:flow}, ($n=5$ and $n=10,10^2,\dots,10^6$); the two differ by the scaling $u\mapsto2u$, which doubles $m_n$ and $\sigma_n$, multiplies $\kappa_n$ by $8$, and leaves $z_{k,n}m_n$, $\sigma_n/m_n$, $\kappa_n/m_n^3$ and the Laplace error unchanged. The rows for $n=10^3$ and $10^6$ of Table~\ref{ki:tab:rate} are those of the second normalisation with $m_n$ and $\sigma_n$ doubled. The two runs for each $n$ agree to $4\times10^{-11}$ relative at worst ($n=5$) and to $10^{-26}$ otherwise.
-
-\begin{table}[h]
-\centering\scriptsize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{rcccccc}
-\toprule
-$n$ & $m_n$ & $\sigma_n$ & $z_{1,n}m_n-c_1$ & Edgeworth & $z_{3,n}m_n-c_3$ & Edgeworth\\
-\midrule
-10 & 0.7832 & 0.1019 & $-4.01\times10^{-5}$ & $-4.00\times10^{-5}$ & $-5.28\times10^{-3}$ & $-5.00\times10^{-3}$\\
-100 & 1.5319 & 0.0530 & $-1.70\times10^{-6}$ & $-1.70\times10^{-6}$ & $-2.12\times10^{-4}$ & $-2.12\times10^{-4}$\\
-$10^3$ & 2.4382 & 0.0224 & $-1.72\times10^{-8}$ & $-1.72\times10^{-8}$ & $-2.15\times10^{-6}$ & $-2.15\times10^{-6}$\\
-$10^4$ & 3.4185 & 0.0086 & $-1.50\times10^{-10}$ & $-1.50\times10^{-10}$ & $-1.87\times10^{-8}$ & $-1.87\times10^{-8}$\\
-$10^6$ & 5.4844 & 0.0011 & $-1.11\times10^{-14}$ & $-1.11\times10^{-14}$ & $-1.39\times10^{-12}$ & $-1.39\times10^{-12}$\\
-\bottomrule
-\end{tabular}
-\caption{Computed shifts of the first and third positive zeros of $\Xi^{(2n)}$, rescaled by $m_n$, against the Edgeworth prediction $\kappa_nc_k^3/(6m_n^3)$ (computed, 40 and 50 digits).}\label{ki:tab:rate}
-\end{table}
-
-For $100\le n\le10^4$ the prediction agrees with the computed shift to within $0.02$ percent for every $k\le6$ (at worst $0.018$ percent, at $n=100$). At $n=10$ the worst $k$ gives $23$ percent, and for small $n$ the higher zeros are not in the regime $c_k^3|\kappa_n|\ll m_n^3$ where the expansion applies. The ratio of the sup of the Laplace transform error on $0\le s\le20$ to $\sigma_n^2/m_n^2$ rises from $0.514$ at $n=5$ through $0.5307$ at $n=10^2$ and $0.53220$ at $n=10^4$ to $0.53221$ at $n=10^6$, against the predicted $0.53222$. At $n=10^4$ the quadrature gives $\sigma_n^2=7.452\times10^{-5}$ and $\kappa_n=-9.27\times10^{-9}$, and the saddle point formulas above agree with these values.
-
-Two consequences matter for computation. First, the low Thorin atoms of $\Xi^{(2n)}$ are rigid: by $n=100$ the first six rescaled zeros $z_{k,n}m_n$ lie within $3\times10^{-3}$ of the Brownian values $c_k$ (computed: at most $2.26\times10^{-3}$), and by $n=1000$ within $3\times10^{-5}$ ($2.29\times10^{-5}$), and to first order the deviation is governed by $\kappa_n$, a functional of the moments of $\Phi$. Second, because the variance drops out of this term, any model of $\Phi$ that reproduces the tilted mean and the third central moment reproduces the low atoms of the high derivatives to first order in $\kappa_n/m_n^3$; the variance enters at second order through $\mathcal A_n$.
-
-\begin{remark}[Scale mixtures survive the tilt]\label{ki:rem:mixture}
-If $\Phi(u)=\int\sigma^{-1}g(u/\sigma)\,F(d\sigma)$ is a positive scale mixture, as in the uniform and arcsine mixtures of Sections~\ref{fm:sec:polyamix} and \ref{pk:sec:arcsine}, then
-\[
-u^{2n}\Phi(u)=\int\sigma^{2n}\,\sigma^{-1}\bigl[(u/\sigma)^{2n}g(u/\sigma)\bigr]F(d\sigma)
-\]
-is again a positive scale mixture, of the tilted kernel $u^{2n}g(u)$ with mixing measure reweighted by $\sigma^{2n}$. Concentration of the rescaled mixture needs concentration of every factor after scaling, since a product of independent positive factors concentrates only if each factor does; Remark~\ref{ki:conj:rate} would then say how the third central moment of the reweighted mixture controls the atoms.
-\end{remark}
+For $100\le n\le10^4$ the prediction agrees with the computed shift to within $0.02$ percent for every $k\le6$ (at worst $0.018$ percent, at $n=100$).

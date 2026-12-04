@@ -1,0 +1,401 @@
+% Chapter ov, part 3: Theorems A and B in prose (the upper bounds). Sources: misc/reviews/nick-our-version-1dec (Chapter 3 of the draft, corrected as in review/reconcile_OURV.md, C40 to C54); the readable Lean edition \cite{Ser26}; Hopper checks OURV (O2, O4).
+\section{Theorems A and B: the upper bounds in prose}\label{ov3:sec:main}
+
+Theorems A and B are the upper bounds of the proof of Alp\"oge and Claude, which is formally verified in Lean and not refereed \cite{Alp26,LeanFRO26}: there are short integral forms, and few translates of them span almost everything. With Theorem C they give the main inequality, and through it Theorem~\ref{ov1:thm:rh} (see the ledger in Section~\ref{ov1:sec:ledger}). This section gives the deductions in prose, in the manner of the section on Theorem C. For Theorem B the whole argument above two moment bounds is elementary, and we prove it in full: a second moment lemma for translates under a finite group, and a greedy covering lemma. For Theorem A we isolate four inputs, and a fifth statement derived from them, and prove the two deductions from them; the mechanism is that the normalising constant of the Poincar\'e map cancels the gains, which is how multiplicity enters. Every input is a statement of the readable Lean edition \cite{Ser26}, named in its heading by its Lean declaration, and is not proved here (Table~\ref{ov1:tab:inputs}).
+
+\subsection{Statements}\label{ov3:sub:stmt}
+
+Fix admissible data, with scales $x<x_1<b$, $a=xb$, $L=\log b$, the number of lifts $m$, and $f$ the number of infinite places. Write $h=h_{\rm main}$, ${\rm rem}$ for the total remainder, $\eta=f\,a\,L^4$ and $u=u_{\rm err}=f\,a\,L^3$. The arithmetic attaches to the data: a space $S$ of source forms, of dimension $D_X$, with a subspace $S^{\rm ram}$ of ramified forms; the space $T$ of target forms, of dimension $d_T$, inside a larger space $\mathcal{F}$ of automorphic forms on which a finite group $\bar G$ acts unitarily, $T=e_0\mathcal{F}$ for a central idempotent $e_0$; a map $P:S\to\mathcal{F}$, the Poincar\'e map, and its normalisation $p=c_B\,c_{\rm ss}^{-1}\,\#\bar G\,e_0P:S\to T$, where, with the divisibility errors ${\rm err}_\ell\ge0$ of the data (Input~\ref{ov3:in:a4}), $c_B=\prod_{\ell}\ell^{-\lfloor{\rm gain}(\ell)-{\rm err}_\ell\rfloor}$, the product over the primes $\ell<x_1$ not split in $K$ and the level prime $N$ (where the gain is $0$), is a positive rational. In this chapter primes are written $\ell$, and the letter $p$ is the normalised map.
+
+Two numbers measure a finite family $y=(y_1,\dots,y_n)$ of target forms, and both are measured on the image under the trivial twist $\Theta_1$ of the chain of lifts. The \emph{covolume} is at most $c$ if the Gram determinant of the lifted family $\Theta_1y$, in every conjugate under an automorphism $\sigma$ of $\mathbb{C}$, is at most $e^c$; the inner product on the target of $\Theta_1$ is given by a rational positive definite matrix in suitable coordinates, so that conjugate norms $\|v\|_\sigma$ are defined; for $y\in T$ we write $\|y\|_\sigma$ for $\|\Theta_1y\|_\sigma$. This is the archimedean size. The \emph{index} is at most $\delta$ if for every prime $\ell$ and every identification $\iota:\mathbb{C}\to\overline{\mathbb{Q}}_\ell$ there is a matrix $u$, integral at $\iota$, that carries $y$ into the forms integral at $\iota$ and loses at most $\delta_\ell$ in the valuation of its determinant, with $\sum_\ell\delta_\ell\log\ell\le\delta$. This is the distance from integrality. Here a form is integral at $\iota$ when it lies in the module $\Lambda_\xi(\iota)$ of integral vectors of the twist $\xi$, for every twist $\xi$ allowed at $\ell$.
+
+\begin{theorem}[Theorem A; \texttt{span\_short\_integralRamified\_eq\_top} and \texttt{indexLe\_normalizedPoincare} of \cite{Ser26}]\label{ov3:thm:A}
+Assume Inputs \ref{ov3:in:a1} to \ref{ov3:in:a5} below.
+\begin{enumerate}
+\item $S^{\rm ram}$ is spanned by forms $\varphi$, integral at every prime identification, with
+\[
+\|s\,p\,\varphi\|_\sigma^2\le\exp\big(h-m\cdot{\rm rem}+\eta\big)
+\]
+for every $s\in\bar G$ and every automorphism $\sigma$ of $\mathbb{C}$.
+\item If $t\subseteq\bar G$ and each of $y_1,\dots,y_n$ is of the form $s\,p\,\varphi$ with $s\in t$ and $\varphi$ a ramified source form integral at every prime identification, then $(y_1,\dots,y_n)$ has index at most $\#t\cdot\dim S^{\rm ram}\cdot2u$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Theorem B; \texttt{enough\_forms} of \cite{Ser26}]\label{ov3:thm:B}
+Assume $S\ne0$ and that for some inner product on $S$ and some $c>0$ the map $\mathcal{L}=cP$ satisfies the two moment bounds of Input \ref{ov3:in:b1} below, together with Inputs \ref{ov3:in:b2} and \ref{ov3:in:b3}. Then $d_T\ge1$ and there is $t\subseteq\bar G$ with
+\[
+\#t\cdot\dim S^{\rm ram}\le5\,d_T\log(1+2b^2),\qquad\dim\sum_{s\in t}s\,p\,(S^{\rm ram})\ge\Big(1-\frac4{b^2}\Big)d_T .
+\]
+\end{theorem}
+
+The proof below gives $\frac52(1+\log\frac{b^2}2)\,d_T$ in place of $5d_T\log(1+2b^2)$; the larger constant is the edition's statement.
+
+Theorem A says the forms $s\,p\,\varphi$ are short, with the quantity $m\cdot{\rm rem}$ in the exponent, and nearly integral. Theorem B says a number of translates of order $(d_T/D_X)\log b$ already spans all but a fraction $4/b^2$ of the target space. In the comparison of Section~\ref{ov4:sec:comparison} these give a nearly full family of covolume at most $n(h-m\cdot{\rm rem}+\eta)$ and index at most $10\,d_T\log(1+2b^2)\,u$.
+
+\subsection{Theorem B}\label{ov3:sub:B}
+
+\subsubsection*{Two lemmas with no arithmetic}
+
+\begin{lemma}[A translate that does not concentrate; \texttt{isSpread\_of\_second\_moment} of \cite{Ser26}]\label{ov3:lem:sm}
+Let $\mathcal{T}$ be a finite dimensional Hilbert space with a unitary action $\rho$ of a finite group $\Gamma$, and ${\rm pr}_0$ the orthogonal projection onto a subspace $T_0\ne0$ that commutes with the action. Let $S\ne0$ be a finite dimensional Hilbert space, $B:S\to\mathcal{T}$ linear, $\varepsilon\ge0$, norms being Hilbert and Schmidt norms, and assume
+\begin{itemize}
+\item[(SM1)] $\|{\rm pr}_0B\,{\rm pr}_U\|^2\ge\dim U-\varepsilon\dim S$ for every subspace $U\subseteq S$;
+\item[(SM2)] $\dim T_0\cdot\sum_{s\in\Gamma}\|B^*\rho(s)B\|^2\le\#\Gamma\,(1+\varepsilon)(\dim S)^2$.
+\end{itemize}
+Then for every subspace $W\subseteq T_0$, with $\alpha=\dim W/\dim T_0$, there is $s\in\Gamma$ with
+\[
+\dim\{x\in S:{\rm pr}_0\rho(s)Bx\in W\}\le\Big(\frac{1+\alpha}{2}+\frac{3\varepsilon}{2}\Big)\dim S .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $Q_s=\rho(s)BB^*\rho(s)^*$. With the inner product $\langle X,Y\rangle={\rm tr}(X^*Y)$, $\langle Q_s,Q_t\rangle=\|B^*\rho(s^{-1}t)B\|^2$, so $\|\sum_sQ_s\|^2=\#\Gamma\cdot M$ with $M=\sum_u\|B^*\rho(u)B\|^2$. Also $\|{\rm pr}_W\rho(s)B\|^2=\langle{\rm pr}_W,Q_s\rangle$ and $\|{\rm pr}_W\|^2=\dim W$. By the Cauchy and Schwarz inequality and (SM2),
+\begin{align*}
+\Big(\sum_{s}\|{\rm pr}_W\rho(s)B\|^2\Big)^2&\le\dim W\cdot\#\Gamma\cdot M\le\alpha(1+\varepsilon)(\#\Gamma\dim S)^2\\
+&\le\Big(\frac{\alpha+1+\varepsilon}{2}\Big)^2(\#\Gamma\dim S)^2 .
+\end{align*}
+So some $s$ has $\|{\rm pr}_W\rho(s)B\|^2\le\frac{\alpha+1+\varepsilon}{2}\dim S$. For this $s$ let $U$ be the set in the statement. On $U$, ${\rm pr}_W\rho(s)B={\rm pr}_0\rho(s)B=\rho(s){\rm pr}_0B$, so $\|{\rm pr}_0B\,{\rm pr}_U\|=\|{\rm pr}_W\rho(s)B\,{\rm pr}_U\|\le\|{\rm pr}_W\rho(s)B\|$. With (SM1), $\dim U-\varepsilon\dim S\le\frac{\alpha+1+\varepsilon}{2}\dim S$.
+\end{proof}
+
+This is the second moment method. Condition (SM1) says that ${\rm pr}_0B$ is nearly an isometry; condition (SM2) says that the translates $\rho(s)B(S)$ are on average nearly orthogonal to one another, as independent random subspaces of that dimension would be. The conclusion: for any subspace $W$ of relative dimension $\alpha$, some translate has at most about the fraction $\frac{1+\alpha}2$ of $S$ landing in $W$. A random subspace would have the fraction $\alpha$; the lemma gets halfway from $1$ to $\alpha$, and that is enough.
+
+\begin{lemma}[Greedy covering; \texttt{IsSpread.exists\_few\_le\_finrank\_iSup\_range} of \cite{Ser26}]\label{ov3:lem:greedy}
+Let $V\ne0$, $Y\ne0$ be finite dimensional, $0<\varepsilon<\frac1{16}$, and $(B_\theta)$ a family of linear maps $V\to Y$ such that for every subspace $F\subseteq Y$ there is $\theta$ with $\dim B_\theta^{-1}(F)\le\big(\frac{1+\dim F/\dim Y}{2}+\frac{3\varepsilon}{2}\big)\dim V$. Then there is a finite set $t$ of indices with
+\begin{gather*}
+\#t\cdot\dim V\le\frac52\Big(1+\log\frac1{16\varepsilon}\Big)\dim Y,\\
+\dim\sum_{\theta\in t}B_\theta(V)\ge(1-16\varepsilon)\dim Y .
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+Let $n=\dim V$, $d=\dim Y$, $\lambda=2n/(5d)$, and $c(F)=d-\dim F$. For any $\theta$ and $F$, $\dim(F+B_\theta(V))=\dim F+n-\dim B_\theta^{-1}(F)$. If $c(F)>16\varepsilon d$, put $\alpha=\dim F/d$, so $\frac{3\varepsilon}{2}<\frac{3}{32}(1-\alpha)$, and choose $\theta$ by the hypothesis: $\dim B_\theta^{-1}(F)\le(1-\frac{1-\alpha}{2}+\frac{3}{32}(1-\alpha))n\le(1-\frac25(1-\alpha))n$. Hence
+\[
+c\big(F+B_\theta(V)\big)\le c(F)-\tfrac25(1-\alpha)n=(1-\lambda)\,c(F).
+\]
+The hypothesis at $F=0$ gives $\dim B_\theta(V)\ge(\frac12-\frac{3\varepsilon}2)n>\frac{13}{32}n$ for some $\theta$, so $n<\frac{32}{13}d$ and $\lambda<1$. Start from $F=0$ and repeat while the codimension exceeds $16\varepsilon d$. After $l$ steps it is at most $\max(16\varepsilon,e^{-l\lambda})d$. With $l=\lceil\lambda^{-1}\log\frac1{16\varepsilon}\rceil$ the span has dimension at least $(1-16\varepsilon)d$, and $\#t\cdot n\le ln=\frac52l\lambda d\le\frac52(1+\log\frac1{16\varepsilon})d$.
+\end{proof}
+
+Each new translate removes a fixed proportion $\lambda$ of what is still uncovered, as in the coupon collector problem, and the logarithm in Theorem B is the logarithm of that problem: to leave a fraction $16\varepsilon=2/b^2$ uncovered one needs about $\lambda^{-1}\log(b^2/2)$ translates.
+
+\subsubsection*{The inputs and the deduction}
+
+\begin{proposition}[Input B1, two moments; \texttt{isNearIsometry\_\allowbreak{}e}$_0$\texttt{\_\allowbreak{}comp\_\allowbreak{}scaledPoincare}, \texttt{sum\_\allowbreak{}hilbertSchmidtNorm\_\allowbreak{}scaledPoincare\_\allowbreak{}sq\_\allowbreak{}le} of \cite{Ser26}]\label{ov3:in:b1}
+With $\mathcal{L}=cP$ and $D_X=\dim S$:
+\begin{itemize}
+\item[(i)] $\|e_0\mathcal{L}\,{\rm pr}_U\|^2\ge\dim U-5b^{-4}D_X$ for every subspace $U\subseteq S$;
+\item[(ii)] $\sum_{s\in\bar G}\|\mathcal{L}^*s\mathcal{L}\|^2\le\big(1+9b^{-4}\big)D_X^2/\mu_0$, where $\mu_0$ is an explicit positive number, a mass times a product of formal degrees.
+\end{itemize}
+\end{proposition}
+
+\begin{proposition}[Input B2, dimension by a mass; \texttt{targetDim\_\allowbreak{}le\_\allowbreak{}card\_\allowbreak{}mul\_\allowbreak{}besselDegree\_\allowbreak{}mul\_\allowbreak{}mass} of \cite{Ser26}]\label{ov3:in:b2}
+$d_T\le\#\bar G\cdot\mu_0$.
+\end{proposition}
+
+\begin{proposition}[Input B3, most source forms are ramified; \texttt{le\_\allowbreak{}finrank\_\allowbreak{}ramifiedSourceForms} with \texttt{f\_\allowbreak{}div\_\allowbreak{}N\_\allowbreak{}sub\_\allowbreak{}one\_\allowbreak{}le} of \cite{Ser26}]\label{ov3:in:b3}
+$D_X-\dim S^{\rm ram}\le b^{-8}D_X$.
+\end{proposition}
+
+\begin{theorem}[Theorem B from the inputs]\label{ov3:thm:ourB}
+Inputs \ref{ov3:in:b1}, \ref{ov3:in:b2} and \ref{ov3:in:b3} imply Theorem \ref{ov3:thm:B}.
+\end{theorem}
+
+\begin{proof}
+Let $\varepsilon=1/(8b^2)$; since $b$ is huge, $5b^{-4}\le\varepsilon$ and $9b^{-4}\le\varepsilon$.
+
+\emph{The target is not zero.} Input \ref{ov3:in:b1} (i) with $U=S$ gives $\|e_0\mathcal{L}\|^2\ge(1-5b^{-4})D_X>0$, so $T\ne0$ and $d_T\ge1$.
+
+\emph{The setting of Lemma \ref{ov3:lem:sm}.} Take $\Gamma=\bar G$ acting on $\mathcal{F}$ with the Petersson inner product, $T_0=T\ne0$, ${\rm pr}_0$ the action of $e_0$, which is an orthogonal projection commuting with the group because $e_0$ is a central idempotent of the group algebra, hence self adjoint for a unitary action, and $B=\mathcal{L}$. Then (SM1) is Input \ref{ov3:in:b1} (i), and (SM2) follows from (ii) and Input \ref{ov3:in:b2}: $d_T\sum_s\|\mathcal{L}^*s\mathcal{L}\|^2\le\#\bar G\,\mu_0\,(1+9b^{-4})D_X^2/\mu_0\le\#\bar G(1+\varepsilon)D_X^2$.
+
+\emph{Covering.} With $g_s=\#\bar G\cdot e_0\,s\,P:S\to T$, a nonzero multiple of $e_0s\mathcal{L}$, Lemma \ref{ov3:lem:sm} gives the hypothesis of Lemma \ref{ov3:lem:greedy} for the family $(g_s)$. Since $16\varepsilon=2/b^2$, there is $t$ with
+\begin{gather*}
+\#t\cdot D_X\le\frac52\Big(1+\log\frac{b^2}2\Big)d_T\le5\,d_T\log(1+2b^2),\\
+\dim\sum_{s\in t}g_s(S)\ge\Big(1-\frac2{b^2}\Big)d_T .
+\end{gather*}
+
+\emph{Ramified forms.} Replacing $S$ by $S^{\rm ram}$ loses at most $\#t\,(D_X-\dim S^{\rm ram})$ dimensions, which by Input \ref{ov3:in:b3} and the bound on $\#t\cdot D_X$ is at most $b^{-8}\cdot5\,d_T\log(1+2b^2)\le2b^{-2}d_T$. So the translates of $S^{\rm ram}$ span at least $(1-4/b^2)d_T$. Since $\dim S^{\rm ram}\le D_X$, also $\#t\cdot\dim S^{\rm ram}\le5\,d_T\log(1+2b^2)$. Finally $s\,p\,\varphi$ is a nonzero multiple of $g_s\varphi$, so $s\,p(S^{\rm ram})=g_s(S^{\rm ram})$.
+\end{proof}
+
+So Theorem B is two elementary lemmas above three inputs, and the depth is in Input \ref{ov3:in:b1} (ii), the second moment of the Gram operators of the translates, together with the bound of Input \ref{ov3:in:b2} for the dimension by a mass.
+
+\subsubsection*{A general spanning theorem}
+
+Theorem~\ref{ov3:thm:ourB} uses a near isometry (SM1) on every subspace. The statement below uses a different set of hypotheses on the map: a lower bound for the Hilbert and Schmidt norm, an upper bound for the operator norm, and the second moment. The statement below is the form of the spanning step used in the account of the depth inequality that follows Seo \cite{Seo26}; its hypotheses are those of his Paper III. In it the letters are local to this statement: $D=\dim S$ (the dimension of the source of the map, not the number $D_X$ of the data), $\nu\ge0$ is the slack in the second moment and $\upsilon$ the proportion that may be left uncovered.
+
+\begin{theorem}[Spanning from two moments]\label{ov3:thm:span}
+Let a finite group $\Gamma$ act unitarily by $\rho$ on a complex Hilbert space $\mathcal T$ of dimension $d_T>0$, and let $B:S\to\mathcal T$ be linear with $D=\dim S>0$. Write $\|\cdot\|_2$ for the Hilbert and Schmidt norm. Let $0\le\varepsilon<1$, $\nu\ge0$, $\beta>0$ and assume
+\begin{align*}
+\|B\|_2^2&\ge(1-\varepsilon)D,\qquad\|B\|_{\rm op}^2\le\beta &&\text{(N)},\\
+\sum_{g\in\Gamma}\|B^*\rho(g)B\|_2^2&\le(1+\nu)\,\#\Gamma\,D^2/d_T &&\text{(SM)}.
+\end{align*}
+Put $\kappa=\nu+2\varepsilon$. If $0<\upsilon<1$ and $4\kappa\le(1-\varepsilon)^2\upsilon$, then some $t\subseteq\Gamma$ satisfies
+\[
+\#t\cdot D\le\frac{2\beta}{1-\varepsilon}\,d_T\log(1/\upsilon)+D,\qquad\dim\sum_{g\in t}\rho(g)B(S)\ge(1-\upsilon)\,d_T .
+\]
+This is proved here, and is conditional only on (N) and (SM) for the map at hand.
+\end{theorem}
+
+\begin{proof}
+Put $Z_g=\rho(g)BB^*\rho(g)^*$, $Z=\sum_gZ_g$ and $\lambda={\rm tr}(Z)/d_T$. Cyclic invariance of the trace gives ${\rm tr}(Z_gZ_{g'})=\|B^*\rho(g^{-1}g')B\|_2^2$, and each difference $g^{-1}g'$ occurs $\#\Gamma$ times. So (SM) gives $\|Z\|_2^2\le(1+\nu)(\#\Gamma\,D)^2/d_T$, while (N) gives ${\rm tr}(Z)=\#\Gamma\|B\|_2^2\ge(1-\varepsilon)\#\Gamma\,D$. Subtracting the scalar part,
+\[
+\|Z-\lambda I\|_2^2=\|Z\|_2^2-d_T\lambda^2\le(\nu+2\varepsilon-\varepsilon^2)(\#\Gamma\,D)^2/d_T .
+\]
+Let $F$ be the span already reached, and $\Pi$ the projection onto $F^\perp$, of dimension $c$, so that $\|\Pi\|_2=\sqrt c$. By Cauchy's inequality for the trace pairing,
+\[
+\frac1{\#\Gamma}\sum_g\|\Pi\rho(g)B\|_2^2=\frac{{\rm tr}(\Pi Z)}{\#\Gamma}\ge\frac D{d_T}\Big((1-\varepsilon)c-\sqrt{\kappa\,c\,d_T}\Big).
+\]
+While $c>\upsilon d_T$ this is at least $(1-\varepsilon)Dc/(2d_T)$. Choose a translate attaining at least the mean. Each squared singular value of $\Pi\rho(g)B$ is at most $\beta$, so the rank of the projected translate, which is the dimension gained, is at least $(1-\varepsilon)Dc/(2\beta d_T)$. This is positive, so the translate is new. With $v=(1-\varepsilon)D/(2\beta d_T)$ we have $0<v\le\frac12$, since $\|B\|_2^2\le d_T\beta$. Starting from $F=0$, each step before stopping multiplies the codimension by at most $1-v\le e^{-v}$, so the process stops within $\lceil v^{-1}\log(1/\upsilon)\rceil$ steps, and multiplication by $D$ gives the cost.
+\end{proof}
+
+\begin{remark}[Costs]\label{ov3:rem:cost}
+(1) A near isometry $(1-\varepsilon)\|x\|^2\le\|Bx\|^2\le(1+\varepsilon)\|x\|^2$ implies (N), by summing the lower bound over an orthonormal basis and taking the supremum in the upper bound. For a nonzero source the lower bound in (N) forces $d_T>0$.
+(2) Take $\upsilon=4/b^2$, so that the accuracy required is $\kappa\le(1-\varepsilon)^2/b^2$, and put $r_B=\beta/(1-\varepsilon)$. Since $D\le r_Bd_T$ (because $\|B\|_2^2\le d_T\beta$), the cost is at most $r_B\,d_T\big(2\log(b^2/4)+1\big)$. Its leading coefficient in units of $d_T\log b$ is $4r_B$ for fixed $r_B$, and tends to $4$ if $r_B\to1$. If $r_B\le L^C$ with $L=\log b$, the cost is at most $d_TL^{C+2}$ for large $L$. For the spanning alone one may take $\upsilon=L^{-C}$ with $4\kappa\le(1-\varepsilon)^2L^{-C}$; in a determinant comparison one must also pay for the missing rows, of which there are at most $\upsilon d_T$ (Section~\ref{ov4:sec:comparison}).
+(3) The hypotheses (N) and (SM) are attributed in the account to the sections of Seo's Paper III \cite{Seo26} that treat the norm of the Poincar\'e map and its second moment; the operator norm bound in (N) is taken here as an assumption on the actual map.
+\end{remark}
+
+\begin{lemma}[Compression on a subspace]\label{ov3:lem:comp}
+Let $u_\vartheta:V\to W$ be a map of finite dimensional Hilbert spaces, $U_\vartheta$ an operator on $W$, $U^\circ$ an operator on $V$ and $\rho_\vartheta$ a scalar with $u_\vartheta^*U_\vartheta u_\vartheta=\rho_\vartheta U^\circ$ on $V$. Let $V'\subseteq V$ be a subspace on which $e=u_\vartheta|_{V'}$ is injective, and $P'$, $P$ the orthogonal projections onto $V'$ and $u_\vartheta(V')$. Then
+\[
+\det(e^*e)\,\det\big(PU_\vartheta|_{u_\vartheta(V')}\big)=\rho_\vartheta^{\dim V'}\det\big(P'U^\circ|_{V'}\big).
+\]
+\end{lemma}
+
+\begin{proof}
+Regard $e$ as an isomorphism onto its image. Restriction of the given identity and projection back to $V'$ give $e^*\big(PU_\vartheta|_{e(V')}\big)e=\rho_\vartheta P'U^\circ|_{V'}$. The left side is $(e^*e)(e^{-1}PU_\vartheta e)$, and the second factor is similar to the compression on $e(V')$; take determinants.
+\end{proof}
+
+An operator norm bound for $U_\vartheta$ passes to every orthogonal compression, since a projection has norm at most one. A bound for the full determinant gives no such bound for the determinants of compressions, as ${\rm diag}(T,T^{-1})$ on the first coordinate line shows. Applying the arithmetic argument to a subspace $V'$ would require compatible invariant spaces at the intermediate lifts and local estimates for the projections; this is why Lemma~\ref{ov3:lem:comp} is recorded here only as linear algebra, and the question of its use is open (Problem~\ref{ie:prob:hecke}).
+
+\subsection{Theorem A}\label{ov3:sub:A}
+
+\subsubsection*{The inputs}
+
+Let $S_{\rm ns}$ be the set of primes $\ell<x_1$ that are not split in $K$, and $G=\sum_{\ell\in S_{\rm ns}}{\rm gain}(\ell)\log\ell$, the total gain. Let $c_B>0$ be the rational constant of the normalisation $p$.
+
+\begin{proposition}[Input A1, bounded integral forms span; \texttt{span\_\allowbreak{}isShort\_\allowbreak{}ramifiedSourceForms\_\allowbreak{}eq\_\allowbreak{}top} of \cite{Ser26}]\label{ov3:in:a1}
+$S^{\rm ram}$ is spanned by forms $\varphi$, integral at every prime identification, whose values satisfy $\|\sigma(\varphi(g))\|^2\le e^{u}$ at every finite adelic point $g$ and for every $\sigma$.
+\end{proposition}
+Input~\ref{ov3:in:a1} is also proved by hand from Seo's definitions, with $faL$ in place of $u$, in Proposition~\ref{ie:prop:shortsource}, by geometry of numbers.
+
+\begin{proposition}[Input A2, size through the seesaw; \texttt{seesaw\_identity} and the size step in the proof of \texttt{span\_short\_integralRamified\_eq\_top} of \cite{Ser26}]\label{ov3:in:a2}
+The seesaw identity holds: for every twist $\vartheta$ the chain of lifts composed with $P$ is a constant $c_{\rm ss}$ times one composite of $m$ definite lifts, $\Theta_\vartheta(P\varphi)=c_{\rm ss}B_{\vartheta,\Psi_\vartheta}(\varphi)$ for $\varphi\in S^{\rm ram}$. For $\varphi$ as in Input \ref{ov3:in:a1}, every $s$ and every $\sigma$,
+\[
+\|c_B^{-1}s\,p\,\varphi\|_\sigma^2\le\exp\big(h-m\cdot{\rm rem}+2G+2u+x^{99}\big).
+\]
+\end{proposition}
+
+\begin{proposition}[Input A3, the normalising constant; \texttt{log\_invGainFactor\_le} of \cite{Ser26}]\label{ov3:in:a3}
+$\log c_B\le-G+u+b$.
+\end{proposition}
+
+\begin{proposition}[Input A4, integrality after division; \texttt{exists\_\allowbreak{}colengthDvd\_\allowbreak{}gaugeLe\_\allowbreak{}divisibilityError} and \texttt{sum\_\allowbreak{}divisibilityError\_\allowbreak{}mul\_\allowbreak{}log\_\allowbreak{}le} of \cite{Ser26}]\label{ov3:in:a4}
+The errors ${\rm err}_\ell\ge0$ of the normalisation satisfy $\sum_{\ell\in U}{\rm err}_\ell\log\ell\le u$ for every finite set $U$ of primes, such that for every prime identification $\iota\mid\ell$, every $s\in\bar G$ and every finite family $(\varphi_k)_{k\in J}$ of ramified source forms integral at $\iota$, there are an integer $j\le{\rm err}_\ell\cdot D_X$, a matrix $A$ and a scalar $c'$, both integral at $\iota$, with $\det(A)\,c'=\ell^j$, such that every combination $\sum_kA_{ik}\,s\,p\,\varphi_k$ is integral at $\iota$ in the target lattice, for all twists allowed at $\ell$ at once.
+\end{proposition}
+
+\begin{proposition}[Input A5, sizes; \texttt{finrank\_sourceForm\_le\_two\_mul} of \cite{Ser26} for the second half]\label{ov3:in:a5}
+$x^{99}+4u+2b\le f\,a\,L^4$, and $D_X\le2\dim S^{\rm ram}$.
+\end{proposition}
+
+The first inequality of Input \ref{ov3:in:a5} is arithmetic with the scales: $4u=4faL^3\le\frac12faL^4$ since $L\ge8$, and $x^{99}+2b\le3b\le\frac12faL^4$ since $b\ge x^{10^{12}}$ and $a\ge b$. The second follows from Input~\ref{ov3:in:b3}, since $\dim S^{\rm ram}\ge(1-b^{-8})D_X\ge D_X/2$; it is also \texttt{finrank\_sourceForm\_le\_two\_mul} of \cite{Ser26}. So A5 is not a further input.
+
+\subsubsection*{The deductions}
+
+\begin{theorem}[Theorem A from the inputs, the size]\label{ov3:thm:ourA}
+Inputs \ref{ov3:in:a1}, \ref{ov3:in:a2}, \ref{ov3:in:a3} and \ref{ov3:in:a5} imply part (1) of Theorem \ref{ov3:thm:A}.
+\end{theorem}
+
+\begin{proof}
+For $\varphi$ in the spanning set of Input \ref{ov3:in:a1},
+\begin{align*}
+\log\|s\,p\,\varphi\|_\sigma^2&=2\log c_B+\log\|c_B^{-1}s\,p\,\varphi\|_\sigma^2\\
+&\le2(-G+u+b)+h-m\cdot{\rm rem}+2G+2u+x^{99}\\
+&=h-m\cdot{\rm rem}+x^{99}+4u+2b\ \le\ h-m\cdot{\rm rem}+\eta .
+\end{align*}
+\end{proof}
+
+The proof is one line, and the line is the whole point of the method. Before normalisation the lifted form has size $\exp(h-m\cdot{\rm rem}+2G)$ up to the small terms: it is larger than the target bound by twice the total gain. But the lifted forms are divisible at each non split prime $\ell$ by $\ell$ to the power ${\rm gain}(\ell)$, and the normalised Poincar\'e map divides by that power, which is the factor $c_B\le e^{-G+u+b}$ of Input \ref{ov3:in:a3}; squared, it removes the $2G$ of Input \ref{ov3:in:a2}. A form that vanishes to high order is small after division by the corresponding power, and here the order of vanishing is arithmetic: it is the divisibility by primes. This is where the number $m$ of lifts acts as the multiplicity of Stepanov's method.
+
+The relation between the gains and the main amount behind Input \ref{ov3:in:a2} is a pair of identities of the edition (\texttt{UpperBound/Size/ArchimedeanSize} in \cite{Ser26}). Write $s_\infty(j)=\log(j!)+j\log(M/\Omega)$ for the archimedean size of a jet of order $j$, with $M/\Omega$ the archimedean normalisation of the edition. Grouping the prime powers of the prime sums of Section~\ref{ov2:sec:input} by their underlying prime gives
+\begin{align*}
+2G&=m\sum_{\tau\in\Phi_a}s_{\rm fin}(a,\tau)+mk\sum_{\tau\in\Phi}s_{\rm fin}(\kappa(\tau),\tau),\\
+h-m\cdot{\rm rem}+2G&=m\,|\Phi_a|\,s_{\rm main}+mk\sum_{\tau\in\Phi}s_\infty(\kappa(\tau)),
+\end{align*}
+the second because $h=mk\sum_{\tau\in\Phi}\big(s_\infty(\kappa(\tau))-s_{\rm fin}(\kappa(\tau),\tau)\big)$ and by the definition of ${\rm rem}$. Its right side contains no finite prime sum: the primes enter $h-m\cdot{\rm rem}$ only through $-2G$, twice the total gain. In the lemniscate model of Subsection~\ref{abc:sub:lem} the local form is the divisibility of the $j$th Taylor coefficient $a_j$ of $\mathrm{sl}$ at an inert prime $\ell$. The integral bound is $v_\ell(a_j)\ge\lfloor j/\ell\rfloor$ (Remark~\ref{mql:rem:dp}); the real series $j/\ell+j/\ell^3+\cdots=j\ell/(\ell^2-1)$ is not an integral bound for every $j$, since $a_5=-12$ has $v_3(a_5)=1<15/8$.
+
+\begin{theorem}[Theorem A from the inputs, the index]\label{ov3:thm:ourA2}
+Inputs \ref{ov3:in:a4} and \ref{ov3:in:a5} imply part (2) of Theorem \ref{ov3:thm:A}.
+\end{theorem}
+
+\begin{proof}
+Let $y_i=s_i\,p\,\varphi_i$ with $s_i\in t$. Fix a prime $\ell$ and an identification $\iota\mid\ell$. For each $s\in t$ apply Input \ref{ov3:in:a4} to the family $(\varphi_i)_{s_i=s}$: it gives a matrix $A_s$, integral at $\iota$, with $\|\iota(\det A_s)\|\ge\ell^{-j_s}$, $j_s\le{\rm err}_\ell D_X$, carrying the corresponding $y_i$ to integral vectors. The block diagonal matrix with blocks $A_s$ carries the whole family into the integral vectors with loss at most $\delta_\ell=\#t\cdot{\rm err}_\ell\cdot D_X$, and it does not depend on the twist. Since $\sum_{\ell\in U}\delta_\ell\log\ell\le\#t\cdot D_X\cdot u$ for every finite set $U$ of primes, the index is at most $\#t\cdot D_X\cdot u\le\#t\cdot\dim S^{\rm ram}\cdot2u$ by the second half of Input \ref{ov3:in:a5}.
+\end{proof}
+
+So the index is the accumulated error in the division: at each prime the forms are divided by the integral part of the gain less ${\rm err}_\ell$, integrality may fail by at most ${\rm err}_\ell$ in each of at most $D_X$ dimensions, and the errors sum to $u$.
+
+\medskip
+\noindent\textit{Status.} Lemmas \ref{ov3:lem:sm} and \ref{ov3:lem:greedy} and Theorems \ref{ov3:thm:ourB}, \ref{ov3:thm:ourA} and \ref{ov3:thm:ourA2} are proved here from the inputs. The inputs are statements of the Lean edition, named in their headings, and are not proved here; Theorems A and B are formally verified there \cite{Ser26}, not refereed. Nothing here proves the Riemann hypothesis independently.
+
+\subsection{Theorem A below the inputs}\label{ov3:sub:below}
+
+In Theorem~\ref{ov3:thm:ourA} the size of the lifted forms is an input (A2), and so is the divisibility (A4). This subsection goes one level lower, following the account of the depth inequality that rests on Seo's AI assisted papers \cite{Seo26}. It derives the size bound and the index bound from statements about the kernels of the single lifts, in the form of an assembly theorem with an exponent $C$, proves the elementary lemmas that enter, and isolates exactly which statements are hypotheses. The argument is the same as above: the gain of the divisibility cancels the excess of the size. Notation: $\varphi$ is a ramified source form, $g\,p\,\varphi$ the normalised translate of Section~\ref{ov3:sub:stmt}, $G_\ell={\rm gain}(\ell)$ and $u_\ell={\rm err}_\ell$, and $s_0=\dim S^{\rm ram}$ is the dimension of the ramified source (the full source $S$ has dimension $D_X$, and $D_X\le2s_0$ is the second half of Input~\ref{ov3:in:a5}).
+
+\subsubsection*{The hypotheses and their dictionary}
+
+The following statements are not proved here. Every result of this subsection that uses one of them names it in its statement. All concern the same choices of splittings, characters, measures and vacua, which is the first hypothesis.
+\begin{itemize}
+\item[(W)] \emph{Common realisation.} For each required scale one of the arithmetic data of Section~\ref{ov2:sec:input} admits global Weil representations for the pairs in both chains with splittings over the rational unitary groups, and one choice of splitting characters, additive character, measures, standard vacua and local Weyl gauges realises the kernel, the restriction, the Poincar\'e map and the maps $\Theta_\vartheta$ of (SS) and (Eq). The same choices are used in all the other hypotheses.
+\item[(SS)] \emph{Seesaw.} There is one $c_{\rm ss}\in\mathbb C^\times$ such that for every allowed chain twist $\vartheta$ there is a datum $\Psi_\vartheta$ with $\Theta_\vartheta(c_{\rm ss}^{-1}P\varphi)=B_{\vartheta,\Psi_\vartheta}\varphi$ for $\varphi\in S^{\rm ram}$; at the trivial twist the datum can be chosen to satisfy (Sum).
+\item[(Sum)] At the trivial twist, before restriction, each value of the glued chain is a finite sum over translation tuples $v$ and intermediate definite classes of a product of one kernel per step applied to $\varphi$ at the first class, and the coefficient of each product at each conjugate $\sigma$ has modulus at most $|\sigma\Psi_1(v)|$ with $\sum_v|\sigma\Psi_1(v)|\le e^{x^{60}}$.
+\item[(D)] \emph{Divisibility in colength form.} There are $u_\ell\ge0$, supported on the non split primes below $x_1$ and on $N$, with $\sum_\ell u_\ell\log\ell\le faL^C$, and for each $\ell,\iota$ a local source submodule on which every integral ramified member has $v_\iota(B_{\vartheta,\Psi}\varphi)\ge G_\ell-u_\ell$ for all twists allowed at $\ell$ and every corresponding chain datum; any finite family of locally integral ramified columns is carried into it by an integral square matrix whose determinant has valuation at most an integer $j_{\ell,\iota}\le D_Xu_\ell$, chosen before the twist. (At $N$, $G_N=0$.)
+\item[(Eq)] \emph{Equivariance.} With $e_0$ the sum of the central character idempotents of the good types, the lift of $\#\bar G\,e_0g\,z$ is $\#\bar G\,e_0g$ acting by right translations on $\Theta_\vartheta z$, for $g\in\bar G$, every allowed twist and $z=c_{\rm ss}^{-1}P\varphi$; the translations preserve the local Weyl lattices and, at the trivial twist, the global class sum metric at every conjugate.
+\item[(CM)] \emph{Conjugation of a jet.} For a translated integral vacuum $v$ of the $j$th kernel moved by either member of the definite pair, and every $\sigma$ fixing $K$, there is $t_\sigma$ with $|t_\sigma|^2=1/\Omega$ such that the conjugated Taylor coefficients at the scale of the jet are those of $H_{\sigma,v}(t_\sigma z)$ for an entire Fock function $H_{\sigma,v}$, whose normalised value $V_{\sigma,v}(y)=e^{-|y|^2/2}H_{\sigma,v}(y)$ is a moved unit vacuum times a scalar $b_{\sigma,v}$; and testing the conjugated jet map at $(\omega,\zeta)$ gives the jet along $Q(z)=\omega\,{\rm Sch}(z)\,\zeta$ of $H_{\sigma,v}(\sigma(\pi_M)t_\sigma z)$, with ${\rm Sch}$ the product of the polynomial Schur maps of the diagrams. This is the coefficient form of the semilinear intertwining of the finite Heisenberg translates.
+\item[(Vac)] \emph{Normalisation of the vacuum.} For these moves $|b_{\sigma,v}|\le\exp(K_0(q_1n+1)^2)$, $K_0$ depending only on $q_0,d$, where $n=n_jn_{j+1}$; and (geometric clause) in the Schr\"odinger model for a polarisation $P\oplus P^*$ of the rational symplectic space, with the self dual adelic measures, the unscaled value $U(y)$ equals, up to a phase, $\sum_{u\in P(\mathbb Q)}F_y(u)$ for the normalised moved Schwartz vector $F_y$, and the matrix coefficients $|\langle F_y,\rho(v,\varpi)F_y\rangle|$ for rational $(v,\varpi)$ are supported on a set $\Gamma_y$ of points at mutual distance at least one in real dimension at most $2fn$, with the value at $\gamma$ at most $\exp(-\pi\|\gamma\|^2/\sqrt d)$.
+\item[(Br)] \emph{Integral restriction.} On the last coordinate line of $X_m=Y_m\oplus E$ the branching component has exponent $n_\tau=a\mathbf 1_{\Phi_a}(\tau)-m\Delta/2$ at $\tau$, its intertwiner $B_{\rm br}$ has integral matrix in the chosen Weyl lattices with $\|\sigma B_{\rm br}\|_{\rm op}^2\le e^{x^{70}}$ for every $\sigma$, and the restriction in (SS) and (Sum) is $({\rm res}_YF)(h)=c_NB_{\rm br}F({\rm diag}(h,1))$ with $c_N=\prod_{\tau}\tau(\bar\pi_N)^{-n_\tau}$.
+\end{itemize}
+Two further statements are the conclusions of Theorems~\ref{ov3:thm:z1} and~\ref{ov3:thm:z3} below: (Z1), the one kernel bound, which needs (CM) and (Vac), and (Z3), the restriction bound, which needs (Br); (Z2) is Lemma~\ref{ov3:lem:frames}, whose first claim is by reference to Proposition~\ref{ie:prop:shortsource}.
+
+\begin{table}[ht]
+\centering
+\small\begin{tabular}{@{}p{0.2\textwidth}p{0.3\textwidth}p{0.3\textwidth}@{}}
+Hypothesis here&Statement of the chapter&Role\\
+\hline
+(W)&all inputs together (Table~\ref{ov1:tab:inputs})&common choices\\
+(SS), (Sum)&Input A2 (seesaw identity), D1&the seesaw and the sum of kernels\\
+(CM), (Vac), (Z1)&size step of A2, D2&size of the lifted kernel\\
+(Br), (Z3)&size step of A2, D2&gain of the restriction at $N$\\
+(D)&Input A4, D3, and the bound $\sum u_\ell\log\ell$ of A4&divisibility after clearing\\
+(Eq)&D5 (good projection)&passage to target forms\\
+Lemma~\ref{ov3:lem:frames}&Inputs A1 and A5, D4&short forms, $D_X\le2s_0$\\
+Lemma~\ref{ov3:lem:G}&D5&good parts, with norm $\le\#\bar G$\\
+\end{tabular}
+\caption{Dictionary between the hypotheses of the account and the inputs of the chapter. The inputs of the chapter are formally verified in the edition and not refereed; here they are replaced by (W), (SS), (Sum), (D), (Eq), (CM), (Vac) and (Br), and the deductions between them are proved.}\label{ov3:tab:dict}
+\end{table}
+
+So Input A2 is split into the seesaw (SS) with the sum (Sum) and the size of one kernel (Z1), (Z3), and A3 and A4 become (D) and the rounding of $c_B$ in Theorem~\ref{ov3:thm:asm}; A1 and A5 are proved below from the definitions.
+
+\subsubsection*{Bookkeeping, short forms and good parts}
+
+\begin{lemma}[The second identity of the bookkeeping]\label{ov3:lem:book2}
+The first identity, ${\rm rem}=\sum_{\tau\in\Phi_a}(s_{\rm fin}(a,\tau)-s_{\rm main})$, is Lemma~\ref{ov2:lem:rem}. With $G_p$ the gain at the prime $p$, $S_{\rm ch}=m\big(P_as_\infty(a)+k\sum_{\tau\in\Phi}s_\infty(\kappa(\tau))\big)$ and $s_{\rm fin}=2\sum_ps_p\log p$,
+\[
+h-m\cdot{\rm rem}+2\sum_pG_p\log p=S_{\rm ch}-mP_a\big(s_\infty(a)-s_{\rm main}\big).
+\]
+This is unconditional.
+\end{lemma}
+
+\begin{proof}
+The weight $s_p$ is $0$ at split primes, one on odd powers of inert primes and one half on all powers of the ramified prime, so grouping prime powers gives $s_{\rm fin}=2\sum_ps_p\log p$. Substitute this in $h=mk\sum_{\tau}(s_\infty(\kappa(\tau))-s_{\rm fin}(\kappa(\tau),\tau))$, in the first identity and in $G_p$. The finite charges cancel, leaving $mk\sum_\tau s_\infty(\kappa(\tau))+mP_as_{\rm main}$ on both sides. (The bijection under multiplication by $-n$ of the fibre $\Phi_a$ onto the fibre of $-n$ modulo $q_0$ is the content of the first identity.)
+\end{proof}
+
+\begin{lemma}[Short source forms and definite classes]\label{ov3:lem:frames}
+In the source lattices of the account, the integral ramified forms whose values at every point and every conjugate have squared norm at most $\exp(faL)$ span $S^{\rm ram}$ over $\mathbb C$. With $s_0=\dim S^{\rm ram}$, $D_X\le2s_0$ for large $x$. At each trivial twist level, including that on $Y_m$, there are at most $\exp(x^{55})$ definite classes. This is proved for the source model of the account.
+\end{lemma}
+
+The first claim is Proposition~\ref{ie:prop:shortsource} (geometry of numbers: a trace dual lattice with minimum at least $N_0^{-1}$, reduced bases of length at most $C_\ast=6N_0(fk)^2$, delta forms with values on the grid of roots of unity, and the mean zero projector $\prod_w(1-T_w)$, each factor of which increases the supremum of squared norms by at most $4$). Two further steps are proved in the account, and are summarised here.
+
+\begin{proof}[Proof of the remaining claims]
+\emph{The dimension.} Each scaling $T_w$ at a place $w\mid\pi_N$ acts freely in cycles of length $N-1$ on the set of source classes: if a power fixes a class, the intervening rational element lies in the conjugate of the maximal integral level and is the identity modulo $p_0$ there, so by the finite stabiliser argument it is the identity, and the last row congruence forces the residue scalar to be one. An invariant form on such a cycle is determined by one fibre value, so the codimension of the intersection of the mean zero spaces is at most $fD_X/(N-1)\le D_X/2$, which gives $D_X\le2s_0$ and the second half of Input~\ref{ov3:in:a5}.
+
+\emph{The class count.} For a finite adelic point $g$ of a standard unitary group of rank $n$ let $\Lambda_g=E^n\cap g\widehat{\mathcal O}_E^n$, an integral lattice of rank $D_0=2fn$ under the trace form, and $H_n=D_0^2N_0$ the bound of the account for the lengths of a reduced basis. At maximal level two classes of lattices with the same hermitian Gram matrix over $\mathcal O_E$ of the whole short trace basis of $\Lambda_g$ are isometric over $E$, hence define the same unitary class. Each conjugate of an entry has modulus at most $H_n^2$, the images of $\mathcal O_E$ in $\mathbb C^f$ are separated by Euclidean distance at least one by the field norm, and packing disjoint balls of radius $\frac12$ gives at most $(1+2\sqrt f\,H_n^2)^{2f}$ values per entry. Refining the level to the kernel of reduction modulo $MN$ costs at most $(MN)^{2fn^2}$. So the logarithm of the number of classes is at most $2fD_0^2\log(1+2\sqrt fH_n^2)+2fn^2\log(MN)$, which is $O(x^{47}\log x)+O(x^{24})\le x^{55}$ for $n\ll x^{11/2}$, $f\le x^{12}$, $H_n=x^{O(1)}$ and $\log(MN)\ll mL$.
+\end{proof}
+
+\begin{lemma}[Good parts]\label{ov3:lem:G}
+Let a finite group $H$ act unitarily and let $e$ be the sum of the central idempotents of a set $\mathfrak S$ of irreducible complex characters. Then $\#H\cdot e=\sum_{h\in H}c_hh$ with $c_h$ algebraic integers and $|\sigma(c_h)|\le\#H$ for every $\sigma$; if $\mathfrak S$ is Galois stable, $c_h\in\mathbb Z$. The scaled projector preserves every $H$ stable lattice over the ring of algebraic integers (over $\mathbb Z$ in the Galois stable case), and its operator norm is at most $\#H$ at every conjugate under a unitary action.
+\end{lemma}
+
+\begin{proof}
+The central idempotent formula gives $c_h=\sum_{\chi\in\mathfrak S}\chi(1)\chi(h^{-1})$. Each character value is a sum of roots of unity, and the bound follows from $\sum_{\chi\in\mathfrak S}\chi(1)^2\le\#H$, also for the conjugate set. A Galois fixed algebraic integer in $\mathbb Q$ lies in $\mathbb Z$, and integral combinations preserve the lattices. In a unitary representation the isotypic spaces are orthogonal, so $e$ is an orthogonal projection.
+\end{proof}
+
+\emph{The good projection (G).} Take $\bar G=\prod_{i=0}^1\prod_{w\in\mathcal W_i}{\rm GL}_r(\mathbb F_{p_i})$, with $\mathcal W_i$ choosing one place of each pair over $p_i$, and $e_0$ selecting the good tuples on each factor (the good types are those of Seo's Paper III \cite{Seo26}). The elementary count gives $\log\#\bar G\le fr^2\log M\le22fr^2L$. Local Weyl lattices are modules over valuation rings, so algebraic integrality of the coefficients suffices even for a conjugate set of types. By (Eq) the squared global norm costs at most $2\log\#\bar G$ for the scaled projection and the translate, and converting the pointwise bound to a global one costs at most $x^{55}$ by Lemma~\ref{ov3:lem:frames}. The sum is $o(fa)$. This proves (G) from (Eq) for the specified levels and gauges.
+
+\subsubsection*{The size of the jets and the restriction}
+
+Put $n_j=k+j(t+1)$ for $0\le j\le m$; the definite spaces are $X_j=E^{n_j}$ with the standard hermitian form and $Y_m$ is the coordinate hyperplane in $X_m$. For $0\le j<m$ and $\tau\in\Phi$ the polynomial diagram of the $j$th kernel has $a\mathbf 1_{\Phi_a}(\tau)$ columns of height one, $\kappa_1(\tau)-\lfloor(k+t+1)/2\rfloor$ columns of height $k$, and $\Delta-(t+1)$ columns at each height $k+h(t+1)$, $1\le h\le j$. The column counts are those of Seo's Paper I \cite{Seo26}. Write $l^{(j)}_{\tau i}$ for the length of row $i$, $0\le i<n_j$, and $S_{{\rm row},j}=\sum_{\tau,i}s_\infty(l^{(j)}_{\tau i})$.
+
+\begin{lemma}[The total cost of the rows]\label{ov3:lem:rows}
+For large $x$ every row has length at most $2a$, and $\sum_{j<m}S_{{\rm row},j}\le S_{\rm ch}+O(fmbL)\le S_{\rm ch}+\frac12faL^3$. This is unconditional, given the column counts above.
+\end{lemma}
+
+\begin{proof}
+At fixed $(j,\tau)$ charge $a\mathbf 1_{\Phi_a}(\tau)$ to row zero, $\kappa(\tau)$ to rows $1,\dots,k-1$ and zero to the other rows. Row zero exceeds its charge by at most $\kappa(\tau)+(j+2)\Delta$ and every other row by at most $(j+2)\Delta$, so the sum of the positive excesses in boxes is $O(b)$ (as $n_m\ll x^{11/2}$, $m\ll\sqrt x$, $\Delta\ll x^{40}$, $b\ge x^{10^{12}}$), and each row is at most $a+b+(m+2)\Delta\le2a$. Each extra box costs $\log(l+1)+\log(M/\Omega)=O(L)$, because ${\rm rd}_E\le q_1d$, $M\le b^{22}$ and $\log(2a+1)=O(L)$, and these increments are positive. The assigned lengths cost at most $S_{\rm ch}$, so the extra cost is $O(fmbL)$, and $mL/x\to0$.
+\end{proof}
+
+\begin{lemma}[Factorial moments]\label{ov3:lem:pp}
+Let $J>0$, $R\ge0$, $u_0\in\mathbb R$, $\rho_i\ge0$, $l_i\in\mathbb Z_{\ge0}$ and $\sum_i\rho_i\le e^{u_0}(2J+2)R$. With $0^0=1$,
+\[
+\Big(\prod_i\rho_i^{l_i}\Big)^{1/2}\le\exp\Big(\tfrac12\sum_i\big(l_i/J+\log l_i!+l_iu_0\big)+JR\Big).
+\]
+\end{lemma}
+
+\begin{proof}
+Apply $z^l/l!\le e^z$ at $z=\rho_ie^{-u_0-1/J}$, multiply, and take square roots; the residual sum is at most $(2J+2)Re^{-1/J}\le2JR$, since $1+1/J\le e^{1/J}$.
+\end{proof}
+
+\begin{lemma}[Conjugated jets as Gaussian integrals]\label{ov3:lem:gauss}
+Let $H$ be entire on $\mathbb C^D$ with $|e^{-|y|^2/2}H(y)|\le e^V$ everywhere. For $J>0$ suppose a polynomial $Q$ satisfies $|Q(z)|\le Ae^{w+JR}$ whenever $\|z\|^2\le e^{u_0}(2J+2)R$, for every $R\ge0$. If $|\lambda|^2\le e^{u_0}$ then
+\[
+\big|Q(\partial_z)H(\lambda z)\big|_{z=0}\big|\le Ae^{V+w}(2J+2)^D .
+\]
+\end{lemma}
+
+\begin{proof}
+With $d\nu=\pi^{-D}d^{2D}y$ the derivative equals $\int Q(\lambda\bar y)e^{-|y|^2}H(y)\,d\nu(y)$: for a monomial $z^\alpha$ the angular integration in each coordinate extracts the Taylor coefficient of $y^\alpha$ and the radial moments give $\prod\alpha_i!$, the expansion converging uniformly on products of circles. Taking $R=|y|^2/(2J+2)$ leaves the factor $e^{-|y|^2/(2J+2)}$, whose integral is $(2J+2)^D$. Under (CM) the formula applies to the conjugated coefficient with $\lambda=\sigma(\pi_M)t_\sigma$.
+\end{proof}
+
+\begin{lemma}[The moved vacuum]\label{ov3:lem:vac}
+Under the geometric clause of (Vac), the unscaled value $U(y)$ of a moved vacuum of rank $n$ satisfies $|U(y)|\le\exp(K_1(q_1n+1)^2)$, $K_1$ depending only on $d$. With the scalar bound of (Vac), $|V_{\sigma,v}(y)|\le\exp((K_0+K_1)(q_1n+1)^2)$.
+\end{lemma}
+
+\begin{proof}[Proof (sketch)]
+Expand $|U(y)|^2=\sum_{v,u\in P(\mathbb Q)}F_y(u+v)\overline{F_y(u)}$ and apply adelic Poisson summation in $u$ for each $v$: the dual group is $P^*(\mathbb Q)$ with covolume one, and each Fourier coefficient is, up to a phase, a matrix coefficient of translation by $v$ and modulation by $\varpi$. This gives the majorant $|U(y)|^2\le\sum_{\gamma\in\Gamma_y}\exp(-\pi\|\gamma\|^2/\sqrt d)$. In dimension $D'\le2fn$ the disjoint balls of radius $\frac12$ about the points at distance less than $\upsilon$ lie in the ball of radius $\upsilon+\frac12$, so there are at most $(2\upsilon+1)^{D'}$ of them, and the majorant is at most $\sum_{k\ge0}(2k+3)^{D'}e^{-\pi k^2/\sqrt d}$. Since $\log(2k+3)\le2+k$, completing the square bounds each summand by $\exp(O_d((D'+1)^2))e^{-\pi k^2/(2\sqrt d)}$, which is summable; $f\le q_1$.
+\end{proof}
+
+\emph{A criterion for the scalar clause of (Vac).} Suppose all finite Heisenberg translates of the conjugated integral vacuum before the move have theta value of modulus at most $B$, and that the transport through the finite moves preserves the modulus of its scalar. Then $|b_{\sigma,v}|\le B$ in the unitary Schr\"odinger normalisation. Indeed for the moved unit vector $F$ the function $z\mapsto|\theta(\rho(z)F)|^2$ on $(P\oplus P^*)(\mathbb A)/(P\oplus P^*)(\mathbb Q)$ has mean one: in the Poisson expansion translation multiplies the term at $\gamma$ by a character of $z$, integration leaves the term at zero, which is $\langle F,F\rangle=1$, and absolute convergence follows from the finite support and the Schwartz decay. Finite adelic translates are dense in this quotient, so by continuity the supremum on them is at least one, and a bound $B$ on the finite translates bounds the scalar. To use this one still needs the bound for all conjugates of the finite values of the specified integral vacuum and for the transport of its scalar, which remains part of the hypothesis.
+
+\begin{theorem}[The one kernel estimate (Z1)]\label{ov3:thm:z1}
+Assume (CM) and (Vac). For every translated kernel jet map $\mathcal J:X_j\to X_{j+1}$, at all finite arguments and for all $\sigma\in{\rm Aut}(\mathbb C)$, for large $x$,
+\[
+\|\sigma(\mathcal J\xi)\|\le\exp\big(x^{50}+S_{{\rm row},j}/2\big)\|\sigma\xi\|\qquad(0\le j<m).
+\]
+\end{theorem}
+
+\begin{proof}
+First let $\sigma$ fix $K$. Test with a unit covector in the dual metric after conjugation, and put $\zeta=\sigma\xi$. For a matrix $z$ the squared operator norm of the polynomial Schur map of the partition $(l_i)$ is at most $\prod_i\rho_i^{l_i}$, with $\rho_i$ the decreasing squared singular values: a singular value decomposition removes two isometries, and in a tensor product of exterior powers the norm for a column of height $s$ is the product of the first $s$ singular values. The Schur summand with its invariant metric inherits the bound, with no factor under inclusion into a larger rank because highest vectors have unit norm. Multiplication over places gives $\sum_{\tau,i}\rho_{\tau i}=\|z\|^2$. Use the bound for $K_1$ from Lemma~\ref{ov3:lem:vac} and Lemma~\ref{ov3:lem:pp} with $J=a+1$, $e^{u_0}=M/\Omega$ and $l_i$ the rows over all places: the polynomial of (CM) satisfies the hypothesis of Lemma~\ref{ov3:lem:gauss} with $A=\|\zeta\|$ and $w=S_{{\rm row},j}/2+\frac12\sum l_i/J$. Now $|\sigma(\pi_M)|^2=M$, Lemma~\ref{ov3:lem:rows} gives $\frac12\sum l_i/J\le fn_j$, and with $n=n_jn_{j+1}\ll x^{11}$ the remaining log cost is at most $(K_0+K_1)(q_1n+1)^2+fn\log(2a+4)+fn_j$, which is $O(x^{44}\log^2x)$ plus $O(x^{23}\log x)$, hence at most $x^{50}$ eventually. Taking the supremum over unit covectors gives the estimate. If $\sigma$ acts nontrivially on $K$, apply the estimate to ${\rm conj}\circ\sigma$, which fixes $K$; coordinatewise conjugation is an isometry of the conjugate Weyl spaces, since the Gram matrices are real and the place factors are permuted.
+\end{proof}
+
+\begin{theorem}[The restriction estimate (Z3)]\label{ov3:thm:z3}
+Assume (Br). At every $h$ and every $\sigma$,
+\[
+\big\|\sigma({\rm res}_YF)(h)\big\|^2\le e^{x^{70}}N^{-P_aa+fm\Delta/2}\,\big\|\sigma F({\rm diag}(h,1))\big\|^2 .
+\]
+In log squared norm the restriction therefore saves $P_aa\log N$ up to $o(fa)$.
+\end{theorem}
+
+\begin{proof}
+Every embedding of a CM field takes conjugates to complex conjugates, so from $\pi_N\bar\pi_N=N$ we get $|\sigma\tau(\bar\pi_N)|^2=N$ and $|\sigma c_N|^2=N^{-\sum_\tau n_\tau}$ with $\sum_\tau n_\tau=P_aa-fm\Delta/2$. Apply the operator bound of (Br). Finally $m\Delta\log N/2\ll m^2r^8L\ll x^{41}L=o(a)$ and $x^{70}=o(fa)$.
+\end{proof}
+
+\subsubsection*{The assembly}
+
+Put $c_B=\prod_\ell\ell^{-\lfloor G_\ell-u_\ell\rfloor}$, a finite product and a rational number, common to size, spanning and index, and $p_g\varphi=g\,p\,\varphi$ for the normalised translate of Section~\ref{ov3:sub:stmt}.
+
+\begin{theorem}[Assembly of the size and the index, exponent $C$]\label{ov3:thm:asm}
+On the arithmetic data of Section~\ref{ov2:sec:input}, assume (W), (SS), (Sum), (D), (Eq), (Z1) and (Z3) (that is, (CM), (Vac) and (Br)), with fixed $C\ge2$. The source $S^{\rm ram}$ is spanned by integral forms $\varphi$ with
+\[
+\|\Theta_1p_g\varphi\|_\sigma^2\le\exp\big(h-m\cdot{\rm rem}+faL^{C+2}\big)
+\]
+for every $g\in\bar G$ and every $\sigma$; and a family contained in $\bigcup_{g\in T}p_g(S^{\rm int})$, with $S^{\rm int}$ the everywhere integral ramified forms, has index at most $2\,\#T\,s_0\,faL^C$. For $C=3$ these are the bounds of Theorem~\ref{ov3:thm:A} with the displayed powers $4$ and $3$ in $\eta$ and $u$.
+\end{theorem}
+
+\begin{proof}
+Take the forms of Lemma~\ref{ov3:lem:frames}. By (Sum) and (Z1), multiplying the $m$ kernels and summing before squaring costs at most $2mx^{50}+2mx^{55}+2x^{60}+\sum_{j<m}S_{{\rm row},j}$ in log squared norm. By Lemma~\ref{ov3:lem:rows} the row total is at most $S_{\rm ch}+\frac12faL^3$, with excess over $S_{\rm ch}$ in fact $O(fmbL)=o(fa)$. By (Z3) the restriction costs $-P_aa\log N+o(fa)$. The polynomial costs in $x$ are $o(fa)$ since $b\ge x^{10^{12}}$. By (SS), Lemma~\ref{ov3:lem:book2} and the excess bound of Lemma~\ref{ie:lem:excess}, $s_\infty(a)-s_{\rm main}\le a\log(\bar\kappa M\,{\rm rd}_E/2\pi)+1+\frac12\log a$, with $m(s_\infty(a)-s_{\rm main})-a\log N\le32aL$, each value of $\Theta_1(c_{\rm ss}^{-1}P\varphi)$ has log squared norm at most $h-m\cdot{\rm rem}+2\sum_\ell G_\ell\log\ell+33faL+o(fa)$, where $faL$ pays for the source column. Lemma~\ref{ov3:lem:G} and (G) convert this to a global bound after good projection with a further $o(fa)$.
+
+Multiplication by $c_B$ adds $2\log c_B$, and rounding gives $\log c_B\le-\sum_\ell G_\ell\log\ell+faL^C+\sum_{\ell<x_1}\log\ell+\log N$; the last two terms are at most $x_1\log x_1+25mL=o(b)$. So the size error is at most $2faL^C+33faL+o(fa)$, at most $faL^{C+2}$ eventually and at most $faL^4$ for $C=3$.
+
+For the index, partition the family by translates and fix $\ell,\iota$. In each block apply the matrix of (D) to the source columns. By linearity, (SS) and $v_\iota(c_B)=-\lfloor G_\ell-u_\ell\rfloor$, the normalised lifts of the combinations are integral for every allowed twist, and (Eq) with Lemma~\ref{ov3:lem:G} keeps them integral after projection. Concatenate the matrices on the diagonal: the determinant valuation is at most $\#T\lfloor D_Xu_\ell\rfloor$ uniformly in $\iota$. Sum these integer budgets against $\log\ell$ and use $D_X\le2s_0$. The short columns giving the size bound need only span over $\mathbb C$; the clearing matrices act locally on their images, and the argument never requires a short column to belong to every clearing submodule.
+\end{proof}
+
+The comparison with the chapter's own deductions is this. Theorem~\ref{ov3:thm:ourA} takes the size $h-m\cdot{\rm rem}+2G+2u+x^{99}$ of A2 as an input and the constant $c_B$ of A3 as another; Theorem~\ref{ov3:thm:asm} derives the size from (SS), (Sum), (Z1), (Z3) and Lemmas~\ref{ov3:lem:book2} and~\ref{ov3:lem:rows}, and the bound for $c_B$ is the rounding step of its proof. The excess bound is Lemma~\ref{ie:lem:excess}, and (Z2) is Lemma~\ref{ov3:lem:frames}. What remains unproved is exactly (W), (SS), (Sum), (D), (Eq), (CM), (Vac) and (Br).
+
+\medskip
+\noindent\textit{Status.} Lemmas \ref{ov3:lem:book2}, \ref{ov3:lem:G}, \ref{ov3:lem:rows}, \ref{ov3:lem:pp}, \ref{ov3:lem:gauss} and \ref{ov3:lem:comp} are proved unconditionally; Lemma~\ref{ov3:lem:frames} is proved for the source model of the account; Lemma~\ref{ov3:lem:vac}, Theorems~\ref{ov3:thm:z1}, \ref{ov3:thm:z3} and \ref{ov3:thm:asm} and Theorem~\ref{ov3:thm:span} are proved conditional on the named inputs: (CM) and (Vac) for (Z1), (Br) for (Z3), (W), (SS), (Sum), (D), (Eq), (Z1) and (Z3) for the assembly, and (N) and (SM) for the spanning. The account is not refereed. The inputs of the chapter are formally verified in the Lean edition and not refereed \cite{Ser26}; the account treats the corresponding statements as named hypotheses and proves only the deductions between them. Nothing here proves the Riemann hypothesis independently.

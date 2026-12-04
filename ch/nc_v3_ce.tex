@@ -1,0 +1,303 @@
+% Volume III: towards a constructive proof of the inequality (E), first half (prefix ce:). Source: misc/reviews/nick-constructive-e-2dec/source; reviews and reconciliation misc/reviews/nick-constructive-e-2dec/review (reconcile_K12.md, reconcile_K34.md, astra_K1.md, astra_K2.md, hopper_AB.md, hopper_C.md). The second half is ch/nc_v3_ce2.tex.
+\section{Towards a constructive proof of the inequality (E)}\label{ce:sec:ce}
+
+The previous chapter has no constructive proof of (E) at every $x$: its bound at every $x$ is taken from the formal proof, and its unconditional bounds are on a finite range. This chapter asks for a different proof, one that is constructive, and collect what we have towards it. We do not have one. Here we state what a proof of that kind may use, prove a local divisibility that the lemniscate gives, and analyse Chebyshev's sawtooth in binary digits, with an exact symbol for every digit layer and finite formulas for the mean squares of the layers. The next sections follow the twisted factorial identity (Section~\ref{ce:sec:twisted}), the criterion in finite matrices (Section~\ref{ce:sec:integers}), the pivots (Section~\ref{ce:sec:pivots}) and the kernels of the $L$ functions of the pair (Section~\ref{ce:sec:chars}), and end with the problems that remain (Section~\ref{ce:sec:open}).
+
+\subsection{What is constructive, and what is not}\label{ce:sec:intro}
+
+The inequality (E) is a theorem. It is formally verified in Lean and not refereed \cite{Alp26,LeanFRO26}, in the edition of Sernau \cite{Ser26}, with a written account by Liu \cite{Liu26c} (Theorem~\ref{ie:thm:E}, Section~\ref{ie:sec:formal}). Its proof is arithmetic, not effective as written, and applies only for $\log x>1.8\cdot10^{18}$ at the least, with no effective threshold. We want a proof of the kind that Chebyshev gave for his bounds: a chain of identities and inequalities for the measure $\lambda$ on the prime powers, with explicit constants, valid from an explicit and small $x_0$, each step computable. We call such a proof constructive. We also want it to avoid the arithmetic of number fields, and one must be careful about what that can mean. Three levels of structure are available.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(S1)] On a Beurling semigroup the von Mangoldt weights are nonnegative and satisfy $\Lambda*1=\log$. We impose the density condition on the count of generalised integers, for example $N(x)=Ax+O(x^\theta)$ with $A>0$ and $\theta<1$.
+\item[(S2)] Equal spacing: the semigroup is the set of positive integers. This gives the periodic sawtooth, Poisson summation and the functional equation.
+\item[(S3)] Arithmetic: the integers form a ring, with lattices, valuations, a product formula and integrality of special values.
+\end{itemize}
+The existing proof uses (S3). We propose, as a restriction on a new proof, to use (S1) and (S2) together, the Euler product and the functional equation, and nothing from (S3). In (S2) the usual order of the positive integers supplies the successor map and hence addition, whose group completion gives $\mathbb Z$. Our restriction concerns the operations allowed in a proof. In particular, the Beurling systems of Diamond, Montgomery and Vorhauer have the stated density and zeros arbitrarily close to $\re s=1$ (Corollary~\ref{lb:cor:dmv}). The Landau argument of Section~\ref{ie:sec:limits} rules out the untwisted analogue of (E) on this class. The Davenport and Heilbronn series satisfies a functional equation of Dirichlet type and has zeros off the critical line (Section~\ref{b:sec:dh}). For (E) the twist has no Beurling analogue, so the barrier is a heuristic (Section~\ref{ie:sec:limits}). For a fixed pair, put $\beta=1-\delta$ with $0<\delta\le1/2$. If $Z_d$ has no real zero in $(\beta,1)$, an eventual bound $R_d(x)\le Cx^{-\delta}$ forces $Z$ and $Z_d$ to have equal multiplicities in $\beta<\re s<1$, by the signed residue argument in the proof of Proposition~\ref{ie:prop:says}. Thus $Z/Z_d$ is holomorphic and nonvanishing there. Excluding zeros of $Z$ uses the family hypothesis of Proposition~\ref{ov2:prop:crit}.
+
+What is known without the formal proof is this. The zero free half plane $\re s>\frac78$ applies to the Dirichlet $L$ functions in both $Z$ and $Z_d$, including the twists $\psi\chi_K$ \cite{OAI26a}. Absolute convergence in Proposition~\ref{ie:prop:explicit} then gives $|R_d(x)|=O_{q_0,d}(x^{-1/8})$. The bound at every $x$ is Proposition~\ref{ie:prop:allx}, and rests on the conclusion of the formal proof. A certified bound on $2\le x\le10^{12}$ is Theorem~\ref{ie:thm:direct}, with the finite ranges from verified zeros in Propositions~\ref{ie:prop:finite} and \ref{ie:prop:tfinite}; the growing number of digits is Proposition~\ref{ie:prop:growing}, and the ledger of the inputs is Table~\ref{ov1:tab:ledger}. Every bound of the strength of (E) that is valid for all $x$ is either taken from that proof or assumes its conclusion; every unconditional bound of that strength of ours is on a finite range. Table~\ref{ce:tab:status} lists what this chapter proves.
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{p{2.3in}p{1.0in}p{1.4in}}
+Statement & Range or status & Rests on\\\hline
+Local credit $v_p(a_n)\ge\lfloor np/(p^2-1)\rfloor$, and its excess (Theorem~\ref{ce:thm:credit}, Corollary~\ref{ce:cor:excess}) & every $n\equiv1\bmod4$ & nothing\\
+Symbol of a digit layer, digit expansion of $\zeta$ (Proposition~\ref{ce:prop:filter}) & identities & nothing\\
+Time mean squares and correlations (Proposition~\ref{ce:prop:msq}, Theorem~\ref{ce:thm:layerms}) & logarithmic time mean & the Riemann hypothesis and simple zeros of $\zeta$ for the displayed prime formulas\\
+Two terms for the finite prime expression $Q_K$ (Theorem~\ref{ce:thm:twoterm}) & $K=2^s\to\infty$ & nothing\\
+Abel mean and the zeros (Corollary~\ref{ce:cor:abel}) & equivalence & $Z_d$ without a real zero in $(\beta,1)$\\
+Twisted factorial identity and its power saving (Section~\ref{ce:sec:twisted}) & proved & the half plane $\re s>\frac78$ \cite{OAI26a} for the saving\\
+Blind identity in the progression (Section~\ref{ce:sec:twisted}) & proved & nothing\\
+Matrix criterion at the integers (Section~\ref{ce:sec:integers}) & proved, an equivalence & nothing\\
+Local positivity near the diagonal (Section~\ref{ce:sec:local}) & proved, computer assisted where stated & the values stated there\\
+Least eigenvalue and pivots $s_K\sim\log K/K$ (Section~\ref{ce:sec:pivots}) & asymptotic & the Riemann hypothesis; parts of the proofs in outline\\
+Kernels of the $L$ functions of the pair and their criterion (Section~\ref{ce:sec:chars}) & proved & nothing\\
+Equal off line zeros by matrices of order two (Section~\ref{ce:sec:chars}) & criterion & the assumptions of Proposition~\ref{ie:prop:exact}
+\end{tabular}
+\caption{The results of this chapter, with their status. The results of the previous chapter keep the status they have there.}\label{ce:tab:status}
+\end{table}
+
+\subsection{The local credit, seen on the lemniscate}\label{ce:sec:credit}
+
+The first step of the proof of (E) is local and elementary to state, and its smallest case is the lemniscate. Take the field $\mathbb Q(i)$, where the inert primes are $p\equiv3\bmod4$, and the lemniscate sine $\operatorname{sl}$, the inverse of $\int_0^t(1-u^4)^{-1/2}du$,
+\[
+\operatorname{sl}(z)=\sum_{n\equiv1\,(4)}a_n\frac{z^n}{n!},\qquad\operatorname{sl}''=-2\operatorname{sl}^3,
+\]
+with $a_1=1$, $a_5=-12$, $a_9=3024$, $a_{13}=-4390848$. The $a_n$ are integers \cite{Hurwitz99}. A derivative of order $n$ of a function whose derivatives at $0$ are integers would be divisible by nothing in general. Here the formal group has height two at an inert prime, and the derivative is divisible by almost as much as $n!$. Write $E_p(n)=\sum_{e\ \mathrm{odd}}\lfloor n/p^e\rfloor$, while Legendre's formula for $n!$ is the same sum over all $e$.
+
+\begin{theorem}[The local credit]\label{ce:thm:credit}
+For $p\equiv3\bmod4$ and $n\equiv1\bmod4$, $v_p(a_n)\ge\lfloor np/(p^2-1)\rfloor\ge E_p(n)$.
+\end{theorem}
+
+This is the sharper exponent of Remark~\ref{mql:rem:v2}, which Theorem~\ref{mql:thm:div} proves only with the exponent $v_p(n!)-\frac{n-1}{p^2-1}$; it is proved here, and we checked the steps by hand.
+
+\begin{proof}
+Put $q=p^2$ and work over $\mathcal O=\mathbb Z_{(p)}$. The logarithm of $X=\operatorname{sl}(z)$ is $\ell(X)=\sum_{j=4k+1}l_jX^j$ with $l_{4k+1}=\binom{2k}k/(4^k(4k+1))$, and the addition law is $F(X,Y)=\bigl(X\sqrt{1-Y^4}+Y\sqrt{1-X^4}\bigr)/(1+X^2Y^2)$: differentiating in $Y$ gives $\sqrt{1-Y^4}\,\partial_YF=\sqrt{1-F^4}$ and $F(X,0)=X$, so $\ell(F)=\ell(X)+\ell(Y)$. Both square roots have constant term one, and $2$ is a unit, so $F\in\mathcal O[[X,Y]]$.
+
+All $l_j$ with $j<q$ are integral, and $v_p(l_q)=-1$. If $p\mid4k+1$, the last digit of $k$ in base $p$ is $(3p-1)/4$, which gives a carry in $k+k$ and cancels the only possible denominator $p$ for $j<q$. At $j=q$ the next digit is $(p-3)/4$ and gives no carry even with the incoming one; these are all the digits of $(q-1)/4$, so Kummer's formula for the carries gives $v_p(\binom{2k}k)=1$ and $v_p(l_q)=1-2=-1$.
+
+Change to the integral coordinate $T=\sum_{j<q}l_jX^j$, whose linear coefficient is one, so that its inverse is integral. In $T$ the logarithm is $T+l_qT^q+O(T^{q+1})$ and the exponential is $z-l_qz^q+O(z^{q+1})$. Let $D$ be the derivative in the logarithmic coordinate and $\Delta_jf=[Y^j]f(F_T(T,Y))$, where $F_T$ is the addition law in $T$; each $\Delta_j$ preserves $\mathcal O[[T]]$. Taylor translation says $\sum_{n\ge0}D^nf\,z^n/n!=f(F_T(T,\exp_Tz))$. In degrees $1$, $p$, $q$ this is $D=\Delta_1$, $D^p=p!\,\Delta_p$, and $D^q=q!(\Delta_q-l_qD)=p^puD+p^{p+1}V$, where $u=-q!\,l_q/p^p$ is a unit (since $v_p(q!)=p+1$) and $V=(q!/p^{p+1})\Delta_q$ preserves $\mathcal O[[T]]$.
+
+Put $b(0)=0$ and $b(n)=\lceil np/(q-1)\rceil-1$. We show $D^n\mathcal O[[T]]\subseteq p^{b(n)}\mathcal O[[T]]$. For $0<n<q$ write $n=ap+r$ with $0\le a,r<p$; then $np/(q-1)=a+(a+rp)/(q-1)\le a+1$, so $b(n)\le a$, and $D^p=p!\Delta_p$ supplies $p^a$. For $n\ge q$ apply $D^{n-q}$ to the last identity. The first summand has valuation at least $p+b(n-q+1)=b(n)$, because $np/(q-1)$ exceeds $(n-q+1)p/(q-1)$ by exactly $p$. The second has at least $p+1+b(n-q)\ge b(n)$, because $qp/(q-1)=p+p/(q-1)<p+1$. This proves the induction, also at $n=q$.
+
+Apply it to $f=X(T)$ at $0$: $v_p(a_n)\ge b(n)$. Since $4\mid q-1$ and $n\equiv1\bmod4$, $q-1$ does not divide $np$, so $b(n)=\lfloor np/(q-1)\rfloor$. Finally $np/(q-1)=\sum_{e\ \mathrm{odd}}n/p^e$, and a sum of floors is at most the floor of the sum.
+\end{proof}
+
+Per unit of $n$ the right side is $p/(p^2-1)=\frac1{p-1}-\frac1{p^2-1}$: Legendre's rate less the rate $1/(p^2-1)$ of a formal group of height two. This is the credit per box of the jet lemma of the formal proof, and it is why the weight in (E) is $\Lambda(\nu)(1-\chi_K(\nu))$, which is $2\log p$ at odd powers of inert primes and $0$ at split primes. At the split primes there is nothing: $5$, $13$, $17$ and $29$ do not divide $a_{401}$ (Theorem~\ref{mql:thm:kummer}). Table~\ref{ce:tab:lemn} gives the values at $n=401$ (Table~\ref{mql:tab:lemn} has the others).
+
+\begin{table}[h]\centering\small
+\begin{tabular}{c|ccccc}
+$p$ at $n=401$&$3$&$7$&$11$&$19$&$23$\\\hline
+$v_p(a_n)$&$150$&$58$&$36$&$21$&$17$\\
+$E_p(n)$&$148$&$58$&$36$&$21$&$17$\\
+$v_p(n!)$&$196$&$66$&$39$&$22$&$17$
+\end{tabular}
+\caption{Valuations of $a_{401}$ against the credit and the Legendre value.}\label{ce:tab:lemn}
+\end{table}
+
+The excess $v_p(a_n)-E_p(n)$ is not bounded. Among the inert primes $p<400$ and positive orders $n\equiv1\bmod4$ up to $401$ checked, the maximum excess was $4$, attained only at $p=3$.
+
+\begin{corollary}[Unbounded excess]\label{ce:cor:excess}
+For $n=p^{2r}-4$, $r\ge1$, $p\equiv3\bmod4$, $v_p(a_n)-E_p(n)\ge r-1$.
+\end{corollary}
+
+\begin{proof}
+Here $n\equiv1\bmod4$ and $a_n\ne0$ (Remark~\ref{mql:rem:toy}). Put $M=p(q^r-1)/(q-1)=\sum_{i=1}^rp^{2i-1}$. Then $np/(q-1)=M-3p/(q-1)$, so $\lfloor np/(q-1)\rfloor=M-1$ for $p\ge7$ and $M-2$ for $p=3$. For $0\le j<r$, $n/p^{2j+1}=p^{2(r-j)-1}-4/p^{2j+1}$ has floor $p^{2(r-j)-1}-1$, except that the term $j=0$ is $p^{2r-1}-2$ when $p=3$, and the terms $j\ge r$ vanish. So $E_p(n)=M-r$ for $p\ge7$ and $M-r-1$ for $p=3$. Theorem~\ref{ce:thm:credit} gives $v_p(a_n)\ge M-1$, respectively $M-2$, and the difference is at least $r-1$ in both cases.
+\end{proof}
+
+For each fixed inert prime $p$ the excess tends to infinity along $n=p^{2r}-4$ as $r\to\infty$, so no statement of the kind ``up to a bounded excess at each prime'' is true. Summed over the inert primes the theorem gives the twisted Chebyshev sum as the logarithm of an integer.
+
+\begin{corollary}[A twisted factorial]\label{ce:cor:twisted}
+For $n\equiv1\bmod4$, with $D_n=\prod_{p\equiv3\,(4)}p^{E_p(n)}$,
+\[
+\frac12\sum_{\nu\ \mathrm{odd}}\Lambda(\nu)\bigl(1-\chi_{-4}(\nu)\bigr)\Bigl\lfloor\frac n\nu\Bigr\rfloor=\log D_n\ \le\ \sum_{p\equiv3\,(4)}v_p(a_n)\log p\ \le\ \log|a_n| .
+\]
+\end{corollary}
+
+\begin{proof}
+For odd $\nu=p^e$ the factor $\frac12(1-\chi_{-4}(\nu))$ is $1$ when $p\equiv3\bmod4$ and $e$ is odd, and $0$ otherwise, so the left side is $\sum_{p\equiv3\,(4)}E_p(n)\log p$. The first inequality is Theorem~\ref{ce:thm:credit}, the second holds because $a_n$ is a nonzero integer.
+\end{proof}
+
+The ordinary staircase gives the divisor $D_n$ of $a_n$. The sum in Theorem~\ref{ce:thm:tfi} is the logarithm of a different integer, $\prod_{p^e\le y}p^{(1-\chi_K(p^e))I_K(y/p^e)}$, since $I_K$ counts integral ideals and every exponent is a nonnegative integer. The size of the integer is $\log|a_n|=\log n!-(n+1)\log R+\log4+O(c^{-n})$ with $R=\varpi/\sqrt2$, $\varpi=2.62206$, from the four nearest poles of $\operatorname{sl}$ (Remark~\ref{mql:rem:toy}); at $n=401$, $\log|a_n|/n=4.3883$ and $(\log n!-n\log R)/n=4.3863$, the difference being the constant $\log(4/R)$. The inequality is true and far from sharp: the left side is $\frac12n\log n$ to leading order and the right side is $n\log n$. The cofactor $|a_n|/D_n$ contains the ramified factor $2^{(n-1)/2}$ (Theorem~\ref{mql:thm:two}), the split prime factors of $a_n$ and the excess powers at inert primes. Its logarithm is $\frac12n\log n+O(n)$. This comparison for $\chi_{-4}$ alone leaves that cofactor and does not establish (E) for an admissible pair. The formal proof does not use one integer: it compares two bounds for the same determinant, and the defect cancels. The lemniscate shows where the prime sum comes from, and how the determinant comparison in the proof supplies additional information.
+
+\subsection{The remainder as a network}\label{ce:sec:network}
+
+For $x\ge1$ the prime sum $x(R_d(x)+\log x/\varphi+c_d)$ is a network with one hidden layer, with a knot at each prime power in the support of the weight (Section~\ref{tw:sec:relu}). Lemma~\ref{ov2:lem:rem} combines the corresponding remainders in the arithmetic proof. Theorem~\ref{qt:thm:sharp} gives the sharp classical bound and Proposition~\ref{sw:prop:floor} compares the floor with the ramp. The classical network is $N(x)=\sum_{n\le x}\Lambda(n)(\frac xn-1)=\sum_n\frac{\Lambda(n)}n(x-n)_+$. Put $T(x)=x\log x-(1+\gamma_{\rm E})x$ and $h(z)=\sum_{k\ge1}z^{2k}/(2k(2k+1))$. The explicit formula, without hypothesis, is $N(x)-T(x)=\sum_\rho\frac{x^\rho}{\rho(1-\rho)}+\log2\pi-h(1/x)$ (this is \eqref{qt:eq:riesz}), with zeros counted with multiplicity. The sawtooth records the error of the floor. The network satisfies $N(x)=\int_0^x\sum_{n\le u}\Lambda(n)/n\,du$.
+
+\begin{proposition}[Staircase, ReLU and the Bernoulli function]\label{ce:prop:b2}
+For $u\ge0$, with $B_2(t)=t^2-t+\frac16$,
+\[
+\sum_{k\ge1}(u-k)_+=\int_0^u\lfloor v\rfloor\,dv=\frac{u^2-u}{2}-\frac12\Bigl(B_2(\{u\})-\frac16\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Both sides vanish on $[0,1]$, are continuous, and have derivative $\lfloor u\rfloor=u-\frac12-(\{u\}-\frac12)$ off the integers, since $\frac d{du}B_2(\{u\})=2\{u\}-1$.
+\end{proof}
+
+\subsection{Binary digits of the sawtooth sum}\label{ce:sec:digits}
+
+Let $s(v)=\{v\}-\frac12$ and $S(x)=\sum_{n\le x}\Lambda(n)s(x/n)$. Binary digits split the sawtooth into layers.
+
+\begin{proposition}[Binary digits]\label{ce:prop:digits}
+For every real $u$ let $b_s=\lfloor2^su\rfloor-2\lfloor2^{s-1}u\rfloor\in\{0,1\}$ and $r_s(u)=1-2b_s=(-1)^{\lfloor2^su\rfloor}$. Then
+\[
+\{u\}-\frac12=-\frac12\sum_{s\ge1}2^{-s}\,r_s(u),
+\]
+with error after $m$ terms at most $2^{-m-1}$. If $u$ is uniform on $(0,1)$ the $r_s$ are independent fair signs, and the characteristic function of $\{u\}-\frac12$ is Vi\`ete's product $\prod_s\cos(t2^{-s-1})=\frac{\sin(t/2)}{t/2}$.
+\end{proposition}
+
+\begin{proof}
+The sum $\sum_{s\le m}b_s2^{-s}$ telescopes to $2^{-m}\lfloor2^mu\rfloor-\lfloor u\rfloor$, so $\{u\}-\frac12=\sum_{s\le m}(b_s-\frac12)2^{-s}+2^{-m}(\{2^mu\}-\frac12)$, and $b_s-\frac12=-\frac12r_s$. A given string of $m$ bits is a half open interval of length $2^{-m}$ modulo one, which gives independence and fairness. The product of the characteristic functions is Vi\`ete's.
+\end{proof}
+
+\begin{remark}[Deep ReLU form]\label{ce:rem:deep}
+Let $g(u)=2\min(u,1-u)$ on $[0,1]$, a tent made of two ReLU units, and $g_s=g\circ\dots\circ g$, continued with period $1$. Then $g_s'=2^sr_s$ off the dyadic rationals and $B_2(\{u\})=\frac16-\sum_{s\ge1}4^{-s}g_s(u)$ for all real $u$, since the derivatives agree by Proposition~\ref{ce:prop:digits} and both sides are $\frac16$ at $0$. The omitted sum after $m$ terms is $4^{-m}v(1-v)$ with $v=\{2^mu\}$, by applying the same identity to $v$: it is at most $4^{-m}/4$, and this is sharp. This is Yarotsky's network for $u^2$ \cite{Yarotsky17}, read on the circle. A sawtooth with $2^{m-1}$ teeth needs about $2^m$ units in one hidden layer and about $2m$ units at depth $m$. The prime network is shallow and wide, with about $x/\log x$ units below $x$, and the sawtooth it must match is deep and narrow.
+\end{remark}
+
+One layer of the expansion, applied to the primes, is Chebyshev's. With $y=2^sx$,
+\[
+\sum_\nu\Lambda(\nu)\Bigl(\Bigl\lfloor\frac y\nu\Bigr\rfloor-2\Bigl\lfloor\frac y{2\nu}\Bigr\rfloor\Bigr)=\log\frac{\lfloor y\rfloor!}{\lfloor y/2\rfloor!^{\,2}}=:\log B(y),
+\]
+and $B(y)=\binom Mm(m+1)^{M-2m}$ with $M=\lfloor y\rfloor$, $m=\lfloor y/2\rfloor$, which is the central binomial coefficient only for even $\lfloor y\rfloor$. The textbook form of Chebyshev's argument uses this single layer (his bounds of 1850 use $\lfloor y\rfloor-\lfloor y/2\rfloor-\lfloor y/3\rfloor-\lfloor y/5\rfloor+\lfloor y/30\rfloor$); the digit of order $s$ is the same function at the scale $2^sx$.
+
+\begin{theorem}[Layers of the sawtooth sum]\label{ce:thm:layers}
+Let
+\[
+S_s(x)=-2^{-s-1}\sum_{n\le x}\Lambda(n)\,r_s(x/n),
+\]
+so that $S=\sum_{s\ge1}S_s$. Then $S_s(x)=c_sx+o(x)$ with
+\[
+c_s=-\frac12\sum_{k\ge2^s}\frac{(-1)^k}{k(k+1)}=-\frac1{4\cdot2^s(2^s+1)}+O(8^{-s}),\qquad\sum_{s\ge1}c_s=\frac12-\gamma_{\rm E} .
+\]
+\end{theorem}
+
+\begin{proof}
+For a Riemann integrable $F$ on $(0,1]$ the prime number theorem gives $\sum_{n\le x}\Lambda(n)F(n/x)=x\int_0^1F+o(x)$. With $F(t)=r_s(1/t)$, $v=1/t$ and $w=2^sv$, $\int_1^\infty(-1)^{\lfloor2^sv\rfloor}v^{-2}dv=2^s\sum_{k\ge2^s}(-1)^k(\frac1k-\frac1{k+1})$, which gives $c_s$. Since $K=2^s$ is even, $c_s=-\frac12\int_0^1t^{K-1}(1-t)(1+t)^{-1}dt$; here $(1+t)^{-1}=\frac12+O(1-t)$ and $\int_0^1t^{K-1}(1-t)^2dt=2/(K(K+1)(K+2))$, whence the size. For the sum, the same mean value applied to $s$ itself is $\int_1^\infty(\{v\}-\frac12)v^{-2}dv=(1-\gamma_{\rm E})-\frac12$, and the exchange of the sum over $s$ with the limit is justified by $|S_s(x)|\le2^{-s-1}\psi(x)$.
+\end{proof}
+
+\begin{corollary}[A series of Vacca type]\label{ce:cor:vacca}
+$\displaystyle\gamma_{\rm E}=\frac12+\frac12\sum_{k\ge2}(-1)^k\,\frac{\lfloor\log_2k\rfloor}{k(k+1)}$.
+\end{corollary}
+
+\begin{proof}
+$\sum_{s\ge1}\sum_{k\ge2^s}a_k=\sum_{k\ge2}\lfloor\log_2k\rfloor a_k$ for the absolutely convergent series $a_k=(-1)^k/(k(k+1))$. With $l_k=\lfloor\log_2k\rfloor$, partial summation of $\frac1k-\frac1{k+1}$ gives, up to $O(\log M/M)$, $2\sum_{k\le M}(-1)^kl_k/k-\sum_{2^j\le M}2^{-j}$, since $l_k-l_{k-1}=1$ exactly at powers of two. So the corollary is equivalent to Vacca's series $\gamma_{\rm E}=\sum_{k\ge2}(-1)^kl_k/k$ \cite{Vacca1910}.
+\end{proof}
+
+Vacca's series says that the binary digits of the sawtooth, tested on the primes, add up to $\frac12-\gamma_{\rm E}$. Numerically $c_1,\dots,c_4=-0.056853$, $-0.015186$, $-0.003877$, $-0.000975$; the sum of the series agrees with $\frac12-\gamma_{\rm E}$ to twelve digits, and the series of the corollary gives $\gamma_{\rm E}$ to twelve digits with $4\cdot10^6$ terms.
+
+The fluctuations behave differently from the means. At $x=10^6$, $S(x)-(\frac12-\gamma_{\rm E})x=-203.49$, and the layers $s=1,\dots,8$ contribute $-164.61$, $102.19$, $-45.53$, $-70.70$, $-8.00$, $-32.20$, $8.78$, $3.98$ (the layers sum to $S(x)$ to $10^{-9}$, the later ones adding $2.60$). The means decay like $4^{-s}$; the fluctuations decay more slowly, and the first layers are each of the size of the total. A digit layer is a filter on the zeros, with a symbol that can be written down.
+
+\subsection{The Mellin symbol of a layer}\label{ce:sec:symbol}
+
+\begin{lemma}[A layer in terms of $\psi$]\label{ce:lem:layerpsi}
+For $x\ge1$, $s\ge1$ and $y=2^sx$, $L_s(x):=\sum_{n\le x}\Lambda(n)r_s(x/n)=\psi(x)+2\sum_{j>2^s}(-1)^j\psi(y/j)$.
+\end{lemma}
+
+\begin{proof}
+$\sum_{n\le x}\Lambda(n)\lfloor y/n\rfloor=\sum_{k\le y}\psi(\min(x,y/k))=2^s\psi(x)+\sum_{k>2^s}\psi(y/k)$, and likewise with $y/2$ and $2^{s-1}$. Insert in $(-1)^{\lfloor v\rfloor}=1-2(\lfloor v\rfloor-2\lfloor v/2\rfloor)$: the terms $\psi(x)$ combine to $\psi(x)$, an odd $j>2^s$ gets the coefficient $-2$ and an even $j=2k$ gets $-2+4=2$.
+\end{proof}
+
+\begin{proposition}[The Mellin symbol of a digit layer]\label{ce:prop:filter}
+Let $\eta(w)=\sum_{j\ge1}(-1)^{j-1}j^{-w}=(1-2^{1-w})\zeta(w)$ and
+\[
+A_s(w)=1-2^{1+sw}\Bigl(\eta(w)+\sum_{j\le2^s}(-1)^jj^{-w}\Bigr),
+\]
+an entire function, equal to $1+2^{1+sw}\sum_{j>2^s}(-1)^jj^{-w}$ for $\re w>0$. Then:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(i)] for $\re w>1$, $\displaystyle\int_1^\infty L_s(x)\,x^{-w-1}dx=-\frac{\zeta'}{\zeta}(w)\,\frac{A_s(w)}w$;
+\item[(ii)] $c_s=-2^{-s-1}A_s(1)$;
+\item[(iii)] at a zero $\rho$ of $\zeta$ in the strip, $A_s(\rho)=1-2^{1+s\rho}\sum_{j\le2^s}(-1)^jj^{-\rho}$;
+\item[(iv)] for $\re w\ge0$, $A_s(w)=w\,2^{-s-1}+O\bigl(|w|(1+|w|)^2\,4^{-s}\bigr)$;
+\item[(v)] for $\re w>0$, $\displaystyle\sum_{s\ge1}2^{-s}A_s(w)=2\zeta(w)-\frac{w+1}{w-1}$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(i) $L_s$ is the multiplicative convolution of $\Lambda$ with $r_s$ on $[1,\infty)$, so its transform is $-\frac{\zeta'}\zeta(w)\int_1^\infty r_s(v)v^{-w-1}dv$, and with $u=2^sv$ the integral is $\frac{2^{sw}}w\sum_{k\ge2^s}(-1)^k(k^{-w}-(k+1)^{-w})=A_s(w)/w$, since $k=2^s$ contributes $2^{-sw}$ and each $j>2^s$ occurs twice with the sign $(-1)^j$. The integral extends across $w=0$ because $r_s$ has a bounded primitive. (ii) At $w=1$ the integral is the one of Theorem~\ref{ce:thm:layers}. (iii) $\eta(\rho)=0$. (iv) Let $K=2^s$, $f(u)=u^{-w}$, $\Delta f(j)=f(j)-f(j+1)$ and $T(f)=\sum_{j\ge K}(-1)^jf(j)$; for $K$ even $2T(f)=f(K)+T(\Delta f)$. Applying this three times, $T(f)=\frac12f(K)+\frac14\Delta f(K)+\frac18\Delta^2f(K)+\frac18T(\Delta^3f)$, and by integrating $f'$, $f''$, $f'''$ over unit intervals $\Delta f(K)=wK^{-w-1}+O(|w||w+1|K^{-\sigma-2})$, $|\Delta^2f(K)|\le|w||w+1|K^{-\sigma-2}$ and $T(\Delta^3f)=O(|w||w+1||w+2|K^{-\sigma-2})$, with an absolute constant for $\sigma\ge0$. So $\sum_{j>K}(-1)^jj^{-w}=-\frac12K^{-w}+\frac w4K^{-w-1}+O(|w|(1+|w|)^2K^{-\sigma-2})$; multiply by $2K^w$ and add $1$. The bound is uniform up to $\sigma=0$, and for $\re w>0$ the series converges, so it holds on $\re w=0$ by continuity. (v) By Proposition~\ref{ce:prop:digits}, $-\sum_{s\le m}2^{-s-1}r_s$ converges boundedly to the sawtooth, and $\int_1^\infty(\{v\}-\frac12)v^{-w-1}dv=\frac1{w-1}-\frac{\zeta(w)}w-\frac1{2w}$ is the classical formula, which gives (v) for $\re w>1$; (iv) gives uniform convergence on compact subsets of $\re w>0$.
+\end{proof}
+
+Put $K=2^s$. Part (iv) gives $A_s(\rho)\sim\rho/(2K)$ as $K\to\infty$ whenever $(1+|\rho|)^2=o(K)$. At every strip zero, (iii) gives $A_s(\rho)=1+2K^\rho\sum_{j\le K}(-1)^{j-1}j^{-\rho}$. Under the Riemann hypothesis, for each fixed $K$, $\lim_{T\to\infty}N_\zeta(T)^{-1}\sum_{0<\gamma\le T}|A_s(\tfrac12+i\gamma)|^2=4KH_{K-1}+1$, where $N_\zeta(T)$ and the sum count multiplicities and $H_k$ is the harmonic number. The square root of this limiting mean is asymptotic to $2\sqrt{K\log K}$ as $K\to\infty$. The diagonal terms of $|A_s(\rho)|^2$ give $\sum b_j^2K/j$ with the coefficients $b_j$ of Theorem~\ref{ce:thm:layerms}, and the cross terms have mean zero because $\sum_{0<\gamma\le T}r^{i\gamma}=O_r(T)$ for $r>1$ under the Riemann hypothesis, by the explicit formula. The first possible stationary point in the harmonic integral for this layer occurs at $|\gamma|=\pi K$. This scale doubles with each digit. The symbol also takes values below that height.
+
+Identity (v) is a digit expansion of the zeta function. At $w=1$ both sides are $2\gamma_{\rm E}-1$, which is Theorem~\ref{ce:thm:layers} and Corollary~\ref{ce:cor:vacca}; at a zero it reads $\sum_{s\ge1}2^{-s}A_s(\rho)=\frac{1+\rho}{1-\rho}$, the statement that the layers, zero by zero, add up to the sawtooth sum. We checked (v) numerically at several points.
+
+\begin{proposition}[Chebyshev's quotient is blind to the zeros]\label{ce:prop:blind}
+For the digit layer of order $s$, with $y=2^sx$ and $D(u)=\lfloor u\rfloor-2\lfloor u/2\rfloor\in\{0,1\}$,
+\[
+L_s(x)=\psi(x)-2\log B(y)+2\sum_{x<n\le y}\Lambda(n)\,D\Bigl(\frac yn\Bigr),\]\[\sum_{x<n\le y}\Lambda(n)\,D\Bigl(\frac yn\Bigr)=-\sum_{j=1}^{2^s}(-1)^j\psi\Bigl(\frac yj\Bigr).
+\]
+The three terms of $L_s$ have the symbols $1$, $-2^{1+sw}\eta(w)$ and $-2^{1+sw}\sum_{j\le2^s}(-1)^jj^{-w}$, whose sum is $A_s(w)$. The factorial quotient is blind: the zeros are in $\psi(x)$ and in the window $(x,2^sx]$. Moreover $\psi(y)-\psi(y/2)\le\log B(y)\le\psi(y)$ and $\log B(y)=y\log2+O(\log(2+y))$.
+\end{proposition}
+
+\begin{proof}
+$r_s(v)=1-2D(2^sv)$; sum over all $n\le y$ and subtract the window. In the window $D(y/n)=1$ exactly when $\lfloor y/n\rfloor=j$ is odd, that is for $y/(j+1)<n\le y/j$ with $j$ odd and $j<2^s$, which gives the second formula. The symbols follow as in the proof of Proposition~\ref{ce:prop:filter}; the part of $\log B$ is the case $\sum_ka_k/k=0$ of Proposition~\ref{lg:prop:blind} (the transform $\zeta(w)\sum_ka_kk^{-w}/w$ vanishes at every zero, and $-\zeta'(w)\sum_ka_kk^{-w}/w$ is regular there, also at a multiple zero). For the inequalities, $\log B(y)=\sum_\nu\Lambda(\nu)D(y/\nu)$ with $D\in\{0,1\}$ and $D=1$ on $y/2<\nu\le y$; the size is Stirling.
+\end{proof}
+
+\subsection{Mean squares of the layers}\label{ce:sec:msq}
+
+Write $\phi(t)=e^{-t/2}(\psi(e^t)-e^t)$. A mean is $\lim_{Y\to\infty}Y^{-1}\int_0^Y$, and under the Riemann hypothesis $\phi$ is almost periodic in the sense of Besicovitch, with the coefficient $-m_\gamma/\rho$ at the ordinate $\gamma$ of multiplicity $m_\gamma$, by the theorem of Cram\'er and Wintner \cite{Cramer,Wintner35}. With $G(x)=(N(x)-T(x)-\log2\pi+h(1/x))/\sqrt x$ the explicit formula says, without hypothesis, $G(x)=\sum_\rho x^{\rho-1/2}/(\rho(1-\rho))$ and $G(1)=W:=\sum_\rho\frac1{\rho(1-\rho)}=2+\gamma_{\rm E}-\log4\pi=0.046191$.
+
+\begin{proposition}[The sawtooth sum is the network plus half of $\psi$]\label{ce:prop:msq}
+$S(x)=N(x)+\frac12\psi(x)-\log\lfloor x\rfloor!$. Assume the Riemann hypothesis and that all zeros are simple. Then $f(x)=(S(x)-(\frac12-\gamma_{\rm E})x)/\sqrt x$ has the mean square
+\[
+\lim_{Y\to\infty}\frac1Y\int_0^Yf(e^t)^2\,dt=\sigma^2:=\frac14\sum_\rho\frac{|1+\rho|^2}{|\rho|^4}=\frac W4+\frac12\sum_\rho|\rho|^{-4}=0.011585,
+\]
+with $\sigma=0.1076$ and $\frac12\sum|\rho|^{-4}=3.7\cdot10^{-5}$. Without the simplicity the mean square is the same sum with $m_\gamma^2$ over the distinct ordinates.
+\end{proposition}
+
+\begin{proof}
+$x\sum_{n\le x}\Lambda(n)/n=N(x)+\psi(x)$ and $\sum_{n\le x}\Lambda(n)\lfloor x/n\rfloor=\log\lfloor x\rfloor!$ give the identity. By the explicit formula and Stirling, $f(e^t)=\sum_\rho e^{i\gamma t}/(\rho(1-\rho))+\frac12\phi(t)+O((1+t)e^{-t/2})$, and the error has mean square zero. The coefficients are $\frac1{\rho(1-\rho)}-\frac1{2\rho}=\frac{1+\rho}{2\rho(1-\rho)}$, and Parseval gives the sum, since $|1-\rho|=|\rho|$ and $|1+\rho|^2=|\rho|^2+2$.
+\end{proof}
+
+By Proposition~\ref{ce:prop:filter}(v) this coefficient is the sum of the layers, as it must be. Almost all of $\sigma^2$ is the term $\frac12\psi$, which alone gives $W/4$. On $1500$ points equally spaced in $\log x$ on $[10^4,4\cdot10^6]$ the observed root mean square of $f$ is $0.1076$ (ten random samples of that size give $0.1084$ on average, between $0.1055$ and $0.1105$). The correlations of the remainder of $\psi$ are values of the prime network: under the Riemann hypothesis $G(e^{|\tau|})=\sum_\rho e^{i\gamma\tau}/|\rho|^2=:C(\tau)$ is a positive definite function of $\tau$ (Theorem~\ref{qt:thm:sharp}), and if the zeros are simple it is the autocorrelation of $\phi$. The finite prime expression itself, and $G(1)=W$, need no hypothesis; $G$ at $2$, $3.5$, $10$ and $97.3$ agrees with the sum over $20\,000$ zeros to five decimals.
+
+\begin{theorem}[Mean squares and correlations of the digit layers]\label{ce:thm:layerms}
+Assume the Riemann hypothesis and that the zeros are simple. Let $K=2^s$, $b_j=2(-1)^{j+1}$ for $j<K$ and $b_K=-1$. Then $f_s(x)=(S_s(x)-c_sx)/\sqrt x$ has the mean square
+\[
+\sigma_s^2=4^{-s-1}\sum_\rho\frac{|A_s(\rho)|^2}{|\rho|^2}=4^{-s-1}\sum_{j,k\le K}b_jb_k\,\frac K{\sqrt{jk}}\;G\Bigl(\frac{\max(j,k)}{\min(j,k)}\Bigr),
+\]
+a finite expression in the prime powers up to $2^s$. The mean of $f_sf_{s'}$ is the same double sum over $j\le2^s$, $k\le2^{s'}$, with the two sets of coefficients, the factor $2^{-s-s'-2}\sqrt{2^{s+s'}/jk}$ and $G$ at the larger of $2^sk/(2^{s'}j)$ and its inverse. In particular
+\[
+\sigma_1^2=\frac{9W-4\sqrt2\,G(2)}{16}=\frac1{16}\bigl(6+\gamma_{\rm E}-5\log\pi-10\log2+6\log3\bigr)=0.0321105 .
+\]
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{ce:prop:blind}, $L_s(x)=\sum_{j\le K}b_j\psi(Kx/j)-2\log B(Kx)$, and $\log B(Kx)=Kx\log2+O(\log x)$. So $(L_s(x)-A_s(1)x)/\sqrt x$ is, up to $O(x^{-1/2}\log x)$, the combination $\sum_jb_j\sqrt{K/j}\,\phi(t+\log(K/j))$ of translates of $\phi$, $t=\log x$, and Parseval gives its mean square as the quadratic form in the autocorrelation, $\sum_{j,k}b_jb_k\frac K{\sqrt{jk}}C(\log(k/j))$. This is the second expression; it equals the first because $\sum_jb_j(K/j)^\rho=A_s(\rho)$ by (iii). For $\sigma_1^2$: $K=2$, $b=(2,-1)$, $N(2)=0$, $h(\frac12)=1-\frac12\log\frac34-\log3$.
+\end{proof}
+
+So the mean square of a layer is computable without zeros. The root mean square of Chebyshev's own layer is an elementary constant, $\sigma_1=0.17919$. Table~\ref{ce:tab:sigma} compares the exact values with the root mean squares observed on the sample above.
+
+\begin{table}[h]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrrrrrr}
+$s$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\\hline
+$\sigma_s$ & 0.1792 & 0.1406 & 0.0884 & 0.0515 & 0.0289 & 0.0159 & 0.0086 & 0.0046\\
+observed & 0.1806 & 0.1407 & 0.0888 & 0.0511 & 0.0291 & 0.0155 & 0.0085 & 0.0045
+\end{tabular}
+\caption{The root mean square of the layers, computed from the finite prime formula (rounded, with the time interpretation under RH and simple zeros of $\zeta$) and observed on $1500$ points equally spaced in $\log x$ on $[10^4,4\cdot10^6]$; the observed values depend on the sample.}\label{ce:tab:sigma}
+\end{table}
+
+Three remarks. First, the zeros below height $2^s$ contribute less than one part in a thousand of $\sigma_s^2$ for $s\le8$ (computed, at most $8.3\cdot10^{-4}$; Proposition~\ref{ce:prop:filter}(iv) explains why). Second, the layers are far from orthogonal: $\sigma_1^2$ alone is almost three times $\sigma^2$, and the sum of $\sigma_1^2,\dots,\sigma_8^2$ is $0.0635$ against $0.0116$. The correlations of the first three layers are $-0.585$, $-0.259$ and $-0.255$ for the pairs $(1,2)$, $(1,3)$, $(2,3)$, and the sum of all covariances for $s,s'\le12$ is $0.0115850$, which is $\sigma^2$ to six digits, as (v) requires. On the sample above the correlations come out $-0.59$, $-0.26$, $-0.26$. Under the uniform law the digits are independent; on the primes they cancel each other. Third, the error in Chebyshev's sawtooth sum is therefore not carried by the single layer of the textbook argument, nor is it the sum of independent contributions of the digits.
+
+We computed $\sigma_s^2$ from the finite formula for $s\le13$: $4^{s+1}\sigma_{s+1}^2-4^s\sigma_s^2=0.173494$, $0.173391$, $0.173339$, $0.173313$, $0.173300$ for $s=8,\dots,12$, against $\frac14\log2=0.173287$, and $4^s\sigma_s^2-\frac s4\log2=-0.00843$, $-0.00822$, $-0.00812$, $-0.00807$, $-0.00804$, $-0.00803$ for $s=8,\dots,13$. The two terms of the limit are a theorem, for the prime expression.
+
+\begin{theorem}[Both terms of the energy of a layer]\label{ce:thm:twoterm}
+Let $Q_K=\sum_{j,k\le K}b_jb_k\frac K{\sqrt{jk}}G(\max(j,k)/\min(j,k))$ be the finite expression of Theorem~\ref{ce:thm:layerms}, so that $Q_K=4K^2\sigma_s^2$ under the Riemann hypothesis and simple zeros. For $K=2^s\to\infty$,
+\[
+Q_K=\log K+1-\tfrac23\log2+\frac{\zeta'(2)}{\zeta(2)}+o(1).
+\]
+Under the Riemann hypothesis and simplicity of the zeros of $\zeta$, $\sigma_s^2\sim\frac{\log2}4\,s\,4^{-s}$ and $4^s\sigma_s^2-\frac s4\log2\to\frac14\bigl(1-\frac23\log2+\frac{\zeta'(2)}{\zeta(2)}\bigr)=-0.008015$. The statement about $Q_K$ is unconditional.
+\end{theorem}
+
+\begin{proof}
+Let $q(v)=(-1)^{\lfloor v\rfloor}$ and $F_K(w)=A_s(w)/w$, taking its removable value at zero. This function is entire and equals $\int_1^\infty q(Kv)v^{-w-1}dv$ for $\re w>-1$, by integration by parts against the bounded primitive and continuation. For a zero $\rho$ both $\rho$ and $1-\rho$ annihilate $\eta$, and $A_s(\rho)A_s(1-\rho)=\sum_{j,k}b_jb_kK(jk)^{-1/2}(k/j)^{\rho-1/2}$; summing against $1/(\rho(1-\rho))$ gives $Q_K=\sum_\rho F_K(\rho)F_K(1-\rho)$ without the Riemann hypothesis. Let $f_K(u)=\mathbf 1_{u\ge0}e^{-u/2}q(Ke^u)$, so that $F_K(\frac12+it)$ is its Fourier transform; Plancherel makes $d\mu_K=|F_K(\frac12+it)|^2dt/2\pi$ a probability measure, with characteristic function $g_K(v)=\int f_K(u)f_K(u+v)du$. The formula of Guinand and Weil \cite{Guinand48,Weil52} for this even test gives
+\[
+Q_K=2F_K(0)F_K(1)+\int\bigl[\re\tfrac{\Gamma'}\Gamma(\tfrac14+\tfrac{it}2)-\log\pi\bigr]d\mu_K(t)-2\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}g_K(\log n).
+\]
+It applies although $q$ jumps. Put $H_K(z)=F_K(\tfrac12+iz)F_K(\tfrac12-iz)$. For fixed $0<\delta<\frac14$ and $0<\epsilon<\frac12-\delta$, convexity and the functional equation give $H_K(z)\ll_{K,\delta,\epsilon}(1+|\re z|)^{-3/2+\delta+\epsilon}$ on $|\operatorname{Im}z|\le\frac12+\delta$. Apply \eqref{wt:eq:ef} to $H_K(z)e^{-az^2}$ and let $a\downarrow0$: the strip bound dominates the zero sum and the gamma integral, and shifting the Fourier contour to the edge of the strip bounds the transformed tests by $O_K(e^{-(1/2+\delta)|v|})$, so the prime sum is dominated by a constant times $\sum_n\Lambda(n)n^{-1-\delta}$. Finally $F_K(0),F_K(1)=O(1/K)$ by integration against the primitive of $q(Kv)$ starting at $v=1$.
+
+The prime term. For an integer $n\ge2$, $g_K(\log n)=n^{-1/2}K\int_K^\infty q(v)q(nv)v^{-2}dv$. On each unit interval the mean of $q(v)q(nv)$ is $1/n$ for odd $n$ and $0$ for even $n$, and the primitive of $q(v)q(nv)-d_n$ starting at an integer is uniformly $O(1/n)$, since each unit interval consists of $n$ alternating pieces and has centred integral zero, so $g_K(\log n)=n^{-1/2}(d_n+O(1/(nK)))$ with $d_n=1/n$ or $0$. With $D=\sum_{n\ \mathrm{odd}}\Lambda(n)/n^2=-\frac{\zeta'}{\zeta}(2)-\frac{\log2}3$ the prime term is $-2D+O(1/K)$.
+
+The frequency law. Under $\mu_K$, $t/K$ converges in law to $\pi MU$, where $U\ge1$ has density $u^{-2}$ and is independent of the signed odd integer $M$ with $\Pr(M=m)=4/(\pi^2m^2)$. For $z\ge0$, $g_K(z/K)=e^{-z/2K}\int_1^\infty q(Ku)q(Ke^{z/K}u)u^{-2}du$; on $1\le u\le B$ replace each occurrence of $q$ by its Fej\'er polynomial of period two (coefficient $2/(i\pi l)$ for $q$ at odd $l$). The polynomials are bounded by one. Covering the two dilated intervals by periods and using the Cauchy and Schwarz inequalities bounds the error by $O_B(\|q-P\|_{L^2(0,2)})$ uniformly for large $K$. For these polynomials, harmonics $l,l'$ give the phase $\pi K(l+l'e^{z/K})u$, whose integral tends to $0$ unless $l'=-l$, and when $l'=-l$ the limiting phase is $-\pi lzu$. The signed weights are even in $l$. The tail beyond $B$ is at most $1/B$. Passing to the polynomial and interval limits, and using $g_K(-v)=g_K(v)$ for $z<0$, gives the claimed law by L\'evy's theorem.
+
+The logarithmic weight. For $|t|\le K$ each harmonic of $F_K(\frac12+it)$ is $\int_1^\infty u^{-3/2}e^{i\pi mKu-it\log u}du$, with phase derivative of constant sign and size at least $(\pi-1)|m|K$, so $F_K(\frac12+it)\ll1/K$ on $|t|\le K$ and the mass there is $O(1/K)$. For $0<Kv\le1$, $0\le1-g_K(v)\ll Kv(1+\log\frac1{Kv})$, since on $R\le u\le2R$ the fraction crossing an integer is $O(\min(1,KvR))$ and its integral against $u^{-2}$ is $O(R^{-1}\min(1,KvR))$. For $T\ge K$, averaging over $0\le v\le1/T$ and using $1-\sin(t/T)/(t/T)\gg1$ for $|t|\ge T$ gives $\mu_K(|t|\ge T)\ll(K/T)(1+\log(T/K))$. Integrating this tail bound gives uniform integrability of $\log^+(|t|/K)$. At the other end the bound on $F_K$ gives $\int_{|t|<K}|\log(|t|/K)|\,d\mu_K\ll K^{-2}\int_0^K|\log(t/K)|\,dt=O(K^{-1})$. Thus the logarithmic moment converges. On $|t|<K$ the same density bound and local integrability of $|\log|t||$ allow replacement of the digamma term by $\log(|t|/(2\pi))$ with integrated error $o(1)$. On $|t|\ge K$, $\re\frac{\Gamma'}\Gamma(\frac14+\frac{it}2)-\log\pi=\log\frac{|t|}{2\pi}+O(1/K)$. With $\mathbb E\log U=1$ and $\mathbb E\log|M|=-\frac d{dz}\log((1-2^{-z})\zeta(z))|_{z=2}=D$, the integral is $\log K+1-\log2+D+o(1)$. Adding $-2D$ gives the theorem. The decimal is $\frac14(1-0.462098-0.569961)$, using $\zeta'(2)/\zeta(2)=-0.569961$; it agrees with the computed values above, whose increments halve and which extrapolate to about $-0.00802$.
+\end{proof}
+
+The leading term has a short explanation. At a zero $\eta(\rho)=0$ turns the finite sum of (iii) into the tail $\sum_{j>K}(-1)^jj^{-1/2+i\gamma}$, which by Poisson summation is a sum of stationary phase terms, one for each odd $2m-1<\gamma/(\pi K)$, of squared modulus $2/(2m-1)$. With the density $\frac1{2\pi}\log\frac t{2\pi}$ of the zeros this gives $4^{s+1}\sigma_s^2\approx\frac8{\pi^2}\sum_m(2m-1)^{-2}\log K=\log K$. It cannot give the constant, which comes from the prime term $-2D$: the phases at the zeros are not independent. Under the Riemann hypothesis put $E_K=\sum_{\gamma\ \mathrm{distinct}}m_\gamma(m_\gamma-1)|F_K(\tfrac12+i\gamma)|^2$, over signed ordinates. The time variance equals $(Q_K+E_K)/(4K^2)$. Equality with $Q_K/(4K^2)$ at a given $K$ holds precisely when $E_K=0$. The leading time asymptotic holds precisely when $E_K=o(\log K)$, and the stated secondary constant precisely when $E_K=o(1)$. Simple zeros give $E_K=0$ for every $K$.
+
+\subsection{The Abel mean}\label{ce:sec:abel}
+
+The Ces\`aro means of Landau's theorem are B splines: the weight of the mean of order $k$ is the density $k(1-v)^{k-1}$ of $V_k=\min(U_1,\dots,U_k)$ with independent uniforms, $\mathbb EV_k^s=\prod_{j\le k}(1+s/j)^{-1}$, and $k^s\mathbb EV_k^s\to\Gamma(1+s)$, the Gumbel end of the ladder (Section~\ref{ht:sec:ev}, Proposition~\ref{ht:prop:bspline}, Proposition~\ref{mq:prop:means}; the curves of Curry and Schoenberg \cite{CurrySchoenberg66} are the finite ones). The scaling matters: $\mathbb ER_d(yV_k)$ at fixed $y$ grows like $(\log k)/\varphi$, and it is the mean taken at $ky$ that tends to $\mathbb ER_d(yE)$, with $E$ a standard exponential; the factor $k!\Gamma(\rho)/\Gamma(k+\rho)$ that the mean puts on a zero is a partial Hadamard product of the gamma function, and the limit of the mean taken at $ky$ is the Abel mean.
+
+\begin{corollary}[An equivalence for the Abel mean]\label{ce:cor:abel}
+Let $R_d^{\mathrm A}(y)=\mathbb ER_d(yE)$, where $R_d$ is continued to $(0,1)$ by $-\frac{\log y}\varphi-c_d$. Fix $\frac12\le\beta<1$ and suppose that $Z_d$ has no real zero in $(\beta,1)$. The following are equivalent.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(i)] $R_d^{\mathrm A}(y)\le Cy^{\beta-1}$ for all large $y$, for some $C$.
+\item[(ii)] $n(\rho)=0$ for every zero $\rho$ with $\re\rho>\beta$ in the strip: $Z$ and $Z_d$ have the same zeros there, with multiplicity.
+\item[(iii)] $|R_d(y)|=O_{d,\beta}(y^{\beta-1})$.
+\end{itemize}
+If $Z_d$ has no real zero in $(\tfrac12,1)$, the eventual Abel bounds (i) for every $\tfrac12<\beta<1$, with constants allowed to depend on $\beta$, are equivalent to equality of the multiplicities of $Z$ and $Z_d$ throughout the open strip off the critical line. The functional equations give the reflected half of the strip.
+\end{corollary}
+
+\begin{proof}
+(i) gives (ii). Write $\widehat R_d(s)=\int_1^\infty R_d(x)x^{-s}dx$. For $\re s>1$ the substitution $x=yu$ gives $\int_0^\infty y^{-s}\int_{1/y}^\infty R_d(yu)e^{-u}du\,dy=\Gamma(s)\widehat R_d(s)$, and the part over $y<1$ is entire since the inner integral is $O(e^{-1/y})$ there. The part with $yu<1$ contributes $O(1/y)$ for $y\ge1$, with a transform analytic in $\re s>0$. So the transform of $R_d^{\mathrm A}$ over $[1,\infty)$ is $\Gamma(s)\widehat R_d(s)$ plus a function analytic in $\re s>0$, and $\Gamma$ has no zeros. By Proposition~\ref{ie:prop:explicit} the residue of $Cy^{\beta-1}-R_d^{\mathrm A}$ at a real $\sigma\in(\beta,1)$ is $-\Gamma(\sigma)\,n(\sigma)/(\varphi\sigma(1-\sigma))\le0$, since $n(\sigma)=m(\sigma)\ge0$. All possible poles in $\re s>\beta$ are simple and the transform is regular at $1$. If the abscissa of convergence exceeded $\beta$, Landau's theorem would give a real singularity there. Its residue would have to be positive, since the nonnegative tail integral is bounded below on approach from the right (Theorem~\ref{ov2:thm:landau}). This excludes every pole in $\re s>\beta$, so $\Gamma(\rho)\ne0$ implies $n(\rho)=0$ there. (ii) gives (iii): by Proposition~\ref{ie:prop:explicit} and the symmetry $n(1-\bar\rho)=n(\rho)$, only the zeros with $1-\beta\le\re\rho\le\beta$ remain, bounded by $y^{\beta-1}\sum|n(\rho)|/|\rho(1-\rho)|$, and the other terms are $O((1+\log y)/y)$. (iii) gives (i): integrate against $e^{-u}$, which costs $\Gamma(\beta)$ on $u\ge1/y$ and $O(1/y)$ on the rest.
+\end{proof}
+
+At a common zero only the shared multiplicity cancels in $n(\rho)=m(\rho)-m_d(\rho)$. A real zero $\sigma$ of $Z_d$ alone contributes $-m_d(\sigma)x^{\sigma-1}/(\varphi\sigma(1-\sigma))$, explaining the sign hypothesis in the forward implication. For $8\mid q_0$, $d_0\equiv7\bmod8$ prime to $q_0$, and $\beta>\tfrac12$, Proposition~\ref{ov2:prop:crit} excludes zeros of $Z$ in $\re s>\beta$ if the ordinary upper bound holds eventually for every prime $d\equiv d_0\bmod q_0$. One may absorb a fixed multiplicative constant for each $d$ by using any slightly larger exponent and then taking the limit. The Abel mean is the Gumbel end of the ladder of B splines and the plain remainder $R_d$ is the other end, $k=0$; Proposition~\ref{ie:prop:finite} gives explicit ranges for the classical means of positive order. For the twisted means, Proposition~\ref{ie:prop:tfinite} treats $q_0=8$ and primes $d\equiv7\bmod8$ with $d\le50\,000$, with an explicit range for the high zero term and a remainder of order $O_{k,d}((1+\log x)^2/x)$.

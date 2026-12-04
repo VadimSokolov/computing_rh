@@ -1,0 +1,91 @@
+% Volume III, chapter "Theorems A, B and C: sharpenings, models and readings": a modular reading of Theorem C, the lemniscate Gram model and the initial form identity. Source: misc/reviews/nick-chapters-29nov/source/rh_chapters_29nov_for_vadim/5_our_theorem_c/theorem_c_chapter.tex, refereed in misc/reviews/nick-chapters-29nov/review/opus_U5.md; numbers from the Hopper recomputation (misc/vol3/verify/OTC/results.md).
+\section{A modular reading of Theorem C: valuations of the lemniscate Gram model}\label{otc:sec:modular}
+
+This section is linear algebra that illustrates the structure of Theorem C. It is not an alternative proof of it. Theorem C itself, with its inputs, is formally verified in Lean as part of the edition \cite{Alp26}, not refereed, and its prose proof from named inputs is in Sections~\ref{thc:sec:setting} to \ref{thc:sec:assembly}; Rubinstein's outline of the shortened proof \cite{Rub26b} describes it. It is Theorem~\ref{thc:thm:C}: if $n\ge(1-4/b^2)d$ independent target forms have index at most $\Delta$ and covolume at most $\mu$, then $d(\mathcal A-3fa\log^4b)\le\mu+2\Delta$, where $\mathcal A$ is the main amount cancelled by Theorems A and B. This is the analogue of ``a nonzero integer has absolute value at least one''. Its proof in the outline runs in six steps: completion to a basis of the target space, the product formula for the untwisted Gram determinant of the completed basis, an exchange identity reducing a chain determinant to one step lifts, the Rallis inner product formula expressing one step ratios through Hecke $L$ values, control of denominators by congruence numbers, and a choice of twist at each place. The product formula turns the lower bound into divisibility at the finite places, and the question the linear algebra below addresses is how much divisibility a Gram determinant has beyond what the sizes of its entries guarantee. The symbols are those of Section~\ref{thc:sec:setting}, not those of (M) in Chapter~\ref{mq:ch:main}.
+
+\subsection{The tropical lower bound}
+
+For matrices over a field with a valuation $v$, put $\operatorname{trop}\det K=\min_\sigma\sum_iv(K_{i\sigma(i)})$ (the minimum over permutations). An iterated Cauchy and Binet expansion together with the ultrametric inequality gives the tropical lower bound: $v(\det(\Phi_s\cdots\Phi_1))$ is at least the minimum, over chains of index sets, of the sum of the tropical determinants of the minors. For a Gram determinant $H=\det(MWM^{T})$ with $W$ diagonal it reads
+\begin{equation}\label{otc:eq:trop}
+v(H)\ge\min_S\Big(2\operatorname{trop}\det M[:,S]+\sum_{j\in S}v(W_{jj})\Big).
+\end{equation}
+The bound can fail to be attained for two reasons: accidental cancellation, when the minimum is attained several times and the terms cancel modulo the prime, and structural excess, when the minors themselves are more divisible than their tropical determinants because the matrix drops rank modulo the prime.
+
+\subsection{An exact model}
+
+Let $a_n=\mathrm{sl}^{(n)}(0)$ be the derivatives of the lemniscate sine, integers with $a_n=0$ unless $n\equiv1\pmod4$ (Theorem~\ref{mql:thm:kummer}; $a_1,a_5,a_9,a_{13}=1,-12,3024,-4390848$). With $e_j=1+4j$ take
+\[
+H=\det(MWM^{T}),\qquad M_{ij}=a_{e_j+4i}\ (0\le i\le5,\ 0\le j\le8),\qquad W=\operatorname{diag}(e_j!),
+\]
+the Gram determinant of six vectors $\sum_ja_{e_j+4i}z^{e_j}$ for the Gaussian norm $\langle z^e,z^e\rangle=e!$. It is a positive integer with $\log H=1121.31$. At the primes $p\equiv3\pmod4$, the inert primes of $\mathbb Q(i)$, we compare $v_p(H)$ with the bound \eqref{otc:eq:trop} (exact arithmetic, recomputed).
+
+\begin{center}
+\small
+\begin{tabular}{rrrl}
+\toprule
+$p$ & $v_p(H)$ & tropical bound & minimising set $S$\\
+\midrule
+3 & 119 & 109 & unique\\
+7 & 33 & 33 & unique\\
+11 & 15 & 15 & unique\\
+19 & 5 & 5 & four\\
+23 to 83 & 0 & 0 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $p\ge7$ the tropical bound is exact. At $p=3$ the excess $119-109=10$ is structural: the bound obtained from the exact minors, $\min_S(2v_3(\det M[:,S])+\sum_{j\in S}v_3(e_j!))$, equals $119$, so no cancellation between terms occurs and it is the tropical determinants of the minors that underestimate them. The reason is the congruence of Theorem~\ref{mql:thm:kummer}. For an inert prime $a_p=0$, so $a_n\equiv0\pmod p$ for every $n\ge p$. Modulo $3$ every entry of $M$ except $a_1=1$ vanishes and $M$ has rank one (rank two modulo $7$, three modulo $11$). The excess of ten is the higher order shadow of this degeneracy, which tropical determinants, built from single entries, cannot see. Column twists by units multiply each minor by a unit, so they leave the valuation of every minor, and with the minimum attained once the value $v_3(H)=119$, unchanged. (This is automatic and is no evidence of anything; twists in Theorem C change the forms and not only scale columns.)
+
+The factorial weights put every prime into $H$. The inert primes carry $245.6$ of the $1121.3$ nats of $\log H$, about $22$ percent, so divisibility at the inert primes alone cannot match the main term.
+
+\subsection{The structural excess exactly}
+
+\begin{lemma}[Initial form identity]\label{otc:lem:initial}
+Let $K$ be a nonsingular $n\times n$ matrix over a discretely valued field with uniformiser $\varpi$, $V_{ij}=v(K_{ij})\in\mathbb Z\cup\{+\infty\}$, and let $(u,w)$ be an integral optimal solution of the dual assignment problem, $\max\sum_iu_i+\sum_jw_j$ subject to $u_i+w_j\le V_{ij}$ (the constraint is vacuous when $V_{ij}=+\infty$). Put $\widehat K=\operatorname{diag}(\varpi^{-u})\,K\operatorname{diag}(\varpi^{-w})$. Then $\widehat K$ is integral, $\sum_iu_i+\sum_jw_j=\operatorname{trop}\det K$, and
+\[
+v(\det K)=\operatorname{trop}\det K+v(\det\widehat K).
+\]
+The excess $\operatorname{exc}=v(\det\widehat K)$ is positive exactly when $\widehat K$ is singular modulo $\varpi$; it is the sum of the invariant factor valuations of $\widehat K$, so it is at least the corank of $\widehat K$ modulo $\varpi$.
+\end{lemma}
+
+\begin{proof}
+Integrality: $v(\widehat K_{ij})=V_{ij}-u_i-w_j\ge0$. The constraint matrix of the assignment problem is totally unimodular and the finite costs are integers, so integral optima exist on both sides, and linear programming duality gives $\max(\sum u+\sum w)=\min_\sigma\sum_iV_{i\sigma(i)}=\operatorname{trop}\det K$. The determinant identity is $\det K=\varpi^{\sum u+\sum w}\det\widehat K$. For an integral matrix $v(\det)$ is the sum of the valuations of its invariant factors; it is zero exactly when the reduction is nonsingular, and each of the corank many positive invariant factors contributes at least one.
+\end{proof}
+
+The normalisation by an optimal dual is Hungarian scaling (Olschowka and Neumaier, 1996), and the invariant factors are those of the Smith form. The dual optimum is not unique, and the invariant factors of $\widehat K$ depend on its choice; the excess does not.
+
+\begin{proposition}[Excess and denominators]\label{otc:prop:twofaces}
+In the setting of Lemma~\ref{otc:lem:initial} let $\epsilon_1\le\dots\le \epsilon_n$ be the invariant factor valuations of $\widehat K$, so that $\operatorname{exc}=\sum_ke_k$. Then the exact denominator of $\widehat K^{-1}$ is $\varpi^{\epsilon_n}$, and
+\[
+\operatorname{corank}(\widehat K\bmod\varpi)\le\operatorname{exc},\qquad \epsilon_n\le\operatorname{exc}\le n\,\epsilon_n .
+\]
+So the divisibility of $\det K$ beyond its tropical value and the denominators created by inverting the normalised matrix bound each other.
+\end{proposition}
+
+\begin{proof}
+With Smith form $\widehat K=U\operatorname{diag}(\varpi^{\epsilon_k})V$, where $U,V$ are invertible over the valuation ring, $\widehat K^{-1}=V^{-1}\operatorname{diag}(\varpi^{-\epsilon_k})U^{-1}$, whose exact denominator is $\varpi^{\epsilon_n}$. The inequalities follow from $\operatorname{exc}=\sum \epsilon_k$ and Lemma~\ref{otc:lem:initial}.
+\end{proof}
+
+In Theorem C the projections are onto the lifts, the rank drops are congruences between lifts and false lifts, and the denominators they create are the congruence numbers; Proposition~\ref{otc:prop:twofaces} is the linear algebra behind that statement.
+
+For the best Cauchy and Binet minor $K=M[:,S]$ of the lemniscate model (the set $S$ minimising the bound \eqref{otc:eq:trop}), and for the larger model $0\le i\le7$, $0\le j\le10$, the exact computation gives the dual independent quantities below.
+
+\begin{center}
+\small
+\begin{tabular}{llrrr}
+\toprule
+model & $p$ & $v_p(\det K)$ & $\operatorname{trop}\det K$ & $\operatorname{exc}$\\
+\midrule
+$6\times9$ & 3 & 47 & 42 & 5\\
+$6\times9$ & 7 & 13 & 13 & 0\\
+$8\times11$ & 3 & 93 & 80 & 13\\
+$8\times11$ & 7 & 27 & 27 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The identity of Lemma~\ref{otc:lem:initial} holds exactly in every case. The excess of the Gram determinant is twice that of the minor ($10=2\cdot5$ and $26=2\cdot13$), because $H$ is a sum of squares of minors and the minimum is attained once; at $p=11$ and $19$ the excess is zero in both models. The corank and the invariant factors of $\widehat K$ at $p=3$ depend on the optimal dual chosen, and are not printed. For the dual found by the Hungarian algorithm the inequalities of Proposition~\ref{otc:prop:twofaces} hold, with denominators $3^3$ and $3^6$ below the excesses $5$ and $13$.
+
+\begin{remark}[Why the excess does not bound itself]\label{otc:rem:self}
+One might hope that the product formula bounds the total structural excess and so replaces the control of denominators by congruence numbers. For the normalised untwisted determinant it gives $\sum_\ell(\operatorname{trop}_\ell+\operatorname{exc}_\ell)\log\ell\le\sum_\sigma\log|\sigma(\mathrm{Gram}(1))|\le\mu$, where $\mathrm{Gram}(1)$ is the untwisted Gram determinant and $\sigma$ runs over the embeddings (this uses integrality of $\mathrm{Gram}(1)$). But the right side after subtracting the tropical part is $\mu-\sum_\ell\operatorname{trop}_\ell\log\ell$, which is of the size of the main term $d\mathcal A$, while the denominators must be kept below a bound of the size of $d\,fa\log^3b$. The gap between these is why the proof needs Galois representations and Euler systems, which bound the congruence numbers far below what size alone allows. This is a heuristic explanation, not a statement proved here.
+\end{remark}

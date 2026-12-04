@@ -81,55 +81,14 @@ with zeros at $\pm\gamma$ and, continued in $t$, poles at $\pm i\gamma$, where t
 
 \subsection{Closed forms and their verification}\label{gl:sec:numerics}
 
-\subsubsection{The moment identity}
-
-$\E[T^k]$ is computed two ways. The zero side uses~\eqref{gl:eq:moments}, with $p_j$ summed over the first $800$ ordinates plus the Riemann von Mangoldt tail $\int_{\gamma_{800}}^\infty t^{-2j}\,\tfrac{1}{2\pi}\log\tfrac{t}{2\pi}\,dt$, started at the ordinate $\gamma_{800}=1183.7128$. The function side uses the Taylor expansion of $\xi(\tfrac12)/\xi(\tfrac12+w)$ in powers of $w^2$ at $w=0$, from the Taylor coefficients of $\xi(\tfrac12+s)$ at $s=0$ (Table~\ref{gl:tab:moments}).
-\begin{table}[htbp]
-\caption{The moments $\E[T^k]$ from the zeros ($800$ ordinates and the smooth tail from $\gamma_{800}$) and from the function ($100$ digits).}
-\label{gl:tab:moments}
-\centering
-\begin{tabular}{cccc}
-\toprule
-$k$ & zero side & function side & relative error\\
-\midrule
-$1$ & $0.0231054$ & $0.0231050$ & $1.9\times10^{-5}$\\
-$2$ & $5.71033\times10^{-4}$ & $5.71013\times10^{-4}$ & $3.5\times10^{-5}$\\
-$3$ & $1.52001\times10^{-5}$ & $1.51994\times10^{-5}$ & $4.9\times10^{-5}$\\
-$4$ & $4.38851\times10^{-7}$ & $4.38824\times10^{-7}$ & $6.0\times10^{-5}$\\
-\bottomrule
-\end{tabular}
-\end{table}
-The residual is mostly the error of starting the smooth tail at an ordinate: with the first $800$ ordinates and the tail started at the midpoint of $\gamma_{800}$ and $\gamma_{801}$ the relative errors for $k=1,\dots,4$ are $3.1\times10^{-7}$, $5.8\times10^{-7}$, $8.1\times10^{-7}$ and $1.0\times10^{-6}$, and with the anchored tail below they are $8.8\times10^{-10}$, $1.6\times10^{-9}$, $2.3\times10^{-9}$ and $2.8\times10^{-9}$. The function side computes $\sum_ka_k^{-j}$ with no hypothesis (the cumulants of $T$ from $G(u)=\prod_k(1+u/a_k)$, Section~\ref{sec:wigfree:clock}), so the agreement checks the zero list and the tail. One missing zero at $\gamma_{800}$ would change $\E[T]$ by $3.1\times10^{-5}$ in relative terms, the order of the residuals in Table~\ref{gl:tab:moments}, so the table alone cannot exclude a missing zero; the anchored residual is smaller than that change by a factor of $3.5\times10^{4}$, and shows that no zero below the cut is missing. It does not test that the zeros lie on the line: moving a pair of zeros at height $\gamma_{800}$ off the line by $0.25$ changes $p_1$ by $8.3\times10^{-12}$ in relative terms, below every residual. Nor does it check the Thorin property, which no finite computation can establish (Theorem~\ref{thm:ch13:perturb}).
-
-\emph{Anchoring the tail.} Most of the residual comes from the fluctuation $S(T)$ of the zero count at the cut. Write $N(t)=N_0(t)+1+S(t)$ with $N_0=\vartheta/\pi$. Integration by parts gives, exactly,
+\emph{Anchoring the tail.} When the power sums are computed from the ordinates below a cut $T$ and a smooth tail beyond it, most of the error comes from the fluctuation $S(T)$ of the zero count at the cut. Write $N(t)=N_0(t)+1+S(t)$ with $N_0=\vartheta/\pi$. Integration by parts gives, exactly,
 \begin{equation}\label{gl:eq:anchored}
 \begin{aligned}
 \sum_{\gamma>T}\gamma^{-2j}={}&\int_T^\infty t^{-2j}\,\frac{\vartheta'(t)}{\pi}\,dt+\big(N_0(T)+1-N(T)\big)T^{-2j}\\
 &+2j\int_T^\infty S(t)\,t^{-2j-1}\,dt .
 \end{aligned}
 \end{equation}
-The smooth tail keeps only the first term, with the error $-S(T)T^{-2j}$ of the second, of order $T^{-2j}\log T$ at most. Since $\int_T^XS(t)\,dt=O(\log X)$~\cite[Section~9.9]{Titchmarsh}, the third term is $O(jT^{-2j-1}\log T)$, so the anchored tail, which keeps the first two terms, typically gains a factor of the order of the cut height. Table~\ref{gl:tab:anchored} gives the relative errors of $p_1,p_2,p_3$ against the values of the function side, for the first $N$ ordinates and the cut at the midpoint of $\gamma_N$ and $\gamma_{N+1}$, so that $N(T)=N$.
-\begin{table}[htbp]
-\caption{Relative errors of $p_1,p_2,p_3$ for the smooth and the anchored tail with the first $N$ ordinates; the cuts are $T=1183.1475$ ($S(T)=0.083$) for $N=799$, $T=397.1503$ ($S(T)=0.244$) for $N=200$ and $T=680.8186$ ($S(T)=-0.211$) for $N=400$ ($100$ digits).}
-\label{gl:tab:anchored}
-\centering
-\small
-\begin{tabular}{rlccc}
-\toprule
-$N$ & tail & $p_1$ & $p_2$ & $p_3$\\
-\midrule
-$799$ & smooth & $2.6\times10^{-6}$ & $1.1\times10^{-9}$ & $2.1\times10^{-13}$\\
- & anchored & $6.3\times10^{-9}$ & $5.6\times10^{-12}$ & $1.6\times10^{-15}$\\
-\addlinespace
-$200$ & smooth & $6.7\times10^{-5}$ & $2.6\times10^{-7}$ & $4.3\times10^{-10}$\\
- & anchored & $6.8\times10^{-8}$ & $5.1\times10^{-10}$ & $1.2\times10^{-12}$\\
-\addlinespace
-$400$ & smooth & $2.0\times10^{-5}$ & $2.6\times10^{-8}$ & $1.4\times10^{-11}$\\
- & anchored & $1.4\times10^{-7}$ & $3.7\times10^{-10}$ & $3.1\times10^{-13}$\\
-\bottomrule
-\end{tabular}
-\end{table}
-The gain is typical, not guaranteed: the smooth error is $|S(T)|T^{-2j}$ to $0.1\%$, so the gain is large only when $|S(T)|$ is not small. Over the $1650$ cuts $N=50$ to $1699$ the ratio of the smooth to the anchored error of $p_1$ has median $354$, about a third of the height of the cut, and deciles $42$ and $2700$, and it is below $10$ at $3.2\%$ of the cuts. This is the first half of Problem~\ref{gl:op:numerics}.
+The smooth tail keeps only the first term, with the error $-S(T)T^{-2j}$ of the second, of order $T^{-2j}\log T$ at most. Since $\int_T^XS(t)\,dt=O(\log X)$~\cite[Section~9.9]{Titchmarsh}, the third term is $O(jT^{-2j-1}\log T)$, so the anchored tail, which keeps the first two terms, typically gains a factor of the order of the cut height.
 
 \subsubsection{The tilt by one quarter and a classical constant}
 
@@ -228,7 +187,7 @@ In a computation at $30$ digits the two forms agree to $10^{-18}$ at $s=\tfrac12
 \E[T^{-1/4}]=2.590049154\ldots,\qquad
 \E[T^{-3/4}]=17.567694990\ldots.
 \end{gather*}
-The value $\E[T^{-1/2}]$ is a spectral average weighted toward the low lying zeros; Problem~\ref{gl:op:negmoment} compares it with random matrix theory.
+The value $\E[T^{-1/2}]$ is a spectral average weighted toward the low lying zeros.
 
 \begin{proposition}\label{gl:prop:interp}
 With no hypothesis on the zeros, $s\mapsto\E[T^{-s}]$ is an entire function, equal for $\Re s>0$ to the Mellin integral~\eqref{gl:eq:negmom}, and at the nonpositive integers it takes the values of the positive moments:
@@ -247,32 +206,3 @@ Since $T>0$ almost surely and $T$ has all positive and all negative moments, $\E
 
 The entire function $\E[T^{-s}]$ is not of exponential type, because the radius of convergence of $\sum_n\E[T^n]\lambda^n/n!$ is $\gamma_1^2$ (Theorem~\ref{thm:wigfree:clock}(a)), so $\E[T^n]$ is not bounded by any geometric sequence, whereas the values of a function of exponential type along the integers grow at most geometrically. On every vertical line $|\E[T^{-s}]|\le\E[T^{-\Re s}]$. No uniqueness theorem of Carlson type is claimed.
 
-\subsubsection{Total positivity of the density of \texorpdfstring{$Y$}{Y}}\label{gl:sec:pfnum}
-
-The density of $Y=\sqrt{2T}\,Z$ is
-\[
-f(y)=\frac1\pi\int_0^\infty\cos(ty)\,\frac{\xi(\tfrac12)}{\xi(\tfrac12+t)}\,dt,
-\]
-computed from $\xi$ on the real axis alone. By Proposition~\ref{pol:prop:pf}, $f$ is unconditionally a smooth symmetric density, and RH holds if and only if $f$ is a P\'olya frequency function of infinite order. One direction is Theorem~\ref{fm:thm:dual}(iv); the equivalence, in the language of the Laguerre P\'olya class, is in~\cite[Theorem 2.3 and Corollary 2.4]{KPS24}.
-
-The low orders are decided by the low zeros (Chapter~\ref{chap:polyazeros}). Order two holds without RH, that is, $f$ is log concave (Theorem~\ref{pol:thm:pf2}, a floating point certificate), and, given the verification of RH to height $3\times10^{12}$~\cite{PT21}, $f$ lies within $1.6\times10^{-10}$ of a P\'olya frequency function of every order (Theorem~\ref{pol:thm:approxpf}), so that every minor of order $3$ and $4$ is at least $-1.1\times10^{-8}$ and $-1.2\times10^{-7}$. We test $f$ at orders two to eight on other grids, at $70$ digits, with the trapezoid rule in $t$; $f(2)$ agrees to $3\times10^{-62}$ with the residue series $\sum_kr_ke^{-\gamma_ky}$, $r_k=-\xi(\tfrac12)/\Xi'(\gamma_k)$, over the first $60$ zeros.
-
-At the origin $f(0)=1.8994210510239\ldots$, which equals $\E[T^{-1/2}]/(2\sqrt\pi)$ with $\E[T^{-1/2}]=6.7332723127566\ldots$ (Proposition~\ref{gl:prop:negmom} at $s=\tfrac12$). On $[0,2]$ with step $0.05$, $ff''-f'^2<0$ at all $41$ grid points; the largest value, $-1.37\times10^{-22}$, is at $y=2$, where $f(2)=1.89857001286\times10^{-10}$. The $121$ minors $\det[f(x_r-y_c)]_{r,c<3}$ of order three with $x_r=(i+r)/10$ and $y_c=(j+c)/10$, $0\le i,j\le10$, depend only on $i-j$ and are all positive; the smallest, $6.8275\times10^{-16}$ at $|i-j|=10$, is far smaller than the $1.1\times10^{-8}$ by which Theorem~\ref{pol:thm:approxpf} allows a minor of order three to be negative. The Toeplitz minors $\det[f((r-c)h)]_{r,c<n}$ are positive for $n=3$ to $8$ at $h=0.05$, $0.2$ and $0.4$ (Table~\ref{gl:tab:toeplitz}), the smallest being $1.4971\times10^{-21}$.
-\begin{table}[htbp]
-\caption{Toeplitz minors $\det[f((r-c)h)]_{r,c<n}$ of the density of $Y$ ($70$ digits).}
-\label{gl:tab:toeplitz}
-\centering
-\begin{tabular}{cccc}
-\toprule
-$n$ & $h=0.05$ & $h=0.2$ & $h=0.4$\\
-\midrule
-$3$ & $2.7009\times10^{-3}$ & $2.1714$ & $6.4789$\\
-$4$ & $6.4860\times10^{-6}$ & $2.0489$ & $11.961$\\
-$5$ & $3.8720\times10^{-9}$ & $1.9020$ & $22.083$\\
-$6$ & $7.2088\times10^{-13}$ & $1.7560$ & $40.770$\\
-$7$ & $5.0043\times10^{-17}$ & $1.6184$ & $75.271$\\
-$8$ & $1.4971\times10^{-21}$ & $1.4906$ & $138.97$\\
-\bottomrule
-\end{tabular}
-\end{table}
-These are finite order tests: a negative minor would refute RH, and positive minors cannot prove it (Problem~\ref{gl:op:pf}).

@@ -1,0 +1,831 @@
+% Volume III: the inequality (E), its proof in outline and the paths to it (prefix ie:). Source: misc/reviews/nick-proof-of-e-2dec/source; reviews and reconciliation misc/reviews/nick-proof-of-e-2dec/review. Numbers: misc/reviews/nick-proof-of-e-2dec/review/hopper_q8.md and hopper_18480.md.
+\section{The inequality (E): its proof in outline, and the paths to it}\label{ie:sec:ie}
+
+The deduction of the previous chapter rests on one inequality, (E). It comes from the construction of Alp\"oge and Claude, formally verified in Lean and not refereed \cite{Alp26,LeanFRO26}, in the edition of Sernau \cite{Ser26}, with a written account by Liu \cite{Liu26c}. We read the edition's statement against ours, give the proof in outline with references to Part~I, and add what Part~I does not contain: an exact explicit formula, the sharp constant, the reason for the exponent one half, the passage to (E) for compact data with data whose existence is effective, how far the loss can be reduced, what computation and verified zeros give, and which routes cannot work.
+
+\subsection{The statement and what it says about zeros}\label{ie:sec:statement}
+
+We use the notation of Section~\ref{ov2:sec:rem} for a parameter pair $(q_0,d)$ (Section~\ref{ov2:sec:data}): the weights $\lambda_q(n)=\mathbb{I}\{n\equiv1\bmod q\}\Lambda(n)(1-\chi_K(n))\ge0$ for $q\in\{q_0,1\}$, the remainders $R_q$ with the constants $c_q$ of \eqref{ov2:eq:R}, and $R_d=R_{q_0}$, $c_d=c_{q_0}$. For $q_0=18480$ the class is $d\equiv9239$; every prime dividing $q_0$ splits in $K$, and $d\equiv7\bmod8$.
+
+\begin{theorem}[The edition's bound]\label{ie:thm:E}
+For every parameter pair $(q_0,d)$ and every $\epsilon>0$, $R_d(y)\le y^{-1/2+\epsilon}$ for all large real $y$. For $0<\epsilon<\frac1{100}$ and all large integers $x$, $R_d(x)\le(64\varphi(q_0)+3)\,x^{-1/2+6\epsilon}$.
+\end{theorem}
+
+{\sloppy This is \texttt{eventually\_\allowbreak{}primeRemainder\_\allowbreak{}le\_\allowbreak{}rpow} and \texttt{eventually\_\allowbreak{}primeRemainder\_\allowbreak{}natCast\_\allowbreak{}le} of \cite{Ser26}, formally verified and not refereed \cite{Alp26,LeanFRO26}; Proposition~\ref{ov2:prop:bound} proves the first statement from the Input. It gives (E) of \eqref{sp:eq:E} with $k=0$, all large $x$ and every prime $d$ of the class (Remark~\ref{sp:rem:lean}).\par}
+
+By Landau's theorem with signed residues and a choice of $d$ (Proposition~\ref{ov2:prop:crit}, Lemma~\ref{ov2:lem:box}), Theorem~\ref{ie:thm:E} implies that no Dirichlet $L$ function modulo $q_0$ vanishes in $\re s>\frac12$. The inequality has the right size: if all the $L$ functions concerned satisfy the Riemann hypothesis then $\sqrt x\,R_d(x)$ is bounded (Proposition~\ref{ie:prop:slack}). Yet (E) is reached without locating a single zero.
+
+What (E) says about zeros can be stated exactly.
+
+\begin{proposition}[What the bound says about zeros]\label{ie:prop:says}
+Write $Z=(s-1)\prod_\psi L(s,\psi)$ and $Z_d=\prod_\psi L(s,\psi\chi_K)$ over the characters modulo $q_0$, $m(\rho)$ and $m_d(\rho)$ for their orders at $\rho$, and $n(\rho)=m(\rho)-m_d(\rho)$. Fix $d$ and suppose that $Z_d$ has no zero in the real interval $(\frac12,1)$. The following are equivalent.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(i)] For every $\epsilon>0$, $R_d(x)\le x^{-1/2+\epsilon}$ for all large $x$.
+\item[(ii)] $n(\rho)=0$ for every $\rho$ with $0<\re\rho<1$, $\re\rho\ne\frac12$: off the line, $Z$ and $Z_d$ have the same zeros with the same multiplicities.
+\item[(iii)] $\limsup_{x\to\infty}\sqrt x\,|R_d(x)|\le\varphi(q_0)^{-1}\sum|n(\rho)|\,|\rho(1-\rho)|^{-1}<\infty$, the sum over the points of the critical line.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(i) gives (ii) for $\re\rho>\frac12$. Fix $\frac12<\beta<1$. By (i) the function $x^{\beta-1}-R_d(x)$ is nonnegative for large $x$; its Mellin transform has at a point $\rho$ of the strip a pole with residue $-n(\rho)/(\varphi\rho(1-\rho))$ (Proposition~\ref{ov2:prop:res}), and at a real $\sigma\in(\beta,1)$ this residue is $\le0$ because $m_d(\sigma)=0$. Theorem~\ref{ov2:thm:landau} then makes the transform regular in $\re s>\beta$, so $n=0$ there. For $\re\rho<\frac12$ use the functional equation of each primitive $L$ function, which gives $m(1-\bar\rho)=m(\rho)$ and the same for $m_d$ in the strip. (ii) gives (iii) by Proposition~\ref{ie:prop:explicit}: under (ii) only points of the line remain in its sum, which converges absolutely. (iii) gives (i) trivially.
+\end{proof}
+
+So, for such a $d$, a one sided bound with a loss $x^\epsilon$ improves itself to a two sided bound without loss, and says that $Z_d/Z$ has neither zeros nor poles off the line in the strip; that $Z$ itself has none follows by varying $d$ (Proposition~\ref{ov2:prop:crit}).
+
+\subsection{The exact explicit formula, the slack and the bound at every $x$}\label{ie:sec:exact}
+
+Three exact statements stand behind the last proposition. We write $\varphi=\varphi(q_0)$; $n(\rho)$ is an integer defined at every complex $\rho$.
+
+\begin{proposition}[Explicit formula, without hypothesis]\label{ie:prop:explicit}
+For $x>1$,
+\[
+\varphi\,R_d(x)=\sum_{0<\re\rho<1}n(\rho)\,\frac{x^{\rho-1}}{\rho(1-\rho)}+\frac{E_d(x)}{x},
+\]
+where the series converges absolutely and
+\[
+E_d(x)=\sum_{\substack{\re\rho=0\\ \rho\ne0}}\frac{n(\rho)\,x^{\rho}}{\rho(1-\rho)}+n(0)(\log x+1)+1-D_0-\sum_{k\ge1}\frac{n(-k)\,x^{-k}}{k(k+1)} .
+\]
+Here $D_0$ is the constant term at $s=0$ of $D_d=Z_d'/Z_d-Z'/Z$, so that $D_d(s)=-n(0)/s+D_0+O(s)$. In particular $|E_d(x)|\le C_d\,(1+\log x)$.
+\end{proposition}
+
+\begin{proof}
+Put $D_d=Z_d'/Z_d-Z'/Z$. By orthogonality $\varphi\sum_n\lambda_{q_0}(n)n^{-s}=D_d(s)+\frac1{s-1}$ (equation~\eqref{ov2:eq:F}), so for $c>1$ and $x>1$
+\[
+\varphi\sum_{n\le x}\lambda_{q_0}(n)\Bigl(\frac1n-\frac1x\Bigr)=\frac1{2\pi i}\int_{(c)}\Bigl(D_d(s)+\frac1{s-1}\Bigr)\frac{x^{s-1}}{s(s-1)}\,ds ,
+\]
+the kernel $x^{s-1}/(s(s-1))$ being the transform of $(x/n-1)_+/x$. Moving the line to $\re s=-N-\frac12$ and letting $N\to\infty$ in the standard way \cite[Chapters~17 and~19]{Davenport} (here the kernel decays like $|s|^{-2}$) leaves the residues. At $s=1$ the residue is $\log x+D_d(1)-1$, which is $\varphi(\log x/\varphi+c_{q_0})$ by the identity $c_q=G_q(1)$ of Proposition~\ref{ov2:prop:res}: this is the subtraction in $\varphi R_d$. At a zero $\rho\ne0$ of $Z$ or $Z_d$ the residue of $D_d$ is $-n(\rho)$, giving $n(\rho)x^{\rho-1}/(\rho(1-\rho))$: these are the zeros in the strip, the zeros of the Euler factors on $\re s=0$ and the trivial zeros. At $s=0$ the expansions $D_d(s)+\frac1{s-1}=-\frac{n(0)}s+D_0-1+O(s)$, $\frac1{s(s-1)}=-\frac1s-1+O(s)$ and $x^{s-1}=x^{-1}(1+s\log x+O(s^2))$ give the residue $\frac1x\bigl(n(0)(\log x+1)+1-D_0\bigr)$.
+\end{proof}
+
+In the classical case, with the weight $\Lambda$, $Z=(s-1)\zeta$ and $Z_d=1$, $n(0)=0$ and $1-D_0=\frac{\zeta'}{\zeta}(0)=\log2\pi$, and the formula is $R(x)=\sum_\rho\frac{x^{\rho-1}}{\rho(1-\rho)}+\frac{\log2\pi}{x}-\sum_k\frac{x^{-2k-1}}{2k(2k+1)}$, as in~\eqref{qt:eq:riesz}.
+
+\begin{proposition}[The untwisted equivalence with the sharp constant]\label{ie:prop:untw}
+Put $W=2+\gamma_{\mathrm E}-\log4\pi=\sum_\rho\frac1{\rho(1-\rho)}$ and $r(x)=\sum_{k\ge1}\frac{x^{-2k-1/2}}{2k(2k+1)}$, so that $0<r(x)\le0.31\,x^{-5/2}$ for $x\ge1$, and let $R(x)=\sum_{n\le x}\Lambda(n)\bigl(\frac1n-\frac1x\bigr)-(\log x-1-\gamma_{\mathrm E})$ be the classical remainder. For all $x\ge1$, without hypothesis,
+\[
+\sqrt x\Bigl[\frac W{\sqrt x}+\frac{\log2\pi}x-R(x)\Bigr]=\sum_\rho\frac{1-x^{\rho-\frac12}}{\rho(1-\rho)}+r(x).
+\]
+The Riemann hypothesis holds if and only if, for all $x\ge1$,
+\[
+\sum_{n\le x}\Lambda(n)\Bigl(\frac1n-\frac1x\Bigr)\ \le\ \log x-1-\gamma_{\mathrm E}+\frac W{\sqrt x}+\frac{\log2\pi}x .
+\]
+\end{proposition}
+
+\begin{proof}
+Multiply the classical formula above by $\sqrt x$ and use $\sum_\rho1/(\rho(1-\rho))=W$ for the constant. This is the identity, and it also holds at $x=1$ by continuity. Under the Riemann hypothesis each pair $\frac12\pm i\gamma$ contributes $2(1-\cos(\gamma\log x))/(\frac14+\gamma^2)\ge0$ to the right side, and $r>0$, so the displayed inequality holds. Conversely the inequality gives $R(x)\le W/\sqrt x+\log2\pi/x\le x^{\beta-1}$ for large $x$ and every $\beta>\frac12$. Landau's theorem (Theorem~\ref{ov2:thm:landau}) then applies as in the proof of Proposition~\ref{ie:prop:says}: a zero of $\zeta$ at a real point of $(\beta,1)$ gives the transform of $x^{\beta-1}-R(x)$ a residue of the wrong sign, and a first singularity off the real axis is excluded by the same theorem, so there is no zero in $\re s>\beta$. The status is proved. It is Theorem~\ref{qt:thm:sharp}(1) and (3) with $W=F_0$; the converse, the cosine series and the constant are due in this form to Zhao. It is the case $Z_d=1$ of Proposition~\ref{ie:prop:slack}, with the constant $W$ and the trivial zeros kept.
+\end{proof}
+
+For the moduli of this chapter the remainder $E_d$ collapses to two terms.
+
+\begin{proposition}[Exact form]\label{ie:prop:exact}
+Suppose $q_0>2$ is even, $\chi_K$ is primitive and odd of conductor $d$ prime to $q_0$, and every prime dividing $q_0$ splits in $K$, as it does for $18480\mid q_0$, $d\equiv q_0/2-1$, and for $q_0=8$, $d\equiv7\bmod8$. Then $n(\rho)=0$ for every $\rho\ne0$ with $\re\rho\le0$, and $n(0)=-1$. Hence, for $x>1$,
+\[
+\varphi\,R_d(x)=\sum_{0<\re\rho<1}n(\rho)\,\frac{x^{\rho-1}}{\rho(1-\rho)}-\frac{\log x+D_0}{x},
+\]
+with
+\[
+D_0=1+\gamma_{\mathrm E}-\varphi\log d-\Bigl[\sum_{\psi}\frac{L'}{L}\bigl(1,(\psi\chi_K)^*\bigr)-\sum_{\psi\ne1}\frac{L'}{L}(1,\psi^*)\Bigr],
+\]
+the star denoting the primitive character. Equivalently,
+\[
+D_0=-\varphi\,(\log d+c_d),\qquad W_d-W_0=\varphi\,(\log d+2c_d),
+\]
+where $W_0$ and $W_d$ are the sums of $1/(\rho(1-\rho))$ over the zeros of $Z$ and of $Z_d$ in the open strip, with multiplicity.
+\end{proposition}
+
+\begin{proof}
+The character $\psi$ modulo $q_0$ is induced by a primitive $\psi^*$ and $L(s,\psi)=L(s,\psi^*)\prod_{p}(1-\psi^*(p)p^{-s})$, over the primes dividing $q_0$ and not the conductor. For $\psi\chi_K$ the factors are $1-\psi^*(p)\chi_K(p)p^{-s}$, the same, since $\chi_K(p)=1$. So the zeros of the Euler factors, all on $\re s=0$, cancel in $n$. A primitive $L$ function vanishes at the negative integers of its own parity, and at $0$ if it is even and not $\zeta$. Half of the $\varphi$ characters $\psi$ are even, and $\psi\chi_K$ is even exactly when $\psi$ is odd, because $\chi_K(-1)=-1$. After the common Euler factors are removed, $Z$ and $Z_d$ vanish at each negative integer to the same order $\varphi/2$, and at $0$ to the orders $\varphi/2-1$ and $\varphi/2$ (the common Euler factors cancel in $n$ even where they vanish, as $1-2^{-s}$ does at $0$ for $q_0=8$). This gives $n$, and $E_d(x)=-\log x-D_0$. For $D_0$, the functional equation gives for every primitive $\chi\ne1$ of conductor $N$ the constant term $\log(2\pi/N)+\gamma_{\mathrm E}-\frac{L'}{L}(1,\bar\chi)$ of $L'/L$ at $s=0$, whatever the parity, and $-1+\log2\pi$ for $(s-1)\zeta$; the conductors of $(\psi\chi_K)^*$ are $d$ times those of $\psi^*$; add up. The hypothesis forces $\chi_K(-1)=-1$: $2$ splits, so $d\equiv7\bmod8$. For the two identities: at $s=1$ the logarithmic derivative of $(s-1)\zeta$ at $1$ is $\gamma_{\mathrm E}$, so $D_d(1)$ is the bracket less $\gamma_{\mathrm E}$, and $c_d=(D_d(1)-1)/\varphi$ gives the first. For the second let $x\to1^+$ in the exact formula: $\varphi R_d(1)=-\varphi c_d$, and the strip sum tends to $W_0-W_d$ by dominated convergence.
+\end{proof}
+
+For $q_0=8$, $d=7$ one has $D_0=-5.005733$, and for $q_0=18480$, $d=9239$, $D_0=-35049.4738$; both agree with $D_0=-\varphi(\log d+c_d)$.
+
+The \emph{slack} is $\mathcal S_d(x)=W_0+W_d-\varphi\sqrt x\,R_d(x)$.
+
+\begin{proposition}[The slack and the sharp constant]\label{ie:prop:slack}
+Without hypothesis, for $x>1$,
+\[
+\mathcal S_d(x)=\sum_{Z(\rho)=0}\frac{1-x^{\rho-\frac12}}{\rho(1-\rho)}+\sum_{Z_d(\rho)=0}\frac{1+x^{\rho-\frac12}}{\rho(1-\rho)}-\frac{E_d(x)}{\sqrt x},
+\]
+the sums over the strip with multiplicity. If all these zeros are on the line, this is the $2\sin^2$ plus $2\cos^2$ form of Proposition~\ref{sp:prop:twslack} with the error $-E_d(x)/\sqrt x$, and
+\[
+-(W_0+W_d)\ \le\ \liminf\varphi\sqrt x\,R_d(x)\ \le\ \limsup\varphi\sqrt x\,R_d(x)\ \le\ W_0+W_d .
+\]
+Both outer inequalities are equalities if $Z$ and $Z_d$ have no common zero in the open strip, $Z(\frac12)Z_d(\frac12)\ne0$, and the distinct positive ordinates of the zeros of $Z\cdot Z_d$ are linearly independent over the rationals (compare Proposition~\ref{mqf:prop:kronecker}).
+\end{proposition}
+
+\begin{proof}
+The identity is Proposition~\ref{ie:prop:explicit}; on the line the pairs $\pm\gamma$ combine to $1\mp\cos\gamma h$, $h=\log x$. For the equality choose $H$ with the mass of the zeros above height $H$ less than $\eta$; by Kronecker's theorem there are arbitrarily large $h$ with $\gamma h$ within $\eta$ of a multiple of $2\pi$ for the ordinates of $Z$ below $H$ and within $\eta$ of an odd multiple of $\pi$ for those of $Z_d$, so $\mathcal S_d(e^h)<2\eta+\frac{\eta^2}2(W_0+W_d)+o(1)$. Exchanging the targets gives the lower limit. A common zero, or a zero at $\frac12$, would contribute a fixed positive amount to $\mathcal S_d$ or to $2(W_0+W_d)-\mathcal S_d$ at every $h$, up to the term $E_d(x)/\sqrt x$, which tends to $0$.
+\end{proof}
+
+So, under these conditions, $(W_0+W_d)/\varphi$ is the sharp constant, and the sharp form of the bound is $\mathcal S_d(x)\ge-o(1)$.
+
+With Proposition~\ref{ie:prop:exact} the sharp form holds at every $x$, by a theorem of the edition: every zero of every Dirichlet $L$ function in the open strip lies on the line (\texttt{LFunction\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}re} of \cite{Ser26}, formally verified, not refereed \cite{Alp26,LeanFRO26}; Theorem~\ref{ov1:thm:rh}).
+
+\begin{proposition}[The bound at every $x$]\label{ie:prop:allx}
+Under the assumption of Proposition~\ref{ie:prop:exact} and the theorem just cited, for all $x>1$,
+\[
+\mathcal S_d(x)-\frac{\log x+D_0}{\sqrt x}=\sum_{Z}\frac{2\sin^2(\gamma h/2)}{\frac14+\gamma^2}+\sum_{Z_d}\frac{2\cos^2(\gamma h/2)}{\frac14+\gamma^2}\ \ge\ 0,
+\]
+and therefore
+\[
+R_d(x)\ \le\ \frac{W_0+W_d}{\varphi\sqrt x}+\frac{\log d+c_d-(\log x)/\varphi}{x} .
+\]
+For $q_0=18480$ and $d=9239$, with $\varphi=3840$ and the enclosures $(W_0+W_d)/\varphi\le19.534350$ and $\log d+c_d<9.1275$ below, this gives $R_d(x)\le19.5344/\sqrt x+9.1275/x$ for all $x>1$.
+\end{proposition}
+
+The constant $W_0+W_d$ is a floating point value, reproduced independently; an enclosure by prime ideal sums gives $19.534272\le(W_0+W_d)/\varphi\le19.534350$, consistent with the envelope of Proposition~\ref{mq:prop:family}(1) and (3), and $\log d+c_d$ rests on the enclosure of $c_d$ in Theorem~\ref{ie:thm:direct}.
+
+So the logic closes upward: the proof establishes the bound with a loss $x^{6\epsilon}$ and only beyond an enormous threshold; that is enough for Landau's theorem; and the conclusion, the theorem on zeros, gives the bound with the constant $(W_0+W_d)/\varphi$ and no loss at every $x$.
+
+In the language of our programme, suppose the zeros are on the line and none is at $\frac12$, and let $\mathcal U_Z=\sum\delta_{\gamma^2}$ and $\mathcal U_d=\sum\delta_{\gamma^2}$ be the Thorin measures of the two products, over positive ordinates with multiplicity. With $\Xi_Z(w)=\prod_{\gamma>0}(1+w^2/\gamma^2)$ and $\Xi_d$ likewise, the completed quotient is
+\[
+\frac{\Xi_d(\sqrt s)}{\Xi_Z(\sqrt s)}=\exp\Bigl(-\int_0^\infty\log\Bigl(1+\frac sz\Bigr)\,(\mathcal U_Z-\mathcal U_d)(dz)\Bigr),\qquad s\ge0,
+\]
+a quotient of two Laplace transforms of generalised gamma convolutions, with the signed Thorin measure $\nu=\mathcal U_Z-\mathcal U_d$; it is not itself such a transform of a probability law, since its logarithm grows like $\frac\varphi2\log d\,\sqrt s$.
+
+\begin{proposition}[Thorin form of the slack]\label{ie:prop:thorin}
+Under the same assumptions, with the kernel $\kappa_h(z)=\frac{h}{2\pi\sqrt z}\,2\sin^2(h\sqrt z/2)$ of the $2\sin^2$ lemma,
+\[
+\mathcal S_d(e^h)+\frac{E_d(e^h)}{e^{h/2}}=2W_d+\frac\pi h\int_0^\infty\frac{4\sqrt z}{z+\frac14}\,\kappa_h(z)\,\nu(dz).
+\]
+\end{proposition}
+
+\begin{proof}
+$2\cos^2\theta=2-2\sin^2\theta$, $W_d=\sum_{\gamma>0}2/(\frac14+\gamma^2)$ over the zeros of $Z_d$, and $\frac\pi h\frac{4\sqrt z}{z+\frac14}\kappa_h(z)=4\sin^2(h\sqrt z/2)/(z+\frac14)$ at $z=\gamma^2$.
+\end{proof}
+
+For $\zeta$ alone the Riemann hypothesis says that the Thorin measure of the reciprocal $\xi$ function is nonnegative, and the slack is its transport. For the twisted quotient the measure is signed, and the sharp bound says that its $2\sin^2$ transport is at least $-2W_d$, the weighted mass that the twist can remove: the positivity of $\lambda_{q_0}$, which lives in $\re s>1$, survives at the centre only as this one sided bound.
+
+\begin{proposition}[The Thorin form of (E), as an equivalence]\label{ie:prop:thorinE}
+Fix $d$ and suppose that $Z_d$ has no zero in the real interval $(\frac12,1)$. Let $\Xi_Z$ and $\Xi_d$ be the completed functions of $Z$ and $Z_d$ in the variable $w=s-\frac12$, entire of order one and even, $\Xi(w)=\Xi(0)\prod_j(1-w^2/w_j^2)$ over the pairs $\pm w_j$ of their zeros in the strip, and assume $\Xi_Z(0)\Xi_d(0)\ne0$ (otherwise normalise at another point). Then (E) holds at $d$, in the form (i) of Proposition~\ref{ie:prop:says}, if and only if
+\[
+\frac{\Xi_Z(0)}{\Xi_Z(\sqrt s)}\cdot\frac{\Xi_d(\sqrt s)}{\Xi_d(0)}=\exp\Bigl(-\int_0^\infty\log\Bigl(1+\frac sz\Bigr)\,\nu(dz)\Bigr),\qquad s>0,
+\]
+for a real signed measure $\nu$ on $(0,\infty)$ with $\int|\nu|(dz)/(1+z)<\infty$. Then $\nu=\sum_{\gamma>0}\bigl(m-m_d\bigr)(\tfrac12+i\gamma)\,\delta_{\gamma^2}$ over the ordinates of the points of the critical line.
+\end{proposition}
+
+\begin{proof}
+As functions of $s=w^2$ both $\Xi$ are entire of order one half, with the product $\prod_j(1-s/w_j^2)$. If (E) holds, Proposition~\ref{ie:prop:says} gives $m=m_d$ off the line, so these zeros cancel in the quotient with their multiplicities, and what is left is $\prod_{\gamma>0}(1+s/\gamma^2)^{-(m-m_d)}$, which is the stated form, with the finite total $\sum_\gamma|m-m_d|/(\frac14+\gamma^2)$. Conversely the right side is analytic and zero free in the plane cut along the negative axis, and by analytic continuation the identity holds there. A point $\rho=\frac12+w_0$ with $\re w_0>0$ and $m(\rho)\ne m_d(\rho)$ would be a zero or a pole of the left side at $s=w_0^2$, which lies in the cut plane. So $m=m_d$ off the line, which is (ii), and (ii) gives (i) by Proposition~\ref{ie:prop:says}. The status is proved.
+\end{proof}
+
+For $\zeta$ alone, with $Z_d=1$, the proposition reads: $\Xi_Z(0)/\Xi_Z(\sqrt s)$ is the Laplace transform of a generalised gamma convolution, that is the Riemann hypothesis. With the twist the Thorin measure may be signed, and (E) asks only that it be real: positivity is lost, and the weaker condition is that the zero sets of $Z$ and $Z_d$ agree off the line.
+
+\subsection{The inequality as a formal theorem}\label{ie:sec:formal}
+
+At the commit of Remark~\ref{sp:rem:lean} we printed the statements of $89$ declarations of the readable edition \cite{Ser26} ($803$ files, about $477\,000$ lines, of which about $192\,000$ are the proof) with their axioms; each depends only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and so do \texttt{riemannHypothesis}, \texttt{New.grh} and the two declarations of Section~\ref{ov2w:sec:window} in the compact edition, which has about $76\,000$ lines without comments and blank lines against about $300\,000$ for the readable one.
+\begin{itemize}\setlength{\itemsep}{0pt}\sloppy
+\item The two statements of Theorem~\ref{ie:thm:E} are printed and match.
+\item \texttt{primeRemainder} (printed) is the difference of the sums \texttt{lambdaKSum} at $r=0$ and $r=1$, less $\log y/\varphi(q)$ and the real part of \texttt{logDerivMean} at $1$. The weight \texttt{lambdaK\allowbreak{}ResidueClass}, \texttt{logDerivMean} (with the principal factor regularised), \texttt{quadTwist} and the removal of the Euler factors at the primes dividing $q_0$, where the two products agree since $\chi_K(p)=1$, were read in the source and checked by hand, term by term, against our $\lambda_{q_0}$, $R_d$ and $c_d=(D_d(1)-1)/\varphi$.
+\item The passage to the zeros, \texttt{LFunction\_\allowbreak{}ne\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}primeRemainder\_\allowbreak{}le}, is Proposition~\ref{ov2:prop:crit}.
+\end{itemize}
+So the bound, as we state it, is formally verified and not refereed; the rest of the chapter is about why it holds. In thousands of lines of Lean: the reduction and the main inequality $6$ (Lemma~\ref{ov2:lem:step}, Proposition~\ref{ov4:prop:comp}); theta derivatives and the upper bound $48$ (Theorem~A, Theorem~\ref{ov3:thm:A}); spanning $59$ (Theorem~B, Theorem~\ref{ov3:thm:B}); determinant, one lift and congruences $74$ (Theorem~C, Theorem~\ref{thc:thm:C}). The two places where a sign is decided are \texttt{totalRemainder\_\allowbreak{}eq} (Lemma~\ref{ov2:lem:rem}), which gives the remainder a positive coefficient, and \texttt{TwistedLattice.covolume\_\allowbreak{}add\_\allowbreak{}index\_\allowbreak{}nonneg} (Theorem~\ref{thc:thm:engine}), the product formula.
+
+\subsection{The proof in outline: size against divisibility}\label{ie:sec:outline}
+
+For each large integer $x$ the proof builds $n$ vectors in a space of dimension $d_T\ge n$ and bounds the logarithm of their Gram determinant, corrected by an index, from both sides; the main amount $h$ cancels, and what remains is $m\varrho$, a positive multiple of a combination of prime remainders, against the errors (Proposition~\ref{ov4:prop:comp}). The upper bound is analysis: the vectors are theta lifts of integral forms, their norms are computed place by place, a guaranteed divisibility by primes lowers the norm, and Hadamard's inequality passes from norms to the determinant. The lower bound is arithmetic: the Gram determinant, compared with that of a twisted chain, is a nonzero algebraic number, and the product formula forbids it to be small at every place. This is the pattern ``size against divisibility''; its ancestors \cite{Ser26} are the method of Gelfond and Schnirelman as revisited by Pritsker \cite{Pritsker05}, Granville and Stark on Siegel zeros, and the method of Stepanov and Bombieri \cite{BombieriStepanov}. Hadamard's step discards the total correlation $\sum_i\log G_{ii}-\log\det G$ (Remark~\ref{thc:rem:entropy}), the quantity of Theorem~\ref{ie:thm:J}.
+
+Fix $(q_0,d)$, $0<\epsilon<\frac1{100}$ and a large integer $x$; the data are those of Section~\ref{ov2:sec:data} and Proposition~\ref{ov2:prop:exist}, and we write $B=\log b$.
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.2\textwidth}p{0.42\textwidth}p{0.3\textwidth}@{}}
+Letter & Role & Size\\\hline
+$m$ & number of lifts, a power of $2$ & in $[\sqrt x,2\sqrt x]$\\
+$r$, $k$, $t$ & ranks; $r$ a power of $3$, $k=r+1-m$, $t=5r$ & $r$ in $[x^5,3x^5]$\\
+$s$, $l_0$ & $2^s=m^{22}$; $l_0=3^{\lfloor\log_3s\rfloor+4}$ & $27s<l_0\le81s$\\
+$x_1$ & second cut & $\lfloor\exp(x^{\epsilon/6})\rfloor$\\
+$b$, $B=\log b$ & weight of the marked places & $B$ in $[x^\epsilon,x^\epsilon+1]$\\
+$a$ & order of the derivative & $x\,b$\\
+$T=q_1/q_0$ & number of places $\equiv1\bmod q_0$ & $3\,l_0\,m^{22}$, between $x^{11}$ and $x^{12}$\\
+$f$ & infinite places of $E=K(\zeta_{q_1})$ & $T\,\varphi(q_0)$\\
+$\eta$ & error allowance & $f\,a\,B^4$
+\end{tabular}
+\end{center}
+
+Every prime dividing $T$ divides $q_0$. The places $\equiv1\bmod q_0$ are the $a$ places, $u=T$ of them; among the places $\equiv-1\bmod q_0$ a set $\Phi_b$ of $v\ge T/B$ places is marked, sparse in the sense of Section~\ref{ov2:sec:data} for the primes up to $kt$; these carry the weight $b$ and all other places $a/x_1$. By Lemma~\ref{ov2:lem:rem} the total remainder is $a\,v\,(R_{q_0}(x)-R_{q_0}(x_1))+a\,u\,R_1(x_1)$, and the terms at $x_1$ are removed by the prime number theorem.
+
+The spaces, the forms, the Poincar\'e series, the chain of theta lifts and the seesaw identity are those of Section~\ref{ov3:sub:stmt} and Section~\ref{thc:sec:setting}.
+
+A derivative of order $j$ of a theta function is charged the size $s_\infty(j)=\log j!+j\log(M/\Omega)$, with $M=p_0p_1$ and $\Omega$ a Chowla and Selberg period (Section~\ref{thc:sec:setting}), and against it stands the predicted divisibility of the jet of order $y$ at the place $\sigma$, the prime sum $s_{\mathrm{fin}}(y,\sigma)$ of Section~\ref{ov2:sec:input}, which Theorem~A guarantees up to a total loss of at most $faB^3$ (Theorem~\ref{ov3:thm:ourA}). This is Chebyshev's identity $\sum_\nu\Lambda(\nu)\lfloor y/\nu\rfloor=\log y!$ in a smoothed and twisted form (Figure~\ref{ie:fig:chebyshev}): the weight $1-\chi_K$ is $2$ on odd powers of inert primes, $1$ on powers of $d$, and $0$ on split primes and on even powers of inert primes, because the groups are unitary groups for $K$; and the cut depends on the place $-\nu\sigma$, which is how the class of $\nu$ modulo $q_0$ and the two cuts $x$, $x_1$ enter. Apart from the term $\kappa\log(M/\Omega)$, the main amount $h=m\,k\,h_{\mathrm{dir}}\ge x^4fa$ (\texttt{le\_\allowbreak{}mainAmount}) is a sum of such Chebyshev defects. The prime sums at the $a$ places, less their mean, add up to the total remainder (Lemma~\ref{ov2:lem:rem}); this is where $R_d(x)$ is born.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.78\textwidth]{fig/v3/ie_chebyshev.pdf}
+\caption{Chebyshev's kernel and its smoothing, for $y=30$ and $\kappa=3$. The step function weights $\Lambda(\nu)$ to give $\log y!$; the positive part is the divisibility that the construction predicts.}\label{ie:fig:chebyshev}
+\end{figure}
+
+In Theorem~A (Theorems~\ref{ov3:thm:ourA} and~\ref{ov3:thm:ourA2}: lifts of integral forms are short, with a controlled index) each of the $m$ lifts contributes one copy of the prime sum, which is why the remainder is multiplied by $m$. Theorem~B (Theorem~\ref{ov3:thm:ourB}) fills the target with logarithmically many translates up to a fraction $4/b^2$. The deepest part of Theorem~C is the bound for the ratio of chain determinants, where the main amount returns with the opposite sign (Theorem~\ref{thc:thm:invratio}, from Input~L, Proposition~\ref{thc:in:single}); the product formula with a twist for each prime is Theorem~\ref{thc:thm:engine}.
+
+The comparison of the two bounds is Proposition~\ref{ov4:prop:comp}: it gives $m\varrho\le127\,\eta$ from the budget \eqref{abc:eq:budget}, hence the main inequality $m\varrho\le fa(\log b)^5$ of the edition (\texttt{star\_\allowbreak{}inequality}).
+
+The passage from the main inequality to Theorem~\ref{ie:thm:E} is Lemma~\ref{ov2:lem:step} and Proposition~\ref{ov2:prop:bound}, with the prime number theorem for the fixed moduli (Theorem~\ref{ov2:thm:pnt}). The other classical input of this kind is the theorem of Siegel and Walfisz, which supplies the level primes when the data are built (Proposition~\ref{ov2:prop:exist}); it makes that proof ineffective, and Lemma~\ref{ie:lem:prime} replaces it by an explicit prime window (Section~\ref{ie:sec:eff}).
+
+\paragraph{Where one half comes from.} The bound of Proposition~\ref{ie:prop:general} is $\varphi(q_0)(u/v)B^5/m$, at most $\varphi(q_0)B^6/m$ as in Lemma~\ref{ov2:lem:step}, and all but $m$ is $x^{O(\epsilon)}$: the exponent is $-\log m/\log x$. The error allowance per place, $\eta/f=aB^4$, does not depend on $m$, so each lift has a budget $aB^4/m$ per place, while one charge in the height bound for one lift (\cite[Section~44]{Liu26c}; Proposition~\ref{thc:in:single}), the logarithm $3fmbB^2$ of the norm of a comparison operator, is a fraction $3m^2/(xB^2)\le12/B^2$ of it. In a model that ignores the powers of $B$, the chain gains a factor $1/m$ and each lift loses a factor $m/x$; since $\frac1m+\frac mx-\frac2{\sqrt x}=\frac{(m-\sqrt x)^2}{mx}$, the model is least at $m=\sqrt x$ (Figure~\ref{ie:fig:balance}). This explains the length of the chain; it is not a lower bound for other constructions, although none could do better whenever the constant of Proposition~\ref{ie:prop:slack} is attained.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.74\textwidth]{fig/v3/ie_balance.pdf}
+\caption{A model of the length of the chain: the chain gains $1/m$, each lift loses $m/x$, and the sum is least at $m=\sqrt x$.}\label{ie:fig:balance}
+\end{figure}
+
+\subsection{How small can the loss be: the density of the marked places}\label{ie:sec:density}
+
+The main inequality holds for every admissible datum, not only at the scales of Proposition~\ref{ov2:prop:exist}, and keeping $u/v$ shows what limits the loss.
+
+\begin{proposition}[The loss and the density]\label{ie:prop:general}
+For every admissible datum at $x$, with $u$ places in the fibre of which $v$ are marked,
+\[
+R_d(x)\ \le\ \varphi(q_0)\,\frac uv\,\frac{B^5}{m}+|R_{q_0}(x_1)|+\frac uv\,|R_1(x_1)| .
+\]
+\end{proposition}
+
+\begin{proof}
+As in the proof of Lemma~\ref{ov2:lem:step}, without replacing $u/v$ by $B$.
+\end{proof}
+
+As far as the scales and the levels are concerned, $B$ may be as small as $(\log x)^{12}$, with $\log x_1\asymp(\log x)^2$ (see the proof of Proposition~\ref{ie:prop:growing}). What does not follow is that the marked places are numerous: $u/v\le B$.
+
+\begin{problem}[The combinatorial bottleneck]\label{ie:prob:density}
+In $G=(\mathbb Z/q_1)^\times$, with $q_1=3\,l_0\,m^{22}q_0$, find a set $\Phi_b$ of classes $\equiv-1\bmod q_0$ with no three elements $\sigma,\tau,\rho$ such that $\tau/\sigma\equiv\pm\ell^i$ and $\rho/\sigma\equiv\pm\ell^j$ modulo the part of $q_1$ prime to $\ell$, for a prime $\ell\le kt$ and $0<i<j<l_0$. How dense can $\Phi_b$ be?
+\end{problem}
+
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item The edition uses a set of Behrend type \cite{Behrend46} with a fixed number $n$ of digits (Lemma~\ref{ov2:lem:behrend}, \texttt{Parameters.exists\_\allowbreak{}large\_\allowbreak{}isSparse}); for fixed $n$ its density is a small power of $x$, which is the source of $B=x^\epsilon$.
+\item Let $n$ grow with $x$.
+\end{itemize}
+
+\begin{proposition}[A growing number of digits]\label{ie:prop:growing}
+For every parameter pair $(q_0,d)$,
+\[
+R_d(x)\ \le\ \frac{\exp\bigl((12\sqrt{22}+o(1))\sqrt{\log x\,\log\log x}\bigr)}{\sqrt x}\qquad(x\to\infty),
+\]
+and with the error budget \eqref{abc:eq:budget} in place of the main inequality of the edition the constant $12\sqrt{22}=56.28\ldots$ becomes $10\sqrt{22}=46.90\ldots$.
+\end{proposition}
+
+\begin{proof}
+Let $y=\log x$ and take $m$, $r$, $k$, $t$, $s$, $l_0$ as in Proposition~\ref{ov2:prop:exist}, so that $s\log2=11y+O(1)$ and $\log(4l_0)=\log y+O(1)$. Run the construction of Lemma~\ref{ov2:lem:behrend} with $n=\lceil\sqrt{22y/\log y}\,\rceil$ digits, $H=\lfloor2^{s/n}/(2l_0)\rfloor$ and base $2l_0H$; its proof of sparseness uses only $(2l_0H)^n\le2^s$ and $2l_0(kt+1)<2^s$. Counting the sphere directly, $v\ge H^n/(nH^2)$ and $2^s\le(4l_0H)^n$, so
+\[
+\begin{aligned}\log\frac uv&\le\log(3l_0n)+2\log H+n\log(4l_0)\\&\le\frac{2s\log2}n+n\log(4l_0)+O(\log y)=(2\sqrt{22}+o(1))\sqrt{y\log y}.\end{aligned}
+\]
+Take $x_1=\lfloor\exp(C_1y^2)\rfloor$ with $C_1$ large, and $b$ the least multiple of $q_1x_1$ above $\exp\max(u/v,(\log x_1)^6,10^6\log x_1,e^{10^{12}C_P})$; the conditions on the scales hold for large $x$ because $\log B=o(y)$. The levels need primes $p\equiv1$ modulo $q_2^2=(q_0d)^{2s+12}$ with $\log p$ in windows of length one at heights $U\ge10B$. Lemma~\ref{ie:lem:prime} with $Q=q_0d$ and $k=2s+12$ gives them: $U^{1/4}\ge B^{1/4}\ge(\log x_1)^{3/2}\gg y^3$, while $10^4$ and $8(4q_0d)^{3/2}$ are fixed and $\log q_2^2=O(y)$. The windows are taken after the weights, hence $b$ and $B$, are fixed, since their lower ends depend on them. The norm equations are solved as in Proposition~\ref{ov2:prop:exist}. Proposition~\ref{ie:prop:general} with $u/v\le B$ and $B\le\exp((2\sqrt{22}+o(1))\sqrt{y\log y})$ gives the main term $\varphi(q_0)B^6/\sqrt x$, and the terms at $x_1$ are $O(\exp(-c\sqrt{\log x_1}))=O(x^{-2})$ \cite[Chapter~20]{Davenport} for $C_1$ large. With \eqref{abc:eq:budget}, $B^5$ becomes $127B^4$. Real $x$ follow by Lemma~\ref{ov2:lem:slow}.
+\end{proof}
+
+The proof is on paper and not formalised. With the scale conditions of the edition (\texttt{Parameters.\allowbreak{}IsLargeScale}: $n\log W\ge99\,q_0d\log x$, $(5184\log x)^n\le W$ and $B\approx W^6$) the same argument gives the constant $36\sqrt{99\,q_0d}$. A density $(\log x)^{-A}$ of marked places would give $R_d(x)\le(\log x)^{C}/\sqrt x$.
+
+There is also a ceiling: the method cannot reach the order $x^{-1/2}$.
+
+\begin{lemma}[A ceiling for the density]\label{ie:lem:ceiling}
+For every admissible datum at a large $x$, $u/v\ge l_0/2$; in particular $u/v>200\log x$.
+\end{lemma}
+
+\begin{proof}
+Fix a prime $\ell\equiv1\bmod q_0$ (for $q_0=18480$, $\ell=18481$). For large $x$, $\ell\le kt$, and $\ell$ is prime to $q_1$, which has the prime factors of $q_0$. Multiplication by $\ell$ preserves the class $-1$ modulo $q_0$ and permutes its $u$ places in orbits of length the order of $\ell$ modulo $q_1$; since $v_2(\ell^j-1)=v_2(\ell-1)+v_2(j)$, this order is at least $2^{s+v_2(q_0)-v_2(\ell-1)}$, which exceeds $l_0$ for large $x$. If three marked places lay among $\sigma,\ell\sigma,\dots,\ell^{l_0-1}\sigma$, at $\ell^{a}\sigma$, $\ell^{b}\sigma$, $\ell^{c}\sigma$ with $a<b<c$, the quotients by $\ell^a\sigma$ would be $\ell^{b-a}$ and $\ell^{c-a}$ with $0<b-a<c-a<l_0$, which sparseness forbids. So each such run of $l_0$ points holds at most two marked places; summing over the $u$ starting points counts every marked place $l_0$ times, and $l_0v\le2u$. Finally $l_0>27s$ and $s=22\log_2m\ge11\log_2x$, so $l_0/2>214\log x$.
+\end{proof}
+
+Since $(\log x_1)^6\le B$ and $\log x_1\ge10^6\log x$, $B\ge10^{36}(\log x)^6$, and with the lemma the right side of Proposition~\ref{ie:prop:general} is at least a constant times $(\log x)^{31}/\sqrt x$ (at least $(\log x)^{25}/\sqrt x$ for the form with \eqref{abc:eq:budget}). This bounds what the inequality can give, not $R_d(x)$. The question that remains is where between $(\log x)^{-1}$ and $\exp(-C\sqrt{\log x\log\log x})$ the best density of marked places lies.
+
+\begin{proposition}[Cyclic form of the density problem]\label{ie:prop:cyclic}
+Let $q_0=18480$ and write $l_0=3^{a}$. The classes modulo $q_1$ that are $\equiv1\bmod q_0$ form a cyclic group $K$ of order $T=2^s3^{a+1}$, and the classes $\equiv-1\bmod q_0$ a coset of it. Identify the coset with $\mathbb Z/T$ and let $\Lambda\subset\mathbb Z/T$ be the set of logarithms of the primes $\ell\equiv1\bmod q_0$, $\ell\le kt$. Then the set of marked places contains no three term arithmetic progression $t,\ t+\lambda,\ t+2\lambda$ with $\lambda\in\Lambda$. The primes give distinct $\lambda$, and $|\Lambda|\ge T^{10/11-o(1)}$. This is a necessary condition on the marked places, not a sufficient one.
+\end{proposition}
+
+\begin{proof}
+$q_1=2^{s+4}\cdot3^{a+2}\cdot5\cdot7\cdot11$, so $K\cong(1+16\mathbb Z)/2^{s+4}\times(1+3\mathbb Z)/3^{a+2}$, a product of cyclic groups of the coprime orders $2^s$ and $3^{a+1}$. For a prime $\ell\equiv1\bmod q_0$ the places $\sigma,\ell\sigma,\ell^2\sigma$ form a forbidden pattern, with $i=1$, $j=2$. Since $\ell\le kt<5r^2\le45x^{10}<q_1$, different primes are different classes, and their number is at least a constant times $x^{10}/\log x$, since $kt\ge4x^{10}$ for large $x$, while $T\le2^{22}\cdot3\,l_0\,x^{11}$.
+\end{proof}
+
+
+
+So the density problem is Roth's problem with the common difference restricted to $\Lambda$, of size $T^{10/11-o(1)}$. Random sets of differences of size $T^{1/2+\delta}$ already force progressions in every set of positive density \cite{FLW16}, and in the integers even $T^{1/3+\delta}$ \cite{BCS24}. $\Lambda$ is not random, and square root cancellation of its Fourier coefficients (which the Riemann hypothesis for the characters modulo $q_1$ gives) does not suffice: the set of $t$ with $\|t^2/T\|\le\frac1{32}$ has density about $\frac1{16}$ and contains no progression whose difference $\lambda$ has $\|2\lambda^2/T\|>\frac14$, and a random subset of those $\lambda$ of the size of $\Lambda$ has the same cancellation. If the restricted problem behaves like the unrestricted one at these densities, the density of marked places is at most $\exp(-c(\log T)^{c'})$ by Kelley and Meka \cite{KM23}, and Behrend's construction is close to the truth. We therefore expect, without proof:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item a power of the logarithm is not attainable by this method;
+\item the true loss of the method is $u/v=\exp((\log x)^{\theta+o(1)})$ for some $0<\theta\le\frac12$, so that it gives $R_d(x)\le x^{-1/2}\exp((\log x)^{\theta+o(1)})$ and no better.
+\end{itemize}
+A proof would need an estimate for three term progressions with differences in the image of the primes in a cyclic group of smooth order, beyond linear Fourier bounds: a question in additive combinatorics, independent of the rest of the proof.
+
+The truth, by Proposition~\ref{ie:prop:allx}, is $R_d(x)\le(W_0+W_d)/(\varphi\sqrt x)+O((1+\log x)/x)$, with no logarithm. The total correlation $J$ discarded by Hadamard's inequality would enter as $-J/n$ on the right of the main inequality; we know no estimate for $J$ at these data (Open problem~\ref{ie:op:J}), and a saving of the order of $\eta$ per dimension would be needed to change more than a constant. For the compact data, at a conjugate of nearly maximal covolume, $J/n$ is $o(\eta)$ a posteriori (Theorem~\ref{ie:thm:J}).
+
+\subsection{Compact data and the matrix of the entropy form}\label{ie:sec:matrix}
+
+The compact edition of \cite{Ser26} reaches its main inequality through three theorems on data that differ in detail from those of Section~\ref{ov2:sec:data}; this subsection and the next three write out that passage, ending with data whose existence is effective. Lean names refer to the compact edition (formally verified, not refereed). We write $L=\log b$, $\mathcal B=faL^3$ and $\mathcal E=faL^4$ (the $\eta$ of Section~\ref{ie:sec:outline}).
+
+\begin{definition}[Compact admissible data]\label{ie:def:cdata}
+Fix a parameter pair $(q_0,d)$ as in Section~\ref{ov2:sec:data}, let $\ell_K=\gamma-\frac{L'}{L}(1,\chi_K)$, so that $c_1=-1-\ell_K$ (Lemma~\ref{ov2:lem:const}), and for an integer $J\ge0$ put
+\[
+c_0(J)=J+2d+6+q_0+|\ell_K|+\textstyle\sum_\zeta\bigl|\log|\Phi_{q_0}'(\zeta)|\bigr| ,
+\]
+the sum over the primitive $q_0$th roots of unity. The constant \texttt{Parameters.c} is $c_0=c_0(J_0)$, where $J_0$ is the integer selected by choice as a witness of the jet generator theorem \texttt{exists\_\allowbreak{}isJetConjugate\_\allowbreak{}generator}. (The constant $C_P$ of Section~\ref{ov2:sec:data} is $C_P(J_0')$, of the same form, with the selected witness $J_0'$ of the integral vacuum bound.) Data \emph{with witness $J$} are defined as below with $c_0(J)$ in place of $c_0$ in (a); the data of the formal statements are those with witness $J_0$. For $s\ge1$ let $c_s=\lfloor\log_3s\rfloor+5$, $q_1(s)=3^{c_s}2^sq_0$ (the $q_1(s)$ of Section~\ref{ov2:sec:data}), $q_2(s)=(q_0d)^{s+6}$, and $E,\Phi$ as there. Admissible data at a real $x>1$ are reals $x_1,b>1$, natural numbers $s,m,r$, a set $\Phi_b\subseteq\Phi$, distinct primes $p_0,p_1$ and $\pi\in O_K$ with:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(a)] $10^{12}c_0\le\log L$, $100\log L\le\log x$, $10^6\log x\le\log x_1$, $10^6\log x_1\le L$, $(\log x_1)^6\le L$;
+\item[(b)] $m=2^{e+1}\in[\sqrt x,2\sqrt x]$ with an integer $e\ge0$, $s=22(e+1)$, and $r$ a power of $3$ in $[x^5,3x^5]$;
+\item[(c)] every $\sigma\in\Phi_b$ has class $-1$ modulo $3^{c_s}q_0$;
+\item[(d)] with $\phi:\Phi\to(\mathbb Z/2^{s+1})^\times$ the reduction: if $\sigma,\tau,\rho\in\Phi_b$, $0<i<j\le324s$ and $\phi(\tau/\sigma)^j=\phi(\rho/\sigma)^i$, then $\phi(\tau/\sigma)=1$;
+\item[(e)] $p_0\equiv p_1\equiv1\pmod{q_2^2}$, $b^{10}\le p_i\le b^{11}$ and $\pi\bar\pi=p_0p_1$;
+\item[(f)] for every $U\in[100L,2^s]$ there is a prime $p\equiv1\pmod{q_2^2}$ with $U\le\log p\le U+\sqrt L$.
+\end{enumerate}
+Attached are $f=\#\Phi$; $k=r+1-m>0$; $a$, the least multiple of $q_1$ with $a\ge xb$; the tops $\Phi_a$ (class $1$ modulo $q_0$) and the thick places $\Phi_b$; the weights $\kappa=a/x$ on $\Phi_b$ and $a/x_1$ elsewhere, and $w_0(\sigma)=q_1\lceil\kappa(\sigma)/q_1\rceil+r^8$; $M=p_0p_1$, $G_\infty=\log(M\,{\rm rd}(E)/2\pi)$ and $\Omega=e^{\ell_K}2\pi/{\rm rd}(E)$.
+\end{definition}
+
+\begin{lemma}[Sizes]\label{ie:lem:csizes}
+For compact data: $\log x\ge10^{14}c_0$; $10^{12}\log x\le L\le x^{1/100}$; $f=\varphi(q_0)\#\Phi_a$, $\#\Phi_a=3^{c_s}2^s$; $x^{11}\le2^s\le f\le q_1\le x^{12}$; $xb\le a\le2xb$; $1\le\kappa\le2b$, $1\le w_0\le3b$; ${\rm rd}(E)\le\sqrt d\,q_1\le x^{13}$; $19L\le G_\infty\le23L$.
+\end{lemma}
+
+\begin{proof}
+The first three follow from (a), and the next three as in Lemma~\ref{ov2:lem:sizes}, with $q_1\le243s\,2^sq_0$, $s\le32\log x$ and $q_0\le c_0\le10^{-14}\log x$. By definition $xb\le a<xb+q_1$. As $x_1\le b$, $\kappa\ge xb/x_1\ge1$; $\kappa\le b+q_1\le2b$ and $w_0\le\kappa+q_1+r^8$. Since $\mathbb Q(\zeta_{q_1})$ is unramified at $d$, it is linearly disjoint from $K$, and the discriminant of the product of integral bases bounds $|d_E|$ by $d^{\varphi(q_1)}q_1^{2\varphi(q_1)}$, using $|d_{\mathbb Q(\zeta_n)}|\le n^{\varphi(n)}$ \cite[Proposition~2.7]{Washington97}; so ${\rm rd}(E)\le\sqrt d\,q_1$. Finally $20L\le\log M\le22L$ and $1\le{\rm rd}(E)\le x^{13}$ give the bounds for $G_\infty$, and $q_1+r^8\le b$ gives $w_0\le3b$.
+\end{proof}
+
+We use three theorems of the compact edition, with $D_X$ the dimension of the space of columns, $d_T$ that of the target, $\mathcal A=h_{\rm main}$ the main amount and ${\rm rem}$ the total remainder (Section~\ref{ie:sec:partI}). \emph{Theorem~A} is Theorem~\ref{ie:thm:cA} below. \emph{Theorem~B} (\texttt{Data.\allowbreak{}enough\_\allowbreak{}forms}): $D_X,d_T>0$, and there is a set $\Xi$ of translates with $\#\Xi\,D_X\le5d_T\log(1+b^2)$ of columns in $S^{\rm ram}$ whose projected Poincar\'e images span a space of dimension at least $(1-4/b^2)d_T$. \emph{Theorem~C} (\texttt{Data.\allowbreak{}integral\_\allowbreak{}forms\_\allowbreak{}long}): if $n\ge(1-4/b^2)d_T$ independent rows have index at most $\Delta$ (Definition~\ref{thc:def:indexcov}; the compact edition lets the matrix depend on the twist, so this is a special case) and squared covolume at most $e^V$ at every $\sigma\in\operatorname{Aut}\mathbb C$, then $d_T(\mathcal A-3\mathcal E)\le V+2\Delta$.
+
+\begin{proposition}[The matrix of the entropy form]\label{ie:prop:matrix}
+Take compact data with $0<\#\Phi_a\le\#\Phi_bL$ and $b\ge3$. Let $S_0$ be the spanning set of Theorem~\ref{ie:thm:cA}(1), $\Xi$ as in Theorem~B, and $y_1,\dots,y_n$ a basis of the span of $\{p_s\varphi:s\in\Xi,\ \varphi\in S_0\}$ chosen among its members. Let $G^\sigma$ be the Gram matrix of $\sigma\Theta_1y_1,\dots,\sigma\Theta_1y_n$, $S^\ast=\sup_\sigma\det G^\sigma$, and
+\[
+\mu=ma\#\Phi_b,\qquad c=\#\Phi_a/\#\Phi_b,\qquad \varrho_1=R_{q_0}(x_1)-cR_1(x_1).
+\]
+Then $S^\ast>0$, some $\sigma$ has $\det G^\sigma\ge S^\ast e^{-n\mathcal E/2}$, and for every such $\sigma$ the matrix $G=G^\sigma$ is positive definite and satisfies (E1) and (E2) of Theorem~\ref{sp:thm:C} with $R_{q_0}$ for $R_d$, $N=n$, $A=\mathcal A$ and $\tau=67\,\mathcal E+\mu\varrho_1^+$. Moreover
+\[
+R_{q_0}(x)-\varrho_1\le\frac{68\,\mathcal E-J(G)/n}{\mu},\qquad\frac{\mathcal E}{\mu}\le\frac{\varphi(q_0)L^5}{\sqrt x}.
+\]
+For the readable edition, with the data of Section~\ref{ov2:sec:data} and Theorems A, B and C of Section~\ref{ov4:sec:comparison}, the same holds with $127$ and $128$ in place of $67$ and $68$.
+\end{proposition}
+
+\begin{proof}
+By Theorem~B and Theorem~\ref{ie:thm:cA} (as $q_\ast\ne0$) the set spans the space of Theorem~B, so $(1-4/b^2)d_T\le n\le d_T$; with $b\ge3$ this gives $1\le d_T/n\le2$. Each $G^\sigma_{ii}\le\exp(\mathcal A-m\,{\rm rem}+\mathcal E)$, and the family has index at most $\Delta=\#\Xi\,D_X\mathcal B\le5d_T\log(1+b^2)\mathcal B$ (Theorem~\ref{ie:thm:cA}). By Hadamard's inequality $0\le\det G^\sigma\le e^{n(\mathcal A-m{\rm rem}+\mathcal E)}$, so $S^\ast<\infty$. If $S^\ast=0$, Theorem~C gives $d_T(\mathcal A-3\mathcal E)\le V+2\Delta$ for every real $V$, which is absurd. So $V^\ast=\log S^\ast$ is real, Theorem~C gives $d_T(\mathcal A-3\mathcal E)\le V^\ast+2\Delta$, and since $e^{-n\mathcal E/2}<1$ some $\sigma$ qualifies; for it $\det G>0$, so the positive semidefinite $G$ is positive definite.
+
+(E1). By Proposition~\ref{ie:prop:crem}, $m\,{\rm rem}=\mu(R_{q_0}(x)-\varrho_1)$, so $\frac1n\sum_i\log G_{ii}\le\mathcal A-\mu R_{q_0}(x)+\mu\varrho_1+\mathcal E\le\mathcal A-\mu R_{q_0}(x)+\tau$.
+
+(E2). Since $\mathcal A>0$ (Lemma~\ref{ie:lem:crude}) and $d_T\ge n$, $\frac{d_T}n\mathcal A\ge\mathcal A$. With $\log(1+b^2)\le3L$,
+\begin{align*}
+\frac1n\log\det G&\ge\frac{V^\ast}n-\frac{\mathcal E}2\ge\mathcal A-\frac{3d_T}n\mathcal E-\frac{2\Delta}n-\frac{\mathcal E}2\\
+&\ge\mathcal A-6\mathcal E-60\mathcal E-\tfrac12\mathcal E\ge\mathcal A-\tau .
+\end{align*}
+Then $J(G)/n=\frac1n\sum_i\log G_{ii}-\frac1n\log\det G\le68\mathcal E-\mu(R_{q_0}(x)-\varrho_1)$. Finally $\mathcal E/\mu=\varphi(q_0)cL^4/m\le\varphi(q_0)L^5/\sqrt x$. For the readable edition, $\mathcal A\ge0$, the index is at most $10d_T\log(1+2b^2)\mathcal B$ (Section~\ref{abc:sec:budget}) and $\log(1+2b^2)\le3L$, so the floor is $\mathcal A-(6+120+\frac12)\mathcal E\ge\mathcal A-127\mathcal E$.
+\end{proof}
+
+\begin{theorem}[The total correlation]\label{ie:thm:J}
+Fix the pair and $0<\varepsilon<\frac1{100}$. For each large real $x$ take compact data with $L=x^\varepsilon$ and $\#\Phi_a\le\#\Phi_bL$ (Theorem~\ref{ie:thm:cdata}), choosing the places first and then $x_1=e^u$ by Lemma~\ref{ov2w:lem:window} for $t=10^6\log x$ and $c=\#\Phi_a/\#\Phi_b\le L\le e^t$, so that $t\le u\le t^2$ and $\varrho_1\le x^{-10^6}$; then form the weights, the level, the columns of D4 and the rows of Proposition~\ref{ie:prop:matrix} at this $x_1$. Let $\sigma$ satisfy $\det G^\sigma\ge S^\ast e^{-n\mathcal B}$; such $\sigma$ exist and satisfy Proposition~\ref{ie:prop:matrix}. Put $P(u)=31+720u(1+u)$. For all large $x$:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item $0\le J(G^\sigma)/n\le68\,\mathcal E-m\,{\rm rem}$;
+\item $J(G^\sigma)/n+m\,{\rm rem}\le\mathcal B\,P(u)$;
+\item $R_{q_0}(x)\le x^{-10^6}+\bigl(\mathcal BP(u)-J(G^\sigma)/n\bigr)/\mu$, with $\mathcal B/\mu\le\varphi(q_0)x^{4\varepsilon-1/2}$; hence $R_{q_0}(x)\le x^{-10^6}+4\cdot10^{27}\varphi(q_0)(\log x)^4x^{4\varepsilon-1/2}$;
+\item if $R_{q_0}(y)\ge-K/\sqrt y$ for all large $y$, with a fixed $K\ge0$, then $J(G^\sigma)/n\le\mathcal B(P(u)+1)\le4\cdot10^{27}(\log x)^4x^{-\varepsilon}\mathcal E$, so $J(G^\sigma)/n=o(\mathcal E)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\mathcal B\le\frac12\mathcal E$, existence follows as in the proof of Proposition~\ref{ie:prop:matrix}. (1) is Hadamard's inequality (Remark~\ref{thc:rem:entropy}) and the last display of that proof.
+
+(2) We keep three bounds that the formal proofs establish before their final rounding. Let $\Sigma=\sum_\ell e_\ell\log\ell$ with $e_\ell$ the allowed loss of Section~\ref{ie:sec:partI}. (W1) The proof of Theorem~\ref{ie:thm:cA}(1) gives $\log G^\sigma_{ii}\le\mathcal A-m\,{\rm rem}+5\mathcal B+x^{99}$. (W2) The proof of Theorem~\ref{ie:thm:cA}(2) gives index at most $\delta=\#\Xi\,D_X\Sigma$, so $2\delta/n\le20\log(1+b^2)\Sigma\le60L\Sigma$. (W3) In the proof of Theorem~C put $D=d_T$, $B_0=\mathcal B/(mk)$, $\mathsf U=\mathcal A/(mk)$, take a fit family $\theta$ of twists (\texttt{exists\_\allowbreak{}isFitFamily}) and let $z=\mathfrak z(\theta)/\mathfrak z(1)\ne0$ be the ratio of chain volumes. For each of the $m$ lifts the ratio of lift volumes is a comparison factor of height at most $3DrB_0$ times a ratio of Hecke values of height at most $D(10mx^{999}+k(6B_0-\mathsf U))$ (\texttt{heightLe\_\allowbreak{}liftVolume\_\allowbreak{}ratio}, before its enlargement to $Dk(B_0L-\mathsf U)$). Multiplying over the lifts with $r\le2k$, and adding the constants of the volume factorisation (height at most $2m^2(5r)x^{999}$ per dimension, before the enlargement to $2\mathcal E$), $z^{-2}$ has height at most $2D(E_\ast-\mathcal A+5m^2rx^{999})$, where $E_\ast=(3mr+6mk)B_0+10m^2x^{999}\le12\mathcal B+10m^2x^{999}$; the row volume gives height at most $V^\ast+2\delta+Db$ for $z$. As $z^2z^{-2}=1$ has height $0$,
+\begin{gather*}
+D(\mathcal A-E_{\rm lo})\le V^\ast+2\delta,\\
+E_{\rm lo}=E_\ast+5m^2rx^{999}+b\le12\mathcal B+10m^2x^{999}+5m^2rx^{999}+b .
+\end{gather*}
+For the given $\sigma$, $\frac1n\log\det G^\sigma\ge\frac{V^\ast}n-\mathcal B$; with (W1), (W3), $\mathcal A>0$ and $d_T/n\le2$,
+\[
+\frac{J(G^\sigma)}n+m\,{\rm rem}\le6\mathcal B+x^{99}+2E_{\rm lo}+60L\Sigma .
+\]
+By Lemma~\ref{ie:lem:budget}, $60L\Sigma\le720\mathcal B\,u(1+u)+28800faL^2$, and $28800faL^2\le\frac12\mathcal B$ once $L\ge57600$. Since $m^2\le4x$, $r\le3x^5$ and $b=e^{x^\varepsilon}$, $x^{99}+20m^2x^{999}+10m^2rx^{999}+2b\le3b\le\frac12\mathcal B$ for large $x$. Adding, the right side is at most $(31+720u(1+u))\mathcal B$.
+
+(3) By Proposition~\ref{ie:prop:crem}, $\mu R_{q_0}(x)=\mu\varrho_1+m\,{\rm rem}$; insert (2). Next $\mathcal B/\mu=\varphi(q_0)cL^3/m\le\varphi(q_0)L^4/\sqrt x$, and $P(u)\le751(1+u)^2\le751(1+10^{12}(\log x)^2)^2\le4\cdot10^{27}(\log x)^4$.
+
+(4) Here $-m\,{\rm rem}=\mu(\varrho_1-R_{q_0}(x))\le2\sqrt x\,af(x^{-10^6}+K/\sqrt x)\le2af(K+1)\le\mathcal B$ for large $x$, so (2) gives $J/n\le\mathcal B(P(u)+1)$, and $\mathcal B=x^{-\varepsilon}\mathcal E$.
+\end{proof}
+
+\begin{remark}[What the gain can do]\label{ie:rem:J}
+The hypothesis of (4) holds with $K=(W_0+W_d)/\varphi(q_0)+1$ by Proposition~\ref{ie:prop:slack} and the theorem on zeros cited before Proposition~\ref{ie:prop:allx}; used a posteriori, it says nothing about how (E) is proved. By (1), a bound $J/n\ge\kappa\mathcal E$ with $0<\kappa<68$ would replace $68$ by $68-\kappa$ and change nothing else; a saving of a power $L^{-\alpha}$ needs $(68\mathcal E-J/n)^+=O(\mathcal EL^{-\alpha})$. By (4), at a conjugate of nearly maximal covolume $J/n$ is smaller than $\mathcal E$ by nearly a full power of $L$. Part (3) lowers the power of $L$ by one without $J$: the factor $L$ that separates $\mathcal E$ from $\mathcal B$ is spent in rounding, not in the angles between the lifts.
+\end{remark}
+
+\subsection{Theorem A and the remainder identity for compact data}\label{ie:sec:partI}
+
+Let $S$ be the space of source columns (dimension $D_X$), $S^{\rm ram}$ its ramified subspace, $P$ the Poincar\'e series, $\Theta^\circ_\vartheta$ the chain of $m$ theta lifts with twist $\vartheta$ on principal forms (integrality at a place being read in its realisation at the level), $\Theta_\vartheta$ that realisation restricted to the good rows, $B_{\vartheta,\Psi}$ the composite of $m$ definite lifts with finite datum $\Psi$, and $Q_s$ the good projection of the translate by $s$, scalar factor included (Sections~\ref{ov3:sub:stmt} and~\ref{thc:sec:setting}). A local place is a field embedding $\iota:\mathbb C\to\mathbb C_\ell$, with valuation ring $O_\iota$ pulled back to $\mathbb C$; index is as in Definition~\ref{thc:def:indexcov} with these places. Let $S_{\rm ns}$ be the set of primes $\ell<x_1$ with $\chi_K(\ell)\ne1$. For $\ell\in S_{\rm ns}$ put
+\begin{gather*}
+{\rm ask}_\ell(y,\sigma)=\tfrac{1-\chi_K(\ell)}2\sum_{e}\Bigl(\frac y{\ell^e}-\kappa(-\ell^e\sigma)\Bigr)_+,\\
+g_\ell=m\Bigl(\sum_{\tau\in\Phi_a}{\rm ask}_\ell(a,\tau)+k\sum_{\sigma\in\Phi}{\rm ask}_\ell(\kappa(\sigma),\sigma)\Bigr),
+\end{gather*}
+the sum over odd $e\ge1$, or over all $e\ge1$ if $\ell=d$, and $g_\ell=0$ for other $\ell$. The \emph{allowed loss} is $e_\ell=3faL^2\mu_\ell/\ell$ for $\ell\in S_{\rm ns}$, with $\mu_\ell=m$ if $\ell\equiv\pm1\pmod m$ and $\mu_\ell=1$ otherwise; $e_N=4mfb$ at the level prime $N$ of the datum (Proposition~\ref{ie:prop:level}); $e_\ell=0$ otherwise. The formal statements use their own loss \texttt{Data.allowedLoss}, which these values bound from above; D3 persists under enlarging the loss (fewer $\beta$, more $j$), and all estimates below use only these upper bounds. With ${\rm st}(j)=\log j!+j(G_\infty-\ell_K)$ and $s_{\rm fin}$, $s_{\rm main}$, ${\rm rem}$ as in Section~\ref{ov2:sec:input} for the compact $a$ and $\kappa$, put $U_{\rm dir}=\sum_{\sigma\in\Phi}({\rm st}(w_0(\sigma))-s_{\rm fin}(\kappa(\sigma),\sigma))$, $\mathcal A=h_{\rm main}=mkU_{\rm dir}$ and
+\begin{multline*}
+h_0=m\Bigl(\sum_{\tau\in\Phi_a}\bigl({\rm st}(a)-s_{\rm fin}(a,\tau)\bigr)+kU_{\rm dir}\Bigr)\\-\#\Phi_a\,a\log N .
+\end{multline*}
+
+\begin{proposition}[Five inputs]\label{ie:prop:inputs}\sloppy
+Formally verified in the compact edition \cite{Ser26}, not refereed:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[D1] (\texttt{Data.seesaw}) There is $c_\ast\ne0$ such that for every twist $\vartheta$ some good datum $\Psi_\vartheta$ has $\Theta^\circ_\vartheta(P(c_\ast\varphi))=B_{\vartheta,\Psi_\vartheta}\varphi$ for all $\varphi\in S^{\rm ram}$.
+\item[D2] (\texttt{Data.weylNormSq\_\allowbreak{}Bmu\_\allowbreak{}le}) If $\Psi$ is good for the trivial twist, $\varphi\in S$ and $\|\sigma(\varphi(g))\|^2\le e^B$ for all $g$, then every value of $\sigma B_{1,\Psi}\varphi$ has squared Weyl norm at most $\exp(B+h_0+2\sum_\ell g_\ell\log\ell+\mathcal B)$.
+\item[D3] (\texttt{Data.exists\_\allowbreak{}indexDvd\_\allowbreak{}Bmu\_\allowbreak{}divisible}) For every prime $\ell$, place $\iota$ above $\ell$ and integer $\beta<g_\ell-e_\ell+1$ there are an integer $0\le j\le e_\ell D_X$ and a submodule $S'$ of index dividing $\ell^j$ in the columns integral at $\iota$ (every finite family of such columns is carried into $S'$ by a square matrix over $O_\iota$ with determinant dividing $\ell^j$) such that $\ell^{-\beta}B_{\vartheta,\Psi}\varphi$ is integral at $\iota$ for all $\varphi\in S'\cap S^{\rm ram}$, all twists $\vartheta$ of level norm prime to $\ell$ and all good $\Psi$ for $\vartheta$.
+\item[D4] (\texttt{Data.span\_\allowbreak{}short\_\allowbreak{}ramifiedColumns}) $S^{\rm ram}$ is spanned by columns integral at every place with $\|\sigma(\varphi(g))\|^2\le e^{\mathcal B}$ for all $\sigma$ and $g$.
+\item[D5] (good projection) For a principal form $z$ and a translate $s$: if $\alpha\Theta_\vartheta z$ is integral at $\iota$, so is $\alpha\Theta_\vartheta(Q_sz)$; if every value of $\sigma\Theta^\circ_1z$ has squared Weyl norm at most $e^B$, then $\|\Theta_1(Q_sz)\|_\sigma^2\le\exp(x^{99}+B)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[Theorem A for compact data; \texttt{Data.short\_forms}]\label{ie:thm:cA}
+Let $\beta_\ell=\lceil g_\ell-e_\ell\rceil$, $q_\ast=\prod_\ell\ell^{-\beta_\ell}$ and $p_s\varphi=q_\ast Q_sP(c_\ast\varphi)$.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item The set $S_0$ of D4 spans $S^{\rm ram}$, and $\|\Theta_1p_s\varphi\|_\sigma^2\le\exp(\mathcal A-m\,{\rm rem}+\mathcal E)$ for $\varphi\in S_0$, every translate $s$ and every $\sigma$.
+\item If each $y_i$ is $p_{s_i}\varphi_i$ with $s_i$ in a set $t$ and $\varphi_i\in S^{\rm ram}$ integral at every place, then $(y_i)$ has index at most $\#t\,D_X\mathcal B$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+As $N\equiv1\pmod d$ and $\log N>\log x_1$, $g_N=0$; $q_\ast$ is a positive rational, $\ell^{\beta_\ell}q_\ast$ is an $\ell$ adic unit, and $\log q_\ast\le\sum_\ell(e_\ell-g_\ell)\log\ell$.
+
+(1) Let $\varphi\in S_0$. As $q_\ast$ is rational, $q_\ast\varphi$ satisfies D2 with $B=2\log q_\ast+\mathcal B$. By D1, $B_{1,\Psi_1}(q_\ast\varphi)=\Theta^\circ_1(z)$ with $z=P(c_\ast q_\ast\varphi)$, and $Q_sz=p_s\varphi$. By D2 and D5,
+\begin{align*}
+\|\Theta_1p_s\varphi\|_\sigma^2&\le\exp\Bigl(x^{99}+2\log q_\ast+2\mathcal B+h_0+2\sum_\ell g_\ell\log\ell\Bigr)\\
+&\le\exp\bigl(x^{99}+2\mathcal B+h_0+2\Sigma\bigr),
+\end{align*}
+with $\Sigma=\sum_\ell e_\ell\log\ell\le\mathcal B$ (Lemma~\ref{ie:lem:budget}) and $h_0\le\mathcal A-m\,{\rm rem}+\mathcal B$ (Proposition~\ref{ie:prop:level}). So the exponent is at most $\mathcal A-m\,{\rm rem}+5\mathcal B+x^{99}\le\mathcal A-m\,{\rm rem}+\mathcal E$, as $x^{99}\le\mathcal B$ and $L\ge6$.
+
+(2) As in the proof of Theorem~\ref{ov3:thm:ourA2}, with D3 in place of Input~A4. Fix $\ell$ and $\iota$; D3 with $\beta_\ell$ gives $j\le e_\ell D_X$ and $S'$, and for each occupied $s$ a matrix $A_s$ over $O_\iota$ with $\det A_s\mid\ell^j$ carries the $\varphi_i$ with $s_i=s$ into $S'\cap S^{\rm ram}$. For every twist $\vartheta$ of level norm prime to $\ell$ and $\psi$ in the image, D3, D1 and the unit $q_\ast\ell^{\beta_\ell}$ make $q_\ast\Theta^\circ_\vartheta(P(c_\ast\psi))$ integral at $\iota$, and D5 then $\Theta_\vartheta(p_s\psi)$. The block diagonal matrix of the $A_s$, chosen before the twist, gives $\Delta_\ell=\#t\,D_Xe_\ell$, and $\sum_\ell\Delta_\ell\log\ell\le\#t\,D_X\mathcal B$.
+\end{proof}
+
+\begin{lemma}[Short frames]\label{ie:lem:shortframe}
+Let $E$ be a CM field of degree $2f$, $h(v,w)=\sum_iv_i\bar w_i$ on $E^k$, $g\in{\rm U}(k)(\mathbb A_f)$, $\Lambda=E^k\cap g\widehat{\mathcal O}_E^k$ and $0<N_0\in\mathfrak d_E\cap\mathbb Z$. There is $Y\in{\rm GL}_k(E)$ with $g^{-1}Y$ integral at every finite place and $|\sigma(Y_{ij})|\le6N_0(fk)^2$ for every embedding $\sigma:E\to\mathbb C$.
+\end{lemma}
+
+\begin{proof}
+Put $\langle v,w\rangle={\rm Tr}_{E/\mathbb Q}h(v,w)$, a positive definite rational form in dimension $d_0=2fk$. Locally $(g_p\mathcal O_p^k)^\#=g_p\mathcal O_p^k$, so $h(\Lambda,\Lambda)\subset\mathcal O_E$ and $\{v:h(v,\Lambda)\subset\mathcal O_E\}=\Lambda$. If $v\in\Lambda^*$ then $h(v,\Lambda)\subset\mathfrak d_E^{-1}$, as $\Lambda$ is an $\mathcal O_E$ module, so $N_0v\in\Lambda$; as $\langle w,w\rangle\in\mathbb Z_{>0}$ for $0\ne w\in\Lambda$, $\lambda_1(\Lambda^*)\ge N_0^{-1}$. For a lattice $P$ of rank $r$, Minkowski's theorem and the cube of side $2/\sqrt r$ in the unit ball give $\lambda_1(P)\le\sqrt r\det(P)^{1/r}$, hence $\lambda_1(P)\lambda_1(P^*)\le r$. If $M\subset\Lambda$ is primitive, the projection $P$ of $\Lambda$ orthogonal to $M$ has $P^*=\Lambda^*\cap M^\perp$, so $\lambda_1(P)\le d_0N_0$, and a lift of a shortest vector of $P$ extends a basis of $M$ to one of a primitive sublattice. Inductively, and after size reduction ($|\mu_{ij}|\le\frac12$), $\Lambda$ has a basis with $|b_i|\le d_0N_0(1+\frac{d_0-1}4)^{1/2}\le d_0^2N_0=4(fk)^2N_0\le6N_0(fk)^2$. Take for the columns of $Y$ any $k$ of the $b_i$ independent over $E$; $|\sigma(Y_{ij})|^2\le\langle b_j,b_j\rangle$, so $|\sigma(Y_{ij})|\le6N_0(fk)^2$ at once.
+\end{proof}
+
+\begin{proposition}[Short ramified source forms; Input~\ref{ov3:in:a1}]\label{ie:prop:shortsource}
+For admissible data put $n_a=\#\Phi_a$, $N_0=q_1d$ and $C_\ast=6N_0(fk)^2$. The ramified source forms are spanned by forms integral at every place with
+\[
+\log\|\sigma(\varphi(g))\|^2\le an_a(3\log k+2\log C_\ast)+f\log4\le fa\log b
+\]
+for every finite adelic $g$ and every $\sigma\in{\rm Aut}\,\mathbb C$.
+\end{proposition}
+
+\begin{proof}
+As $K\subset\mathbb Q(\zeta_d)$, $E\subset\mathbb Q(\zeta_{N_0})$, whose different contains $N_0$ (differentiate $X^{N_0}-1=\Phi_{N_0}g$ at $\zeta_{N_0}$); by the tower formula $N_0\in\mathfrak d_E$. The level is free (a finite subgroup of the principal congruence group at an odd split place is trivial), so the forms are sums of delta forms $\delta_c(v)$, and every $v$ is a value at $c$. Apply Lemma~\ref{ie:lem:shortframe} at $c$ and put $v=\bigotimes_{\tau\in\Phi_a}(\tau'(Y_c)y_\tau)^{\otimes a}$, $y_\tau\in\mu_{a+1}^k$, with $\tau'$ the conjugated embedding through which Seo's gauge at $\tau$ is read \cite{Seo26}. In the orbit sum basis of ${\rm Sym}^a$ the coordinates of $w^{\otimes a}$ are $w^\alpha$ and the invariant metric with highest vector of norm one has $\|w^{\otimes a}\|^2=|w|^{2a}$; so $v$ is integral at $c$, as $c^{-1}Y_c$ is, and every conjugate has squared norm at most $(k^3C_\ast^2)^{an_a}$. By automorphy and unitarity of the conjugates of rational unitary matrices these bounds hold at every $g$. A functional vanishing on all such $v$ gives a polynomial of degree at most $a$ in each $y_{\tau,i}$ vanishing on $\mu_{a+1}^{kn_a}$, hence zero; as $\tau'(Y_c)$ is invertible the $v$ span. The ramified forms are the image of $\prod_{w\mid\pi_N}(1-T_w)$ (Lemma 20.5 of \cite{Seo26}), at most $f$ factors, each keeping integrality and multiplying the squared bound by $4$ (Lemma 19.1 there). Finally $f\le q_1\le x^{12}$ and $q_1d\le x^{12}$ for admissible data (Section 3 of \cite{Seo26}), and $k\le3x^5$ give $C_\ast\le x^{48}$, and $\log b\ge10^{12}\log x$ gives the last inequality.
+\end{proof}
+
+\begin{remark}
+The bound $fa\log b=faL$ is smaller than the $u=faL^3$ of Input~\ref{ov3:in:a1} by $L^2$. Input A1 is thereby proved here from Seo's definitions and his Lemmas 19.1 and 20.5 \cite{Seo26}, AI assisted and not refereed (Proposition~\ref{ie:prop:shortsource}). Input D4 of the compact edition stays cited: its columns could not be identified with these forms without opening the formal sources. For compact data the same proof gives $C_\ast\le x^{106}$ and a bound at most $231fa\log x\le\mathcal B$, provided the columns of D4 are forms of this kind. The span is over $\mathbb C$; nothing is claimed about the index of the lattice they generate, and none is needed.
+\end{remark}
+
+\begin{lemma}[The crude bound and the sign]\label{ie:lem:crude}
+For compact data, $0<\mathcal A\le54fx^{13/2}b^2$ and $|\mathcal A|+m|{\rm rem}|\le b^2x^{99}$.
+\end{lemma}
+
+\begin{proof}
+For $0\le y\le a$ an active term of $s_{\rm fin}(y,\sigma)$ has $\nu<x_1$, since $\kappa\ge a/x_1$; so $0\le s_{\rm fin}(y,\sigma)\le2y\log x_1(1+\log x_1)\le4yL^{1/3}$ by (a), and in general $0\le s_{\rm fin}(y,\sigma)\le2a|y|$. As $|\ell_K|\le c_0\le\log x$, $G_\infty-|\ell_K|\ge18L$; with $\kappa\le w_0$ each term of $U_{\rm dir}$ is at least $w_0(18L-4L^{1/3})>0$, so $\mathcal A>0$. Also $|G_\infty-\ell_K|\le22L+14\log x\le24L$, so $|{\rm st}(j)|\le j\log j+24jL\le78bL$ for $j\le3b$, and $|U_{\rm dir}|\le f(78bL+4ab)\le9fxb^2$ and $\mathcal A\le2\sqrt x\cdot3x^5\cdot9fxb^2$. Since $|s_{\rm main}|\le6aL$, $m|{\rm rem}|\le2\sqrt x\,\#\Phi_a(2a^2+6aL)\le24fx^{5/2}b^2$, and $78fx^{13/2}b^2\le b^2x^{99}$.
+\end{proof}
+
+\begin{proposition}[The remainder identity; \texttt{Data.remainder\_eq}]\label{ie:prop:crem}
+For compact data, ${\rm rem}=a\bigl(\#\Phi_b(R_{q_0}(x)-R_{q_0}(x_1))+\#\Phi_aR_1(x_1)\bigr)$, the constant of $R_1$ being $c_{d,1}=-1-\ell_K$.
+\end{proposition}
+
+\begin{proof}
+The proof of Lemma~\ref{ov2:lem:rem} applies word for word: the cut offs satisfy $x\le x_1\le a$; an integer not prime to $q_1$ shares a prime factor with $q_0$ and fixes each top, so it hits no thick place and is $\not\equiv1\pmod{q_0}$; a unit $\nu$ carries $\Phi_a$ onto the fibre of $-\nu$, which by (c) meets $\Phi_b$ only if $\nu\equiv1\pmod{q_0}$, and then in all of $\Phi_b$; and the main term averages $\log\kappa$ over all $f$ places. The constant is Lemma~\ref{ov2:lem:const}. The identity holds also when $\Phi_b$ is empty.
+\end{proof}
+
+\subsection{The level prime, the budget and the thick places}\label{ie:sec:partIII}
+
+\begin{proposition}[The level prime; \texttt{Data.heightPerRow\_le}]\label{ie:prop:level}
+For compact data put $\bar w=\frac1f\sum_\sigma\log\kappa(\sigma)$ and $\lambda=m\bar w+(m-1)G_\infty-\frac{15}2L$. Then $mL\le\lambda\le29mL\le2^s$, so, as $m\ge100$, the level prime $N$ of the datum (\texttt{Data.N}), given by (f) at $U=\lambda$, has $N\equiv1\pmod{q_2^2}$ and $\lambda\le\log N\le\lambda+\sqrt L\le30mL$; and every prime $N$ with $\log N\ge\lambda$ has $h_0\le\mathcal A-m\,{\rm rem}+\mathcal B$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{ie:lem:csizes}, $0\le\bar w\le2L$ and $19L\le G_\infty\le23L$, so $mL\le\lambda\le29mL$, and $29L\le m^{21}$ gives $\lambda\le m^{22}=2^s$. Summing $\int_j^{j+1}\log t\,dt\ge\frac12(\log j+\log(j+1))$ gives $\log a!-a\log a+a\le1+\frac12\log a$. From the definitions, $h_0-\mathcal A+m\,{\rm rem}=\#\Phi_a\bigl(m({\rm st}(a)-s_{\rm main})-a\log N\bigr)$ and ${\rm st}(a)-s_{\rm main}=(\log a!-a\log a+a)+a(\bar w+G_\infty)$. With $\log N\ge\lambda$ the bracket is at most $m(1+\frac12\log a)+a(G_\infty+\frac{15}2L)\le aL+\frac{61}2aL$, and $\frac{63}2faL\le\mathcal B$.
+\end{proof}
+
+\begin{lemma}[The excess and the level, readable data]\label{ie:lem:excess}
+Let admissible data in the sense of Section~\ref{ov2:sec:data} have $p_0,p_1\in[b^{10},b^{11}]$, $1\le{\rm rd}(E)\le b$, $M=p_0p_1$, $G_\infty=\log(M\,{\rm rd}(E)/2\pi)$, so that $19L\le G_\infty\le23L$, and let $\bar\kappa$ be the geometric mean of the weights $\kappa(\sigma)$ over the $f$ places, $s_\infty(a)=\log a!+a\log(M/\Omega)$ and $s_{\rm main}$ as in Proposition~\ref{ie:prop:level}. Then
+\[
+s_\infty(a)-s_{\rm main}\le a\log\bigl(\bar\kappa\,M\,{\rm rd}(E)/2\pi\bigr)+1+\tfrac12\log a .
+\]
+If the level prime satisfies $\log N\ge m\log\bar\kappa+(m-1)G_\infty-\frac{15}2L$, then $m\bigl(s_\infty(a)-s_{\rm main}\bigr)-a\log N\le32\,aL$ for large $x$.
+\end{lemma}
+
+\begin{proof}
+Insert $\log a!\le a\log a-a+\frac12\log a+1$ and the definition of $\Omega$ in the difference. The coefficient of $a$ left after cancellation is $\log\bar\kappa+G_\infty$. With the lower bound for $\log N$ the remaining excess is at most $a(G_\infty+\frac{15}2L)+m(1+\frac12\log a)$. Use $G_\infty\le23L$, $\log a\le2L$ and $m/a\to0$. The status is proved and unconditional. It is the computation of Proposition~\ref{ie:prop:level} for the data of Section~\ref{ov2:sec:data} instead of compact data, with the constant $32$ in place of $\frac{63}2$ plus the term $m(1+\frac12\log a)$.
+\end{proof}
+
+\begin{lemma}[The budget]\label{ie:lem:budget}
+With $V_1=\log x_1$, $\Sigma=\sum_\ell e_\ell\log\ell\le12faL^2V_1(1+V_1)+480faL<\mathcal B$.
+\end{lemma}
+
+\begin{proof}
+$\sum_{\ell<x_1}\frac{\log\ell}\ell\le V_1(1+V_1)$. A prime $\ell\equiv\pm1\pmod m$ below $x_1$ is $jm\pm1$ with $1\le j\le x_1$, and $m/(jm-1)\le2/j$, $m/(jm+1)\le1/j$; so these primes add at most $3V_1(1+V_1)$ to $\sum\mu_\ell\log\ell/\ell$. At the level prime, $4mfb\log N\le120m^2fbL\le480faL$, as $m^2\le4x$ and $xb\le a$. Since $V_1^6\le L$ and $L\ge e^{10^{12}}$, the total is at most $faL^3(24L^{-2/3}+480L^{-2})<\mathcal B$.
+\end{proof}
+
+\begin{proposition}[Thick places]\label{ie:prop:thick}
+Let $n\ge2$ and $s\ge1$ be integers and $W\ge1$ real with $W\le2^s\le W^n$ and $W\ge q_0(324s)^n$. There is $\Phi_b\subseteq\Phi$ with (c) and (d) and $\#\Phi_a/\#\Phi_b<3^{c_s}n2^nW^3$.
+\end{proposition}
+
+\begin{proof}
+This is the construction of Lemma~\ref{ov2:lem:behrend} with other constants. Let $\gamma=1+3^{c_s}q_0$ and $\nu_2=v_2(q_0)\ge4$; as $v_2(\gamma^j-1)=\nu_2+v_2(j)$, $\gamma$ has order $o=2^{\max(0,s+1-\nu_2)}\ge2^s/q_0$ modulo $2^{s+1}$. Let $L_0=324s$ and $D$ the largest power of $2$ with $D^n\le2^s/W$, so $(L_0D)^n\le2^s/q_0\le o$, $2^s<W(2D)^n$ and $D\le W$. Take a sphere $Z\subseteq\{0,\dots,D-1\}^n$ with $\#Z\ge D^{n-2}/n$, $e(z)=\sum_iz_i(L_0D)^{i-1}$ and $\Phi_b=\{-\gamma^{e(z)}:z\in Z\}$; the exponents are distinct and below $o$, so $\#\Phi_b=\#Z$, and (c) holds. A relation as in (d) for $z,z',z''\in Z$ gives $je(z')\equiv(j-i)e(z)+ie(z'')\pmod o$, an equality of integers below $o$ with base $L_0D$ digits at most $j(D-1)<L_0D$, so $jz'=(j-i)z+iz''$ and $z=z'=z''$ by strict convexity. Finally $\#\Phi_a/\#\Phi_b\le3^{c_s}2^snD^2/D^n<3^{c_s}n2^nWD^2\le3^{c_s}n2^nW^3$.
+\end{proof}
+
+\begin{remark}[What is ineffective]\label{ie:rem:eff}
+The existence of compact data for every $0<\varepsilon<\frac1{100}$ and all large $x$, with $L=x^\varepsilon$, $\log x_1=x^{\varepsilon/6}$ and $\#\Phi_a\le\#\Phi_bL$ (\texttt{exists\_data}, used in Proposition~\ref{ov2w:prop:bound}), has two ineffective points. In its written proof the windows (e) and (f) come from the theorem of Siegel and Walfisz \cite[Chapter~22]{Davenport}; the scales, the ranks, Proposition~\ref{ie:prop:thick}, the splitting of the primes and the pigeonhole in the class group are explicit. And the witness $J_0$ in $c_0$ is selected by choice and bounded by no theorem, so no numerical threshold for the formal statement follows. Theorem~\ref{ie:thm:cdata} removes the first obstacle, and Lemma~\ref{ie:lem:witness} gives an explicit witness, for which the main inequality is not proved (Open problem~\ref{ie:op:thresh}).
+\end{remark}
+
+\subsection{Effective existence of the data}\label{ie:sec:eff}
+
+\begin{lemma}[A prime in a unit interval of logarithms]\label{ie:lem:prime}
+Let $Q\ge4$ be an integer multiple of $4$, $k\ge1$ an integer, $q=Q^k$, $U>0$ and $H=U^{1/4}$. If $H\ge\max\{10^4,\ 8(4Q)^{3/2},\ \log q\}$, there is a prime $p\equiv1\pmod q$ with $U<\log p<U+1$.
+\end{lemma}
+
+\begin{proof}
+\emph{Real zeros.} A real character modulo $q$ is induced by a primitive $\xi$ of conductor $f_\xi\mid4Q$: modulo an odd $p^e$ it kills the kernel of reduction to $p$, of odd order, and modulo $2^e$ its conductor is $1$, $4$ or $8$. For $\xi$ nonprincipal, Dirichlet's class number formula \cite[Chapter~6]{Davenport} gives $L(1,\xi)\ge\pi/(3\sqrt{f_\xi})$ if $\xi(-1)=-1$ and $L(1,\xi)\ge2\log\frac{1+\sqrt5}2/\sqrt{f_\xi}$ otherwise, so $L(1,\xi)\ge1/(2\sqrt{f_\xi})$. From $L(\sigma,\xi)=\sigma\int_1^\infty S(t)t^{-\sigma-1}dt$ with $|S(t)|=|\sum_{n\le t}\xi(n)|\le f_\xi$, $|L'(\sigma,\xi)|\le2f_\xi/\sigma\le4f_\xi$ on $[\frac12,1]$. So a zero $\beta\in[\frac12,1)$ has
+\begin{equation}\label{ie:eq:sf}
+1-\beta\ge1/(8f_\xi^{3/2})\ge1/(8(4Q)^{3/2})\ge1/H .
+\end{equation}
+\emph{Zero free region.} By McCurley's theorem \cite{McCurley84}, in the form of \cite[Theorem~1.1]{McCurley84b}, $\prod_{\chi\bmod q}L(s,\chi)$ has at most one zero with $\sigma\ge1-1/(R_1\log\max(q,q|t|,10))$, $R_1=9.645908801$, and it is real and simple and belongs to a real nonprincipal character $\chi$; if $\xi$ induces $\chi$, then $L(s,\chi)=L(s,\xi)\prod_{p\mid q,\,p\nmid f_\xi}(1-\xi(p)p^{-s})$, whose extra factors vanish only on $\re s=0$, so the zero is one of $L(s,\xi)$. Put $T=e^{4H}$ and $\eta=1/(1000H)$. For $|t|\le T+1$ the logarithm is at most $6H$, so by \eqref{ie:eq:sf} no zero with $|\gamma|\le T+1$ has $\beta\ge1-1/(58H)$.
+
+\emph{Logarithmic derivatives.} For $|t|\le T$ let $D_r$ be the closed disc of radius $r\eta$ about $s_0=1+2\eta+it$, and $F_\chi=(s-1)^{e_\chi}L(s,\chi)$, $e_\chi=1$ exactly for $\chi$ principal; $F_\chi$ is holomorphic and zero free on $D_8$. Partial summation with $|\sum_{n\le u}\chi(n)-b_\chi u|\le2q$ ($b_\chi=\varphi(q)/q$ or $0$) gives $|F_\chi|\le20q(T+4)^2$ on $D_8$, and $|F_\chi(s_0)|\ge\eta^2$ since $|L(s_0,\chi)|\ge1/\zeta(1+2\eta)\ge\eta$. For the branch $g=\log(F_\chi/F_\chi(s_0))$ with $g(s_0)=0$, $\re g\le12H$ on $D_8$; Schwarz's lemma for $g/(24H-g)$ gives $|g|\le24H$ on $D_4$, and Cauchy's estimate $|F_\chi'/F_\chi|\le24H/\eta$ on $D_3$. These discs cover $1-\eta\le\sigma\le1+5\eta$, $|t|\le T$, where therefore $|L'/L(s,\chi)|\le10^5H^2$ whenever $|s-1|\ge\eta$.
+
+\emph{The smoothed sum.} Let $w=\mathbb 1_{[0,1/2]}*\mathbb 1_{[0,1/2]}$ and $\hat w(s)=\int_0^1w(y)e^{sy}dy=((e^{s/2}-1)/s)^2$; then $\hat w(1)>\frac14$ and $|\hat w(s)|\le32/(1+(\Im s)^2)$ for $1-\eta\le\sigma\le2$. With $\sigma_0=1+1/U$,
+\[
+\sum_n\chi(n)\Lambda(n)w(\log n-U)=\frac1{2\pi i}\int_{(\sigma_0)}\Bigl(-\frac{L'}{L}(s,\chi)\Bigr)e^{Us}\hat w(s)\,ds .
+\]
+Truncate at $|\Im s|=T$ and move the segment to $\sigma=1-\eta$; the pole at $1$ (principal $\chi$) has residue $e^U\hat w(1)$. Using $|L'/L|\le6U$ on $\sigma_0$ (Lemma~\ref{ov2:lem:cheb}), the tails, the left side and the horizontal sides contribute at most $10^3e^UU/T$, $10^7H^2e^{U-\eta U}$ and $10^7H^2e^U/T^2$. As $\eta U=H^3/1000\ge4H$ and $2\cdot10^8H^4\le e^H$, the error is at most $e^{U-3H}$.
+
+\emph{Primes.} Averaging over $\chi$, and using $q\le e^H$, $\sum_{n\equiv1(q)}\Lambda(n)w(\log n-U)\ge e^U/(4q)-e^U/(16q)$. Proper prime powers contribute at most $(U+1)e^{(U+1)/2}\le e^U/(16q)$. So some prime has $w(\log p-U)>0$, that is $U<\log p<U+1$.
+\end{proof}
+
+\begin{theorem}[Compact data exist, with an explicit condition]\label{ie:thm:cdata}
+Let $J\ge0$ be an integer, $0<\varepsilon\le\frac1{100}$, $C\ge\max(c_0(J),q_0)$, $Q_0=q_0d$ and $n\ge120/\varepsilon$ an integer. For $x>1$ put $v=\log x$, $\alpha=\varepsilon/6$, $W=e^{\alpha v}$, $B=W^6$, and suppose
+\begin{equation}\label{ie:eq:sys}
+\begin{gathered}
+v\ge\max\{100,(n+2)/\alpha\},\quad \varepsilon v\ge10^{12}C,\quad W\ge(10^6v+2)^2,\\
+W\ge q_0(10368v)^n,\quad (W/2)^3\ge7776vn2^n,\quad B\ge4d^2+2,\\
+e^{\varepsilon v/4}\ge\max\{10^4,\ 8(4Q_0)^{3/2},\ (64v+12)\log Q_0\}.
+\end{gathered}
+\end{equation}
+Then there are compact data with witness $J$ at $x$ with $L=x^\varepsilon$, $\log x_1=x^{\varepsilon/6}\ge(10^6\log x)^2$ and $\#\Phi_a\le\#\Phi_bL$; every $U\ge L$ admits a prime $p\equiv1\pmod{q_2^2}$ with $U<\log p<U+1$; and $\log x_1$ may be lowered to any value in $[10^6\log x,x^{\varepsilon/6}]$. If \eqref{ie:eq:sys} holds at $v$, it holds at every larger $v$.
+\end{theorem}
+
+\begin{proof}
+\emph{Monotonicity.} For $v\ge(n+2)/\alpha$ the differences of logarithms in \eqref{ie:eq:sys} increase. \emph{Scales.} $\log L=\varepsilon v\ge10^{12}c_0(J)$, $100\varepsilon v\le v$, $10^6v\le W$, $10^6W\le W^6$, $6\log W=\log L$. \emph{Ranks.} Take $m=2^{e+1}$ and $r$ the least powers of $2$ and $3$ with $m\ge e^{v/2}$, $r\ge e^{5v}$, and $s=22(e+1)$; then $e^{11v}\le2^s\le e^{12v}\le W^n$ (as $\alpha n\ge20$), $s\le32v$ and $W\le2^s$. \emph{Windows.} Let $q=q_2(s)^2$; then $\log q\le(64v+12)\log Q_0$, and for $U\ge B$ Lemma~\ref{ie:lem:prime} applies with $Q=Q_0$, giving (f). Also $q_1d\mid q_2$ since $v_2(q_0)\ge4$, $3\mid q_0$ and $c_s\le s+5$. \emph{The two primes.} Reduced forms of discriminant $-d$ give $h_K\le d$, so $2h_K+1\le B$, and primes $p_i'\equiv1\pmod q$ with $\log p_i'\in(10B+2i,10B+2i+1)$, $0\le i\le h_K$, lie in $[b^{10},b^{11}]$ and split in $K$ by reciprocity ($p_i'\equiv1\pmod d$, $-d\equiv1\pmod4$); the pigeonhole step of Proposition~\ref{ov2:prop:exist} gives $p_0,p_1,\pi$. \emph{Thick places.} Proposition~\ref{ie:prop:thick} applies, since $324s\le10368v$, and gives $\#\Phi_a/\#\Phi_b<3^{c_s}n2^nW^3\le7776vn2^nW^3\le W^6=L$. \emph{Lowering $x_1$.} Only (a) involves $x_1$, and it persists.
+\end{proof}
+
+\begin{corollary}[Readable integer data]\label{ie:cor:readable}
+Let $J$, $\varepsilon$ and $n$ be as in Theorem~\ref{ie:thm:cdata}, $C\ge\max(C_P(J),q_0)$ and $x$ an integer satisfying \eqref{ie:eq:sys}. If $\varepsilon<\frac1{100}$ and $(1-100\varepsilon)v\ge100\log2$, there are admissible data in the sense of Section~\ref{ov2:sec:data}, with $C_P(J)$ for $C_P$, with $x_1=\lfloor e^W\rfloor$ and $b$ the least multiple of $q_1(s)x_1$ above $e^{W^6}$. If $\varepsilon=\frac1{100}$ and $\varepsilon v\ge10^{12}C+1$, the same holds with $x_1=\lfloor e^{W-1}\rfloor$ and $b=q_1x_1\lfloor e^{W^6}/(q_1x_1)\rfloor$; the first choice then fails, since it gives $100\log\log b>\log x$.
+\end{corollary}
+
+\begin{proof}
+As $q_1\le243s\,2^sq_0\le7776q_0ve^{12v}$, $7776q_0v\le W$, $12v\le W$ and $x_1\le e^W$, $q_1x_1\le We^{2W}\le\frac12e^{W^6}$, so $\log b\in[W^6,W^6+\log2]$ in the first case and $[W^6-\log2,W^6]$ in the second; the scale conditions follow as in Theorem~\ref{ie:thm:cdata}, with the extra hypothesis absorbing $\log2$ in $100\log\log b\le v$, resp.\ the $+1$ absorbing it in $10^{12}C\le\log\log b$. Lemma~\ref{ov2:lem:behrend} with $W/2$, $l_0=3^{c_s-1}$, $k=r+1-m$, $t=5r$ and the primes up to $kt$ applies, giving $T(s)\le\#\Phi_b(W/2)^6\le\#\Phi_b\log b$: $W/2\le2^s\le e^{12v}\le(W/2)^n$, $(2l_0)^n\le W/2$, $3l_0n2^n\le(W/2)^3$ and $2l_0(kt+1)<e^{11v}\le2^s$ follow from \eqref{ie:eq:sys}. The pair $p_0,p_1$ comes from the unit windows at $10\log b+2i$, and the level prime $N$ from Lemma~\ref{ie:lem:prime} at the target $U\ge10\log b$ of Section~\ref{ov2:sec:data}; $N\equiv1\pmod4$ is a norm from $\mathbb Q(i)\subseteq E$.
+\end{proof}
+
+\begin{lemma}[Theta translates of CM data]\label{ie:lem:theta}
+Let $d\equiv3\pmod4$, $\Lambda\subset\mathbb C$ a lattice of area $A$ with $O_K\Lambda\subseteq\Lambda$, $t$ a point with $2t\in\Lambda$, $t\notin\Lambda$, and $\theta(z)=U_t\sigma(z)/U_t\sigma(0)$, where $U_yf(z)=e^{-\pi(z\bar y+|y|^2/2)/A}f(z+y)$ and $\sigma$ is the reduced sigma function of $\Lambda$, the Weierstrass sigma function times the factor $e^{-cz^2/2}$ for which $\sigma(z+\lambda)=\pm e^{\pi\bar\lambda(z+\lambda/2)/A}\sigma(z)$ for $\lambda\in\Lambda$ (the section of degree one of the source). Then for all $u\in\mathbb C$
+\[
+\|U_u\theta(0)\|=e^{-\pi|u|^2/(2A)}|\theta(u)|\le8e^{\pi\sqrt d/8}\le e^{3+\lceil\sqrt d\rceil}.
+\]
+\end{lemma}
+
+\begin{proof}
+The equality is the definition. $\theta$ is entire, $\theta(0)=1$, its zeros are the points of $t+\Lambda$, all simple, and $n(u)=e^{-\pi|u|^2/(2A)}|\theta(u)|$ is $\Lambda$ periodic, by the functional equation of $\sigma$. Take a reduced basis $\Lambda=\mathbb Z\lambda+\mathbb Z\lambda\tau$, $y=\Im\tau\ge\sqrt3/2$; as $\frac{1+i\sqrt d}2\lambda\in\Lambda$, $y\le\sqrt d/2$. The point $t/\lambda$ is congruent to $\frac12$, $\frac\tau2$ or $\frac{1+\tau}2$; let $\vartheta$ be the theta function with characteristic $(\frac12,0)$, $(0,\frac12)$ or $(0,0)$ vanishing there, and $m(u)=e^{-\pi(\Im z)^2/y}|\vartheta(z)/\vartheta(0)|$, $z=u/\lambda$, also periodic. Since $\pi|z|^2/(2y)-\pi(\Im z)^2/y=\pi\re(z^2)/(2y)$ is harmonic and the zeros agree, $\log n-\log m$ extends to a bounded harmonic function, hence equals its value $0$ at $0$. With $q=e^{-\pi y}<\frac18$, completing the square bounds the numerator of $m$ by $1+2/(1-q)<4$, and $|\vartheta(0)|\ge\frac12$ for $\alpha=0$, $|\vartheta(0)|\ge q^{1/4}$ for $(\frac12,0)$. So $n\le\max(8,4q^{-1/4})\le8e^{\pi\sqrt d/8}$.
+\end{proof}
+
+\begin{lemma}[A witness for the geometric constant]\label{ie:lem:witness}
+The statement of \texttt{exists\_\allowbreak{}isJetConjugate\_\allowbreak{}generator} holds with the constant $J=7+\lceil\sqrt d\rceil$, and that of the integral vacuum bound \texttt{exists\_\allowbreak{}mul\_\allowbreak{}vacElem\_\allowbreak{}integral\_\allowbreak{}bounded} of the readable edition with $J$, indeed with $5+\lceil\sqrt d\rceil$. At $d=9239$, $J=104$.
+\end{lemma}
+
+\begin{proof}
+In the formal proof the scalar, the adeles and the vector are built without the archimedean constant, and the archimedean clause rests on an identity of the formal proof: for $\sigma\in\operatorname{Gal}(\mathbb C/K)$, $\sigma(c_\ast\,{\rm vac}(x))$ is a sum of at most $N^{4fl}$ terms ($N=q_1(s)$, $f$ the number of infinite places of $E$, $l$ the rank), each a root of unity times a product of $N^2l$ values $U_y\theta(0)$ for CM data of the conjugate lattice, $\theta$ being the section of degree one of Lemma~\ref{ie:lem:theta}. Each factor is at most $e^{3+\lceil\sqrt d\rceil}$, and $f\le N$ gives $N^{4fl}\le e^{4N^2l}$, so $\|\sigma(c_\ast\,{\rm vac}(x))\|\le e^{JN^2l}$. The source bounds each factor by $M\le e^M$ for a nonexplicit $M$; only this step changes. In the readable edition there are $N^{2f}$ terms of $N^2$ factors, giving $5+\lceil\sqrt d\rceil$. Finally $96^2<9239<97^2$.
+\end{proof}
+
+The lemma bounds the least witness, not the selected $J_0$ (Remark~\ref{ie:rem:eff}).
+
+\begin{lemma}[The arithmetic terms]\label{ie:lem:arith}
+Let $d\equiv3\pmod4$ be a prime, $d>3$, and $N\ge3$.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item $|\ell_K|\le1+\frac{\sqrt d}\pi((\log d)^2+2\log d)$.
+\item $\sum_\zeta|\log|\Phi_N'(\zeta)||\le\varphi(N)\bigl(\log N+2(2^{\omega(N)}-1)\log2\bigr)$, the sum over primitive $N$th roots of unity.
+\item If $\|\Psi_N\|_1<N$, where $\Psi_N=(X^N-1)/\Phi_N$ and $\|\cdot\|_1$ is the sum of the moduli of the coefficients, the sum in (2) equals $\log|{\rm disc}\,\Phi_N|=\varphi(N)\bigl(\log N-\sum_{p\mid N}\frac{\log p}{p-1}\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $L(1,\chi_K)=\pi h_K/\sqrt d\ge\pi/\sqrt d$, and $|L'(1,\chi_K)|\le\log d(1+\log d)+\log d$ by splitting at $n=d$ and partial summation with $|\sum_{n\le t}\chi_K(n)|\le d$. (2) From $\Phi_N=\prod_{e\mid N}(X^{N/e}-1)^{\mu(e)}$, $|\Phi_N'(\zeta)|=N\prod_{1<e\mid{\rm rad}N}|1-\zeta^{N/e}|^{\mu(e)}$; the mean of $\log|1-\eta|$ over primitive $e$th roots $\eta$ is $\log\Phi_e(1)/\varphi(e)\ge0$ and $\log|1-\eta|\le\log2$, so the mean of its modulus is at most $2\log2$. (3) From $\Phi_N'(\zeta)\Psi_N(\zeta)=N\zeta^{N-1}$, $|\Phi_N'(\zeta)|\ge N/\|\Psi_N\|_1>1$, and the product in (2) with $\Phi_p(1)=p$ and $\Phi_e(1)=1$ for $e$ with at least two prime factors gives the formula \cite[Proposition~2.7]{Washington97}.
+\end{proof}
+
+\begin{corollary}[Thresholds at $(18480,9239)$]\label{ie:cor:thresh}
+Let $q_0=18480$, $d=9239$.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Every admissible datum, compact or readable, with any witness $J\ge0$, has $\log x\ge10^{14}c_0(J)$ (resp.\ $10^{14}C_P(J)$) $>6.62\cdot10^{18}$; this holds for the selected witnesses.
+\item $66314.08508368716<c_0(104)<66314.08508368717$, and with the witness $J=104$ of Lemma~\ref{ie:lem:witness} compact data exist at every real $x$ with $\log x\ge6.6315\cdot10^{18}$ ($\varepsilon=\frac1{100}$, $n=12000$), and readable integer data at every integer $x$ with $\log x\ge6.6315\cdot10^{18}+100$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+In exact integer arithmetic $\Phi_{18480}\Psi_{18480}=X^{18480}-1$ and $\|\Psi_{18480}\|_1=1388<18480$, so Lemma~\ref{ie:lem:arith}(3) applies, and certified enclosures give $29243.61084187<\log|{\rm disc}\,\Phi_{18480}|<29243.61084188$ and $2.47424181543<|\ell_K|<2.47424181545$ (with $L(1,\chi_K)=4.54309\ldots$, consistent with $h_K=139$). With $2d+6+q_0=36964$, $c_0(J)>66210.08$ for every $J\ge0$, and (a) gives $\log x\ge10^{14}c_0(J)$; this is (1), and with $J=104$ the enclosure of (2). Take $C=66314.0851$ in Theorem~\ref{ie:thm:cdata}: at $v=10^{10}$ every condition of \eqref{ie:eq:sys} except $\varepsilon v\ge10^{12}C$ holds, by certified logarithms, hence for all larger $v$, and $\varepsilon v\ge10^{12}C$ is $v\ge6.63140851\cdot10^{18}$. For readable data use Corollary~\ref{ie:cor:readable} with $C_P(104)=c_0(104)$, which needs $100$ more.
+\end{proof}
+
+
+\begin{proposition}[An effective Landau window]\label{ie:prop:window}
+Let $Q_0=q_0d$, $H_P=\max(10^4,8(4Q_0)^{3/2},\log Q_0)$ and $\eta_P=1/(1000H_P)$. For every real $t\ge1200/\eta_P$ and every $0\le c'\le e^t$ there is $u\in[t,t^2]$ with $R_{q_0}(e^u)-c'R_1(e^u)\le e^{-t}$. At $(18480,9239)$, $1200/\eta_P<1.72\cdot10^{20}$, so $t=10^6\log x$ is admissible once $\log x\ge1.72\cdot10^{14}$.
+\end{proposition}
+
+\begin{proof}
+Every character in $G_j$ ($j\in\{q_0,1\}$, Proposition~\ref{ov2:prop:res}) has modulus dividing $Q_0$, its zeros in $\re s>0$ are those of the induced character modulo $Q_0$, and real characters modulo $Q_0$ have conductor dividing $4Q_0$. So the disc argument in the proof of Lemma~\ref{ie:lem:prime}, with $H_P$, $\eta_P$ and $|t|\le4$, gives $|L'/L+e_\chi/(s-1)|\le A_P=10^5H_P^2$ on the disc $D=\{|s-4|\le R\}$, $R=3+\eta_P/2$, which lies in $\re s\ge1-\eta_P/2$ (for $\re s\ge1+\eta_P$ use Lemma~\ref{ov2:lem:cheb}). Hence $|G_j|\le2A_P+1$ on $D$, $|c_j|\le2A_P+1$, and the transform $F_j=(G_j/s-c_j)/(s-1)$ is bounded by $K_P=20A_P/\eta_P$ on $\partial D$; also $|R_j(e^u)|\le6u+|c_j|\le K_Pe^u$. Run the proof of Lemma~\ref{ov2w:lem:window} with this $R$, with $K_P$ in place of $t$ in the growth and moment bounds, and $\Delta=\log(1+\eta_P/6)\ge\eta_P/12$, so $99/\Delta\le1188/\eta_P$. The one change is $K_P(1+c')+1\le e^{2t}$, which holds because $2K_P+1\le10^{10}H_P^3\le e^t$; the last ratio becomes $3K_P(1+c')e^{t-k\Delta}\le3e^{-8t}$. At the reference pair $H_P=8(4Q_0)^{3/2}<1.428\cdot10^{14}$.
+\end{proof}
+
+With Theorem~\ref{ie:thm:cdata} the scale $u$ lies in $[10^6\log x,x^{\varepsilon/6}]$, and once also $\log x\ge1.2H_P$ Proposition~\ref{ie:prop:window} applies with $c'=c\le L\le e^t$ and $t^2\le x^{\varepsilon/6}$, so the choice of $x_1$ in Proposition~\ref{ov2w:prop:bound} and Theorem~\ref{ie:thm:J} is effective as well.
+
+% New subsection of ch/nc_v3_ie.tex: insert after the paragraph that closes Section ie:sec:eff (the one after Proposition ie:prop:window) and before \subsection{Open problems on the compact passage}.
+\subsection{The minimal input}\label{ie:sec:minimal}
+
+The deduction of Section~\ref{ov2:sec:bound} uses the main inequality for one datum at each large integer. Fix a parameter pair $(q_0,d)$ and $0<\varepsilon<\frac1{100}$, and let $(\mathrm{Min}_\varepsilon)$ say: \emph{for every large integer $x$ there are admissible data (Section~\ref{ov2:sec:data}) with scale $x$, $\log b\le2x^\varepsilon$, $\log x_1\ge x^{\varepsilon/12}$ and $m\,{\rm rem}\le fa(\log b)^5$.} It is existential, hence, by Proposition~\ref{ov2:prop:exist}, weaker than the Input, which is universal over data; it is not the inequality (M) of Chapter~\ref{mq:ch:main}.
+
+\begin{proposition}[The minimal input is the weak form of (E)]\label{ie:prop:minimal}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item $(\mathrm{Min}_\varepsilon)$ implies $R_{q_0}(x)\le x^{-1/2+7\varepsilon}$ for every large integer $x$.
+\item If $0<\eta<5\varepsilon$ and $R_{q_0}(x)\le x^{-1/2+\eta}$ for every large integer $x$, then $(\mathrm{Min}_\varepsilon)$ holds.
+\item $(\mathrm{Min}_\varepsilon)$ follows from Theorems A, B and C (Theorems~\ref{ov3:thm:A}, \ref{ov3:thm:B} and~\ref{thc:thm:C}) with $\mathcal A\ge0$, and from the compact statements \texttt{exists\_\allowbreak{}data}, \texttt{Data.\allowbreak{}remainder\_\allowbreak{}eq} and \texttt{star\_\allowbreak{}inequality} (Propositions~\ref{ov2w:prop:bound} and~\ref{ie:prop:crem}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) As in the proof of Proposition~\ref{ov2:prop:bound} with $\delta=\varepsilon$: Lemma~\ref{ov2:lem:step} uses the main inequality only for the datum at hand, and Theorem~\ref{ov2:thm:pnt} with $B\ge24/\varepsilon$ gives $|R_{q_0}(x_1)|,|R_1(x_1)|\le x^{-2}$, so $R_{q_0}(x)\le(64\varphi(q_0)+3)x^{-1/2+6\varepsilon}$.
+
+(2) Take the data of Proposition~\ref{ov2:prop:exist}: $m<2\sqrt x$, $x^\varepsilon\le\log b\le2x^\varepsilon$, $\log x_1\ge x^{\varepsilon/6}-1\ge x^{\varepsilon/12}$. The thick places lie in the fibre of class $-1$ modulo $q_0$, which has $\#\Phi_a$ elements, so $\#\Phi_b\le\#\Phi_a$. By Lemma~\ref{ov2:lem:rem}, the hypothesis and Theorem~\ref{ov2:thm:pnt} at $x_1$ as in (1), for large $x$
+\[
+m\,{\rm rem}\le2\sqrt x\,a\#\Phi_a\bigl(x^{-1/2+\eta}+2x^{-2}\bigr)\le3a\#\Phi_a\,x^\eta\le\varphi(q_0)\#\Phi_a\,a\,x^{5\varepsilon}\le fa(\log b)^5,
+\]
+as $f=\varphi(q_0)\#\Phi_a$ (Lemma~\ref{ov2:lem:sizes}).
+
+(3) Proposition~\ref{ov4:prop:comp} gives the main inequality for the data of (2). Proposition~\ref{ov2w:prop:bound} with $\varepsilon/2$ gives $R_{q_0}(x)\le x^{-1/2+4\varepsilon}$ for large $x$, and (2) applies with $\eta=4\varepsilon$.
+\end{proof}
+
+\begin{corollary}[The Riemann hypothesis relative to the minimal input]\label{ie:cor:minRH}
+If $(\mathrm{Min}_\varepsilon)$ holds at $q_0=18480$ for every prime $d\equiv9239\pmod{18480}$ and every $0<\varepsilon<\frac1{100}$, then $Z$, and in particular $\zeta$, has no zero in $\Re s>\frac12$. So the Riemann hypothesis follows from the compact statements of Proposition~\ref{ie:prop:minimal}(3), formally verified and not refereed \cite{Ser26}.
+\end{corollary}
+
+\begin{proof}
+Given $\epsilon>0$ in \eqref{sp:eq:E}, take $7\varepsilon<\epsilon$; Proposition~\ref{ie:prop:minimal}(1) gives \eqref{sp:eq:E} with $k=0$ and $\mathcal X$ the large integers, which meet every $[y,y+\sqrt y]$. So $(\mathrm E_{1/2})$ holds with $\mathcal D$ all primes of the class, and Corollary~\ref{sp:cor:liuform} applies. The last sentence is Proposition~\ref{ie:prop:minimal}(3).
+\end{proof}
+
+By (1) and (2), $(\mathrm{Min}_\varepsilon)$ for every $\varepsilon$ is the integer form of Theorem~\ref{ie:thm:E}: the depth of the proof is all in it, and certifying it means certifying the weak form of (E). The editions formally verify that bound (Theorem~\ref{ie:thm:E}, Proposition~\ref{ov2w:prop:bound}) and \texttt{riemannHypothesis} directly (Section~\ref{ie:sec:formal}); what this route adds is that every step after the main inequality is checked by hand.
+
+\begin{proposition}[The packaged conditional reduction; conditional on named inputs]\label{ie:prop:map}
+Let $q_0=18480$ and let $(\mathrm M^\flat)$ say: there is a fixed $K\ge1$ such that for every prime $d\equiv9239\pmod{18480}$, every $0<\epsilon<\frac1{100}$ and every large integer $x$ there are admissible data at $x$ with
+\[
+m\ge\sqrt x\,L^{-K},\quad L\le x^{K\epsilon},\quad\log x_1\ge x^{\epsilon/K},\quad f\le\varphi(q_0)L^K\#\Phi_b,\quad\#\Phi_a\le L^K\#\Phi_b,\quad m\,{\rm rem}\le faL^K .
+\]
+Assume that for these $d$, $\epsilon$, $x$ one choice of the data satisfies the hypotheses (Data), (Rows), (N), (SM), (Pair), (F1) to (F3), (R), (H) and (Aux) of the account of the depth inequality followed in Section~\ref{ov3:sub:below}, with one $C\ge1$ independent of $d,\epsilon,x,m$, where: (Data) extends the arithmetic data to one system of Weil data, source and target spaces, row maps, metrics and lifts, with $s>0$ and the main term nonnegative; (Rows) is a spanning set of integral columns with size excess at most $B_C=faL^C$ and joint lifted index at most $|t|sB_C$ for every finite $t$; (N) and (SM) are the hypotheses of Theorem~\ref{ov3:thm:span}; (Pair) and (F1) to (F3) are the pairing clause of the Gram squeeze and the determinant factorisation (counterparts of Theorem~\ref{thc:thm:factor} and Inputs R and S); (R), (H) and (Aux) are the single lift ratio bounds, the reciprocal height and the auxiliary forms (counterparts of Theorem~\ref{thc:thm:C} and Inputs L and X). Suppose also that the bookkeeping inequalities hold: $\beta_3/(1-\varepsilon_3)\le L^C$, $\kappa_3\le(1-\varepsilon_3)^2/b^2$ with $\beta_3,\varepsilon_3$ and $\kappa_3=\nu_3+2\varepsilon_3$ the constants $\beta,\varepsilon,\kappa$ of Theorem~\ref{ov3:thm:span}, and $4(b_{\rm sh}+b_{\rm den})/b^2\le faL^C$ for the completion costs. Then $(\mathrm M^\flat)$ holds with $K=\max(12,2C+3)$, and for every $\nu>0$ and every large integer $x$, $R_{q_0}(x)\le x^{-1/2+\nu}$ for each fixed $d$ of the class. So the Riemann hypothesis follows from these hypotheses.
+
+For any fixed admissible $q_0,d,\epsilon$, the quantitative statements S1 to S4 of the account of Section~\ref{ov3:sub:below}, on the data of S1 at each large integer $x$ and with $\mathcal A\ge0$, give the minimal input $(\mathrm{Min}_\epsilon)$ of Section~\ref{ie:sec:minimal} at that triple.
+\end{proposition}
+
+\begin{proof}
+Take $u=4/b^2$. By (Data) and (N), $d_T>0$. Theorem~\ref{ov3:thm:span} gives a set $t$ of translates with $|t|s\le d_TL^{C+2}$ and rank $n\ge(1-u)d_T$, and by equality of images one may choose a basis of the span among the rows of (Rows) for $t$, with lifted index at most $\delta=d_TfaL^{2C+2}$. Hadamard's inequality at every conjugate bounds its log squared covolume by $n(\mathcal A-m\,{\rm rem}+B_C)$, where $\mathcal A$ is the main term. As $(d_T-n)(b_{\rm sh}+b_{\rm den})\le d_TB_C$, the squeeze applies to this family and subtraction gives $n\,m\,{\rm rem}\le(n-d_T)\mathcal A+(n+3d_T)B_C+2\delta$. The first term is nonpositive and $n\ge d_T/2$, so $m\,{\rm rem}\le faL^{2C+3}$ eventually. With $K=\max(12,2C+3)$ the scale clauses of $(\mathrm M^\flat)$ follow from Proposition~\ref{ov2:prop:exist}, Section~\ref{ov2:sec:data} and the construction of the data, as in Corollary~\ref{ie:cor:readable}. For the analytic deduction, Lemma~\ref{ov2:lem:rem} gives ${\rm rem}=a\{\#\Phi_b(R_{q_0}(x)-R_{q_0}(x_1))+\#\Phi_aR_1(x_1)\}$ and the prime number theorem bounds $R_{q_0}(x_1)$ and $R_1(x_1)$ by $\exp(-c_d\sqrt{\log x_1})$. Dividing by $a\#\Phi_b$ gives $R_{q_0}(x)\le\varphi(q_0)x^{-1/2+3K^2\epsilon}+O_{q_0,d}\bigl((1+x^{K^2\epsilon})\exp(-c_dx^{\epsilon/(2K)})\bigr)$, and for given $\nu$ one takes $3K^2\epsilon<\nu$. The conclusion is the case $k=0$ of the criterion used in Corollary~\ref{ie:cor:minRH}. For the last assertion, S2 and S3 give the same family with $n\ge d_T/2$, $\delta\le30d_TfaL^4$ and, with $B_C=faL^4$, S4 gives $d_T(\mathcal A-3B_C)\le n(\mathcal A-m\,{\rm rem}+faL^4)+2\delta$, so the same subtraction gives $m\,{\rm rem}\le127\,faL^4\le faL^5$.
+\end{proof}
+
+The account of the depth inequality is not refereed, and the account of Seo \cite{Seo26} that it follows is AI assisted and not refereed. The proposition proves nothing about the hypotheses themselves: it derives $(\mathrm M^\flat)$ only from the hypotheses named in it, none of which is proved here. A corresponding construction at depth $x^\eta$ instead of $\sqrt x$ gives a zero free half plane by Theorem~\ref{ce:thm:eta}.
+
+\subsection{Open problems on the compact passage}\label{ie:sec:copen}
+
+\begin{openproblem}[A numerical threshold for (E)]\label{ie:op:thresh}
+At $(q_0,d)=(18480,9239)$, prove the main inequality $m\,{\rm rem}\le fa(\log b)^5$ for every compact datum with witness $J=104$. With Theorem~\ref{ie:thm:cdata}, Corollary~\ref{ie:cor:thresh} and Propositions~\ref{ie:prop:crem} and~\ref{ie:prop:window} this would give, for each fixed $0<\varepsilon<\frac1{100}$, an explicit $x_0(\varepsilon)$ with $R_{q_0}(x)\le\varphi(q_0)x^{6\varepsilon-1/2}+x^{-10^6}$ for all real $x\ge x_0(\varepsilon)$.
+\end{openproblem}
+
+\begin{openproblem}[The total correlation for the readable data]\label{ie:op:J}
+Fix $0<\varepsilon<\frac1{100}$ and, at each large integer $x$, readable data and the readable rows of Section~\ref{abc:sec:budget}. Prove $\sup_\sigma J(G^\sigma)/(n\mathcal E)\to0$ as $x\to\infty$, the supremum over the $\sigma$ with $\log\det G^\sigma\ge V^\ast-n\mathcal B$, as Theorem~\ref{ie:thm:J}(4) does for the compact rows.
+\end{openproblem}
+
+
+
+
+\subsection{The sharp constant, numerically, and a direct proof at moderate $x$}\label{ie:sec:numerics}
+
+For the modulus $8$ and a prime $d\equiv7\bmod8$ the slack is $\mathcal S_d(x)=W_0+W_d-4\sqrt x\,R_d(x)$, and by Proposition~\ref{ie:prop:allx} $0\le\mathcal S_d(x)-(\log x+D_0)/\sqrt x\le2(W_0+W_d)$ for all $x>1$. We computed $W_0=0.753264$, $W_d$ and $c_d$ from $L'/L(1,\cdot)$, and $R_d$ from a sieve to $10^8$ (Table~\ref{ie:tab:direct}).
+
+The formula can be tested from the other side. For $d=7$ we located the zeros of the eight $L$ functions up to height $60$ on the critical line, $277$ zeros with positive ordinate (the count confirmed by the argument principle), and rebuilt $\mathcal S_7$ from them, replacing the zeros above height $60$ by their mean. Without the term $(\log x+D_0)/\sqrt x$ of Proposition~\ref{ie:prop:allx} the two computations differ by at most $0.073$ on $10^2\le x\le10^8$ and $0.017$ beyond $10^6$; with it, by at most $0.016$, and $0.014$ beyond $10^6$, which is the truncation (Figure~\ref{ie:fig:duality}, whose lower panel shows the two nonnegative sums).
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.88\textwidth]{fig/v3/ie_duality.pdf}
+\caption{The slack for $q=8$, $d=7$ computed from the primes and rebuilt from the zeros up to height $60$ (top), and its two nonnegative parts (bottom).}\label{ie:fig:duality}
+\end{figure}
+
+For the modulus of the proof, $q_0=18480$ and $d=9239$, there are $3840$ characters and $7680$ $L$ functions, of conductor up to $1.71\cdot10^8$. From $L(1,\cdot)$ and $L'(1,\cdot)$, by Hurwitz sums and a Fourier transform over the character group,
+\[
+\begin{gathered}c_d=-0.0037217891,\qquad W_0=19988.29,\\W_d=55023.47,\qquad W_0+W_d=75011.76,\end{gathered}
+\]
+reproduced by an independent computation. Up to $10^{12}$ the weights are carried by the $4\,896\,600$ primes $\equiv1\bmod18480$ that are inert in $K$, the least being $258721$, and by $d^2=85359121$, which is $\equiv1\bmod q_0$ and has weight $\log d$; no other prime power below $10^{12}$ has positive weight. Up to $10^{13}$ there are $45\,063\,068$ such primes and one more prime power of positive weight, $21121^3$. On $2\le x\le10^{12}$ the slack $\mathcal S_d(x)=W_0+W_d-3840\sqrt x\,R_d(x)$ stays between $74048$ and $75066$, within $1.3$ per cent of $W_0+W_d$, so $R_d(x)\le0.251/\sqrt x$ there (Theorem~\ref{ie:thm:direct}); in extended precision the same holds up to $10^{13}$.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.92\textwidth]{fig/v3/ie_slack.pdf}
+\caption{The twisted slack divided by $W_0+W_d$: for $q_0=18480$, $d=9239$ on $2\le x\le10^{11}$ (top, the envelope of its values, between $0.987$ and $1.001$), and for $q=8$ and $d=7$, $23$, $31$, $47$, $71$, $79$ on $10^2\le x\le10^8$ (bottom, between $0.43$ and $1.54$). By Proposition~\ref{ie:prop:allx} a curve stays above $0$, up to the term $(\log x+D_0)/\sqrt x$, and below $2$.}\label{ie:fig:slack}
+\end{figure}
+
+For $q=8$ and $100\le x\le10^8$, $R_d(x)\le(W_0+W_d-\min\mathcal S_d)/(4\sqrt x)$, for instance $R_7(x)\le0.420/\sqrt x$. The values stay inside $[0,2(W_0+W_d)]$, and the mean of $\mathcal S_d$ against $dx/x$ is near $W_0+W_d$, which checks the constants.
+
+These numbers and the proof of the bound do not meet. The proof applies only to very large $x$: every admissible datum has $10^{12}C_P\le\log\log b$ and $100\log\log b\le\log x$, and at $(18480,9239)$ the form of the constant gives $C_P>66210$, so $\log x>6.62\cdot10^{18}$ (Corollary~\ref{ie:cor:thresh}; $C_P\ge q_0$ alone gives $1.8\cdot10^{18}$). The edition's choice of scales asks for more: with $W=x^{\epsilon/6}$ its conditions include $10^{12}C_P\le\log W$, which gives $\log x>3.9\cdot10^{19}$ for every $\epsilon<\frac1{100}$, and $n\log W\ge99\,q_0d\log x$ with $(5184\log x)^n\le W$, which alone gives $\log x>2.9\cdot10^{17}$. These are necessary conditions. Data built with the explicit witness of Lemma~\ref{ie:lem:witness} exist from $\log x\ge6.6315\cdot10^{18}$ (Corollary~\ref{ie:cor:thresh}), but the main inequality is proved only for the constant selected by choice, so no threshold beyond which the proof is known to apply is available (Open problem~\ref{ie:op:thresh}). The two are joined only through the conclusion, Proposition~\ref{ie:prop:allx}, with which the computation agrees.
+
+On a finite range the bound can be proved directly from the primes alone; the only analytic input is the constant $c_d$, a combination of values of $L'/L$ at $s=1$.
+
+\begin{lemma}[Between two jumps]\label{ie:lem:between}
+Let $\xi_0<\xi_1$ be consecutive points of the support of $\lambda_{q_0}$, and $g(x)=\varphi\sqrt x\,R_d(x)$. On $[\xi_0,\xi_1]$, $R_d(x)=A-P/x-\frac{\log x}{\varphi}-c_d$ with constants $A=\sum_{n\le\xi_0}\lambda(n)/n$ and $P=\sum_{n\le\xi_0}\lambda(n)$, and
+\[
+g'(x)=\frac{\varphi}{2\sqrt x}\,\beta(x),\qquad\beta(x)=A-c_d+\frac Px-\frac{\log x+2}{\varphi},
+\]
+where $\beta$ is decreasing. Hence $g$ increases and then decreases on $[\xi_0,\xi_1]$, so that
+$g\ge\min(g(\xi_0),g(\xi_1))$ on $[\xi_0,\xi_1]$, and on every subinterval $[y_0,y_1]$
+\[
+g(x)\ \le\ g(y_0)+\max\bigl(0,g'(y_0)\bigr)(y_1-y_0),\qquad y_0\le x\le y_1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Differentiate; $P\ge0$ because the weights are nonnegative, so $P/x$ and $-\log x$ are decreasing. If $\beta(y_0)>0$ then $g'(x)\le\varphi\beta(y_0)/(2\sqrt{y_0})=g'(y_0)$ for $x\ge y_0$, and if $\beta(y_0)\le0$ then $g'\le0$.
+\end{proof}
+
+So the extremes of $\varphi\sqrt x\,R_d(x)$ over a range are decided by finitely many evaluations: the minimum on each interval is at an end, and the maximum at an end or at the zero of $\beta$, enclosed by bisection or bounded by the lemma on a subdivision (the ends of the range and, for the restricted supremum, the point $100$ are added to the support).
+
+\begin{theorem}[The bound at moderate $x$; computer assisted]\label{ie:thm:direct}
+For $q_0=18480$ and $d=9239$, $c_d=-0.003721789078745664262\ldots$ and
+\[
+-54.18\ \le\ 3840\,\sqrt x\,R_d(x)\ \le\ 963.57\qquad\text{for all }2\le x\le10^{12},
+\]
+so that $-0.0142/\sqrt x\le R_d(x)\le0.25093/\sqrt x$ on this range. For $q_0=8$ and all $2\le x\le10^8$ the bounds of Table~\ref{ie:tab:direct} hold. In every case the supremum of $\varphi\sqrt x\,R_d$ is below $W_0+W_d$, so $\mathcal S_d(x)>0$ throughout the range.
+\end{theorem}
+
+\begin{table}[ht]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrrrrrr}
+$d$ & $c_d$ & $W_0+W_d$ & $\inf4\sqrt xR_d$ & $\sup4\sqrt xR_d$ & $\sup$, $x\ge100$ & $\min\mathcal S_d$ & near $x$\\\hline
+7 & $-0.694477$ & 3.7344 & $-1.5068$ & 2.9510 & 1.6769 & 2.057 & $1.78\cdot10^2$\\
+23 & $-0.867252$ & 7.1105 & $-3.6415$ & 4.1690 & 3.3836 & 3.727 & $1.13\cdot10^5$\\
+31 & $-0.894041$ & 8.0902 & $-3.9167$ & 4.3986 & 2.7642 & 5.326 & $9.11\cdot10^5$\\
+47 & $-1.030854$ & 8.6603 & $-2.1569$ & 5.7829 & 2.1492 & 6.511 & $3.66\cdot10^4$\\
+71 & $-0.777044$ & 12.3409 & $-6.5988$ & 7.0352 & 7.0352 & 5.306 & $1.97\cdot10^3$\\
+79 & $-0.906048$ & 11.7359 & $-3.2976$ & 5.7752 & 5.5316 & 6.204 & $1.00\cdot10^2$
+\end{tabular}
+\caption{The modulus $8$: constants, the extremes of $4\sqrt x\,R_d$ on $2\le x\le10^8$ (and the supremum on $x\ge100$), and the minimum of the slack on $100\le x\le10^8$ with its location. So $R_d(x)\le\frac14\sup\cdot x^{-1/2}$ on $2\le x\le10^8$, for instance $R_7(x)\le0.7378/\sqrt x$.}\label{ie:tab:direct}
+\end{table}
+
+\begin{proof}
+The bounds in the statement and in the table are ball arithmetic enclosures computed by the authors with Arb, rounded outward. The constant: for a nonprincipal character $\chi$ modulo $M$, $L(1,\chi)=-\frac1M\sum_a\chi(a)\,\psi(a/M)$ and $L'(1,\chi)=-\log M\cdot L(1,\chi)-\frac1M\sum_a\chi(a)\,\gamma_1(a/M)$, with the digamma function and the first Stieltjes constant of the Hurwitz zeta function, both with rigorous error bounds; for $q_0=18480$ this gives $c_d$ with an error below $10^{-26}$. The primes: a sieve to $10^8$, and for $18480$ a deterministic primality test of the $5.4\cdot10^7$ integers $\equiv1\bmod18480$ below $10^{12}$, with the prime powers added separately. The scan: Lemma~\ref{ie:lem:between} on each interval between points of the support, with all sums carried as balls. An independent recomputation in extended precision (not ball arithmetic), with the exact maximum on each interval between jumps, gives the extreme values $963.31$ near $x=4.0\cdot10^5$ and $-54.18$ near $x=2.1\cdot10^{10}$ for $q_0=18480$ (on $(10^{11},10^{12}]$ the extremes are $99.53$ and $-10.74$; continued to $10^{13}$, it finds no new extremes, and on $(10^{11},10^{13}]$ they are $436.70$, at $x=10^{13}$, and $-10.74$), agrees with $c_d$ to $3\cdot10^{-16}$, and agrees to within $3.1\cdot10^{-4}$ with the extrema of the table. The zero masses, the slack minima and their locations are computed, not enclosed. The strict positivity of $\mathcal S_d$ follows from the enclosures and from the analytic lower bounds for $W_0$ below; no high precision value of $W_0+W_d$ is needed.
+
+For the last sentence, every strip zero $\rho=\beta+i\gamma$ has $\re(\rho(1-\rho))=\beta(1-\beta)+\gamma^2>0$, so every conjugate pair and every real zero adds positive mass and $W_0>0$. By Proposition~\ref{ie:prop:exact}, $W_0+W_d=2W_0+\varphi(\log d+2c_d)$. For $q_0=18480$, $c_d>-0.004$ gives $W_0+W_d>3840(9-0.008)>34000>963.57$. For $q_0=8$ and $d=23,31,47,71,79$ the coarse lower endpoints $-0.869,-0.896,-1.032,-0.779,-0.908$ of $c_d$ give $4(\log d+2c_d)>5,6,7,10,10$ respectively, which exceed the upper bounds $4.1690,4.3986,5.7829,7.0352,5.7752$ of the table.
+
+For $d=7$ the positivity of $W_0$ gives only $4(\log7+2c_7)\simeq2.23$, against the supremum $2.9510$, so a quantitative lower bound for $W_0$ is needed. Use the odd primitive characters $\chi_D$ of discriminants $D=-4,-8$, whose $L$ functions are factors of $Z$. The mass of the zeros of $L(s,\chi_D)$ is $W_D=\log(|D|/\pi)-\gamma_{\mathrm E}+2L'(1,\chi_D)/L(1,\chi_D)$: the logarithmic derivatives of the completion at $1$ and at $0$ differ by $\sum_\rho1/(\rho(1-\rho))$ by the Hadamard product and are opposite by the functional equation, and the odd gamma factor contributes $\Gamma'(1)/\Gamma(1)=-\gamma_{\mathrm E}$ to the difference.
+
+Put $f(t)=\log t/t$. For $a\ge5$ and $h>0$ the alternating sum $S(a,h)=\sum_{j\ge0}(-1)^jf(a+jh)$ satisfies $f(a)/2\le S(a,h)\le f(a)-f(a+h)/2$, because $2S(a,h)-f(a)$ is the alternating sum of the successive differences, which are positive and decreasing by convexity of $f$. The character series at $1$ give $L'(1,\chi_{-4})\ge f(3)-f(5)+f(7)/2>0.181$ and $L'(1,\chi_{-8})\ge f(5)+f(7)-f(3)-f(9)-f(11)+(f(13)+f(15))/2>-0.045$. (for the second, group the residues modulo $8$ and bound the two alternating tails from $9$ and $11$ with step $4$). Also $L(1,\chi_{-4})=\pi/4<0.79$ and $L(1,\chi_{-8})>1$, as its first two blocks already exceed one and every later block of reciprocals has positive sum. Since $\log(4/\pi)>0.24$, $\log(8/\pi)>0.93$ and $\gamma_{\mathrm E}<0.578$, the two masses exceed $0.12$ and $0.26$. The other masses in $W_0$ are positive, so $W_0>0.38$. With $W_0>0.37$ and $c_7>-0.695$, $W_0+W_7>0.74+4(1.945-1.390)=2.96>2.9510$. The reported upper enclosures therefore give $\mathcal S_d(x)>0$ for $2\le x\le10^8$ in the six cases modulo $8$, and for $2\le x\le10^{12}$ at $(18480,9239)$.
+\end{proof}
+
+Two remarks. First, the theorem is unconditional and, by the necessary conditions above (every datum has $\log x\ge10^{14}C_P>6.62\cdot10^{18}$, and the sufficient cutoff $6.6315\cdot10^{18}$ concerns data with an explicit witness, for which the main inequality is not proved) and as the scans modulo $8$ lie outside the condition $18480\mid q_0$, it does not meet the range of the proof of Theorem~\ref{ie:thm:E}. Beyond the scan, Proposition~\ref{ie:prop:allx} gives $R_d(x)\le C/\sqrt x$ with $C=(W_0+W_d)/\varphi+\max(0,\log d+c_d)$, hence $R_d(x)\le x^{-1/2+\epsilon}$ whenever $x^\epsilon\ge C$. Second, Lemma~\ref{ie:lem:between} controls each of the $O(X)$ intervals between jumps up to $X$, including a possible interior maximum; the lemma, and not a grid, is what makes the bound a proof.
+
+\subsection{What verified zeros give}\label{ie:sec:finite}
+
+In the classical case let $R^{(k)}(x)=\mathbb E\,R(xV_k)$, with $V_k$ of density $k(1-v)^{k-1}$ on $(0,1)$ and $R(y)=-\log y+1+\gamma_{\mathrm E}$ for $0<y<1$; let $H_0=3\cdot10^{12}$ be the height to which the zeros of $\zeta$ are verified to lie on the line \cite{PT21}, $\Theta^*=\sup\re\rho$, and $W=\sum_{|\gamma|\le H_0}|\rho(1-\rho)|^{-1}\le2+\gamma_{\mathrm E}-\log4\pi=0.0461914\ldots$.
+
+\begin{proposition}[Finite range, explicit]\label{ie:prop:finite}
+For every integer $k\ge1$ and $x\ge2$,
+\[
+\bigl|R^{(k)}(x)\bigr|\ \le\ \frac{W\,k!}{14^{k}}\,x^{-1/2}+\frac{k!\,\log H_0}{2\,H_0^{\,k+1}}\,x^{\Theta^*-1}+\frac{k\,(2.7+2.2\log x)}{x}.
+\]
+The second term is at most $x^{-1/2}$ when $\sqrt x\le2H_0^{\,k+1}/(k!\log H_0)$; for $k=10$, for all $x\le10^{258}$ (Figure~\ref{ie:fig:range}).
+\end{proposition}
+
+\begin{proof}
+For $y\ge1$, $R(y)=\sum_\rho\frac{y^{\rho-1}}{\rho(1-\rho)}+\frac{\log2\pi}{y}-\frac{r(y)}{\sqrt y}$ with $0<r(y)y^{-1/2}\le0.31/y$, and $R(y)=-\log y+1+\gamma_{\mathrm E}$ for $0<y<1$. Take the mean over $y=xV_k$. Since $\mathbb E\,V_k^{\rho-1}=k!\,\Gamma(\rho)/\Gamma(\rho+k)$, the zeros give $\sum_\rho\frac{k!\,\Gamma(\rho)}{\Gamma(\rho+k)}\frac{x^{\rho-1}}{\rho(1-\rho)}$ less the part with $V_k<1/x$, which for a zero $\beta+i\gamma$ is at most $k\,x^{-1}/(\beta|\rho(1-\rho)|)$ in modulus. Zeros to height $H_0$ have $\beta=\frac12$; above it $1/\beta\le5.6\log|\gamma|$ by the zero free region of \cite{MT15} and the functional equation; so the sum of $1/(\beta|\rho(1-\rho)|)$ is at most $2W+10^{-9}$, and this part is at most $0.1\,k/x$. The term $\log2\pi/y$ contributes at most $k\log(2\pi)\log x/x$, the term $r$ at most $0.31\,k\log x/x$, and the range $xV_k<1$ at most $k(2+\gamma_{\mathrm E})/x$. This gives the last term. In the main sum $|k!\,\Gamma(\rho)/\Gamma(\rho+k)|\le k!/|\gamma|^k$. Zeros with $|\gamma|\le H_0$ have $|\gamma|>14$ and their sum of $|\rho(1-\rho)|^{-1}$ is at most $W$. For the rest, $N(t)\le\frac t{2\pi}\log t$ \cite{HSW22} and partial summation give $\sum_{|\gamma|>H_0}|\gamma|^{-k-2}\le\frac12H_0^{-k-1}\log H_0$.
+\end{proof}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.80\textwidth]{fig/v3/ie_range.pdf}
+\caption{The range of $x$ on which the term of Proposition~\ref{ie:prop:finite} that depends on the zeros above $H_0=3\cdot10^{12}$ is at most $x^{-1/2}$, as a function of the order $k$ of the mean.}\label{ie:fig:range}
+\end{figure}
+
+A check for $k=1$, where $R^{(1)}(x)=\frac1x\int_0^xR$: at $x=10^6$, $10^7$, $10^8$ one has $\sqrt x\,R^{(1)}(x)=0.0284$, $0.0109$, $0.0039$, inside the bound. For fixed $k$ the range is finite. If $k$ grows with $x$ the bound covers more and implies nothing, since Landau's theorem needs one fixed transform factor.
+
+The same can be done for the twisted remainder when the conductors are small. Platt \cite{Platt16} verified, with interval arithmetic, that for every primitive character of conductor $N\le400\,000$ the zeros of $L(s,\chi)$ up to height $10^8/N$ are on the line; in particular there is no zero in the real interval $(\frac12,1)$.
+
+\begin{proposition}[Twisted finite range, without hypothesis]\label{ie:prop:tfinite}
+Let $q_0=8$ and let $d\equiv7\bmod8$ be a prime with $d\le50\,000$, and $H=10^8/(8d)$; write $R_d^{(k)}(x)=\mathbb E\,R_d(xV_k)$, where $R_d(y)=-\frac{\log y}{\varphi}-c_d$ for $0<y<1$. Then $Z_d$ has no real zero in $(\frac12,1)$, so the hypothesis of Proposition~\ref{ie:prop:says} holds, and for every integer $k\ge1$ and $x\ge2$ the mean of order $k$ satisfies
+\[
+\varphi\,\bigl|R_d^{(k)}(x)\bigr|\ \le\ \frac{2k\,(W_0+W_d)}{\sqrt x}+\frac{150\,k!}{H^{\,k+1}}\,x^{\Theta_d-1}+O_{k,d}\Bigl(\frac{(1+\log x)^2}{x}\Bigr),
+\]
+where $\Theta_d$ is the supremum of the real parts of the zeros of $Z$ and $Z_d$. For $d=7$ and $k=10$ the second term is below $x^{-1/2}$ for all $x\le10^{120}$, using $\Theta_d\le1$.
+\end{proposition}
+
+\begin{proof}
+As for Proposition~\ref{ie:prop:finite}, from the exact formula of Proposition~\ref{ie:prop:exact}, applied only on $1\le z=xv\le x$; the part $0<xV_k<1$ is $O_{k,d}(1/x)$ by the defining formula. The conductors are $1$, $4$, $8$, $8$, $d$, $4d$, $8d$, $8d$, all at most $400\,000$, so the zeros of the eight $L$ functions below height $H$ are on the line (for the conductor $1$ use \cite{PT21}). Their unsigned mass is at most $W_0+W_d$, since $\re(\rho(1-\rho))=\beta(1-\beta)+\gamma^2>0$ at every strip zero and conjugate terms pair in each family. The factor $k!\,\Gamma(\rho)/\Gamma(\rho+k)$ is at most $k/|\rho|\le2k$ in modulus, and at most $k!/|\gamma|^k$. For a character of conductor $N>1$ the number of zeros with $|\gamma|\le t$ is at most $\frac t\pi\log(Nt)$ for $t\ge H$ \cite{BMOR21}, since $t\ge H\ge250$, $N\le400\,000$ and $\log(Nt)\le t/10$ there; for $N=1$ double the positive ordinate bound of \cite{HSW22}. With $NH\le10^8$, $\sum_{|\gamma|>H}|\gamma|^{-k-2}\le\log(10^8)\,H^{-k-1}$ for each $L$ function; eight of them give $8\log(10^8)<150$. The term $-(\log z+D_0)/z$ of Proposition~\ref{ie:prop:exact}, averaged over $1\le z=xV_k\le x$, is $-\frac k{2x}(\log x)^2+O_{k,d}((1+\log x)/x)$, since $0\le1-(1-z/x)^{k-1}\le(k-1)z/x$. Replacing the truncated zero multipliers by $k!\,\Gamma(\rho)/\Gamma(\rho+k)$ costs $O_{k,d}(1/x)$, because $\bigl|\int_0^{1/x}k(1-v)^{k-1}v^{\rho-1}dv\bigr|\le k\,x^{-\beta}/|\rho|$ and $\sum_\rho|\rho|^{-2}|1-\rho|^{-1}<\infty$.
+\end{proof}
+
+So for the modulus $8$ and small $d$ everything in the deduction of Theorem~\ref{sp:thm:main} except the bound itself is unconditional and explicit on a long but finite range of $x$. For the modulus $18480$ and $d=9239$ the conductors reach $1.71\cdot10^8$ and no such verification exists.
+
+\subsection{Routes that cannot work, and open questions}\label{ie:sec:limits}
+
+Four routes that use only analysis and positivity return the hypothesis they start from: the explicit formula, which exchanges a bound with exponent $\Theta-1$ and the absence of zeros in $\re s>\Theta$, up to the loss $\epsilon$ (Proposition~\ref{ie:prop:says}); averaging over $d$, which loses the twist (Proposition~\ref{mq:prop:average}); descent of the Thorin ladder, which moves positivity up and not down (Section~\ref{sp:sec:ladder}); and complete monotonicity of the heat trace, whose signs the verified zeros fix only to order $1.52\cdot10^{25}$ (Theorem~\ref{ps:thm:free}).
+
+We believe the reason is one barrier: Landau's theorem uses only that the weights are nonnegative with the right density. For every $\frac12<\theta<1$ and $a>\frac4e(1-\theta)$, Diamond, Montgomery and Vorhauer \cite{DMV06} constructed a Beurling system whose generalised integers satisfy $N(x)=\kappa x+O(x^\theta)$ and whose zeta function has infinitely many zeros on the curve $\sigma=1-a/\log t$; there the untwisted analogue of the bound fails, by Landau's theorem (compare Theorem~\ref{lb:thm:beurling}). In the other direction Broucke, Debruyne and Vindas \cite{BDV20} constructed a system whose primes satisfy $\pi(x)=\operatorname{Li}(x)+O(\sqrt x)$ while its integers oscillate by $x\exp(-c\sqrt{\log x\log\log x})$. So neither count controls the other beyond the square root, and no argument that uses only positivity of the weights, the identity $\Lambda*1=\log$ and a count of the integers with a power saving can prove the untwisted analogue; for the bound itself, whose twist has no analogue for Beurling systems, this is a heuristic. A proof must then use the ring structure of the integers, as the proof above does twice: in the divisibility $s_{\mathrm{fin}}$ of derivatives of theta functions with integral coefficients, and in the product formula for a Gram determinant in a number field.
+
+\begin{proposition}[The dimension of the ramified source; a negative result for one route]\label{ie:prop:source}
+Consider the definite source on $U(k)$ with fibre $\bigotimes_{\tau\in\Phi_a}\operatorname{Sym}^a(\mathbb C^k)$, level stabilising the local lattices, principal congruence at a place above the odd prime $p_0$ with local group $\mathrm{GL}_k(\mathbb Q_{p_0})$, and at each of the $f$ chosen places above $N$ an integral residue scaling of order $N-1$ modulo the level, normalising it and trivial at the other places. Take all algebraic modular forms of this weight and level, with fibre at each class the invariants of its stabiliser, and let $s$ be the dimension of the intersection of the kernels of the averages over the scalings. On the scales of the data, $s\ge\frac12\binom{a+3}3$ eventually. So $s>0$, and (Q2) of the full rank variant (Remark~\ref{abc:rem:full}), $s\le b^2L^C$, fails for every fixed $C$.
+\end{proposition}
+
+\begin{proof}
+A rational stabiliser of the lattice at a definite class is finite, and one satisfying the principal congruence at $p_0$ lies after local conjugation in $1+p_0M_k(\mathbb Z_{p_0})$, which has no nontrivial torsion: for $h\ge1$ and $A\not\equiv0\pmod{p_0}$, raising $1+p_0^hA$ to a prime exponent other than $p_0$ preserves the valuation $h$ of the difference from $1$, and raising it to $p_0$ raises it by exactly one. So the fibre value at a class is free, and the full dimension satisfies $D_X\ge\binom{a+k-1}{k-1}\ge\binom{a+3}3$ as $k\ge4$. Each scaling acts on the classes in cycles of length $N-1$: if a power fixes a class, the rational element identifying the representatives satisfies the same congruence at $p_0$, so is trivial, and the power lies in the level. An invariant form is determined by one value per cycle, so each averaging has rank at most $D_X/(N-1)$, and the $f$ kernels meet in dimension at least $D_X(1-f/(N-1))\ge D_X/2$, since $f\le x^{12}$ and $\log N\ge mL$. Finally $a\ge b$ and $b/L^C\to\infty$, so the bound exceeds $b^2L^C$. The status is proved in the stated source model, and it concerns a route, not the truth of (E).
+\end{proof}
+
+\begin{remark}[Moments do not force few translates]\label{ie:rem:cyc}
+Even exact moments do not force a small number of translates to span. Let a cyclic group of order $d_T$ permute an orthonormal basis regularly and let $B:\mathbb C\to\mathcal T$ send $1$ to one basis vector. Only the identity contributes to the moment identity, whose two sides equal one at $\eta=0$, and all $d_T$ translates are needed. With $u=1/(2d_T)$ the rank conclusion of Theorem~\ref{ov3:thm:span} is full, but its bound for the number of translates is $2r_B(d_T/s)\log(2d_T)+1$, with $r_B$ as in Remark~\ref{ov3:rem:cost}. Neither (Q1) nor (Q2) is used in the proof of Proposition~\ref{ie:prop:map}.
+\end{remark}
+
+\begin{problem}[The determinant bound on Hecke stable subspaces]\label{ie:prob:hecke}
+For a Hecke stable arithmetic subspace $V'$ of the good forms, determine when the local projection bound for the compression of \cite{Seo26} extends to the projection onto $u_\vartheta(V')$ with the same allowance per dimension. Can the determinant factorisation and the reciprocal height bound then be obtained on the corresponding intermediate subspaces with $\dim V'$ in place of $d_T$? The status is open. An operator norm bound for the lift passes to every orthogonal compression, but a bound for the full determinant gives none for compressions: $\operatorname{diag}(T,T^{-1})$ on the first coordinate line shows it.
+\end{problem}
+
+The status of each step of the proof is in Table~\ref{ov1:tab:ledger}. Open questions:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[1.] The density problem of Problem~\ref{ie:prob:density}: prove that the density of marked places is at most $\exp(-(\log x)^{c})$, or find a denser set; and formalise Proposition~\ref{ie:prop:growing}.
+\item[2.] The threshold: Open problem~\ref{ie:op:thresh}. The proof needs $\log x>6.62\cdot10^{18}$ (Corollary~\ref{ie:cor:thresh}), and Theorem~\ref{ie:thm:direct} proves the bound directly only up to $10^{12}$.
+\item[3.] Explicit constants for the $O_{k,d}$ term of Proposition~\ref{ie:prop:tfinite}, and a verification of the zeros of the $L$ functions of conductor up to $1.71\cdot10^8$ for $q_0=18480$, $d=9239$.
+\item[4.] Problem~\ref{ie:prob:hecke}: the determinant bound on Hecke stable subspaces, which would bypass the dimension obstruction of Proposition~\ref{ie:prop:source}.
+\end{itemize}

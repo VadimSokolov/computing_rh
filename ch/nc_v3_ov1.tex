@@ -1,0 +1,166 @@
+% Volume III, chapter "Our version of the proof", Outline. Sources: Nick Polson and Vadim Sokolov, Our Version of the Proof, 1 December 2026, Chapter 1 (corrected as in misc/reviews/nick-our-version-1dec/review/reconcile_OURV.md), and the ledger of the former closing section of the shortened proof chapter.
+\section{Outline of our version of the proof}\label{ov1:sec:outline}
+
+This part is our version of the proof that $L(s,\chi)\ne0$ for $\Re s>\frac12$, for every Dirichlet character $\chi$. It follows the shortened architecture of the Lean edition \cite{Ser26}. It is a conditional proof in prose: every deduction is written out, and the deep statements are isolated as eleven inputs, each a statement of the edition named by its Lean declaration. The three chapters after this one can be read independently.
+
+\subsection{The theorem and its status}
+
+\begin{theorem}[Alp\"oge and Claude]\label{ov1:thm:rh}
+For every $N\ge1$ and every character $\chi$ modulo $N$, $L(s,\chi)\ne0$ for $\Re s>\frac12$, apart from the pole of the principal character. By the functional equation every zero in the critical strip is on the critical line.
+\end{theorem}
+
+This is the theorem of Alp\"oge and Claude, formally verified in Lean~4 and not refereed \cite{Alp26,LeanFRO26}; no human readable proof has been refereed. This part proves it in prose from the main inequality of the edition, reached from the eleven inputs below; the proof here is conditional on them. The readable Lean edition is \cite{Ser26}. The half plane $\Re s>\frac78$ is a theorem \cite{OAI26a}, and is not what is proved here. Every statement in this part is a statement of the Lean edition or a classical theorem, and none is claimed as new.
+
+The main inequality of this part is the edition's $m\cdot{\rm rem}\le fa(\log b)^5$ \cite[\texttt{star\_inequality}]{Ser26}. It is not the inequality (M) of Chapter~\ref{mq:ch:main}, \eqref{mq:eq:M}, which comes from \cite{Rub26} and has its own $n$, $b$, $T$ and $\eta$; no implication between them is claimed, and nothing in this part uses (M).
+
+\subsection{The argument in ten steps}
+
+\emph{Analytic half (the second chapter of this part).}
+\begin{enumerate}
+\item \emph{The prime remainder.} For a prime $d$ and a modulus $q$, $R_{d,q}(y)$ is a smoothed count of the prime powers $n\equiv1$ modulo $q$ that are not squares modulo $d$, with its main term removed. Its weight is nonnegative, a L\'evy measure.
+\item \emph{Its transform.} The transform $\int_0^\infty R_{d,q}(e^v)e^{(1-s)v}\,dv$ is meromorphic, with residue at $\rho$ equal to $\frac{1}{\varphi(q)\rho(1-\rho)}$ times the sum over characters $\xi$ modulo $q$ of the order of $L(\cdot,\xi)$ minus the order of the twist $L(\cdot,\xi(\frac{\cdot}{d}))$: a signed Thorin measure with Cauchy weights.
+\item \emph{Landau with signed residues} (Theorem~\ref{ov2:thm:landau}). If such a transform has only simple poles on the real axis, with positive residues, and the function is at most $e^{(\beta-1)v}$ for large $v$, it has no poles to the right of $\beta$. As in the Lean edition, no window form is needed.
+\item \emph{The prime after the zero} (Lemma~\ref{ov2:lem:box}). Given a hypothetical zero, a zero density estimate with theta series gives a prime $d$ in a prescribed class whose twists have no zero in the box below it. Then the residues are positive where it matters.
+\item \emph{The criterion} (Proposition~\ref{ov2:prop:crit}). If $R_{d,q_0}(x)\le x^{\beta-1}$ for all large $x$ and every prime $d$ in the class, no $L(s,\psi)$ modulo $q_0$ vanishes to the right of $\beta$.
+\item \emph{From the main inequality to the bound} (Lemma~\ref{ov2:lem:rem}, Lemma~\ref{ov2:lem:behrend}, Proposition~\ref{ov2:prop:bound}). Admissible data at scale $x$ are a list of integers, a CM field and sets of places. Their total remainder is an explicit combination of prime remainders at $x$ and at an auxiliary scale $x_1$. The main inequality $m\cdot{\rm rem}\le f\,a\,(\log b)^5$, with $m\approx\sqrt x$, gives $R_{d,q_0}(x)\le x^{-1/2+\varepsilon}$. Data exist at every large scale, by Siegel and Walfisz, a set of Behrend type, and a pigeonhole argument.
+\end{enumerate}
+
+\emph{Arithmetic half (the third and fourth chapters of this part).} The data define a lattice of automorphic forms on a unitary group, measured through a chain of $m$ theta lifts by two numbers: covolume (archimedean size) and index (distance from integrality). The letters $n$ and $b$ are those of the third and fourth chapters of this part. Let $h$ be the main amount, $\eta=fa(\log b)^4$, $u=fa(\log b)^3$.
+\begin{enumerate}\setcounter{enumi}{6}
+\item \emph{Theorem A, short forms} (Theorem~\ref{ov3:thm:ourA}). The ramified source forms are spanned by integral forms whose images have squared norm at most $\exp(h-m\cdot{\rm rem}+\eta)$ at every conjugate, and families of such images have index at most $\#t\cdot\dim S^{\rm ram}\cdot2u$. The mechanism: the normalised Poincar\'e map divides by the prime powers that the lifts are divisible by, and this cancels twice the total gain.
+\item \emph{Theorem B, enough forms} (Theorem~\ref{ov3:thm:ourB}). A set $t$ of translates with $\#t\cdot\dim S^{\rm ram}\le5d_T\log(1+2b^2)$ spans at least $(1-4/b^2)d_T$ dimensions. The mechanism: a second moment lemma and a greedy covering (Lemma~\ref{ov3:lem:greedy}).
+\item \emph{Theorem C, integral forms are long} (Theorem~\ref{thc:thm:C}). A nearly full family of index at most $\delta$ and covolume at most $c$ has $d_T(h-3\eta)\le c+2\delta$. The mechanism: the product formula for a Gram determinant, with a different twist at each prime.
+\item \emph{The comparison} (Section~\ref{ov4:sec:comparison}). A and B give a nearly full family with $c\le n(h-m\cdot{\rm rem}+\eta)$ and $\delta\le10d_T\log(1+2b^2)u$; C bounds it below; the terms in $h$ cancel up to $(n-d_T)h\le0$, since $h\ge0$, and $m\cdot{\rm rem}\le127\,fa(\log b)^4\le fa(\log b)^5$, since $\log b\ge127$. This is the main inequality.
+\end{enumerate}
+
+\subsection{What is proved in this part and what is quoted}
+
+\begin{table}[t]
+\centering
+\small
+\caption{The ten steps: what is proved here, and what is quoted.}\label{ov1:tab:steps}
+\begin{tabular}{@{}p{0.30\linewidth}p{0.30\linewidth}p{0.32\linewidth}@{}}
+\toprule
+step & proved here & quoted\\
+\midrule
+1, 2 remainder, transform & in full & prime number theorem for a fixed modulus\\
+3 Landau, signed residues & in full & Landau's theorem\\
+4 prime after the zero & in full & Heath-Brown's method, in an elementary form\\
+5 criterion & in full & \\
+6 bound from main inequality & in full & Siegel and Walfisz; Behrend\\
+7 Theorem A & two deductions & four inputs\\
+8 Theorem B & two lemmas and the deduction & three inputs\\
+9 Theorem C & the deduction & four inputs and further edition statements (Section~\ref{thc:sec:setting})\\
+10 comparison & in full & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The eleven inputs}\label{ov1:sec:inputs}
+
+Each input is a statement of the Lean edition \cite{Ser26}, formally verified there and not refereed. Declarations are cited from the readable edition. The sizes input of the third chapter of this part, A5, is derived from B3 and arithmetic, and is not a further input.
+
+\begin{table}[t]
+\centering
+\small
+\caption{The eleven inputs, with the declaration of the edition. All are formally verified in the edition, not refereed; A1 is also proved here from Seo's definitions (Proposition~\ref{ie:prop:shortsource}). Here $\beta_{\rm den}$ is the denominator budget (\texttt{denominatorBudget}) and $h_{\rm dir}$ the direction amount of Section~\ref{thc:sec:setting}. Row C2 is proved in Theorem~\ref{thc:thm:factor} from the inputs R and S of that section, which are also used; the inputs R, S, L, X of Theorem C are the propositions of Section~\ref{thc:sec:setting}, and not every one of them is named by a single Lean declaration.}\label{ov1:tab:inputs}
+\begin{tabular}{@{}p{0.07\linewidth}p{0.45\linewidth}p{0.40\linewidth}@{}}
+\toprule
+input & statement & declaration\\
+\midrule
+A1 & Bounded integral source forms span $S^{\rm ram}$ (proved from Seo's definitions in Proposition~\ref{ie:prop:shortsource}) & \texttt{span\_\allowbreak{}isShort\_\allowbreak{}ramifiedSourceForms\_\allowbreak{}eq\_\allowbreak{}top}\\
+A2 & The seesaw identity, and the size bound $\exp(h-m\cdot{\rm rem}+2G+2u+x^{99})$ before normalisation & \texttt{seesaw\_\allowbreak{}identity}; the size step in the proof of \texttt{span\_\allowbreak{}short\_\allowbreak{}integralRamified\_\allowbreak{}eq\_\allowbreak{}top}\\
+A3 & The normalising constant: $\log c_B\le-G+u+b$ & \texttt{log\_\allowbreak{}invGainFactor\_\allowbreak{}le}\\
+A4 & Integrality after division, uniformly in twists, with loss at most ${\rm err}_\ell\dim S$ & \texttt{exists\_\allowbreak{}colengthDvd\_\allowbreak{}gaugeLe\_\allowbreak{}divisibilityError}, \texttt{sum\_\allowbreak{}divisibilityError\_\allowbreak{}mul\_\allowbreak{}log\_\allowbreak{}le}\\
+B1 & Two moment bounds for the scaled Poincar\'e map & \texttt{isNearIsometry\_\allowbreak{}e}$_0$\texttt{\_\allowbreak{}comp\_\allowbreak{}scaledPoincare}, \texttt{sum\_\allowbreak{}hilbertSchmidtNorm\_\allowbreak{}scaledPoincare\_\allowbreak{}sq\_\allowbreak{}le}\\
+B2 & $d_T$ is at most the order of the group times a mass and formal degrees ($\mu_0$) & \texttt{targetDim\_\allowbreak{}le\_\allowbreak{}card\_\allowbreak{}mul\_\allowbreak{}besselDegree\_\allowbreak{}mul\_\allowbreak{}mass}\\
+B3 & Almost all source forms are ramified & \texttt{le\_\allowbreak{}finrank\_\allowbreak{}ramifiedSourceForms}, \texttt{f\_\allowbreak{}div\_\allowbreak{}N\_\allowbreak{}sub\_\allowbreak{}one\_\allowbreak{}le}\\
+C1 & Short auxiliary forms with controlled denominators span the target space & \texttt{exists\_\allowbreak{}span\_\allowbreak{}isAuxiliaryForm\_\allowbreak{}eq\_\allowbreak{}top}\\
+C2 & The volume of the chain is the product of the volumes of the lifts, up to explicit scalars (proved in Theorem~\ref{thc:thm:factor} from R and S) & \texttt{exists\_\allowbreak{}chainDeterminant\_\allowbreak{}one\_\allowbreak{}div\_\allowbreak{}eq}\\
+C3 & One lift: the height of $Z_j(1)/Z_j(\theta)$ is at most $d_Tk(\log b\cdot\beta_{\rm den}-h_{\rm dir})$ for a regular family & \texttt{heightLe\_\allowbreak{}liftDeterminant\_\allowbreak{}ratio}\\
+C4 & Regular families of twists exist & \texttt{exists\_isRegularFamily}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The ledger}\label{ov1:sec:ledger}
+
+The relation of this part to the book's other chapters: the readings of the chapter on twisted Thorin measures and ReLU ramps (beginning at Section~\ref{tw:sec:setting}) and of Section~\ref{otc:sec:modular} are not used in the chain. The factor $11$ of $18480$ is reported not to be used by the proof: Rubinstein's outline reports that both editions, rebuilt with $1680=2^4\cdot3\cdot5\cdot7$ in place of $18480$, compile with the same axioms \cite{Rub26b}; this has not been checked here.
+
+\begin{table}[t]
+\centering
+\small
+\caption{The chain, with the status of each step.}\label{ov1:tab:ledger}
+\begin{tabular}{@{}p{0.06\linewidth}p{0.31\linewidth}p{0.23\linewidth}p{0.27\linewidth}@{}}
+\toprule
+step & statement & where & status\\
+\midrule
+1 & The bound for $R_{d,q_0}$ at every prime $d$ in the class gives GRH for Dirichlet $L$ functions, and RH & Proposition~\ref{ov2:prop:crit}; Proposition~\ref{mq:prop:family}(2) & proved in this book\\
+2 & $R_{q_0}(x)\le(64\varphi(q_0)+3)\,x^{-1/2+6\delta}$ at large integers $x$ (the prime $d$ suppressed) & \cite[\texttt{eventually\_\allowbreak{}primeRemainder\_\allowbreak{}natCast\_\allowbreak{}le}]{Ser26} & formally verified in the edition, not refereed\\
+ & $R_{q_0}(y)\le(128\varphi(q_0)+18)\,y^{-1/2+6\delta}$ at real $y$ & Proposition~\ref{ov2:prop:bound} & proved in this book from the integer bound\\
+2a & The reduction from the main inequality to the one sided bound & Lemma~\ref{ov2:lem:rem}, Proposition~\ref{ov2:prop:bound} & proved in this book, given the main inequality\\
+3 & Theorems A and B: short integral forms, and few translates of them that span & the third chapter of this part & proved in this book from the inputs below; the theorems are formally verified in the edition, not refereed\\
+4 & Theorem C: $d(\mathcal A-3fa\log^4b)\le\mu+2\Delta$ & Theorem~\ref{thc:thm:C} & proved in this book from the inputs and edition statements listed in Section~\ref{thc:sec:setting}\\
+4a & The eleven inputs & Table~\ref{ov1:tab:inputs} & formally verified in the edition, not refereed; A1 also proved here from Seo's definitions\\
+5 & The comparison giving the main inequality & Section~\ref{ov4:sec:comparison} & proved in this book from Theorems A, B and C and $h\ge0$ (\texttt{mainAmount\_nonneg}, formally verified, not refereed)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What not to claim}
+
+This part does not prove the Riemann hypothesis independently: it proves it from eleven inputs and the further statements named in Section~\ref{thc:sec:setting}, all quoted from the Lean edition; A1 is also proved here. Matching a prose statement to a Lean declaration is a human reading, done here for every input at one commit of the edition; it is not a formal check of the prose. We compiled the edition at this commit (Lean v4.35.0, Mathlib 56a00585) and checked that each cited declaration exists and depends only on the axioms propext, Classical.choice and Quot.sound. The Thorin readings supply a language and some simplifications, and no step of the proof.
+
+\subsection{Sources and notation}
+
+The readable edition is cited throughout, except in Section~\ref{ov2w:sec:window}. The compact edition (exposition \cite{Jin26}) states some intermediate bounds differently (Theorem B with $\log(1+b^2)$, the index without the factor $2$) and proves the same theorem. The outline \cite{Slij26a} has another architecture, with hosts, windows and bounds on Sha groups, and none of the eleven inputs is taken from it.
+
+Notation. The letters of this part and of the earlier chapters on the same objects differ in places. The mass of the group, written $\mu$ in the source text, enters the third chapter of this part through $\mu_0$, a mass times a product of formal degrees, since $\mu$ is the covolume in Section~\ref{thc:sec:setting}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Notation of this part against that of Theorem C.}\label{ov1:tab:notation}
+\begin{tabular}{@{}p{0.34\linewidth}p{0.20\linewidth}p{0.34\linewidth}@{}}
+\toprule
+quantity & this part & Section~\ref{thc:sec:setting}\\
+\midrule
+main amount & $h$ & $\mathcal A$\\
+total remainder (normalised) & ${\rm rem}$ & (not used)\\
+error allowance & $\eta=fa(\log b)^4$ & $fa\log^4b$ (written out)\\
+index & $\delta$ & $\Delta$\\
+covolume & $c$ & $\mu$\\
+dimension of the target space & $d_T$ & $d$\\
+mass times formal degrees & $\mu_0$ & (not used)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What the inputs contain}
+
+The seesaw identity; the second moment of Poincar\'e series; the mass formula and the equality of traces; the exchange identity for the chain; the Rallis inner product formula; the existence of regular families of twists. These are the content of the arithmetic half. The zero density estimate of step 4 is classical analytic number theory. The direction of the whole argument cannot be reversed by the methods of this book: the Thorin reading shows that the one sided bound is the positivity of a measure, but the bound itself must come from the arithmetic.
+
+\subsection{The Thorin reading of Stepanov's method and of theta lifts}
+
+These are readings, not steps of the proof. Each is developed in another chapter of the book, and each says how an object of the proof looks in the language of L\'evy and Thorin measures.
+
+\emph{Two measures and a duality.} A zeta or $L$ function has two descriptions. Its logarithm is a sum over prime powers, and when the coefficients are nonnegative this is a L\'evy measure: atoms at $\log n$. Its zeros give the other: with $\rho=\frac12+iz$ and $\tau=z^2$, the measure $U$ with atoms at the $\tau$ is, under the hypothesis, a positive measure on the half line, the Thorin measure of the reciprocal completed function. The explicit formula exchanges the two, and the prime remainder $R(y)$ of the proof is their common smoothed form: the potential of the compensated L\'evy measure on one side, the cosine transform of $U$ with the Cauchy weight on the other. The hypothesis is the positivity of $U$; the one sided bound of the proof is an upper bound for the potential. The curve over a finite field, with the same two measures, is in Section~\ref{cm:sec:ff}.
+
+\emph{Stepanov's method.} For a curve over the field with $q$ elements, let $N_n$ be the number of its points over the field with $q^n$ elements and $\sqrt q\,e^{i\theta_j}$ the eigenvalues of Frobenius. Stepanov proves the bound $N_n\le q^n+1+Cq^{n/2}$ by constructing a function that vanishes to high order at every rational point and has small degree: many zeros with multiplicity force a degree, and the degree is bounded. This is a one sided bound for the L\'evy measure, and in our terms a lower bound $\sum_j\cos(n\theta_j)\ge-C$ for the cosine transform of the Thorin measure. By itself it does not give the theorem of Weil, because a real eigenvalue of Frobenius of the wrong size is consistent with it; Bombieri \cite{BombieriStepanov} completes the proof by applying the same upper bound to the twists of a Galois cover, whose point counts add up to a multiple of the count on the base. Alp\"oge describes his argument as a descendant of Stepanov's proof, with the chain of lifts in the part of multiplicity, as reported in \cite[Section~1.3]{Slij26a}; in the terms of this volume the correspondence reads:
+\begin{center}\small
+\begin{tabular}{p{1.85in}p{2.15in}}
+Stepanov and Bombieri & this volume\\\hline
+points of the curve & prime powers, weight $\lambda_{d,q}$\\
+order of vanishing at a point & divisibility by $\ell^{{\rm gain}(\ell)}$; $m\approx\sqrt x$ lifts\\
+the auxiliary function is small & Theorems A and B\\
+a nonzero function has a degree & Theorem C, the product formula\\
+upper bound for $N_n$ & $R_{d,q_0}(x)\le x^{-1/2+\varepsilon}$\\
+twists of a cover; counts add up & the prime $d$ chosen after the zero; the rays of a quadratic field\\
+real eigenvalues excluded & positive residues at real poles
+\end{tabular}
+\end{center}
+What has no counterpart in a function field is the archimedean place, and the smoothing $\frac1n-\frac1y$, which in our reading is the Green kernel at the level of the pole.
+
+\emph{Theta lifts.} A theta lift carries a character of the class group of $K=\mathbb{Q}(\sqrt{-d})$ to a modular form whose $L$ function is the Hecke $L$ function of the character. So the lift does not change the Thorin measure: it presents the same zeros as those of a form over $\mathbb{Q}$. The Lerch formula for the value at the pole is Proposition~\ref{tw:prop:lerch}. In the proof the lifts are used differently: a chain of $m$ lifts on unitary groups turns a space of forms into a lattice whose volume is a product of critical $L$ values, by the Rallis inner product formula, and the height of that lattice at the finite places is where the prime sums appear. In our language the prime sum of a place, $s_{\rm fin}(y,\sigma)=\sum_\nu\Lambda_K(\nu)(y/\nu-\kappa)_+$, is the L\'evy measure of the inert primes integrated against a hinge function, the payoff $(y/\nu-\kappa)_+$; this is the ReLU form of Section~\ref{tw:sec:relu}, and the two weights of the data place the two hinges at $x$ and $x_1$. The jet size $s_\infty$ is the corresponding integral of the compensator, and the main amount is the difference: a compensated L\'evy integral, summed over the places and the lifts.
+
+\emph{What the readings do and do not give.} They explain why the pieces fit: positivity of a L\'evy measure on the side of the primes, positivity of a Thorin measure on the side of the zeros, a one sided bound connecting them, and a family of twists to fix the sign. They do not prove any of the eleven inputs, and in the function field they reproduce the statement of Weil's theorem without proving it.

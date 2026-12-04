@@ -1,0 +1,654 @@
+% Volume III chapter: forms of the inequality (E) (prefix fe:). Sources in misc/reviews/nick-short-proof-v15. 2 Dec 2026.
+\section{Forms of the inequality (E)}\label{fe:sec:fe}
+
+This chapter collects forms of hypothesis (E) of Section~\ref{sp:sec:hyp} that are proved to be equivalent, weaker or stronger: a moment form and its converse, smoothings, a Gaussian form on a finite range, integer networks, the twisted part and its mean over $d$, and a cosine form.
+
+\subsection{The moment form and its converse}\label{fe:sec:moment}
+
+We use the notation of Section~\ref{sp:sec:known} ($8\mid q$, $\varphi=\varphi(q)$, $d\equiv7\bmod8$ a prime in a fixed reduced class modulo $q$, $\lambda_d$, $R_d$, $c_d$, $Z$, $Z_d$, $m$, $m_d$, $n=m-m_d$). Put $R_d(y)=-(\log y)/\varphi-c_d$ for $0<y<1$, $V_0=1$, $H_k=\sum_{j\le k}1/j$ and $\widehat f(s)=\int_1^\infty f(x)x^{-s}dx$. The classical case is $q=1$, $Z=(s-1)\zeta$, $Z_d=1$, with remainder $R$, $R(y)=1+\gamma_{\rm E}-\log y$ for $0<y<1$. We use:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(T1)] $R_d$ is continuous on $(0,\infty)$ and $|R_d(y)|\le C_d(1+|\log y|)$; since $\mathbb E|\log V_k|=H_k$, $|R_d^{(k)}(x)|\le C_d(1+H_k+\log x)$ for $x\ge1$.
+\item[(T2)] $\widehat R_d$ continues meromorphically to $\mathbb C$, is regular at $1$, and in $\re s>0$ its poles are simple, at the $\rho$ with $0<\re\rho<1$ and $n(\rho)\ne0$, with residue $n(\rho)/(\varphi\rho(1-\rho))$ (Proposition~\ref{ov2:prop:res}); classically the residue is $m(\rho)/(\rho(1-\rho))$.
+\item[(T3)] For $\re s>1$, $\widehat{R_d^{(k)}}(s)=A_k(s)\widehat R_d(s)+E_{k,d}(s)$ with $A_k(s)=\mathbb EV_k^{s-1}=\prod_{j\le k}\frac{j}{j+s-1}$ and $E_{k,d}$ holomorphic in $\re s>0$ (Proposition~\ref{mq:prop:means}(3)); $A_k$ has no zeros and $A_k(\sigma)>0$ for $\sigma>0$.
+\item[(L)] If $g\ge0$ is locally bounded on $[1,\infty)$, the function defined by $\int_1^\infty g(x)x^{-s}dx$ is singular at the abscissa of convergence, if finite \cite{Landau05}, \cite[Chapter~II, Theorem~5b]{Widder41}.
+\end{itemize}
+
+\begin{theorem}[Moment form]\label{fe:thm:moment}
+Let $0<\beta<1$, let $\mathcal S$ be a finite nonempty set of primes in the class, $w_d>0$ for $d\in\mathcal S$, $w=\sum_dw_d$, $k\ge0$ an integer and $R_{\mathcal S}=\sum_{d\in\mathcal S}w_dR_d^{(k)}$. Suppose that \emph{(a)} $\int_1^\infty R_{\mathcal S}(x)_+x^{-\sigma}dx<\infty$ for every $\sigma>\beta$, where $F_+=\max(F,0)$, and \emph{(b)} no $Z_d$, $d\in\mathcal S$, has a real zero in $(\beta,1)$. Then $\sum_dw_dm_d(\rho)=w\,m(\rho)$ for every $\rho$ with $\re\rho>\beta$. In the classical case, \emph{(a)} for $R^{(k)}$ implies that $\zeta$ has no zero in $\re s>\beta$.
+\end{theorem}
+
+\begin{proof}
+Write $F=R_{\mathcal S}$, $F_-=\max(-F,0)$. By (T1) $\widehat F$, $\widehat{F_\pm}$ converge absolutely in $\re s>1$; by (T2), (T3) $\widehat F$ is meromorphic in $\re s>0$, regular at $1$, with at most simple poles, at points $\rho$ with $0<\re\rho<1$, where
+\[
+\operatorname*{Res}_{s=\rho}\widehat F=A_k(\rho)\,\frac{w\,m(\rho)-\sum_dw_dm_d(\rho)}{\varphi\,\rho(1-\rho)} .
+\]
+By (a), $M=\widehat{F_+}-\widehat F$ is meromorphic in $\re s>\beta$, regular at $1$, and equal to $\widehat{F_-}$ in $\re s>1$. Let $\sigma_c\le1$ be the abscissa of convergence of $\widehat{F_-}$ and suppose $\sigma_c>\beta$. By (L), $M$ is singular at $\sigma_c$, so $\sigma_c\in(\beta,1)$ is a pole of $\widehat F$; as $m_d(\sigma_c)=0$ by (b), its residue $-A_k(\sigma_c)w\,m(\sigma_c)/(\varphi\sigma_c(1-\sigma_c))$ as a pole of $M$ is nonzero, hence negative. Then $M(\sigma)\to-\infty$ as $\sigma\downarrow\sigma_c$, whereas $M(\sigma)=\widehat{F_-}(\sigma)\ge0$ for $\sigma>\sigma_c$. So $\sigma_c\le\beta$, $\widehat F=\widehat{F_+}-\widehat{F_-}$ is holomorphic in $\re s>\beta$, and its residues vanish; as $A_k(\rho)\rho(1-\rho)\ne0$, this is the identity. Classically take $w=1$, $m_d=0$.
+\end{proof}
+
+The proof uses (b) only to make the residue at $\sigma_c$ negative; it suffices that $\sum_dw_dm_d(\sigma)\le w\,m(\sigma)$ at every real $\sigma\in(\beta,1)$.
+
+\begin{proposition}[The converse for a fixed twist]\label{fe:prop:converse}
+Let $\frac12\le\Theta<1$, let $d$ be a prime in the class such that $Z_d$ has no real zero in $(\Theta,1)$, and let $k\ge0$. The following are equivalent: \emph{(i)} for every $\epsilon>0$, $R_d(x)\le x^{\Theta-1+\epsilon}$ for all large $x$; \emph{(ii)} $\int_1^\infty R_d^{(k)}(x)_+x^{-\sigma}dx<\infty$ for every $\sigma>\Theta$; \emph{(iii)} $n(\rho)=0$ for $\re\rho>\Theta$, that is, $Z/Z_d$ has neither zeros nor poles in $\re s>\Theta$; \emph{(iv)} $|R_d(x)|\le C_dx^{\Theta-1}$ for all $x\ge1$.
+\end{proposition}
+
+\begin{proof}
+(i)$\Rightarrow$(ii). Let $\sigma>\Theta$, $a=\Theta-1+\epsilon$ with $\epsilon=\frac12\min(\sigma-\Theta,1-\Theta)$, so $-1<a<0$, $a+1<\sigma$, and take $y_0\ge1$ with $R_d(y)\le y^a$ for $y\ge y_0$. This is (ii) for $k=0$. For $k\ge1$ the density of $V_k$ is at most $k$, so by (T1), for $x\ge y_0$,
+\[
+R_d^{(k)}(x)\le x^a\,\mathbb EV_k^a+kC_d\int_0^{y_0/x}\bigl(1+|\log xv|\bigr)dv\le x^a\prod_{j\le k}\frac{j}{j+a}+\frac{kC_d(2+y_0\log y_0)}x ,
+\]
+and $1/x\le x^a$. (ii)$\Rightarrow$(iii) is Theorem~\ref{fe:thm:moment} with $\mathcal S=\{d\}$, $\beta=\Theta$. (iii)$\Rightarrow$(iv). The proof of Proposition~\ref{ie:prop:explicit} uses only orthogonality, the functional equations and the standard bounds for $L'/L$ \cite[Chapters~16 and~19]{Davenport}, so it holds for every $q$ and $d$ here: for $x>1$, with $|E_d(x)|\le C_d'(1+\log x)$,
+\begin{gather*}
+\varphi R_d(x)=\sum_{0<\re\rho<1}\frac{n(\rho)\,x^{\rho-1}}{\rho(1-\rho)}+\frac{E_d(x)}x,\\
+\Omega_d=\sum_{0<\re\rho<1}\frac{|n(\rho)|}{|\rho(1-\rho)|}<\infty .
+\end{gather*}
+Under (iii), $|x^{\rho-1}|\le x^{\Theta-1}$ whenever $n(\rho)\ne0$, and $(1+\log x)/x\le2e^{-1/2}x^{\Theta-1}$; so $|R_d(x)|\le\varphi^{-1}(\Omega_d+2e^{-1/2}C_d')x^{\Theta-1}$, also at $x=1$ by continuity. (iv)$\Rightarrow$(i) is immediate.
+\end{proof}
+
+Put $\theta_u=3(1-u)/(2-u)$. For $\Theta<\beta<1$ and a set $\mathcal D$ of primes in the class let $\mathcal S(\beta,X)$ be the set of $d\in\mathcal D$, $d\le X$, for which $Z_d$ has no real zero in $(\beta,1)$. \emph{Hypothesis $(\mathrm E^\ast_\Theta)$}: for every $\beta\in(\Theta,1)$ and every large $X$ there is $k\ge0$ such that $\sum_{d\in\mathcal S(\beta,X)}R_d^{(k)}$ satisfies (a) of Theorem~\ref{fe:thm:moment}.
+
+\begin{corollary}[The moment hypothesis]\label{fe:cor:estar}
+Let $\frac12\le\Theta<1$.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(i)] Let $q=8$ and let $\mathcal D$ have at least $X^{\theta_\Theta-o(1)}$ elements up to $X$, or let $q=18480$ and $\mathcal D$ be the set of all primes $d\equiv9239\bmod q$. Then $(\mathrm E^\ast_\Theta)$ implies that $Z$ has no zero in $\re s>\Theta$.
+\item[(ii)] For every $q$, $(\mathrm E_\Theta)$ of \eqref{sp:eq:E} with the set $\mathcal D$ implies $(\mathrm E^\ast_\Theta)$ with the same $\mathcal D$ and $k=0$.
+\item[(iii)] In the setting of (i) assume $(\mathrm E^\ast_\Theta)$. For $d\in\mathcal D$ let $a_d$ be the largest element of $\{\Theta\}\cup\{r\in(\Theta,1):Z_d(r)=0\}$. Then $Z_d(s)\ne0$ for $\re s>a_d$ and $|R_d(x)|\le C_dx^{a_d-1}$ for $x\ge1$. If $\Theta>\frac12$ and $\mathcal D$ is the whole class, then $(\mathrm E_\Theta)$ holds with $k=0$ for a set of $X^{1-o(1)}$ primes up to $X$.
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+(i) Let $q=8$ and $Z(\rho)=0$ with $\re\rho>\Theta$. Choose $\Theta<\beta<\min(\re\rho,1)$ and $\eta>0$ with $\theta_\beta+2\eta<\theta_\Theta$ ($\theta_u$ decreases). By Theorem~\ref{sp:thm:B} at most $O(X^{\theta_\beta+\eta})$ primes $d\le X$ in the class have a zero of $Z_d$ with $\re s\ge\beta$, $|\im s|\le|\im\rho|+1$; so $\mathcal S=\mathcal S(\beta,X)$ has at least $X^{\theta_\Theta-o(1)}$ elements, and Theorem~\ref{fe:thm:moment} with $w_d=1$ gives $\sum_{d\in\mathcal S}m_d(\rho)=|\mathcal S|\,m(\rho)\ge X^{\theta_\Theta-o(1)}$. On the left only those exceptional primes contribute, each $O(\log(X(|\im\rho|+2)))$ \cite[Chapter~16]{Davenport} (the Euler factors at $2$ vanish only on $\re s=0$), a contradiction for large $X$. For $q=18480$ use Proposition~\ref{sp:prop:anyq}: $O(X^{1-(\beta-\frac12)/32})$ exceptions against $\gg X/\log X$ primes in the class, and $m_d(\rho)=O(\varphi\log(qX(|\im\rho|+2)))$.
+
+(ii) Fix $\beta\in(\Theta,1)$ and $d\in\mathcal S(\beta,X)$. By \eqref{sp:eq:E} and Remark~\ref{mq:rem:sparse}(a), $R_d^{(k)}(y)\le C\,y^{(\Theta+\beta)/2-1}$ for large $y$, so Theorem~\ref{fe:thm:moment} applies to $\{d\}$ at $\beta$: $n(\rho)=0$ for $\re\rho>\beta$, and the proof of (iii)$\Rightarrow$(iv) above gives $|R_d(x)|\le C_dx^{\beta-1}$. Sum over the finite set $\mathcal S(\beta,X)$.
+
+(iii) By (i), $m(\rho)=0$ for $\re\rho>\Theta$. The real zeros of $Z_d$ in $(\Theta,1)$ accumulate at most at $\Theta$, as $Z_d(1)\ne0$, so $a_d<1$ exists. Let $\re\rho>a_d$ and $a_d<\beta<\min(1,\re\rho)$. For large $X$, $d\in\mathcal S(\beta,X)$, and Theorem~\ref{fe:thm:moment} gives $\sum_{d'\in\mathcal S(\beta,X)}m_{d'}(\rho)=0$, so $m_d(\rho)=0$. Thus $n(\rho)=0$ for $\re\rho>a_d$, and the explicit formula gives the bound. If $\Theta>\frac12$, every $d$ with $a_d>\Theta$ has a zero of $Z_d$ with $\re s\ge\Theta$, $|\im s|\le1$; by Theorem~\ref{sp:thm:B} or Proposition~\ref{sp:prop:anyq} at $\beta=\Theta$ there are $O(X^{\theta_\Theta+\eta})$, $0<\eta<1-\theta_\Theta$, or $O(X^{1-(\Theta-\frac12)/32})$ of them up to $X$, fewer than the $\gg X/\log X$ primes of the class, and the others satisfy (iv) of Proposition~\ref{fe:prop:converse}.
+\end{proof}
+
+\begin{theorem}[The moment form is sharp, classical case]\label{fe:thm:abscissa}
+Let $\Theta^\ast=\sup\{\re\rho:\zeta(\rho)=0,\ 0<\re\rho<1\}$. The abscissas of convergence of $\int_1^\infty R(x)_\pm x^{-\sigma}dx$ are both $\Theta^\ast$. In particular the Riemann hypothesis holds if and only if $\int_1^\infty R(x)_+x^{-\sigma}dx<\infty$ for every $\sigma>\frac12$, and if and only if the same holds for $R_-$.
+\end{theorem}
+
+\begin{proof}
+By the functional equation $\frac12\le\Theta^\ast\le1$. By \eqref{qt:eq:riesz}, $R(x)=\sum_\rho x^{\rho-1}/(\rho(1-\rho))+(\log2\pi-h(1/x))/x$ with $0\le h(1/x)\le h(1)=1-\log2$, $h(z)=\sum_{m\ge1}z^{2m}/(2m(2m+1))$, so $|R(x)|\le W^\ast x^{\Theta^\ast-1}+\log(2\pi)/x$, $W^\ast=\sum_\rho|\rho(1-\rho)|^{-1}$, and both abscissas are at most $\Theta^\ast$. If the abscissa of $R_+$ were smaller, a $\beta\in(0,\Theta^\ast)$ above it would satisfy (a) of Theorem~\ref{fe:thm:moment} with $k=0$, and $\zeta$ would have no zero in $\re s>\beta$. If that of $R_-$ were smaller, take such a $\beta$ for $R_-$; then $\widehat R+\widehat{R_-}$ continues $\widehat{R_+}$ meromorphically to $\re s>\beta$, regular at $1$, and by (L) the abscissa of $R_+$, if above $\beta$, would be a real zero of $\zeta$ in $(\beta,1)$. There is none: for $0<s<1$, $(1-2^{1-s})\zeta(s)=\sum_{n\ge1}(-1)^{n-1}n^{-s}>0$ and $1-2^{1-s}<0$. So $\widehat R$ would be holomorphic in $\re s>\beta$, against its pole at a zero with $\re\rho>\beta$.
+\end{proof}
+
+\begin{corollary}[The bound shows the Thorin measure]\label{fe:cor:bundle}
+Let $\Theta^\ast$ and $W^\ast$ be as in Theorem~\ref{fe:thm:abscissa}. Then
+\[
+\Theta^\ast=\inf\bigl\{\beta\in[\tfrac12,1]:\ R(x)\le C\,x^{\beta-1}\ \text{for some }C\text{ and all }x\ge1\bigr\},
+\]
+and $|R(x)|\le W^\ast x^{\Theta^\ast-1}+\log(2\pi)/x$ for every $x\ge1$. The following are equivalent: \textup{(i)} for every $\beta>\frac12$ there is $C$ with $R(x)\le C\,x^{\beta-1}$ for all $x\ge1$; \textup{(ii)} the sharp inequality of Theorem~\ref{qt:thm:sharp}\textup{(1)}; \textup{(iii)} $\xi(\frac12)/\xi(\frac12+\sqrt s)$ is the Laplace transform of a generalised gamma convolution, with Thorin measure $\sum_j\delta_{\gamma_j^2}$; \textup{(iv)} the Riemann hypothesis. Proved.
+\end{corollary}
+
+\begin{proof}
+The bound is in the proof of Theorem~\ref{fe:thm:abscissa}, with $\beta=\Theta^\ast$, so the infimum is at most $\Theta^\ast$. If $R(x)\le Cx^{\beta-1}$ then $\int_1^\infty R_+x^{-\sigma}dx<\infty$ for $\sigma>\beta$, so $\beta\ge\Theta^\ast$ by the theorem; this gives the formula for $\Theta^\ast$ and the equivalence of \textup{(i)} and \textup{(iv)}. Then \textup{(iv)} and \textup{(ii)} are Theorem~\ref{qt:thm:sharp}\textup{(1)}. For \textup{(iii)}, Hadamard's product and the symmetry of the zeros give $\xi(\frac12+w)/\xi(\frac12)=\prod_\rho(1-w/(\rho-\frac12))$ over pairs $\rho,1-\rho$, an even function of $w$. Under RH it is $\prod_j(1+w^2/\gamma_j^2)$, and with $s=w^2$ its reciprocal is $\exp(-\sum_j\log(1+s/\gamma_j^2))$, the Laplace transform of a generalised gamma convolution with Thorin measure $\sum_j\delta_{\gamma_j^2}$. Conversely, if the reciprocal agrees for $s>0$ with such a transform, which is analytic in the cut plane, the two agree there; but a zero $\rho=\frac12+w_0$ with $\re w_0>0$ off the line has $w_0^2$ off the negative real axis and gives a pole at $s=w_0^2$ on the principal branch.
+\end{proof}
+
+Thus a one sided Chebyshev bound with any constants shows the Thorin measure: its exponent is the abscissa of the zero free half plane, and at exponent one half the atoms are the frequencies and masses of the almost periodic slack.
+
+\subsection{Smoothings}\label{fe:sec:smooth}
+
+\begin{proposition}[Admissible smoothings]\label{fe:prop:admiss}
+Let $U$ be a real random variable with $\mathbb Ee^{tU}<\infty$ for $0<t<\frac12$ and $\mathbb Ee^{-\delta U}<\infty$ for some $\delta>0$. Put $\widehat K(w)=\mathbb Ee^{-wU}$ and $R_d^U(x)=\mathbb E\,R_d(xe^{-U})$, and suppose that $\widehat K(w)\ne0$ for $-\frac12<\re w<0$. Then $\widehat K$ and
+\[
+B_d(p)=\mathbb E\int_0^Ue^{-pv}R_d(e^{v-U})\,dv\qquad\text{(an oriented integral)}
+\]
+are holomorphic in $-\frac12<\re p<\delta$ (entire if $U$ is Gaussian), $\widehat{R_d^U}$ is holomorphic in $\re s>1$, $\widehat{R_d^U}(s)=\widehat K(s-1)\widehat R_d(s)+B_d(s-1)$ for $1<\re s<1+\delta$, and the right side continues $\widehat{R_d^U}$ meromorphically to $\re s>\frac12$. Theorem~\ref{fe:thm:moment} holds for $\frac12\le\beta<1$ with $R_d^U$ in place of $R_d^{(k)}$. The hypotheses hold for \emph{(1)} $U=-\log V_k$, with $R_d^U=R_d^{(k)}$ and $\widehat K(w)=\prod_{j\le k}\frac j{j+w}$; \emph{(2)} every infinitely divisible $U\ge0$ with $\mathbb Ee^{tU}<\infty$ for $t<\frac12$, in particular every generalised gamma convolution whose Thorin measure is carried by $[\frac12,\infty)$; \emph{(3)} $U$ normal with mean $0$ and variance $\sigma^2$, $\widehat K(w)=e^{\sigma^2w^2/2}$; \emph{(4)} the cardinal B splines of Curry and Schoenberg \cite{CurrySchoenberg66}, $U$ a sum of $k$ independent uniform variables on $[0,l]$, $l>0$, $\widehat K(w)=((1-e^{-lw})/(lw))^k$, $\widehat K(0)=1$.
+\end{proposition}
+
+\begin{proof}
+Write $f(v)=R_d(e^v)$, $p=s-1$; by (T1), $|f(v)|\le C_d(1+|v|)$, and $\mathbb E|U|<\infty$. On a compact subset of $-\frac12<\re p<\delta$ choose $\eta>0$ with $-\frac12+2\eta\le\re p\le\delta-2\eta$. Then $|e^{-pU}|\le e^{(\frac12-2\eta)U}$ for $U\ge0$ and $\le e^{(\delta-2\eta)|U|}$ for $U<0$, and $b(p,u)=\int_0^ue^{-pv}f(v-u)\,dv$ satisfies $|b(p,u)|\le C_d|u|(1+|u|)e^{(\frac12-2\eta)u}$ for $u>0$ and $\le C_d|u|(1+|u|)e^{(\delta-2\eta)|u|}$ for $u<0$; these bounds are integrable against the law of $U$ uniformly in $p$ (for a Gaussian on every compact subset of $\mathbb C$), which gives the holomorphy. For $0<\re p<\delta$, Fubini and $v=h-u$ give $\int_0^\infty f(h-u)e^{-ph}dh=e^{-pu}\widehat R_d(1+p)+b(p,u)$, and taking expectations gives the identity. As $|R_d^U(x)|\le C_d(1+\log x+\mathbb E|U|)$ for $x\ge1$, $\widehat{R_d^U}$ is holomorphic in $\re s>1$, and with the right side it defines a meromorphic function on $\re s>\frac12$. By (T2) its poles are simple, at the $\rho$ with $\frac12<\re\rho<1$, $n(\rho)\ne0$, with residue $\widehat K(\rho-1)n(\rho)/(\varphi\rho(1-\rho))$, $\widehat K(\rho-1)\ne0$, and $\widehat K(\sigma-1)=\mathbb Ee^{(1-\sigma)U}>0$ for $\frac12<\sigma<1$. The proof of Theorem~\ref{fe:thm:moment} applies with $\widehat K(s-1)$ for $A_k(s)$.
+
+Examples. (1) $\mathbb EV_k^{-t}=\prod_{j\le k}\frac j{j-t}<\infty$ for $t<1$, $\mathbb Ee^{-U}\le1$, and $\widehat K$ has no zeros. (2) If $U\ge0$ is infinitely divisible with drift $a$ and L\'evy measure $\Pi$, then $\mathbb Ee^{-wU}=\exp(-aw-\int(1-e^{-wu})\Pi(du))$ for $\re w>-t$ whenever $\mathbb Ee^{tU}<\infty$ \cite[Theorem~25.17]{Sato99}, so $\widehat K$ has no zeros. A generalised gamma convolution with Thorin measure $\nu$ has L\'evy density $u^{-1}\int e^{-uz}\nu(dz)$ \cite[Chapter~3]{Bondesson}; if $\nu$ is carried by $[\frac12,\infty)$ and $t<\frac12$, then $\int_1^\infty e^{tu}u^{-1}\int e^{-uz}\nu(dz)du\le e^t(\frac12-t)^{-1}\int e^{-z}\nu(dz)<\infty$, as $\nu$ is finite on $[\frac12,1]$ and $\int_{(1,\infty)}z^{-1}\nu(dz)<\infty$, so $\mathbb Ee^{tU}<\infty$ \cite[Theorem~25.3]{Sato99}. (3) $\mathbb Ee^{zU}=e^{\sigma^2z^2/2}$. (4) $U$ is bounded and $\widehat K$ vanishes only where $e^{-lw}=1$, $w\ne0$, on $\re w=0$.
+\end{proof}
+
+\begin{proposition}[Ces\`aro means as generalised gamma convolutions]\label{fe:prop:ggc}
+Let $\tau_0,\dots,\tau_k$ be independent, $\tau_0$ exponential of rate $1$ and $\tau_j$ of rate $j$ for $1\le j\le k$, and let $F_{k+1}$ be the distribution function of $T_k=\tau_0+\dots+\tau_k$. For every $x>0$
+\[
+R_d^{(k)}(x)=\sum_{n\ge1}\frac{\lambda_d(n)}n\,F_{k+1}\Bigl(\log\frac xn\Bigr)-\frac{\log x-H_k}\varphi-c_d .
+\]
+The law of $T_k$ is the generalised gamma convolution with drift $0$ and Thorin measure $\delta_1+\sum_{j\le k}\delta_j$: $\mathbb Ee^{-wT_k}=\frac1{1+w}\prod_{j\le k}\frac j{j+w}$ for $\re w>-1$. $F_1(u)=(1-e^{-u})_+$, and for $u\ge0$, $F_{k+1}(u)$ is a polynomial in $u$ and $e^{-u}$, vanishing for $u<0$.
+\end{proposition}
+
+\begin{proof}
+The case $k=0$ is $\lambda_d(n)(\frac1n-\frac1y)_+=\frac{\lambda_d(n)}n(1-e^{-\log(y/n)})_+$. For $k\ge1$ let $U_k=-\log V_k$. Then $\mathbb Ee^{-wU_k}=\mathbb EV_k^w=kB(1+w,k)=\prod_{j\le k}\frac j{j+w}$, so $U_k$ has the law of $\tau_1+\dots+\tau_k$ and $\mathbb EU_k=H_k$; with $\tau_0$ independent of $V_k$, $\mathbb EF_1(u-U_k)=\mathbb P(\tau_0+U_k\le u)=F_{k+1}(u)$, which gives the formula (the sum over $n$ is finite). Since $\frac z{z+w}=\exp(-\log(1+\frac wz))$, the transform is that of the stated generalised gamma convolution \cite[Chapter~3]{Bondesson}. It is rational with poles at $-1$ (double for $k\ge1$) and $-2,\dots,-k$, so the density of $T_k$ is a combination of $e^{-u}$, $ue^{-u}$ and $e^{-ju}$.
+\end{proof}
+
+\subsection{The Gaussian form on a finite range}\label{fe:sec:gauss}
+
+Here $R$ is the classical remainder, $F_0=2+\gamma_{\rm E}-\log4\pi$, and $T_{\rm ver}=3\cdot10^{12}$ is the height to which the Riemann hypothesis is verified \cite{PT21}. Throughout, $\rho=b+i\gamma$ runs over the nontrivial zeros of $\zeta$, counted with multiplicity.
+
+\begin{lemma}[The zeros above a height]\label{fe:lem:tail}
+For $T\ge1000$,
+\[
+\sum_{|\gamma|>T}\frac1{\gamma^2}\le\frac{\log(T/2\pi)+1}{\pi T}+\frac{1.45\log T+38}{T^2}\le\frac{\log T}{\pi T}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $N(t)$ count the zeros with $0<\gamma\le t$, $N_0(t)=\frac t{2\pi}\log\frac t{2\pi e}$ and $e(t)=0.1038\log t+0.2573\log\log t+9.3675$, so that $|N(t)-N_0(t)|\le e(t)$ for $t\ge e$ \cite[Corollary~1.2]{HSW22}. By symmetry and Stieltjes integration by parts, also when $T$ is an ordinate,
+\begin{gather*}
+\sum_{|\gamma|>T}\gamma^{-2}=4\int_T^\infty\bigl(N(t)-N(T)\bigr)\frac{dt}{t^3},\\
+4\int_T^\infty\bigl(N_0(t)-N_0(T)\bigr)\frac{dt}{t^3}=\frac1\pi\int_T^\infty\frac{\log(t/2\pi)}{t^2}dt=\frac{\log(T/2\pi)+1}{\pi T}.
+\end{gather*}
+For $t\ge T$, $e(t)\le e(T)+0.3611\log(t/T)$, so the rest is at most $4\int_T^\infty(2e(T)+0.3611\log(t/T))t^{-3}dt=(4e(T)+0.3611)/T^2\le(1.4445\log T+37.84)/T^2$, using $\log\log T\le\log T$. For the second inequality, $(1.45\log T+38)/T$ decreases and is below $0.0481$ at $T=1000$, while $(\log2\pi-1)/\pi>0.266$.
+\end{proof}
+
+\begin{proposition}[Gaussian smoothing on a finite range]\label{fe:prop:gauss}
+Let $\sigma>0$, $U$ normal with mean $0$ and variance $\sigma^2$, $R_\sigma(x)=\mathbb E\,R(xe^{-U})$, and
+\[
+W_\sigma(T)=e^{\sigma^2/8}\sum_{|\gamma|\le T}\frac{e^{-\sigma^2\gamma^2/2}}{\frac14+\gamma^2}.
+\]
+Let $T\ge1000$ and suppose that every zero with $0<\gamma\le T$ has real part $\frac12$. Then $W_\sigma(T)\le F_0\,e^{\sigma^2/8-98\sigma^2}$, and for $0<x\le\exp(\sigma^2T^2)$
+\[
+\sqrt x\,|R_\sigma(x)|\le W_\sigma(T)+\frac{\log T}{\pi T}+\frac{e^{\sigma^2/2}\log2\pi}{\sqrt x}.
+\]
+\end{proposition}
+
+\begin{proof}
+Put $P(y)=\sum_\rho y^{\rho-1}/(\rho(1-\rho))$ and $W^\ast=\sum_\rho|\rho(1-\rho)|^{-1}$. Every term of $\sum_\rho1/(\rho(1-\rho))=F_0$ (Theorem~\ref{qt:thm:sharp}(3)) has positive real part, so the zeros with $|\gamma|\le T$, where $\rho(1-\rho)=\frac14+\gamma^2$, give at most $F_0$; for $|\gamma|>T$, $|\rho(1-\rho)|\ge\gamma^2$, so by Lemma~\ref{fe:lem:tail} $W^\ast<0.0484$. For $y\ge1$, \eqref{qt:eq:riesz} gives $0<R(y)-P(y)\le\log(2\pi)/y$; for $0<y<1$, $0<yR(y)\le1+\gamma_{\rm E}$ and $y|P(y)|\le W^\ast$. As $1+\gamma_{\rm E}+W^\ast<\log2\pi$, $|R(y)-P(y)|\le\log(2\pi)/y$ for all $y>0$. Since $\mathbb Ee^{zU}=e^{\sigma^2z^2/2}$ and $\sum_\rho\mathbb E|(xe^{-U})^{\rho-1}|/|\rho(1-\rho)|\le W^\ast\mathbb E\max(1,e^U/x)<\infty$, Fubini gives
+\[
+\sqrt x\,|R_\sigma(x)|\le\sum_\rho\frac{|e^{\sigma^2(1-\rho)^2/2}|\,x^{\re\rho-1/2}}{|\rho(1-\rho)|}+\frac{e^{\sigma^2/2}\log2\pi}{\sqrt x}.
+\]
+Let $x\ge1$. For $|\gamma|\le T$, $|e^{\sigma^2(1-\rho)^2/2}|=e^{\sigma^2/8-\sigma^2\gamma^2/2}$ and these terms give $W_\sigma(T)$. For $|\gamma|>T$, the factor in the numerator is $e^{f(\re\rho)}$ with $f(b)=(b-\frac12)h+\frac{\sigma^2}2((1-b)^2-\gamma^2)$, $h=\log x\in[0,\sigma^2T^2]$; $f$ is convex, $f(0)<0$ and $f(1)\le\frac{\sigma^2}2(T^2-\gamma^2)<0$, so these terms give at most $\sum_{|\gamma|>T}\gamma^{-2}\le\log T/(\pi T)$. Let $0<x<1$. Then $|R(y)|\le1+\gamma_{\rm E}+(-\log y)_+$ for $y>0$ (for $1\le y\le2$, $R(y)=1+\gamma_{\rm E}-\log y$; for $y\ge2$, $|R(y)|\le W^\ast+\frac12\log2\pi$), so $x|R_\sigma(x)|\le x(1+\gamma_{\rm E}-\log x+\mathbb EU_+)\le1+\gamma_{\rm E}+\sigma/\sqrt{2\pi}\le e^{\sigma^2/2}\log2\pi$, the middle step because the function increases on $(0,1]$ and the last by $2\sigma\le1+\sigma^2$; the third term alone suffices. Finally every $|\gamma|>14$, which gives the bound for $W_\sigma(T)$.
+\end{proof}
+
+With $T=T_{\rm ver}$ and $\sigma=\frac1{10}$ the range is $0<x\le\exp(9\cdot10^{22})$, the second term is below $3.1\cdot10^{-12}$, the third at most $1.8471/\sqrt x$, and $W_{1/10}(T_{\rm ver})<0.0174$. Without smoothing the middle term becomes $\sqrt x\log T_{\rm ver}/(\pi T_{\rm ver})$, below $1$ only for $x<1.076\cdot10^{23}$. The proposition says nothing about the zeros above $T$: the Gaussian factor makes them harmless on the range, wherever they lie.
+
+Return to the twisted remainder of Section~\ref{sp:sec:known}, with $q,d$ fixed. In the sums below $\rho$ runs over distinct zeros of $Z$ or $Z_d$ in $0<\Re s<1$, with $n(\rho)=m(\rho)-m_d(\rho)$. Put $D(s)=\sum_n\lambda_d(n)n^{-s}$ and $F(z)=\sum_n\lambda_d(n)(z/n-1)_+$, so $R_d(x)=F(x)/x-(\log x)/\varphi-c_d$, and let $T$ be a standard normal variable.
+
+\begin{theorem}[Convex smoothing]\label{fe:thm:convex}
+For $x\ge2$ and $0<v\le1$, with $n(\rho)=m(\rho)-m_d(\rho)$ and the sum over the zeros in the open strip,
+\[
+R_d(x)\le\frac1\varphi\sum_\rho n(\rho)\frac{x^{\rho-1}e^{v^2\rho^2/2}}{\rho(1-\rho)}+\bigl(e^{v^2/2}-1\bigr)\Bigl(\frac{\log x}\varphi+c_d\Bigr)+\frac{v^2e^{v^2/2}}\varphi+O\Bigl(\frac{1+\log x}x\Bigr),
+\]
+the sum being real and the constant in $O$ independent of $v$.
+\end{theorem}
+
+\begin{proof}
+The weights $\lambda_d(n)$ are nonnegative, so $\Phi(h)=F(e^h)$ is convex, and Jensen's inequality gives $\Phi(h)\le\mathbb E\,\Phi(h+vT)$. By Perron's formula $F(z)=\frac1{2\pi i}\int_{(c)}D(s)\frac{z^s}{s(s-1)}ds$, $c>1$, and $\mathbb E\,e^{svT}=e^{v^2s^2/2}$, so $F(x)\le\frac1{2\pi i}\int_{(c)}D(s)\frac{x^se^{v^2s^2/2}}{s(s-1)}ds$. Shift to $\Re s=-\tfrac12$ at heights avoiding the strip zeros and the finitely many Euler-factor lattices, as in the proof of Lemma~\ref{sp:lem:meanexp}. By Proposition~\ref{ov2:prop:res} and its proof, the residue of the smoothed integrand at $1$ is $xe^{v^2/2}((\log x+v^2)/\varphi+c_d)$, and at a strip point $\rho$ it is $n(\rho)x^\rho e^{v^2\rho^2/2}/(\varphi\rho(1-\rho))$. At $0$ the pole has order at most two and contributes $O_{q,d}(1+\log x)$, while the nonzero Euler-factor poles $it$ have bounded residues in $D$ and summable weights $1/|it(it-1)|$. On the new line the functional equation gives $D(-\tfrac12+it)=O_{q,d}(\log(2+|t|))$, and the Gaussian multiplier has modulus at most $e^{1/8}$, so the remaining integral is $O_{q,d}(x^{-1/2})$ uniformly for $0<v\le1$. Divide by $x$ and subtract $(\log x)/\varphi+c_d$.
+\end{proof}
+
+For $\rho=b+i\gamma$ the Gaussian multiplier has modulus $e^{v^2b^2/2}e^{-(v\gamma)^2/2}$. The coefficient of $(\log x)/\varphi$ in the smoothing correction is $e^{v^2/2}-1=\tfrac12v^2+O(v^4)$ as $v\to0$. A numerical upper bound also requires an explicit estimate for the error term.
+
+\begin{corollary}[The fourth power law]\label{fe:cor:fourth}
+For each primitive factor $L_\chi$ underlying $Z$ or $Z_d$, including $\zeta$, suppose that all its strip zeros with $|\gamma|\le H_\chi$ lie on $\Re s=\tfrac12$, where $H_\chi>0$. Put $H=\min_\chi H_\chi$ and $\tau=\sum_\chi\sum_{|\gamma|>H_\chi}\gamma^{-2}$, counting strip zeros with multiplicity and each factor where it occurs. Write $W_0$ and $W_d$ for the sums of $1/(\rho(1-\rho))$ over the two strip divisors with their respective multiplicities. Then for $x\ge2$ and $0<v\le1$,
+\begin{multline*}
+\varphi\sqrt x\,R_d(x)\le(W_0+W_d)e^{v^2/8}+O\Bigl(\frac{1+\log x}{\sqrt x}\Bigr)\\
++\sqrt x\Bigl[(e^{v^2/2}-1)(\log x+\varphi c_d)+e^{v^2/2}v^2+\tau e^{(1-H^2)v^2/2}\Bigr].
+\end{multline*}
+For fixed $q,d$ and any fixed $c>0$, the bound gives $\varphi\sqrt x\,R_d(x)\le W_0+W_d+O_{q,d,c}(1)$ for $2\le x\le cH^4/\log^4 H$ and $H$ sufficiently large. The unsmoothed estimate using $x^{\Re\rho-1/2}\le\sqrt x$ gives the same conclusion on $2\le x\le cH^2/\log^2 H$.
+\end{corollary}
+
+\begin{proof}
+Multiply Theorem~\ref{fe:thm:convex} by $\varphi\sqrt x$. A zero on the line has $|x^{\rho-1/2}e^{v^2\rho^2/2}|\le e^{v^2/8}$ and $|\rho(1-\rho)|=\frac14+\gamma^2$, and the real parts of $1/(\rho(1-\rho))$ are positive, so the zeros on the line give at most $(W_0+W_d)e^{v^2/8}$. A zero off the line has $|\gamma|>H_\chi\ge H$, $b\le1$ and $|\rho(1-\rho)|\ge\gamma^2$, so it gives at most $\sqrt x\,e^{(1-H^2)v^2/2}\gamma^{-2}$ per unit of multiplicity. The fixed factors have $O_{q,d}(T\log(2T))$ strip zeros through height $T$, so partial summation gives $\tau\ll_{q,d}\log(2H)/H$ for $H\ge2$. On the stated quartic range take $t=v^2=2\log(2+\tau\sqrt x)/H^2$. Then $t\ll_{q,d}\log(2x)/H^2$ and $t\le1$ for sufficiently large $H$. Moreover, $\tau e^{(1-H^2)t/2}=e^{t/2}\tau/(2+\tau\sqrt x)\le e^{1/2}/\sqrt x$. The bracket is therefore $O_{q,d}(\log^2(2x)/H^2+x^{-1/2})$, which is $O_{q,d,c}(x^{-1/2})$ on this range. Without smoothing the high zeros cost at most $\sqrt x\,\tau$ in the normalised bound, giving the quadratic range.
+\end{proof}
+
+\begin{proposition}[Local mean]\label{fe:prop:local}
+The same Jensen step, without Perron, gives for $x\ge1$, $v>0$ and a standard Gaussian $T$, with no error term,
+\[
+R_d(x)\le\mathbb E\bigl[e^{vT}R_d(xe^{vT})\bigr]+(e^{v^2/2}-1)\Bigl(\frac{\log x}\varphi+c_d\Bigr)+\frac{v^2e^{v^2/2}}\varphi.
+\]
+\end{proposition}
+
+\noindent This is the inequality $\Phi(h)\le\mathbb E\,\Phi(h+vT)$ of the proof of Theorem~\ref{fe:thm:convex}, with $\mathbb E\,g(xe^{vT})=xe^{v^2/2}(\frac{\log x+v^2}\varphi+c_d)$. With $v=x^{-1/4}$ the last two terms together are $(1+o(1))\log x/(2\varphi\sqrt x)$. If the weighted Gaussian mean is at most $C_{q,d,\epsilon}x^{-1/2+\epsilon}$ for every $\epsilon>0$ and all sufficiently large $x$, using $\epsilon/2$ gives the fixed-$d$ pointwise bound of (E). For a mean supported on $[xe^{-v},xe^v]$, whose length is asymptotic to $2x^{3/4}$, apply Jensen with $U$ distributed as $T$ conditional on $|T|\le1$. Symmetry and boundedness give $\mathbb E e^{vU}-1=O(v^2)$ and $\mathbb E[vUe^{vU}]=O(v^2)$, so $R_d(x)\le\mathbb E[e^{vU}R_d(xe^{vU})]+O_{q,d}((1+\log x)/\sqrt x)$.
+
+\begin{corollary}[Ranges]\label{fe:cor:ranges}
+\textup{(i)} Without hypothesis, with $W=\sum_\rho1/(\rho(1-\rho))$ the constant $F_0$ of Theorem~\ref{qt:thm:sharp}, $R(x)\le2W/\sqrt x+\log(2\pi)/x$ for $1\le x\le2\cdot10^{40}$, and $\sqrt x\,R(x)\le W+0.001+\log(2\pi)/\sqrt x$ for $x\le10^{37}$. \textup{(ii)} For $q=8$ and $d=7$, $4\sqrt x\,R_d(x)\le2(W_0+W_d)$ for $x\le3\cdot10^{20}$, up to the lower order term. Computed.
+\end{corollary}
+
+\begin{proof}
+\textup{(i)} The zeros of $\zeta$ with $|\gamma|\le H_0=3\cdot10^{12}$ are on the line \cite{PT21}, and $\tau\approx2.96\cdot10^{-12}$. Minimise the bound of Corollary~\ref{fe:cor:fourth} over $v$ (numerically, in floating point); the minimiser is near $v=2.4\cdot10^{-12}$. Below $2\cdot10^{20}$ the explicit formula without smoothing suffices. In the classical case the lower order term of Theorem~\ref{fe:thm:convex} is at most $\log(2\pi)/x+0.69\,e^{v^2/8}x^{-3/2}$, the constant being $\frac1{2\pi}\int|\frac{\zeta'}\zeta(-\frac12+it)|\,|s(s-1)|^{-1}dt$ computed numerically. \textup{(ii)} Here $Z$ is the product of $\zeta$ and the $L$ functions of conductors $4$, $8$, $8$, and $Z_d$ that of conductors $7$, $28$, $56$, $56$; the heights verified by Platt \cite{Platt16} are $10^8/k$ for the conductor $k$, and $\tau\approx9.4\cdot10^{-6}$. For a primitive real character of conductor $k$ and parity $a$, $W_\chi=\log\frac k\pi+\frac{\Gamma'}\Gamma(\frac{1+a}2)+2\frac{L'}L(1,\chi)$, which gives $W_0=0.7533$, $W_d=2.9811$ and $c_d=-0.694477$. For the twist the lower order constants are not yet explicit, and in these ranges the terms are far below the slack.
+\end{proof}
+
+\begin{center}\small
+\begin{tabular}{lccccc}
+\hline
+$x$&$10^{30}$&$10^{35}$&$10^{38}$&$10^{40}$&$10^{41}$\\\hline
+bound for $\sqrt x\,R(x)$&$W+10^{-6}$&$W+0.0001$&$W+0.0027$&$0.074$&$0.137$\\
+\hline
+\end{tabular}
+\end{center}
+
+The gain is from convexity alone: the zeros verified, and no density estimate. Directly, $-1.507\le4\sqrt x\,R_d(x)\le1.612$ for $17\le x\le10^9$, and the sharp inequality has slack at least $0.0215$ for $x\le2\cdot10^{10}$, both in floating point.
+
+\begin{remark}[Convexity of higher order]\label{fe:rem:highconv}
+Let $r$ be odd, $0<z_1<\dots<z_r$, and $c_i=\prod_{j\ne i}z_j/(z_j-z_i)$, the weights of Lagrange interpolation at $0$. If $\Psi^{(2r)}\ge0$ then $\Psi(h)\le\sum_ic_i\,\mathbb E\,\Psi(h+\sqrt{z_i}\,T)$; for even $r$ the inequality is reversed. Indeed $\phi(z)=\mathbb E\,\Psi(h+\sqrt z\,T)$ satisfies the heat equation, so $\phi^{(r)}=2^{-r}\mathbb E\,\Psi^{(2r)}\ge0$, and the error of interpolation at $0$ is $(-1)^r\phi^{(r)}(\xi)\prod z_i/r!$. For $r=1$ this is Jensen's inequality. It applies to means whose kernel is a divided difference of $\theta\mapsto y^\theta$ at nodes in $[0,1]$, and it gains, as for $r=1$, one order and no more. Proved, as a sketch.
+\end{remark}
+
+\subsection{Integer networks}\label{fe:sec:net}
+
+The prime sum is read as a network in Section~\ref{ce:sec:network}. In the \emph{classical case} $\lambda=\Lambda$, $r=1$, $\zeta_r=\zeta$, $\mathcal L=1$, $\mathcal L'=0$. In the \emph{twisted case} $d\equiv7\bmod8$ is a prime, $\chi=\chi_K$, $\lambda=\lambda_1=\Lambda(1-\chi)$, $r=r_K$, $\zeta_r=\zeta L(\cdot,\chi)$, $\mathcal L=\mathcal L_1$, $\mathcal L'=\mathcal L_1'$ (Section~\ref{ce:sec:twisted}); explicit constants are for $d=7$, $\mathcal L_1=\pi/\sqrt7$. In both cases $\lambda\ge0$, $\ell=\gamma_{\rm E}-\mathcal L'/\mathcal L$, and $R^\lambda(x)=\frac1x\sum_n\lambda(n)(\frac xn-1)_+-\log x+1+\ell$ ($x>0$) is $R$, respectively the remainder $R_1$ of Corollary~\ref{ce:cor:red}. Let $\Phi(y)=\sum_mr(m)(y/m-1)_+$. For a real vector $c=(c_1,\dots,c_{k_0})$ of size $k_0$ ($G$, $\Phi$, $\kappa$ are local to this section) put $P(s)=\sum_kc_kk^{-s}$, $S_j=\sum_kc_k(\log k)^j/k$, $\|c\|_1=\sum_k|c_k|$, $W_\alpha(c)=\sum_k|c_k|k^\alpha$, $\kappa(c)=1+\frac12P(0)$, $g=\lambda*r$,
+\begin{gather*}
+D_c(t)=\sum_{k\le k_0}c_k\Phi(t/k)-(t-1)_+,\qquad G(y)=\sum_{N\le y}g(N)\Bigl(\frac yN-1\Bigr),\\
+B_c(x)=\frac1x\sum_{k\le k_0}c_kG\Bigl(\frac xk\Bigr)-\log x+1+\ell,
+\end{gather*}
+and $M(c)=\gamma_{\rm E}+\mathcal L'/\mathcal L+\frac12\mathcal LS_2$. We call $c$ \emph{normalised} if $S_0=0$ and $S_1=-1/\mathcal L$, and a \emph{global majorant} if $D_c\ge0$ on $[0,\infty)$.
+
+\begin{lemma}[First Riesz means of the two kernels]\label{fe:lem:riesz}
+\emph{(1)} For $r=1$ and every $y>0$, $\Phi(y)=y(\log y+\gamma_{\rm E}-1)+\frac12+e_1(y)$ with $e_1(y)=y\int_y^\infty(\{v\}-\frac12)v^{-2}dv$ and $|e_1(y)|<1/(8y)$.
+
+\emph{(2)} Let $d=7$, $\eta=\sqrt7/(2\pi)$, $j(z)=J_0(2\sqrt z)$ and $(\mathcal Tf)(z)=z\int_z^\infty f(v)v^{-2}dv-f(z)$. For every $y>0$
+\[
+\Phi(y)=y\bigl(\mathcal L_1\log y+\mathcal L_1'+(\gamma_{\rm E}-1)\mathcal L_1\bigr)+\tfrac12+e_7(y),\qquad e_7(y)=\eta\sum_{n\ge1}\frac{r_K(n)}n(\mathcal Tj)\Bigl(\frac{ny}{\eta^2}\Bigr),
+\]
+the series converging absolutely, with $|e_7(y)|<2y^{-1/4}$, and $|e_7(y)|<0.90\,y^{-1/4}$ for $y\ge40000$.
+\end{lemma}
+
+\begin{proof}
+(1) For $y\ge1$, $\Phi(y)=y\int_1^y\lfloor v\rfloor v^{-2}dv$ and $\int_1^\infty\{v\}v^{-2}dv=1-\gamma_{\rm E}$ give the formula; for $0<y<1$ both sides vanish, as $\{v\}=v$ on $(y,1)$. With $Q(v)=\frac12(\{v\}^2-\{v\})\in[-\frac18,0]$, $\int_y^\infty(\{v\}-\frac12)v^{-2}dv=-Q(y)y^{-2}+2\int_y^\infty Q(v)v^{-3}dv$, the first term in $[0,\frac1{8y^2}]$ and the second in $(-\frac1{8y^2},0)$, strictly since $Q$ is not constant on any period.
+
+(2) Let $F=\zeta L(\cdot,\chi)$. The functional equations of $\zeta$ and $L(s,\chi)$ (odd, Gauss sum $i\sqrt7$) and the duplication formula give $\eta^s\Gamma(s)F(s)=\eta^{1-s}\Gamma(1-s)F(1-s)$. As $L(0,\chi)=-\frac17\sum_{a\le6}a\chi(a)=1$, $F(0)=-\frac12$, and the poles at $s=0$ give $\mathcal L_1=-F(0)/\eta=\pi/\sqrt7$. Euler and Maclaurin to second order for $\zeta(s,a)$ give $F(s)=O(|s|^4)$ on $-\frac18\le\re s\le2$, $|s-1|\ge1$. In $\Phi(y)=\frac1{2\pi i}\int_{(2)}F(s)y^s\frac{ds}{s(s-1)}$ insert $e^{\varepsilon s^2}$, $0<\varepsilon\le1$ (a change $o(1)$ as $\varepsilon\to0$, and the horizontal segments vanish) and move to $\re s=-\frac18$. The residue at $1$ tends to the main term, that at $0$ is $-F(0)=\frac12$. On the new line insert the functional equation and $F(1-s)=\sum_nr_K(n)n^{s-1}$; as $|\Gamma(1-s)/\Gamma(s)|\ll(1+|\im s|)^{5/4}$, Fubini gives
+\[
+\eta\sum_n\frac{r_K(n)}n\,\frac1{2\pi i}\int_{(-1/8)}z_n^se^{\varepsilon s^2}m(s)\,ds,\qquad z_n=\frac{ny}{\eta^2},\quad m(s)=\frac{\Gamma(1-s)}{\Gamma(s)s(s-1)} .
+\]
+With $\mathcal Mf(s)=\int_0^\infty f(z)z^{-s-1}dz$, $\mathcal Mj(s)=\Gamma(-s)/\Gamma(1+s)$ on $\re s=-\frac18$, absolutely convergent as $j(z)=O(1)$ at $0$ and $O(z^{-1/4})$ at $\infty$ \cite[10.22.43]{DLMF}, and $\mathcal M[z\int_z^\infty f(v)v^{-2}dv]=\mathcal Mf/(1-s)$, so $\mathcal M(\mathcal Tj)=m(s)$. For $V$ normal with mean $0$ and variance $2\varepsilon$, $g_\varepsilon(z)=\mathbb E(\mathcal Tj)(ze^V)$ has the integrable transform $e^{\varepsilon s^2}m(s)$, so by Fourier inversion in $\log z$ the inner integral is $g_\varepsilon(z_n)$. As $|g_\varepsilon(z)|\le\frac9{5\sqrt\pi}e^{1/16}z^{-1/4}$ (below) and $\sum_nr_K(n)n^{-5/4}=\zeta(\frac54)L(\frac54,\chi)$, dominated convergence gives the series.
+
+Bessel bounds. For $w=\sqrt uJ_0(u)$ and $q=1+1/(4u^2)$, $w''+qw=0$ and $(w^2+w'^2/q)'=-q'w'^2/q^2\ge0$, with limit $2/\pi$ \cite[10.17.3]{DLMF}; so $|J_0(u)|\le\sqrt{2/(\pi u)}$, and as $\sqrt uJ_1(u)=w/(2u)-w'$, $|J_1(u)|\le\sqrt{2/(\pi u)}(1+\frac1{2u^2})^{1/2}$. Hence $|j(v)|\le\pi^{-1/2}v^{-1/4}$ and $|(\mathcal Tj)(z)|\le\pi^{-1/2}(z\int_z^\infty v^{-9/4}dv+z^{-1/4})=\frac9{5\sqrt\pi}z^{-1/4}$. Integrating by parts with $(\sqrt vJ_1(2\sqrt v))'=j(v)$, $z\int_z^\infty j(v)v^{-2}dv=-z^{-1/2}J_1(2\sqrt z)+2z\int_z^\infty J_1(2\sqrt v)v^{-5/2}dv$, so also $|(\mathcal Tj)(z)|\le\pi^{-1/2}z^{-1/4}(1+\frac{15}7z^{-1/2}(1+\frac1{8z})^{1/2})$.
+
+Constants. $\eta^{3/2}/\sqrt\pi=7^{3/4}/(2^{3/2}\pi^2)<\frac5{32}$; by convexity $\zeta(\frac54)\le1+\int_{3/2}^\infty v^{-5/4}dv=1+4(\frac23)^{1/4}<\frac{37}8$; the partial sums of $\chi$ run through $1,2,1,2,1,0,0$, so the terms $n\le13$ of $L(\frac54,\chi)$ are below $1.157$ and the tail from $15$ lies in $[0,2\cdot15^{-5/4}]\subset[0,0.070]$, whence $L(\frac54,\chi)<1.23$. So $|e_7(y)|\le\frac95\cdot\frac5{32}\cdot\frac{37}8\cdot1.23\,y^{-1/4}<1.61\,y^{-1/4}$. For $y\ge40000$ every $z_n>2\cdot10^5$, the bracket in the second bound is below $1.01$, and $1.01\cdot\frac5{32}\cdot\frac{37}8\cdot1.23<0.898$.
+\end{proof}
+
+\begin{lemma}[The slack]\label{fe:lem:slack}
+Let $c$ be normalised; in the twisted case let $d=7$. For every $t\ge1$, $D_c(t)=\kappa(c)+\sum_kc_ke(t/k)$ with $e=e_1$, respectively $e=e_7$. Hence $|D_c(t)-\kappa(c)|$ is $<W_1(c)/(8t)$ (classical), $<2W_{1/4}(c)t^{-1/4}$, and $<0.90\,W_{1/4}(c)t^{-1/4}$ for $t\ge40000k_0$ (twisted). If $\kappa(c)<0$, then $D_c(t)<0$ for all large $t$. If $\kappa(c)>0$, then $D_c(t)>0$ for $t\ge t_0(c)$, where $t_0(c)=W_1(c)/(8\kappa(c))$ (classical) and $t_0(c)=\max(40000k_0,(0.90W_{1/4}(c)/\kappa(c))^4)$ (twisted), and $c$ is a global majorant if and only if $D_c(n)\ge0$ at the integers $2\le n\le t_0(c)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{fe:lem:riesz} at $y=t/k$, $\sum_kc_k\Phi(t/k)=t(\mathcal L\log t+\mathcal L'+(\gamma_{\rm E}-1)\mathcal L)S_0-\mathcal LtS_1+\frac12P(0)+\sum_kc_ke(t/k)=t+\frac12P(0)+\sum_kc_ke(t/k)$, and $(t-1)_+=t-1$. The bounds follow, as $t/k\ge40000$ for $t\ge40000k_0$. Finally $D_c$ vanishes on $[0,1]$ and is continuous and affine between consecutive integers (its breaks are at $1$ and at the $mk$), so its minimum on each $[n,n+1]$ is at an endpoint.
+\end{proof}
+
+\begin{proposition}[Integer networks]\label{fe:prop:net}
+In the twisted case let $d=7$.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item $g=\log$ (classical) and $g(N)=\sum_{b\mid N}\chi(b)\log(N/b^2)$ (twisted), and $B_c(x)-R^\lambda(x)=\frac1x\sum_n\lambda(n)D_c(x/n)$ for $x>0$. Hence if $D_c\ge0$ on $[1,T]$, then $R^\lambda(x)\le B_c(x)$ for $0<x\le n_0T$, where $n_0$ is the least $n$ with $\lambda(n)>0$ ($n_0=2$ classically, $n_0=3$ for $d=7$).
+\item If $c$ is normalised, then $|B_c(x)-M(c)|\le(40+10\log x)x^{-1/2}\sum_k|c_k|k^{-1/2}$ for $x\ge1$, and classically also $|B_c(x)-M(c)|\le(2+\log x)\|c\|_1/x$ for $x\ge k_0$.
+\item If $c$ is normalised, then $M(c)=\int_1^\infty D_c(t)t^{-2}dt$ and $\frac1x\sum_n\lambda(n)D_c(x/n)\to M(c)$. If $c$ is moreover a global majorant, then $M(c)>0$ and $R^\lambda(x)\le B_c(x)$ for every $x>0$.
+\item Classically $c=(1,-2)/\log2$ is a normalised global majorant with $M(c)=\gamma_{\rm E}-\frac12\log2=0.23064207\ldots$, so $R(x)\le\gamma_{\rm E}-\frac12\log2+3(2+\log x)/(x\log2)$ for $x\ge2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Classically $\Lambda*1=\log$; in the twisted case $(\Lambda\chi)*\chi=\chi\log$, so $g=\log*\chi-(\chi\log)*1$. Collecting $N=nm$, $\sum_n\lambda(n)\Phi(x/(nk))=G(x/k)$, and $\sum_n\lambda(n)(x/n-1)_+=x(R^\lambda(x)+\log x-1-\ell)$; subtracting gives the identity. Terms with $n>x$ vanish, and for $n_0\le n\le x\le n_0T$, $x/n\in[1,T]$.
+
+(2) Let $\Gamma_g(y)=\sum_{N\le y}g(N)$ and $H_g(y)=\Gamma_g(y)-y(\mathcal L(\log y-1)+2\mathcal L')$. Classically $\Gamma_g(y)=\log(\lfloor y\rfloor!)$ and $|H_g(y)|\le1+\log y$. In the twisted case $\Gamma_g=\Gamma_K$ of Section~\ref{ce:sec:twisted}; split at $h=\sqrt y$ as in Proposition~\ref{ce:prop:hyp}. For $b\le h$, $\sum_{a\le y/b}(\log a-\log b)$ differs from $\frac yb(\log y-1-2\log b)$ by at most $1+\log y$. For $b>h$ and fixed $a<h$, partial summation (sums of consecutive values of $\chi$ in $[-2,2]$, a monotone weight with end value at most $\log y$ and variation at most $\frac12\log y$) costs at most $3\log y$ per $a$, so at most $4\sqrt y\log y$. Completing $\sum_b\chi(b)b^{-1}(\log y-1-2\log b)=\mathcal L_1(\log y-1)+2\mathcal L_1'$ costs at most $2y(4/\sqrt e-1)/h<6\sqrt y$, by the variation of $(1+2\log(v/h))/v$ on $[h,\infty)$. So $|H_g(y)|\le\sqrt y(7+5\log y)$ for $y\ge1$ in both cases. As $G(y)=y\int_1^y\Gamma_g(v)v^{-2}dv$, with $C_g=\int_1^\infty H_gv^{-2}dv$ and $Q_g(u)=\frac{\mathcal L}2u^2+(2\mathcal L'-\mathcal L)u+C_g$,
+\[
+\Bigl|\frac{G(y)}y-Q_g(\log y)\Bigr|\le\int_y^\infty\frac{7+5\log v}{v^{3/2}}dv=\frac{34+10\log y}{\sqrt y}\qquad(y\ge1),
+\]
+so $|C_g|\le34$; for $0<y<1$, $G=0$ and $\sqrt y|Q_g(\log y)|\le\frac{8\mathcal L}{e^2}+\frac{2(\mathcal L+2|\mathcal L'|)}e+34<40$, by $\mathcal L\le\frac32$ and $|\mathcal L'|\le4/e$ (partial summation, the partial sums of $\chi$ lying in $[0,2]$ and $\log v/v$ having variation $2/e$ on $[1,\infty)$). Now $B_c(x)=\sum_k\frac{c_k}k\frac{G(x/k)}{x/k}-\log x+1+\ell$; replacing $G(y)/y$ by $Q_g(\log y)$ at $y=x/k$ costs the stated error, and with $S_0=0$, $\mathcal LS_1=-1$,
+\begin{multline*}
+\sum_k\frac{c_k}kQ_g(\log x-\log k)=\tfrac{\mathcal L}2\bigl(S_0\log^2x-2S_1\log x+S_2\bigr)\\
++(2\mathcal L'-\mathcal L)(S_0\log x-S_1)+C_gS_0=\log x-1+\frac{2\mathcal L'}{\mathcal L}+\frac{\mathcal L}2S_2 ,
+\end{multline*}
+which with $\ell=\gamma_{\rm E}-\mathcal L'/\mathcal L$ gives $M(c)$. Classically $y\int_y^\infty|H_g|v^{-2}dv\le2+\log y$ gives the second bound for $x\ge k_0$.
+
+(3) For $s>1$, Tonelli for each ramp $c_k\Phi(t/k)$ and for $(t-1)_+$ gives $\int_1^\infty D_c(t)t^{-s-1}dt=(\zeta_r(s)P(s)-1)/(s(s-1))$. At $s=1$, $\zeta_r(s)=\mathcal L/(s-1)+\gamma_{\rm E}\mathcal L+\mathcal L'+O(s-1)$ and $P(1)=0$, $P'(1)=1/\mathcal L$, $P''(1)=S_2$, so $\zeta_rP=1+(s-1)M(c)+O((s-1)^2)$. $D_c$ is bounded on $[1,\infty)$ by Lemma~\ref{fe:lem:slack}, and dominated convergence gives the integral. The function $u\mapsto D_c(1/u)$, with value $\kappa(c)$ at $0$, is continuous on $[0,1]$ with integral $M(c)$; since $\lambda\ge0$ and $\sum_{n\le x}\lambda(n)\sim x$ by the prime number theorem (in the twisted case also for $\chi$), approximation by step functions gives the limit. For a global majorant $M(c)\ge0$; if $M(c)=0$, then $D_c=0$ on $[1,\infty)$, so $\zeta_rP=1$ and $P$ would be the Dirichlet series of $1/\zeta_r$, whose coefficient at a prime $p$ is $-r(p)$, nonzero for infinitely many $p$. The last claim is (1) with $T=\infty$.
+
+(4) The normalisation forces $c=(1,-2)/\log2$, $S_2=-\log2$, $\|c\|_1=3/\log2$. Classically $\Phi(t/k)=t\int_0^t\lfloor u/k\rfloor u^{-2}du$; with $b(u)=\lfloor u\rfloor-2\lfloor u/2\rfloor$, the indicator of $\bigcup_j[2j+1,2j+2)$, and $\int_1^\infty b(u)u^{-2}du=\log2$, the condition $D_c(t)\ge0$ for $t\ge1$ reads $F(t)=t\int_t^\infty b(u)u^{-2}du\le\log2$. Off the integers $F'=(F-b)/t$ with $0<F<1$, so $F$ is largest at odd integers $j$, where $F(j)=j\int_0^1z^{j-1}(1+z)^{-1}dz=\int_0^1(1+v^{1/j})^{-1}dv\le\log2$. The bound for $R$ is (2) and (3).
+\end{proof}
+
+A network of fixed size gives a constant, never decay. For comparison, $R(x)\le1+\gamma_{\rm E}$ for $x\ge1$, with equality at $x=1$, since $\sum_{n\le x}\Lambda(n)(\frac1n-\frac1x)\le\frac1x\log(\lfloor x\rfloor!)\le\log x-1+\frac{1+\log x}x\le\log x$.
+
+\begin{theorem}[Two certified networks]\label{fe:thm:cert}
+\emph{(a)} In the classical case there is a normalised global majorant $c$ of size $k_0=256$ with
+\[
+M(c)=0.000732032626757000020794610524924\pm4.1\cdot10^{-34},
+\]
+and no normalised global majorant of size $256$ has a smaller constant. Hence $R(x)\le0.00073204+1073\,(2+\log x)/x$ for $x\ge256$.
+
+\emph{(b)} In the twisted case with $d=7$ there is a normalised global majorant $c$ of size $k_0=48$, with $D_c(t)>0$ for $t\ge2$ and
+\[
+M(c)=0.0162314080085226101412456211104\pm4.13\cdot10^{-32},
+\]
+and every normalised global majorant of size $48$ has constant at least $0.01623006348$. Hence $R_1(x)\le0.01623141+42.95\,(40+10\log x)/\sqrt x$ for $x\ge1$.
+\end{theorem}
+
+\begin{proof}
+(a) The vector is the exact vertex of the linear programme of minimising $M(c)$ subject to normalisation and $D_c(n)\ge0$ at the integers: $c=u+\theta v$, with rational $u,v$ solved exactly from $D(n)=0$ at its $254$ basis integers and $S_0=0$, and $\theta=4.19041333\ldots$ fixed by $S_1=-1$. In ball arithmetic $\kappa(c)=0.039383992619\ldots$, $W_1(c)=30631.38\ldots$, $\max_k|c_k|=4.1904\ldots$, so $\|c\|_1<1073$, $t_0(c)=97220.27\ldots$. At every integer $2\le n\le600000$, $D_c(n)$ was evaluated in $113$ bit floating point arithmetic with an a priori bound on the accumulated rounding error (the basic operations correctly rounded): it is positive except at $263$ integers, where $D_c(n)=0$ in exact rational arithmetic. By Lemma~\ref{fe:lem:slack}, $c$ is a global majorant, and $M(c)$ was enclosed in ball arithmetic. The dual multipliers of the $254$ basis constraints, solved in ball arithmetic, are all positive, so by weak duality every normalised vector with $D(n)\ge0$ at those integers has constant at least $M(c)$. The bound for $R$ is Proposition~\ref{fe:prop:net}(2),(3).
+
+(b) The vector comes from the same programme with a margin $D(n)\ge10^{-8}n$, reconstructed exactly as in (a) from $D(n)=10^{-8}n$ at its $46$ basis integers. In ball arithmetic $\kappa(c)=0.1304734127\ldots$ and $W_{1/4}(c)=42.94214133\ldots$, so $t_0(c)=7698688303.84\ldots$. At every integer $2\le n\le9235210000$, $D_c(n)$ was evaluated as in (a) and is positive (the least value $2.0\cdot10^{-8}$, at $n=2$); Lemma~\ref{fe:lem:slack} gives the rest. The constant uses $\mathcal L_1'/\mathcal L_1=0.01563568999372037895662275135064866224487\pm3.6\cdot10^{-42}$, enclosed in ball arithmetic from $L(s,\chi)=7^{-s}\sum_{a\le6}\chi(a)\zeta(s,\frac a7)$. For the constraints $D(n)\ge0$ at these $46$ integers and the normalisation the dual multipliers are positive, and weak duality gives the lower bound $0.0162300634804686\ldots$ for every normalised global majorant. Finally $\sum_k|c_k|k^{-1/2}\le W_{1/4}(c)<42.95$.
+\end{proof}
+
+The margin is needed: without it the exact solution of the active equations of the floating point optimum has $D_c(n)<0$ at $26864\le n\le26867$.
+
+
+\subsection{The twisted part and its Euler factors}\label{fe:sec:twist}
+
+The remainder $R_d$ of \eqref{ov2:eq:R} is the difference of an untwisted part $R_0$, independent of $d$, and a twisted part $T_d$. We show that $T_d$ is small on average over $d$, and that a bound for $R_0$ is equivalent to the Riemann hypothesis for the $L$ functions modulo $q_0$; no range of $x$ of (E) itself follows.
+
+Throughout, $8\mid q_0$, $\varphi=\varphi(q_0)$, and $a_0$ is a reduced class modulo $q_0$ with $a_0\equiv7\pmod8$ (Section~\ref{ie:sec:statement} has $(q_0,a_0)=(18480,9239)$). For odd squarefree $d>1$ prime to $q_0$ put $\chi_d=(\frac{\cdot}{d})$; $\mathcal D_X$ is the set of these $d\le X$, $\mathcal P_X$ the set of primes $d\le X$ with $d\equiv a_0\pmod{q_0}$, and for them $\chi_d=\chi_K$, $K=\mathbb Q(\sqrt{-d})$. $Z$, $Z_d$, $m$, $m_d$, $n$ are as in Proposition~\ref{ie:prop:says} (with $\chi_d$ for $\chi_K$ when $d\in\mathcal D_X$); sums weighted by $m$, $m_d$ or $n$ run over distinct points. For $\psi$ modulo $q_0$, $\psi^*$ is the primitive character inducing it, $f_\psi$ its conductor and $\xi_{\psi,d}=\psi^*\chi_d$; $N(u,H,\xi)$ counts the zeros of $L(s,\xi)$ with $u\le\re s<1$, $|\im s|\le H$. Put $A_d=Z_d'/Z_d$, $b(u)=\theta_u=3(1-u)/(2-u)$, $g(u)=(3-2u)/(2-u)$,
+\begin{gather*}
+T_d(x)=\sum_{\substack{n\le x\\ n\equiv1\,(q_0)}}\Lambda(n)\chi_d(n)\Bigl(\frac1n-\frac1x\Bigr)+\frac{A_d(1)}{\varphi},\\
+R_0(x)=\sum_{\substack{n\le x\\ n\equiv1\,(q_0)}}\Lambda(n)\Bigl(\frac1n-\frac1x\Bigr)-\frac{\log x}{\varphi}+\frac{1+(Z'/Z)(1)}{\varphi}.
+\end{gather*}
+Implied constants may depend on $q_0$ and $a_0$.
+
+\begin{lemma}[Decomposition and conductors]\label{fe:lem:decomp}
+(a) For $d\in\mathcal P_X$ and $x\ge1$, $R_d(x)=R_0(x)-T_d(x)$.
+(b) For $d\in\mathcal D_X$, $\chi_d$ is primitive of conductor $d$, and $\xi_{\psi,d}$ is primitive of conductor $f_\psi d$, nonprincipal, real exactly when $\psi^*$ is real, with $\xi_{\psi,d}(-1)=\psi(-1)\chi_d(-1)$; it induces $\psi\chi_d$, and
+\[
+L(s,\psi\chi_d)=L(s,\xi_{\psi,d})\prod_{p\mid q_0,\ p\nmid f_\psi}\bigl(1-\xi_{\psi,d}(p)p^{-s}\bigr).
+\]
+Distinct $d$ give distinct $\chi_d$, and $d$ is the part of $f_\psi d$ prime to $q_0$.
+\end{lemma}
+
+\begin{proof}
+(a) By the proof of Proposition~\ref{ie:prop:explicit}, $\varphi c_d=D_d(1)-1$ with $D_d=A_d-Z'/Z$; as $\lambda_{q_0}(n)=\mathbb 1_{n\equiv1}\Lambda(n)(1-\chi_K(n))$, subtracting the definitions gives $R_d=R_0-T_d$ ($A_d(1)$ is finite as no factor of $Z_d$ vanishes at $1$). (b) At each $p\mid d$ the local component of $\chi_d$ is the Legendre symbol, so $\chi_d$ is primitive of conductor $d$. As $(f_\psi,d)=1$, $\psi^*\chi_d$ is primitive of conductor $f_\psi d$, agrees with $\psi\chi_d$ on integers prime to $q_0d$, and restricts to $\chi_d\ne1$ on $n\equiv1\bmod f_\psi$ and to $\psi^*$ on $n\equiv1\bmod d$. The Euler factors are those at the primes dividing $q_0d$ but not $f_\psi d$.
+\end{proof}
+
+\begin{lemma}[Imprimitive twists]\label{fe:lem:euler}
+For a primitive nonprincipal $\xi$ put $t_\xi(x)=\sum_{n\le x}\Lambda(n)\xi(n)(\frac1n-\frac1x)+\frac{L'}L(1,\xi)$. For $d\in\mathcal D_X$ and $x\ge1$,
+\begin{gather*}
+\varphi T_d(x)=\sum_\psi t_{\xi_{\psi,d}}(x)+\sum_\psi\sum_{\substack{p\mid q_0\\ p\nmid f_\psi}}e_p\bigl(x,\xi_{\psi,d}(p)\bigr),\\
+e_p(x,z)=\log p\Bigl(\sum_{\substack{j\ge1\\ p^j>x}}\frac{z^j}{p^j}+\frac1x\sum_{\substack{j\ge1\\ p^j\le x}}z^j\Bigr),
+\end{gather*}
+and $|e_p(x,z)|\le(2\log p+\log x)/x$ for $|z|\le1$.
+\end{lemma}
+
+\begin{proof}
+By orthogonality $\varphi T_d=\sum_\psi\bigl[\sum_{n\le x}\Lambda(n)\psi\chi_d(n)(\frac1n-\frac1x)+\frac{L'}L(1,\psi\chi_d)\bigr]$. Passing from $\psi\chi_d$ to $\xi=\xi_{\psi,d}$ adds, for each $p\mid q_0$ with $p\nmid f_\psi$ and $z=\xi(p)$, the terms $\sum_{p^j\le x}z^j\log p\,(p^{-j}-\frac1x)$ to the prime sum and removes $\log p\sum_{j\ge1}z^jp^{-j}$ from $\frac{L'}L(1,\cdot)$; the difference is $e_p$. Then use $\sum_{p^j>x}p^{-j}\le2/x$ and $\#\{j\ge1:p^j\le x\}\le\log x/\log p$.
+\end{proof}
+
+\begin{proposition}[Deletion and explicit formula]\label{fe:prop:explicit}
+There is an absolute $c_0>0$ such that, for $X\ge2$, $Q=q_0X$ and $\ell=\log(4Q)$, the following hold.
+(a) At most one primitive character of conductor at most $Q$ has an $L$ function vanishing in $\re s>1-c_0/\ell$, $|\im s|\le1$; it is real, and the zero is real and simple. Let $S_X$ be $\mathcal P_X$ less every $d$ for which some $L(s,\xi_{\psi,d})$ has such a zero. Then $|\mathcal P_X\setminus S_X|\le1$, and for $d\in S_X$ every zero $\rho$ of $Z_d$ with $0<\re\rho<1$, $|\im\rho|\le1$ has $c_0/\ell\le\re\rho\le1-c_0/\ell$.
+(b) For $d\in S_X$ and $x\ge2$,
+\begin{gather*}
+\varphi T_d(x)=\sum_{0<\re\rho<1}m_d(\rho)\frac{x^{\rho-1}}{\rho(1-\rho)}+O\Bigl(\frac{1+\log x+\ell^2}x\Bigr),\\
+W_d^*:=\sum_{0<\re\rho<1}\frac{m_d(\rho)}{|\rho(1-\rho)|}\ll\ell^2 .
+\end{gather*} For a fixed $d\in\mathcal P_X$ the formula holds with error $O_d((1+\log x)/x)$.
+\end{proposition}
+
+\begin{proof}
+(a) This is the zero free region with Landau's theorem on exceptional zeros \cite[Chapter~14]{Davenport}, with $c_0=c/3$, as $\log(F_1F_2)\le2\ell$ for conductors $F_1,F_2\le Q$; an exceptional $\xi_{\psi,d}$ determines $d$ (Lemma~\ref{fe:lem:decomp}(b)), so at most one $d$ is deleted. The lower bound holds as $1-\bar\rho$ is a zero with $\rho$, and the Euler factors vanish only on $\re s=0$.
+
+(b) For primitive nonprincipal $\xi$ of conductor $F$ and parity $k\in\{0,1\}$ write $\frac{L'}L(s,\xi)=\frac{1-k}s+\kappa_\xi+O(s)$ at $0$. The functional equation gives $\kappa_\xi=\gamma_{\mathrm E}+\log\frac{2\pi}F-\frac{L'}L(1,\bar\xi)$ for both parities. Inverting $-\frac{L'}L(s,\xi)\frac{x^{s-1}}{s(s-1)}$ on $\re s=2$ and shifting left as in the proof of Proposition~\ref{ie:prop:explicit} gives
+\[
+t_\xi(x)=\sum_{0<\re\rho<1}\frac{x^{\rho-1}}{\rho(1-\rho)}+\frac{(1-k)(1+\log x)+\kappa_\xi}x+O\Bigl(\frac1x\Bigr),
+\]
+the residue at $1$ cancelling $\frac{L'}L(1,\xi)$ and the trivial zeros contributing at most $x^{-1}\sum_n\frac1{n(n+1)}$. Subtracting the partial fraction formulas \cite[Chapter~12]{Davenport} at $s=1$ and $s=2$,
+\[
+\frac{L'}L(1,\bar\xi)-\frac{L'}L(2,\bar\xi)=\sum_\rho\frac1{(1-\rho)(2-\rho)}-\frac12\Bigl(\Psi\bigl(\tfrac{1+k}2\bigr)-\Psi\bigl(\tfrac{2+k}2\bigr)\Bigr),
+\]
+over the zeros of $L(s,\bar\xi)$ in $0<\re s<1$ with multiplicity, $\Psi=\Gamma'/\Gamma$. For $\xi=\xi_{\psi,d}$, $d\in S_X$, the character $\bar\xi=\xi_{\bar\psi,d}$ is covered by (a): each of the $O(\ell)$ zeros with $|\im\rho|\le1$ \cite[Chapter~16]{Davenport} contributes at most $\ell/c_0$, and those with $j<|\im\rho|\le j+1$ number $O(\log(Q(j+2)))$ and contribute $O(j^{-2})$ each; as $|\frac{L'}L(2,\bar\xi)|\le-\frac{\zeta'}\zeta(2)$ and $\log F\ll\ell$, $\kappa_\xi\ll\ell^2$. The same counts, with $1/|\rho(1-\rho)|\le2\ell/c_0$ for the low zeros, give $W_d^*\ll\ell^2$. Summing over $\psi$ (the strip zeros of $Z_d$ are those of the $L(s,\xi_{\psi,d})$) and adding Lemma~\ref{fe:lem:euler} proves (b). For fixed $d$ the constants $\kappa_\xi$ are fixed.
+\end{proof}
+
+At the modulus $18480$ the Euler factors and the residue at $0$ are explicit. Every $p\mid18480$ splits in $K$: $9239\equiv7\bmod16$ and $9239\equiv-1$ modulo $3,5,7,11$.
+
+\begin{proposition}[Exact formula at $18480$]\label{fe:prop:exact18480}
+Let $q_0=18480$, $a_0=9239$, $d\in\mathcal P_X$. For $p^e\Vert q_0$ put $m_p=q_0/p^e$, $f_p=\operatorname{ord}_{m_p}(p)$, $r_p=\varphi(m_p)/f_p$, $w_p=f_p\log p$. Then
+\[
+\begin{array}{c|ccccc}p&2&3&5&7&11\\\hline f_p&60&60&60&20&12\\ \varphi(m_p)&480&1920&960&640&384\\ r_p&8&32&16&32&32\end{array}
+\]
+$Z_d(s)=\mathcal E(s)\prod_\psi L(s,\xi_{\psi,d})$ with $\mathcal E(s)=\prod_{p\mid q_0}(1-e^{-w_ps})^{r_p}$, and $Z(s)=(s-1)\mathcal E(s)\prod_\psi L(s,\psi^*)$. The order of $Z_d$ at $0$ is $r_d=\varphi/2+\sum_pr_p=1920+120=2040$, at each negative integer it is $1920$, and its other zeros with $\re\rho\le0$ are $it_{p,j}$, $t_{p,j}=2\pi j/w_p$, $j\ne0$, of order $r_p$. With $A_d(s)=r_d/s+\kappa_d+O(s)$,
+\[
+\kappa_d=\sum_\psi\Bigl(\gamma_{\mathrm E}+\log\frac{2\pi}{f_\psi d}-\frac{L'}L\bigl(1,\overline{\xi_{\psi,d}}\bigr)\Bigr)-\frac12\sum_{p\mid q_0}r_pw_p,
+\]
+and for $x>1$
+\begin{multline*}
+\varphi T_d(x)=\sum_{0<\re\rho<1}m_d(\rho)\frac{x^{\rho-1}}{\rho(1-\rho)}+\frac1x\Bigl(r_d(1+\log x)+\kappa_d\\
++\sum_{p\mid q_0}r_p\sum_{j\ne0}\frac{x^{it_{p,j}}}{it_{p,j}(1-it_{p,j})}-1920\sum_{n\ge1}\frac{x^{-n}}{n(n+1)}\Bigr).
+\end{multline*}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{fe:lem:decomp}(b) and $\chi_K(p)=1$, the correction at $p\mid q_0$ is present exactly when $p\nmid f_\psi$ and equals $1-\psi^*(p)p^{-s}$, as for $L(s,\psi)$. These $\psi$ lift the $\varphi(m_p)$ characters modulo $m_p$, and $\psi^*(p)$ takes each $f_p$th root of unity $\zeta$ exactly $r_p$ times (restriction to $\langle p\rangle$ is onto its dual), with $\prod_\zeta(1-\zeta p^{-s})=1-p^{-f_ps}$. The orders of $2,3,5,7,11$ modulo the other factors among $16,3,5,7,11$ are $(2,4,3,10)$, $(4,4,6,5)$, $(4,2,6,5)$, $(2,1,4,10)$, $(4,2,1,3)$, with least common multiples as in the table. As $\chi_K(-1)=-1$, $\xi_{\psi,d}$ is even exactly for the $1920$ odd $\psi$, which gives the trivial zeros; the zeros of $\mathcal E$ other than $0$ are the $it_{p,j}$, distinct for distinct $p$ as $w_p/w_{p'}$ is irrational. The constant follows from $\kappa_\xi$ (proof of Proposition~\ref{fe:prop:explicit}) and $\frac d{ds}\log(1-e^{-ws})^r=\frac rs-\frac{rw}2+O(s)$. The formula is the inversion of $-A_d(s)\frac{x^{s-1}}{s(s-1)}$ with all residues kept (at $1$ it cancels $A_d(1)$, at $0$ it is $x^{-1}(r_d(1+\log x)+\kappa_d)$); the shift to $\re s=-J-\frac12$, $J\to\infty$, is justified as in Proposition~\ref{ie:prop:explicit}, with heights at distance $\gg_d1/\log T$ also from the $t_{p,j}$, where $\mathcal E'/\mathcal E\ll\log T$, and the series over the $it_{p,j}$ converges absolutely.
+\end{proof}
+
+In $R_d$ the factor $\mathcal E$ occurs in $Z$ and $Z_d$ and cancels, leaving $n(0)=(1919+120)-2040=-1$, as in Proposition~\ref{ie:prop:exact}.
+
+
+\subsection{The twisted half on average}\label{fe:sec:mean}
+
+For $q_0=8$ the four twists are real and Heath-Brown's density theorem applies directly (Theorem~\ref{sp:thm:B}). For general $q_0$ the twists with $\psi^*$ complex are not real, and we use only his large sieve for the real primitive characters $\chi$ of conductor at most $Q$ \cite[Corollary~2]{HeathBrown95}: for $Q,N\ge1$, complex $b_n$ and $\delta>0$,
+\[
+\sum_{\chi}\Bigl|\sum_{n\le N}b_n\chi(n)\Bigr|^2\ll_\delta(QN)^\delta(Q+N)\sum_{\substack{n_1,n_2\le N\\ n_1n_2=\square}}|b_{n_1}b_{n_2}|,
+\]
+with the variable character $\chi_d$ and the fixed $\psi^*$ in the coefficients.
+
+\begin{lemma}[Large sieve]\label{fe:lem:ls}
+For $\delta>0$, $X\ge2$, $U\ge1$, $U\le v\le2U$ and complex $a_n$,
+\[
+\sum_{d\in\mathcal D_X}\Bigl|\sum_{U<n\le v}a_n\chi_d(n)\Bigr|^2\ll_\delta(XU)^\delta(X+U)\,U\max_{U<n\le2U}|a_n|^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{fe:lem:decomp}(b), $d\mapsto\chi_d$ is injective into the real primitive characters of conductor at most $X$. Take $b_n=a_n$ on $(U,v]$, $0$ elsewhere; if $n_1n_2$ is a square then $n_1=ra^2$, $n_2=rb^2$ with $r$ squarefree, so there are at most $\sum_{r\le2U}(1+\sqrt{2U/r})^2\ll U\log2U$ such pairs in $(U,2U]^2$.
+\end{proof}
+
+\begin{lemma}[Fourth moment]\label{fe:lem:fourth}
+For each $\psi$ modulo $q_0$ and $\delta>0$, uniformly for $X\ge2$ and real $t$, $\sum_{d\in\mathcal D_X}|L(\frac12+it,\xi_{\psi,d})|^4\ll_\delta(X(2+|t|))^{1+\delta}$.
+\end{lemma}
+
+\begin{proof}
+Let $s=\frac12+it$, $\xi=\xi_{\psi,d}$, $F=f_\psi d\le q_0X$, $\xi(-1)=(-1)^k$, $G(z)=(F/\pi)^{(z+k)/2}\Gamma(\frac{z+k}2)$, so that $\Lambda_\xi=GL(\cdot,\xi)$ is entire with $\Lambda_\xi(z)=\varepsilon_\xi\Lambda_{\bar\xi}(1-z)$, $|\varepsilon_\xi|=1$ \cite[Chapter~9]{Davenport}. Integrating $\Lambda_\xi(s+w)^2e^{w^2}/w$ over $\re w=2$ and moving to $\re w=-2$ gives, with $|\omega|=1$ (as $1-s=\bar s$ and $G(\bar z)=\overline{G(z)}$),
+\begin{gather*}
+L(s,\xi)^2=\sum_n\tau(n)\xi(n)n^{-s}V_s\Bigl(\frac{\pi n}F\Bigr)+\omega\sum_n\tau(n)\bar\xi(n)n^{-\bar s}V_{\bar s}\Bigl(\frac{\pi n}F\Bigr),\\
+V_\sigma(y)=\frac1{2\pi i}\int_{(2)}\frac{e^{w^2}}w\Bigl(\frac{\Gamma(\frac{\sigma+k+w}2)}{\Gamma(\frac{\sigma+k}2)}\Bigr)^2y^{-w}dw .
+\end{gather*}
+Moving to $\re w=3$, and to $\re w=-\frac14$ (past the pole at $w=0$, of residue $1$), Stirling's formula gives $|V_\sigma(y)|+|yV_\sigma'(y)|\ll(1+y/(2+|t|))^{-3}$. Put $C=q_0X(2+|t|)$. On a block $(U,2U]$ partial summation bounds the first sum by $|w_d(2U)||P_d(2U)|+\int_U^{2U}|P_d(v)||vw_d'(v)|\frac{dv}v$, with $w_d(v)=V_s(\pi v/F)$ and $P_d(v)=\sum_{U<n\le v}\tau(n)\psi^*(n)n^{-s}\chi_d(n)$; both weights are $\ll(1+U/C)^{-3}$. By Lemma~\ref{fe:lem:ls}, $\sum_d|P_d(v)|^2\ll_\eta(XU)^\eta(X+U)$, so by Minkowski's inequality in $\ell^2(\mathcal D_X)$ the block has norm $\ll_\eta(1+U/C)^{-3}(XU)^\eta(X+U)^{1/2}$. Summing over $U=2^j$ (and $n=1$, of norm $\ll X^{1/2}$) gives $\ll C^{1/2+2\eta}$; the dual sum is the same. Take $\eta=\min(\delta,1)/4$.
+\end{proof}
+
+\begin{theorem}[Zero density for the twists of a fixed character]\label{fe:thm:dens}
+For each $\psi$ modulo $q_0$ and $\epsilon>0$, uniformly for $X,H\ge2$ and $\frac12\le u\le1$,
+\[
+\sum_{d\in\mathcal D_X}N(u,H,\xi_{\psi,d})\ll_\epsilon(XH)^\epsilon X^{b(u)}H^{g(u)} .
+\]
+The same holds for $L(s,\psi\chi_d)$, which has the same zeros in $0<\re s<1$.
+\end{theorem}
+
+\begin{proof}
+Write $\xi_d=\xi_{\psi,d}$, $\ell=\log(4q_0XH)$; the Euler factors vanish only on $\re s=0$. A primitive $L(s,\xi)$ of conductor $F\le q_0X$ has $O(\ell)$ zeros with $|\im\rho-t|\le1$, $|t|\le H+1$ \cite[Chapter~16]{Davenport}. Cover $[-H,H]$ by $O(H)$ intervals $[t_0,t_0+1]$. As $1+\frac{1-u}{2-u}=g(u)$, it suffices to show that the number $B$ of $d$ for which $L(s,\xi_d)$ has a zero $\rho=\beta+i\gamma$, $\beta\ge u$, $\gamma\in[t_0,t_0+1]$, is $\ll_\eta(XH)^\eta Y^{2-2u}$ with $Y=(X^3H)^{1/(4-2u)}$. If $u=1$, $B=0$; if $u\le\frac12+\frac1\ell$, $B\le X\le e^3Y^{2-2u}$.
+
+Let $\frac12+\frac1\ell<u<1$ and fix such a zero for each counted $d$. Put $P=X\le Y$, $M_d(z)=\sum_{m\le P}\mu(m)\xi_d(m)m^{-z}$ and $c_P(n)=\sum_{m\mid n,\,m\le P}\mu(m)$, so that $c_P(1)=1$, $c_P(n)=0$ for $1<n\le P$, $|c_P(n)|\le\tau(n)$, and $LM_d=\sum c_P(n)\xi_d(n)n^{-z}$ for $\re z>1$. From $e^{-y}=\frac1{2\pi i}\int_{(2)}\Gamma(w)y^{-w}dw$, shifting to $\re w=\frac12-\beta\in(-\frac12,-\frac1\ell]$ past the residue $(LM_d)(\rho)=0$,
+\[
+\sum_{n\ge1}c_P(n)\xi_d(n)n^{-\rho}e^{-n/Y}=\frac1{2\pi}\int_{\mathbb R}(LM_d)\bigl(\tfrac12+i(\gamma+v)\bigr)\Gamma(\tfrac12-\beta+iv)Y^{1/2-\beta+iv}dv .
+\]
+With $V=\lceil C_1Y\ell^2\rceil$, $C_1$ a large absolute constant, the terms $n>V$ contribute at most $\frac14e^{-1}$, and the term $n=1$ is at least $e^{-1}$. So either the integral is at least $\frac14e^{-1}$ in modulus (first kind), or one of the $J\ll\ell$ dyadic blocks $(U,\min(2U,V)]$, $U=2^jP<V$, of the left side is at least $1/(4eJ)$ in modulus (second kind).
+
+\emph{First kind.} $|\Gamma(\frac12-\beta+iv)|\ll\ell e^{-|v|}$, so with $d\nu(v)=e^{-|v-t_0|}dv$ each such $d$ has $\int|LM_d|(\frac12+iv)\,d\nu\gg Y^{u-1/2}/\ell$. H\"older's inequality with exponents $(4,4,2)$ in $v$ and then in $d$ gives, for their number $B_1$,
+\[
+B_1\bigl(Y^{u-1/2}/\ell\bigr)^{4/3}\ll\Bigl(\int\sum_d|L(\tfrac12+iv,\xi_d)|^4d\nu\Bigr)^{1/3}\Bigl(\int\sum_d|M_d(\tfrac12+iv)|^2d\nu\Bigr)^{2/3}.
+\]
+The first integral is $\ll_\eta(XH)^{1+\eta}$ by Lemma~\ref{fe:lem:fourth}; Lemma~\ref{fe:lem:ls} on the dyadic blocks of $M_d$ gives $\sum_d|M_d(\frac12+iv)|^2\ll_\eta(XP)^\eta(X+P)$. Hence $B_1\ll_\eta(XH)^{2\eta}XH^{1/3}Y^{(2-4u)/3}=(XH)^{2\eta}Y^{2-2u}$, as $Y^{(4-2u)/3}=XH^{1/3}$.
+
+\emph{Second kind.} Let $s_0=u+it_0$ and
+\[
+D_d(v)=\sum_{U<n\le\min(v,V)}c_P(n)\psi^*(n)n^{-s_0}e^{-n/Y}\chi_d(n).
+\]
+As $\re(\rho-s_0)\ge0$ and $|\rho-s_0|<2$, $n^{-(\rho-s_0)}$ has modulus at most $1$ and derivative at most $2/n$, so by partial summation and Cauchy and Schwarz the square of the block is at most $2|D_d(2U)|^2+8\log2\int_U^{2U}|D_d(v)|^2\frac{dv}v$. Lemma~\ref{fe:lem:ls} gives $\sum_d|\text{block}|^2\ll_\eta(XH)^\eta(X+U)U^{1-2u}e^{-2U/Y}$. As $XU^{1-2u}\le X^{2-2u}\le Y^{2-2u}$ and $U^{2-2u}e^{-2U/Y}\le Y^{2-2u}$, the number $B_2$ of $d$ of the second kind is $\ll\ell^3(XH)^\eta Y^{2-2u}$, uniformly in $u$.
+\end{proof}
+
+\begin{corollary}[Good twists]\label{fe:cor:B}
+For $\epsilon>0$, uniformly for $X\ge2$, $H\ge1$, $\frac12<\beta<1$, the number of $d\in\mathcal P_X$ for which $Z_d$ has a zero with $\re s\ge\beta$, $|\im s|\le H$ is $\ll_\epsilon(XH)^\epsilon H^{g(\beta)}X^{1-(2\beta-1)/(2-\beta)}$.
+\end{corollary}
+
+\begin{proof}
+Such a $d$ contributes at least $1$ to $\sum_\psi N(\beta,H,\xi_{\psi,d})$, since the Euler factors vanish only on $\re s=0$; sum Theorem~\ref{fe:thm:dens} over the $\varphi$ characters ($H<2$ is covered by $H=2$), and note $b(\beta)=1-\frac{2\beta-1}{2-\beta}$.
+\end{proof}
+
+At $\beta=\frac34$ the count is $O_\epsilon(X^{3/5+\epsilon})$. From now on $\ell=\log(4q_0X)$; for $S_X\ne\varnothing$ write $\langle U_d\rangle_X=|S_X|^{-1}\sum_{d\in S_X}U_d$, and $F_X(u)=X^{1-b(u)}$, so $F_X(\frac12)=1$.
+
+\begin{lemma}[The weighted zero sum]\label{fe:lem:K}
+For $d\in S_X$ let
+\[
+K_d=\sum_{0<\re\rho<1}\frac{m_d(\rho)F_X(\max(\re\rho,\frac12))}{|\rho(1-\rho)|}.
+\]
+For every $\epsilon>0$ there is $X_0$ with $\langle K_d\rangle_X\le X^\epsilon$ for $X\ge X_0$.
+\end{lemma}
+
+\begin{proof}
+Let $M_X(u)=\sum_{d\in S_X}\sum_{\re\rho>u}m_d(\rho)/|\rho(1-\rho)|$ over the strip zeros of $Z_d$. Then $M_X(u)\ll_\eta X^{b(u)+\eta}$ uniformly in $u\in[\frac12,1]$: the zeros with $|\im\rho|\le1$ have weight $O(\ell)$ by Proposition~\ref{fe:prop:explicit}(a) and are counted by Theorem~\ref{fe:thm:dens} with $H=2$, summed over $\psi$; those with $2^j<|\im\rho|\le2^{j+1}$ have weight at most $4^{-j}$ and number $\ll_\eta(X2^j)^\eta X^{b(u)}2^{(j+1)g(u)}$, and $g\le\frac43$. Now $F_X(\max(\beta,\frac12))=1+\int_{1/2}^1\mathbb 1_{u<\beta}F_X'(u)\,du$ with $0\le F_X'(u)=\frac{3\log X}{(2-u)^2}F_X(u)\le12\log X\,F_X(u)$, so by Tonelli's theorem
+\[
+\sum_{d\in S_X}K_d\le\sum_{d\in S_X}W_d^*+12\log X\int_{1/2}^1F_X(u)M_X(u)\,du\ll_\eta|S_X|\ell^2+X^{1+\eta}\log X .
+\]
+By the prime number theorem for the progression $a_0\bmod q_0$ \cite[Chapter~20]{Davenport}, $|S_X|\ge X/(2\varphi\log X)$ for large $X$. Divide and take $\eta=\min(\epsilon,1)/2$.
+\end{proof}
+
+\begin{theorem}[The twisted half on average]\label{fe:thm:twmean}
+For every $\epsilon>0$ there are $C_\epsilon$ and $X_0$ such that for $X\ge X_0$
+\[
+\Bigl\langle\sup_{2\le x\le X^{4/3}}\sqrt x\,|T_d(x)|\Bigr\rangle_X\le C_\epsilon X^\epsilon .
+\]
+In particular $\langle|T_d(x)|\rangle_X\le C_\epsilon X^\epsilon x^{-1/2}$ for $2\le x\le X^{4/3}$, and for $\lambda>0$ at most $C_\epsilon X^{\epsilon-\lambda}|S_X|$ primes $d\in S_X$ have $|T_d(x)|>X^\lambda x^{-1/2}$ for some $2\le x\le X^{4/3}$. The constants are effective, and a larger $C_\epsilon$ covers every $X\ge2$ with $S_X\ne\varnothing$. The same holds over $\mathcal P_X\ne\varnothing$ with an ineffective constant, and $S_X=\mathcal P_X$ once $1-c_0/\log(4q_0X)\ge\frac78$, by \cite[Theorem~1.1]{OAI26a}.
+\end{theorem}
+
+\begin{proof}
+Let $d\in S_X$ and $2\le x\le X^{4/3}$. For $\beta=\re\rho>\frac12$, $1-b(\beta)=\frac{2(\beta-1/2)}{2-\beta}\ge\frac43(\beta-\frac12)$, so $x^{\beta-1/2}\le F_X(\beta)$; for $\beta\le\frac12$, $x^{\beta-1/2}\le1$. By Proposition~\ref{fe:prop:explicit}(b), $\sqrt x|T_d(x)|\le\varphi^{-1}K_d+O(\ell^2)$; average and apply Lemma~\ref{fe:lem:K}. The third statement is Markov's inequality. Every input is effective, and for $2\le X<X_0$ there are finitely many $d$ and $x\le X_0^{4/3}$.
+
+For $\mathcal P_X$ let $d^*$ be the deleted prime, if any, with exceptional zero $\beta^*$ of a real $\xi^*$. By Siegel's theorem \cite[Chapter~21]{Davenport}, $1-\beta^*\gg_\delta Q^{-\delta}$, ineffectively; fix $\delta=\frac16$. In the partial fraction difference for $\frac{L'}L(1,\xi^*)$ the zero $\beta^*$ contributes $O_\delta(Q^\delta)$, its reflection $O(1)$, the other low zeros $O(\ell)$ each; the other factors are as before, and the Euler terms are $O(1)$. So $|A_{d^*}(1)|\ll_\delta X^\delta$ and $\sqrt x|T_{d^*}(x)|\ll_\delta X^{2/3}(\log X+X^\delta)$, which after division by $|\mathcal P_X|\gg X/\log X$ is $O(1)$. A deleted zero exceeds $\frac78$ once $1-c_0/\log(4Q)\ge\frac78$, contradicting \cite[Theorem~1.1]{OAI26a}.
+\end{proof}
+
+\begin{proposition}[The range of the average]\label{fe:prop:range}
+(E) on average over twists is limited by the zero density of the family near the line: if at most $X^{f(\delta)+\epsilon}$ twists $d\le X$ have a zero at distance $\delta$ from the line, the mean cost of those zeros at $x=d^\alpha$ is $X^{\alpha\delta+f(\delta)-1}$, so the range is $\alpha\le\inf_{\delta>0}(1-f(\delta))/\delta$. Heath-Brown's bound $f(\delta)=\frac{3(\frac12-\delta)}{\frac32-\delta}$ gives $\frac{1-f(\delta)}\delta=\frac2{\frac32-\delta}$, increasing in $\delta$, so the range is $\alpha\le\frac43$, decided by zeros arbitrarily close to the line. A bound $f(\delta)\le1-c\delta$ for $0<\delta\le\frac32-\frac2c$, with $\frac43<c\le2$, and Heath-Brown's bound elsewhere, gives the range $\alpha\le c$; the density hypothesis for the family, $c=2$, gives $x\le d^2$. The mean square of the twisted prime sums by the quadratic large sieve alone gives only $x\le d^{1+\epsilon}$. Proved for Heath-Brown's bound, conditional on the density hypothesis where it is used.
+\end{proposition}
+
+\begin{proof}
+The first statements are the computation above. For the last, the quadratic large sieve gives $\sum_{d\le X}^\ast|\sum_{n\le x}\Lambda(n)\chi_d(n)|^2\ll(Xx)^\epsilon(X+x)x$, so a typical twist has $|\sum|\ll x^{1/2+\epsilon}$ only when $x\le X^{1+\epsilon}$.
+\end{proof}
+
+\begin{lemma}[The range function]\label{fe:lem:alpha}
+For $0<\eta\le\frac12$ put $g_\eta(\delta)=\frac{2\delta}{(\frac32-\delta)(\delta-\frac12+\eta)}$ on $\frac12-\eta<\delta\le\frac12$ and $\alpha(\eta)=\inf g_\eta$. Then $\alpha(\eta)=\frac1\eta$ for $\eta\le\frac13$, and $\alpha(\frac12)=\frac43$.
+\end{lemma}
+
+\begin{proof}
+$\frac{d}{d\delta}\log g_\eta=\frac1\delta+\frac1{\frac32-\delta}-\frac1{\delta-\frac12+\eta}$, and the first two terms sum to $\frac{3/2}{\delta(\frac32-\delta)}$. For $\eta\le\frac13$ put $u=\delta-\frac12+\eta\le\delta-\frac16$; then $\frac32u\le\frac32\delta-\frac14\le\frac32\delta-\delta^2$ because $\delta\le\frac12$, so $\frac{3/2}{\delta(\frac32-\delta)}\le\frac1u$, the derivative is at most $0$, $g_\eta$ decreases, and its infimum is $g_\eta(\frac12)=\frac1\eta$. For $\eta=\frac12$, $g(\delta)=\frac2{\frac32-\delta}$ increases, with infimum $\frac43$ as $\delta\to0$.
+\end{proof}
+
+\begin{theorem}[A weaker \textup{(E)} on average, any exponent]\label{fe:thm:weakavg}
+Let $q=8$, fix a class $a\bmod8$, and for a prime $d$ in it write $R_d=R_d^{\mathrm{un}}+R_d^{\mathrm{tw}}+E_d$, where
+\[
+R_d^{\mathrm{un}}(x)=\sum_\rho\frac{m(\rho)\,x^{\rho-1}}{\varphi\,\rho(1-\rho)},\qquad R_d^{\mathrm{tw}}(x)=-\sum_\rho\frac{m_d(\rho)\,x^{\rho-1}}{\varphi\,\rho(1-\rho)},
+\]
+the sums over the zeros with $0<\re\rho<1$ of $Z$ and of $Z_d$, so that $R_d^{\mathrm{tw}}=-T_d+O(\ell^2/x)$ for $d\in S_X$ by Proposition~\ref{fe:prop:explicit}(b). Then $E_d(x)\ll\log^2(dx)/x$ uniformly, and for $0<\eta\le\frac12$, $\epsilon>0$, $X\ge2$ and $1\le x\le X^{\alpha(\eta)}$,
+\[
+\frac1{\#\mathcal P_X}\sum_{d\in\mathcal P_X}|R_d^{\mathrm{tw}}(x)|\ \ll_\epsilon\ X^\epsilon x^{-\eta},
+\]
+where $\mathcal P_X$ is the set of primes $d\le X$ in the class. In particular the twisted half of $(\mathrm E_{1-\eta})$ holds on average over the primes $d\le X$ for $x\le X^{1/\eta}$ when $\eta\le\frac13$, and of \textup{(E)} itself for $x\le d^{4/3}$. No input from the formalisation, and no unproved hypothesis, is used; the constant is ineffective. Proved.
+\end{theorem}
+
+\begin{proof}
+\emph{The explicit formula.} Insert the explicit formula for the Chebyshev function of each $L(s,\psi)$ and $L(s,\psi\chi_d)$, $\psi\bmod8$ \cite[Chapter~19]{Davenport}, into $\sum_{n\le x}\lambda_d(n)(\frac1n-\frac1x)=\int_1^x\sum_{n\le t}\lambda_d(n)\,t^{-2}\,dt$ and integrate. The sum over zeros converges absolutely after integration, for $d\in S_X$, since by Proposition~\ref{fe:prop:explicit}(b) $\sum_\rho|\rho(1-\rho)|^{-1}\ll\ell^2$ with $\ell=\log(4q_0X)$, the low zeros having weight at most $2\ell/c_0$ each; the terms from the pole at $1$ give $\log x/\varphi+c_d$; the trivial zeros and the Euler factors at $2$ give $O(\log^2(dx)/x)$.
+
+\emph{The family.} For $d$ an odd prime, $\psi\chi_d$ is, up to an Euler factor at $2$ whose zeros lie on $\re s=0$, a real primitive character of conductor at most $8d$, and $d\mapsto\psi\chi_d$ is injective for each $\psi$. So the zeros of $Z_d$ in the strip, over $d\in\mathcal P_X$, are among those of at most four copies of the primitive real characters of conductor at most $8X$, and Theorem~\ref{fe:thm:dens} gives, with $N(\sigma,T)$ the number of zeros counted over $d\in\mathcal P_X$ with $\re\rho\ge\sigma$ and $|\im\rho|\le T$, $N(\sigma,T)\ll_\epsilon(XT)^\epsilon X^{\frac{3(1-\sigma)}{2-\sigma}}T^{\frac{3-2\sigma}{2-\sigma}}$.
+
+\emph{Zeros with $\re\rho\le1-\eta$} contribute at most $x^{-\eta}|\rho(1-\rho)|^{-1}$ each, so $O(x^{-\eta}\ell^2)$ for each $d\in S_X$. \emph{Zeros with $\re\rho>1-\eta$.} Write $\re\rho=\frac12+\delta$. Cover $(\frac12-\eta,\frac12]$ by $O(\log X)$ intervals of length $1/\log X$, and the heights by $|\gamma|\le1$ and dyadic ranges $T<|\gamma|\le2T$. A zero with $\delta\in[\delta_0,\delta_0+1/\log X]$ and height in a range contributes at most $e^{\alpha}x^{\delta_0-\frac12}\min(1,T^{-2})$ for $x\le X^\alpha$, and there are at most $N(\frac12+\delta_0,2T)$ of them. With $f(\delta)=\frac{3(\frac12-\delta)}{\frac32-\delta}$ and the exponent $\frac{3-2\sigma}{2-\sigma}\le\frac43<2$ of $T$, the sum over $T$ converges, and the total over $d\in\mathcal P_X$ is $\ll X^\epsilon\max_\delta X^{f(\delta)}x^{\delta-\frac12}$. Since $\#\mathcal P_X\gg X/\log X$, the mean is $\ll X^{2\epsilon}\max_\delta X^{f(\delta)-1}x^{\delta-\frac12}$.
+
+\emph{The range.} For $x=X^\alpha$, $X^{f(\delta)-1}x^{\delta-\frac12}\le x^{-\eta}$ is $\alpha(\delta-\frac12+\eta)\le1-f(\delta)=\frac{2\delta}{\frac32-\delta}$, that is $\alpha\le g_\eta(\delta)$, for every $\delta\in(\frac12-\eta,\frac12]$; by Lemma~\ref{fe:lem:alpha} this holds for $\alpha\le\alpha(\eta)$. For $d\in S_X$ the zeros very close to $\re s=1$ satisfy $\re\rho\le1-c_0/\ell$ by Proposition~\ref{fe:prop:explicit}(a), have weight at most $2\ell/c_0$, and are counted by the density theorem with $f$ near $0$. The at most one deleted $d^*$, whose exceptional zero may be a Siegel zero, is treated as in the second paragraph of the proof of Theorem~\ref{fe:thm:twmean}: by Siegel's theorem the weight of that zero is $O_\delta(X^\delta)$, so after division by $\#\mathcal P_X$ it contributes $O(X^{\delta-1}\log X)$, which is at most $X^\epsilon x^{-\eta}$ for $\delta$ small because $\alpha(\eta)\eta\le1$. This is the only ineffective step.
+\end{proof}
+
+\begin{corollary}[At every modulus]\label{fe:cor:weakavgq}
+For every modulus $q$ with $8\mid q$, in particular $q=18480$, and every class, Theorem~\ref{fe:thm:weakavg} holds with the same range $\alpha(\eta)$. Proved.
+\end{corollary}
+
+\begin{proof}
+In the proof of Theorem~\ref{fe:thm:weakavg} replace the four copies of the real characters by the $\varphi(q)$ families $\{\psi\chi_d\}$, one for each $\psi\bmod q$, and apply Theorem~\ref{fe:thm:dens} to each family. Nothing else changes.
+\end{proof}
+
+\begin{remark}[The range is optimal for the method]\label{fe:rem:optimal}
+For $\eta\le\frac13$ the infimum is attained at $\delta=\frac12$, that is by zeros near $\re s=1$. There every density bound has $f(\frac12)=0$, and the classical zero free region leaves only zeros within $c/\log X$ of $1$, which cost $x^{-c\alpha}$, a constant, at $x=X^\alpha$; by the theorem of Landau and Page at most one twist $d\le X$ has such a zero, so its mean cost is $X^{-1}$, and $X^{-1}\le x^{-\eta}$ is exactly $x\le X^{1/\eta}$. So no zero density estimate improves $\alpha(\eta)=\frac1\eta$ for $\eta\le\frac13$; only excluding a Siegel zero in the family would, and for $\eta>\frac13$ only a better density bound near the line. This is an argument about the method, not a theorem.
+\end{remark}
+
+\begin{remark}[What this does not prove]\label{fe:rem:status}
+Theorem~\ref{fe:thm:twmean} concerns the twisted part on average. The untwisted part remains, and by Lemma~\ref{fe:lem:R0}(a),(c) below, $R_0(x)\le x^{-1/2+\epsilon}$ for every $\epsilon>0$ and large $x$ is equivalent to the Riemann hypothesis for the $L$ functions modulo $q_0$; nor does a bound on average give one for each $d$.
+\end{remark}
+
+\subsection{The diagonal form and the off diagonal exponent}\label{fe:sec:diag}
+
+\begin{lemma}[The untwisted part]\label{fe:lem:R0}
+(a) For $x\ge2$, with an absolutely convergent series,
+\[
+\varphi R_0(x)=\sum_{0<\re\rho<1}\frac{m(\rho)x^{\rho-1}}{\rho(1-\rho)}+O\Bigl(\frac{1+\log x}x\Bigr).
+\]
+(b) With $P=Z'/Z$, $F_0(s)=\int_1^\infty R_0(y)y^{-s}dy$ ($\re s>1$, then continued) satisfies $\varphi F_0(s)=\frac{1+P(1)}{s-1}-\frac{1+P(s)}{s(s-1)}$; it is regular at $1$ and has residue $m(\rho)/(\varphi\rho(1-\rho))$ at each $\rho$ with $0<\re\rho<1$.
+(c) If $\frac12\le v<1$ and $R_0(y)\le Cy^{v-1}$ for all large $y$, then $Z$ has no zero in $\re s>v$.
+(d) For $1\le z\le x$, $R_0(z)\le R_0(x)+\varphi^{-1}\log(x/z)$.
+\end{lemma}
+
+\begin{proof}
+(a) Fix $d\in\mathcal P_X$; add Proposition~\ref{ie:prop:explicit} for $R_d$ and the fixed $d$ case of Proposition~\ref{fe:prop:explicit}(b) for $T_d$, as $n+m_d=m$. (b) Termwise, $\int_1^\infty\sum_{n\le y}a_n(\frac1n-\frac1y)y^{-s}dy=\sum_na_nn^{-s}/(s(s-1))$, and $\sum_{n\equiv1}\Lambda(n)n^{-s}=\varphi^{-1}((s-1)^{-1}-P(s))$; add the transforms $-\varphi^{-1}(s-1)^{-2}$ of $-\varphi^{-1}\log y$ and $(1+P(1))/(\varphi(s-1))$ of the constant. The poles at $1$ cancel as $P$ is regular there. (c) $(R_0)_+\le Cy^{v-1}$ for large $y$, so its transform converges in $\re s>v$, and by (b) the proof of Theorem~\ref{fe:thm:moment} (with $F=R_0$, $k=0$, $w=1$, $m_d=0$) shows that $F_0$ is regular in $\re s>v$, so $m=0$ there. (d) $R_0$ is continuous, and between prime powers $yR_0'(y)=y^{-1}\sum_{n\le y,\,n\equiv1}\Lambda(n)-\varphi^{-1}\ge-\varphi^{-1}$.
+\end{proof}
+
+\begin{theorem}[Diagonal form]\label{fe:thm:diag}
+Let $A\ge\frac34$ and $x^{3/4}\le X(x)\le x^A$ for large $x$. The following are equivalent.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(i)] No $L(s,\psi)$, $\psi$ modulo $q_0$, vanishes in $\re s>\frac12$.
+\item[(ii)] For every $\epsilon>0$, $\langle|R_d(x)|\rangle_{X(x)}\le x^{-1/2+\epsilon}$ for all large $x$.
+\item[(iii)] For every $\epsilon>0$ there are $y_\epsilon$ and a set $\mathcal X_\epsilon$ meeting every interval $[y,y+\sqrt y]$, $y\ge y_\epsilon$, with $\langle R_d(x)\rangle_{X(x)}\le x^{-1/2+\epsilon}$ for $x\in\mathcal X_\epsilon$.
+\end{itemize}
+In particular the condition with $R_d(x)_+$ in (iii) is equivalent to (i).
+\end{theorem}
+
+\begin{proof}
+(i)$\Rightarrow$(ii). By the functional equations the strip zeros of $Z$ lie on $\re s=\frac12$, so $|R_0(x)|\ll x^{-1/2}$ by Lemma~\ref{fe:lem:R0}(a). As $x\le X(x)^{4/3}$ and $X(x)^\eta\le x^{A\eta}$, Theorem~\ref{fe:thm:twmean} with $\eta<\epsilon/(2A)$ and $|R_d|\le|R_0|+|T_d|$ give (ii). (ii)$\Rightarrow$(iii) is clear. (iii)$\Rightarrow$(i). For large $x\in\mathcal X_\epsilon$, averaging $R_0=R_d+T_d$ and Theorem~\ref{fe:thm:twmean} give $R_0(x)\le x^{-1/2+\epsilon}+C_\epsilon x^{-1/2+A\epsilon}$. For large $z$ take $x\in\mathcal X_\epsilon\cap[z,z+\sqrt z]$; Lemma~\ref{fe:lem:R0}(d) gives $R_0(z)\le R_0(x)+\varphi^{-1}z^{-1/2}\le z^{-1/2+(A+2)\epsilon}$. Lemma~\ref{fe:lem:R0}(c) with $v=\frac12+(A+2)\epsilon<1$ excludes zeros of $Z$, hence of every $L(s,\psi)$, in $\re s>v$; let $\epsilon\to0$.
+\end{proof}
+
+Beyond the diagonal the exponent drops. For $\frac12\le B\le1$ and $a\ge0$ put $G_B(a)=\min_{1/2\le u\le B}\bigl(1-b(u)+a(1-u)\bigr)$, and for $a\ge\frac43$
+\[
+\theta(a)=\begin{cases}\dfrac{1-(\sqrt3-\sqrt a)^2}a,&\frac43\le a\le\frac{64}{27},\\[1ex]\dfrac18+\dfrac2{3a},&a\ge\frac{64}{27},\end{cases}
+\]
+and $\theta_{\mathrm{cl}}(a)$ the same with $\frac{64}{27}$ replaced by $3$ and $\frac18+\frac2{3a}$ by $\frac1a$.
+
+\begin{proposition}[Off the diagonal]\label{fe:prop:offdiag}
+(a) $G_B(a)=\frac a2$ for $a\le\frac43$; $G_{7/8}(a)=a\,\theta(a)$ and $G_1(a)=a\,\theta_{\mathrm{cl}}(a)$ for $a\ge\frac43$. Both branches give $\theta(\frac{64}{27})=\frac{13}{32}$; $\theta(\frac43)=\frac12$, and $\theta$ decreases to $\frac18$.
+(b) For every $\epsilon>0$ there are $C_\epsilon$, $X_0$ such that for $X\ge X_0$
+\[
+\Bigl\langle\sup_{a\ge\log2/\log X}X^{G_1(a)}|T_d(X^a)|\Bigr\rangle_X\le C_\epsilon X^\epsilon,
+\]
+and the same with $G_{7/8}$ in place of $G_1$, using \cite[Theorem~1.1]{OAI26a}. In particular $\langle|T_d(X^a)|\rangle_X\le C_\epsilon X^{\epsilon-a\theta(a)}$ uniformly in $a\ge\frac43$.
+(c) If $a\ge\frac43$ and $\Theta<1$ are fixed and for every $\delta>0$, $\langle R_d(x)\rangle_{x^{1/a}}\le x^{\Theta-1+\delta}$ for all large $x$, then $Z$ has no zero in $\re s>\max(\Theta,1-\theta(a))$.
+\end{proposition}
+
+\begin{proof}
+(a) The function $u\mapsto1-b(u)+a(1-u)$ has derivative $3/(2-u)^2-a$ and second derivative $6/(2-u)^3>0$. Its minimum on $[\frac12,B]$ is at $\frac12$ for $a\le\frac43$, with value $\frac a2$ ($b(\frac12)=1$); at $u_a=2-\sqrt{3/a}$ when $u_a\in[\frac12,B]$, with value $2\sqrt{3a}-2-a=1-(\sqrt3-\sqrt a)^2$ since $b(u_a)=3-\sqrt{3a}$; and at $B$ beyond. Now $u_a=\frac78$ at $a=\frac{64}{27}$ and $u_a=1$ at $a=3$, with $1-b(\frac78)+\frac a8=\frac23+\frac a8$ and $1-b(1)=1$. At $\frac{64}{27}$, $(\sqrt3-\frac8{3\sqrt3})^2=\frac1{27}$ and $\frac{26}{27}\cdot\frac{27}{64}=\frac{13}{32}=\frac18+\frac9{32}$; on the first branch $\theta'(a)=a^{-2}(2-\sqrt{3a})<0$.
+
+(b) Let $d\in S_X$. Let $x=X^a$. For a zero with $\frac12\le\beta\le B$, $G_B(a)\le1-b(\beta)+a(1-\beta)$ gives $X^{G_B(a)}x^{\beta-1}\le F_X(\beta)$; for $\beta<\frac12$, $G_B(a)\le\frac a2$ gives $X^{G_B(a)}x^{\beta-1}\le1$. This covers every strip zero for $B=1$, and for $B=\frac78$ as no $L(s,\xi_{\psi,d})$ vanishes in $\re s>\frac78$ \cite[Theorem~1.1]{OAI26a}. As $X^{G_B(a)}\le\sqrt x$, Proposition~\ref{fe:prop:explicit}(b) gives $X^{G_B(a)}|T_d(x)|\le\varphi^{-1}K_d+O(\ell^2)$ for all $x\ge2$, and Lemma~\ref{fe:lem:K} concludes.
+
+(c) Let $\alpha=\max(\Theta,1-\theta(a))<1$ and $X=x^{1/a}$. Averaging $R_0=R_d+T_d$ over $S_X$ and using (b), $R_0(x)\le x^{\Theta-1+\delta}+C_\delta x^{\delta/a-\theta(a)}\le2x^{\alpha-1+\delta}$ for large $x$; apply Lemma~\ref{fe:lem:R0}(c) with $v=\alpha+2\delta$ and let $\delta\to0$.
+\end{proof}
+
+Without \cite{OAI26a} the same holds with $\theta_{\mathrm{cl}}$; the two exponents agree up to $a=\frac{64}{27}$.
+
+\subsection{The quotient and the cosine transform}\label{fe:sec:cos}
+
+Fix a prime $d\equiv a_0\pmod{q_0}$. For one $d$, (E) is a statement about $Z_d/Z$ (Proposition~\ref{ie:prop:says}). Here are two further forms, and the exact condition under which the boundary term $E_d$ of Proposition~\ref{ie:prop:explicit} is $-(\log x+D_0)$. Put
+\[
+C_d(h)=\varphi e^{h/2}R_d(e^h)-e^{-h/2}E_d(e^h)\qquad(h>0),
+\]
+and for $p\mid q_0$ let $q_p=q_0/p^{v_p(q_0)}$, $f_p=\operatorname{ord}_{q_p}(p)$ ($f_p=1$ if $q_p=1$) and $r_p=\varphi(q_p)/f_p$.
+
+\begin{proposition}[Quotient and cosine forms]\label{fe:prop:cos}
+(a) The following are equivalent: (iii) $Z_d/Z$ has neither zeros nor poles in $\re s>\frac12$; (iv) $C_d$ is the cosine transform $h\mapsto\int\cos(th)\,\mu(dt)$ of a finite signed measure $\mu$ on $\mathbb R$; (v) $R_d(x)=O_d(x^{-1/2})$.
+(b) If $n(t)\ge0$ for every real $t\in(\frac12,1)$, in particular if $Z_d$ has no zero in $(\frac12,1)$, they are also equivalent to (i) and (ii) of Proposition~\ref{fe:prop:converse} with $\Theta=\frac12$, $k=0$.
+(c) Under (iii) the unique even measure in (iv) is $\mu_d=\sum_tn(\frac12+it)(\frac14+t^2)^{-1}\delta_t$, $\limsup_{x\to\infty}\varphi\sqrt x|R_d(x)|\le|\mu_d|(\mathbb R)$, and with $\mu_d^\pm$ the positive and negative parts,
+\[
+|\mu_d|(\mathbb R)-C_d(h)=\int2\sin^2\bigl(\tfrac{th}2\bigr)\mu_d^+(dt)+\int2\cos^2\bigl(\tfrac{th}2\bigr)\mu_d^-(dt)\ge0\qquad(h>0).
+\]
+(d) $n(-k)=0$ for $k\ge1$, and $n(0)=-1+\sum r_p$, the sum over the $p\mid q_0$ with $\chi_K(p)^{f_p}=-1$. If $\chi_K(p)^{f_p}=1$ for every $p\mid q_0$, in particular if every $p\mid q_0$ splits in $K$, then $n(\rho)=0$ for every $\rho\ne0$ with $\re\rho\le0$, $E_d(x)=-(\log x+D_0)$ and $C_d(h)=\varphi e^{h/2}R_d(e^h)+(h+D_0)e^{-h/2}$; otherwise $E_d(x)+\log x+D_0=(n(0)+1)\log x+O(1)$ is not identically $0$.
+\end{proposition}
+
+\begin{proof}
+Let $F_d(s)=\int_1^\infty R_d(y)y^{-s}dy$; by Proposition~\ref{ov2:prop:res} it is meromorphic in $\re s>0$, regular at $1$, with at most simple poles, of residue $n(\rho)/(\varphi\rho(1-\rho))$. By the functional equations and $\overline{L(\bar s,\bar\chi)}=L(s,\chi)$, a strip zero $\rho$ of a primitive $L(s,\chi)$ gives the zero $1-\bar\rho$ of the same order; the Euler factors vanish only on $\re s=0$, and $Z$, $Z_d$ do not vanish on $\re s\ge1$. So $n(1-\bar\rho)=n(\rho)$ in the strip, and (iii) says $n(\rho)=0$ for $\frac12<\re\rho<1$. Also $n(\bar\rho)=n(\rho)$, as $\psi\mapsto\bar\psi$ permutes the factors of $Z$ and of $Z_d$ ($\chi_d$ is real).
+
+(a) (iii)$\Rightarrow$(iv): only points of the line remain in Proposition~\ref{ie:prop:explicit}, so $C_d(h)=\sum_tn(\frac12+it)e^{ith}/(\frac14+t^2)=\int\cos(th)\mu_d(dt)$, the series converging absolutely by the zero counts \cite[Chapter~16]{Davenport}. (iv)$\Rightarrow$(v): $|C_d|\le|\mu|(\mathbb R)$ and $|E_d(x)|\le C(1+\log x)$. (v)$\Rightarrow$(iii): $F_d$ is then holomorphic in $\re s>\frac12$.
+
+(b) (v)$\Rightarrow$(i)$\Rightarrow$(ii) is clear, and (ii)$\Rightarrow$(iii) is the proof of Theorem~\ref{fe:thm:moment} with $\mathcal S=\{d\}$, $k=0$, $\beta=\frac12$, which needs only $n(\sigma)\ge0$ at real $\sigma\in(\frac12,1)$ (the remark after that proof).
+
+(c) An even finite measure is determined by its cosine transform on $h>0$ (uniqueness of Fourier Stieltjes transforms). The bound is $|C_d|\le|\mu_d|(\mathbb R)$, as $E_d(x)/\sqrt x\to0$, and the identity is $1-\cos u=2\sin^2\frac u2$, $1+\cos u=2\cos^2\frac u2$.
+
+(d) As in the proof of Proposition~\ref{fe:prop:exact18480}, with $z=p^{-s}$ and $\varepsilon=\chi_K(p)$ the Euler factors at $p$ multiply to $(1-z^{f_p})^{r_p}$ in $Z$ and $(1-\varepsilon^{f_p}z^{f_p})^{r_p}$ in $Z_d$; they agree if $\varepsilon^{f_p}=1$, and if $\varepsilon^{f_p}=-1$ only the first vanishes at $0$, to order $r_p$. As $\chi_K(-1)=-1$, the even twists come from the $\varphi/2$ odd $\psi$, so the trivial zeros agree at the negative integers, while at $0$ the primitive factors give $\varphi/2$ zeros in $Z_d$ and $\varphi/2-1$ in $Z$ ($(s-1)\zeta(s)$ does not vanish at $0$). This gives $n(-k)$ and $n(0)$. If all the Euler products agree, the zeros on $\re s=0$ other than $0$ cancel, and Proposition~\ref{ie:prop:explicit} gives $E_d(x)=-(\log x+D_0)$; otherwise the sum over $\re\rho=0$, $\rho\ne0$, in $E_d$ is bounded and $n(0)+1>0$.
+\end{proof}
+
+\begin{remark}[Splitting is sufficient, not necessary]\label{fe:rem:split}
+For $(q_0,d)=(24,7)$ the prime $3$ is inert in $\mathbb Q(\sqrt{-7})$, but $f_3=\operatorname{ord}_8(3)=2$ (and $\chi_K(2)=1$), so the product at $3$ is $(1-3^{-2s})^2$ on both sides and the exact form holds. For $(q_0,d)=(136,7)$, $\chi_K(17)=(\frac{17}7)=-1$, $f_{17}=1$ and $r_{17}=4$: the four characters induced from modulo $8$ carry $1-17^{-s}$ in $Z$ and $1+17^{-s}$ in $Z_d$. So $n(0)=3$ by (d), $n(2\pi ij/\log17)=4$ for $j\ne0$, $n((2j+1)\pi i/\log17)=-4$ for $j\in\mathbb Z$, and $E_d(x)=3\log x+O(1)$.
+\end{remark}
+
+\subsection{Open problems}\label{fe:sec:open}
+
+\begin{openproblem}\label{fe:prob:real}
+Let $q=8$, or $q=18480$ with the class $9239$. Prove, without the formally verified proof of \cite{Alp26,LeanFRO26}, that the primes $d\le X$ in the class for which $Z_d$ has no real zero in $(\frac12,1)$ number at least $X^{1-o(1)}$. By Corollary~\ref{fe:cor:estar}(iii), this together with $(\mathrm E^\ast_{1/2})$ for the whole class would give (E), with these primes as $\mathcal D$ and $k=0$.
+\end{openproblem}
+
+\begin{openproblem}\label{fe:prob:lp}
+Determine the infimum of $M(c)$ over the normalised global majorants of size $48$ in the twisted case with $d=7$, and whether it is attained; by Theorem~\ref{fe:thm:cert}(b) it lies in $[0.01623006348,0.01623140801]$.
+\end{openproblem}
+

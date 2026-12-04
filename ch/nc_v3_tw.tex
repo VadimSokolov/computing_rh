@@ -1,0 +1,412 @@
+% Volume III, chapter "Twisted Thorin measures and ReLU ramps in the shortened proof": the twisted zeta function and its Thorin density, the opposite sign principle, the period as a gamma regulariser, ramps as ReLU units, the Thorin readout of the remainder. Sources: misc/reviews/nick-chapters-29nov/source/rh_chapters_29nov_for_vadim/1_twisted_thorin/twisted_thorin_chapter.tex and .../3_relu_network/relu_chapter.tex, refereed in misc/reviews/nick-chapters-29nov/review/opus_U1.md and opus_U3.md (all MAJOR items applied; numbers as recomputed in misc/vol3/verify/TWTH and RELU).
+\section{The prime sum of the proof and its twisted zeta function}\label{tw:sec:setting}
+
+The inequality (M) of Chapter~\ref{mq:ch:main} is not the main inequality of the edition \cite{Alp26}, and this chapter does not use either of them. It reads one object of the shortened proof, the prime sum whose one sided bound gives RH, through the tools of this book: the sine squared lemma \eqref{eq:sin2}, Thorin densities, and the gamma function. The shortened proof is an outline of Sernau and collaborators after Alp\"oge and Claude, described in \cite{Rub26b}; its status is that of \cite{Alp26,LeanFRO26}, formally verified in Lean, not refereed. Nothing below shortens a step of it.
+
+The notation is that of Proposition~\ref{mq:prop:family}: a modulus $q$, a prime $d\equiv7\pmod 8$ with $d\nmid q$, and the real character $\chi_d$ with $\chi_d(-1)=-1$ (the Kronecker symbol of discriminant $-d$). The edition's smallest pair is $q=18480$, $d=9239$. Put
+\[
+\lambda(n)=\Lambda(n)\bigl(1-\chi_d(n)\bigr)\ge0,
+\]
+which equals $2\log p$ at odd powers of a prime $p$ with $\chi_d(p)=-1$, equals $\log d$ at the powers of $d$, and vanishes otherwise. Then
+\begin{equation}\label{tw:eq:S}
+S_d(y)=\sum_{\substack{n\le y\\ n\equiv1\,(q)}}\lambda(n)\Big(\frac1n-\frac1y\Big),\qquad R^\natural_{q,d}(y)=S_d(y)-\frac{\log y}{\varphi(q)}-c_d,
+\end{equation}
+where $c_d$ is the constant for which $R^\natural_{q,d}(y)\to0$. This is the remainder $U_q-V_{q,d}$ of Proposition~\ref{mq:prop:family}. For $q=1$ write $R_1=R^\natural_{1,d}$ and $c_1=c_d$; Mertens' theorem and $\sum_{n\le y}\lambda(n)\sim y$ give $c_1=\frac{L'}{L}(1,\chi_d)-\gamma_E-1$. The Mellin transform is $M_R(s)=\int_1^\infty R^\natural_{q,d}(y)y^{-s}dy$ of Chapter~\ref{mq:ch:main}.
+
+\begin{definition}[The twisted zeta function]\label{tw:def:F}
+For $\Re s>1$ put
+\[
+A_d(s)=\sum_{n\equiv1\,(q)}\frac{\lambda(n)}{n^s},\qquad F_d(s)=\exp\Big(\sum_{n\equiv1\,(q)}\frac{\lambda(n)}{n^s\log n}\Big).
+\]
+\end{definition}
+
+\begin{proposition}[Product formula and divisor]\label{tw:prop:Fd}
+For $\Re s>1$,
+\[
+F_d(s)=\prod_{\psi\bmod q}\Big(\frac{L(s,\psi)}{L(s,\psi\chi_d)}\Big)^{1/\varphi(q)},\qquad A_d(s)=-\frac{F_d'}{F_d}(s).
+\]
+The measure $\nu_d=\sum_{n\equiv1\,(q)}\frac{\lambda(n)}{\log n}\delta_{-\log n}$ is the L\'evy measure of $\log F_d$ and is nonnegative, so for every $\sigma>1$ the function $t\mapsto F_d(\sigma+it)/F_d(\sigma)$ is the characteristic function of an infinitely divisible law. The function $A_d$ is meromorphic in the plane with only simple poles: at $s=1$ with residue $1/\varphi(q)$ and at a point $z\ne1$ with residue $-(N(z)-N_d(z))/\varphi(q)$, where $N(z)$ and $N_d(z)$ are the total orders at $z$ of the $L(s,\psi)$ and of the $L(s,\psi\chi_d)$, $\psi$ modulo $q$ (for $\Re z>0$ these are $m_U(z)$ and $m_V(z)$ of Proposition~\ref{mq:prop:family}). The function $F_d$ itself continues only along paths that avoid $s=1$ and the zeros of the two families, as a branch of a product of rational powers: for $\varphi(q)>1$ it is not meromorphic, because the exponents $1/\varphi(q)$ are then not integers, and near $z\ne1$ it behaves like a constant times $(s-z)^{(N(z)-N_d(z))/\varphi(q)}$.
+\end{proposition}
+
+\begin{proof}
+For a character $\xi$, $\log L(s,\xi)=\sum_n\xi(n)\Lambda(n)n^{-s}/\log n$. By orthogonality, $\varphi(q)^{-1}\sum_\psi(\psi(n)-\psi\chi_d(n))=\mathbf 1_{n\equiv1\,(q)}(1-\chi_d(n))$, which gives the product and $A_d=-F_d'/F_d$. The measure $\nu_d$ is nonnegative because $1-\chi_d\ge0$, and it is finite after the damping $e^{-\sigma x}$. The poles of $A_d=-F_d'/F_d$ are read from the product, where the principal character contributes $(s-1)^{-1/\varphi(q)}$.
+\end{proof}
+
+The picture is the reverse of the one for $\zeta$ alone. The Riemann zeta function has a nonnegative L\'evy measure and a nonnegative divisor away from $s=1$. The function $F_d$ keeps a nonnegative L\'evy measure, because $1-\chi_d\ge0$, but its divisor is signed: the zeros of the family $L(s,\psi)$ enter with positive fractional order and the zeros of the twists with negative order. Every step of the argument below is a statement about this signed divisor, and for $\Re s>1$ it is the weight $\mathbf 1_{n\equiv1\,(q)}(1-\chi_d(n))$ applied to the cell zeta functions of Theorem~\ref{mq:thm:cells}.
+
+\section{The twisted Thorin density}\label{tw:sec:thorin}
+
+\subsection{Above level one}
+
+The sine squared lemma \eqref{eq:sin2} is the input. In the variable $t=\sqrt z$ it reads $e^{-sx}+sx-1=\frac x\pi\int_0^\infty\log(1+s^2/t^2)(1-\cos xt)\,dt$.
+
+\begin{theorem}[Twisted Thorin density above level one]\label{tw:thm:above}
+Let $\alpha>1$ and $s>0$. Then
+\[
+\frac{F_d(\alpha)}{F_d(\alpha+s)}\,e^{-sA_d(\alpha)}=\exp\Big(-\int_0^\infty\log\Big(1+\frac{s^2}{t^2}\Big)T_\alpha(t)\,dt\Big),
+\]
+with the nonnegative density
+\begin{equation}\label{tw:eq:T}
+T_\alpha(t)=\frac1\pi\sum_{n\equiv1\,(q)}\frac{\lambda(n)}{n^{\alpha}}\bigl(1-\cos(t\log n)\bigr)=\frac{A_d(\alpha)-\Re A_d(\alpha+it)}{\pi}.
+\end{equation}
+So the compensated reciprocal of $F_d$, as a function of $u=s^2$, is the Laplace transform of a generalised gamma convolution whose Thorin measure has density $T_\alpha(\sqrt z)/(2\sqrt z)$ in $z=t^2$.
+\end{theorem}
+
+\begin{proof}
+Multiply the lemma at $x=\log n$ by $\lambda(n)n^{-\alpha}/\log n\ge0$ and sum over $n\equiv1\ (q)$. Fubini applies because every term is nonnegative. The left side sums to $\log F_d(\alpha+s)-\log F_d(\alpha)+sA_d(\alpha)$, and the right side to the integral with the first form of $T_\alpha$. The second form uses $\sum\lambda(n)n^{-\alpha}\cos(t\log n)=\Re A_d(\alpha+it)$. Near $t=0$ the density is $O(t^2)$ and for large $t$ it is bounded by $2A_d(\alpha)/\pi$, which are the integrability conditions for a Thorin measure \cite{Bondesson}.
+\end{proof}
+
+This is Theorem~\ref{mq:thm:cells} for the weight $1-\chi_d$ on the cell $n\equiv1$; what the closed form adds is that the density is computable at every level from logarithmic derivatives of $L$ functions, without prime sums.
+
+\begin{proposition}[The blow up at level one]\label{tw:prop:blowup}
+For $t\ne0$ let $T_\alpha(t)$ be the density of Theorem~\ref{tw:thm:above}. As $\alpha\downarrow1$, $T_\alpha(t)\to+\infty$ for every $t\ne0$, the laws of the compound Poisson variables $X_\alpha$ of Section~\ref{tw:sub:limit} have no weak limit, and $X_\alpha\to\infty$ in probability (Theorem~\ref{tw:thm:limit}). Proved.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{tw:prop:Fd}, $A_d$ has a simple pole at $1$ with residue $1/\varphi(q)$, so $A_d(\alpha)\to+\infty$ as $\alpha\downarrow1$; directly, the primes $p\equiv1\bmod q$ with $\chi_d(p)=-1$ have positive density and each contributes $2\log p\,p^{-\alpha}$ to the sum defining $A_d(\alpha)$. At $\alpha+it$, $t\ne0$, the function $A_d$ stays bounded, because it has poles only at $1$ and at the zeros, and neither the $L(s,\psi)$ nor the $L(s,\psi\chi_d)$ vanishes on $\re s=1$. So $T_\alpha(t)=(A_d(\alpha)-\Re A_d(\alpha+it))/\pi\to+\infty$. Likewise $|F_d(\alpha+it)|$ stays bounded while $F_d(\alpha)\to\infty$, so the characteristic functions $F_d(\alpha+it)/F_d(\alpha)$ of the laws of $X_\alpha$ tend to $0$ at every $t\ne0$; a weak limit would have a characteristic function continuous at $0$ with value $1$, which is impossible, and the same computation shows $X_\alpha\to\infty$ in probability.
+\end{proof}
+
+The obstruction at $\alpha=1$ is the main term of the prime number theorem. Below level one every object must be compensated by subtracting the density of the primes; the compensated L\'evy measure is signed, a signed measure is not a generalised gamma convolution, and Bondesson's closure cannot be applied on the way down. Beurling systems with zeros near the line have the same nonnegative L\'evy side above $1$ and fail below it. Theorem~\ref{tw:thm:limit} gives the scaling limit.
+
+\subsection{The limit at level one}\label{tw:sub:limit}
+
+For $\alpha>1$ let $X_\alpha$ be the compound Poisson variable with L\'evy measure $\sum_{n\equiv1\,(q)}\lambda(n)n^{-\alpha}(\log n)^{-1}\delta_{\log n}$, of total mass $\log F_d(\alpha)$, and let $\tau_{X_\alpha}$ be the time at which an independent Brownian motion first hits the level $X_\alpha$. Since $\lambda\ge0$ and $\mathbb E\,e^{-u\tau_x}=e^{-x\sqrt{2u}}$, one has $F_d(\alpha+\sqrt{2u})/F_d(\alpha)=\mathbb E\,e^{-u\tau_{X_\alpha}}$, an infinitely divisible law with an atom $1/F_d(\alpha)$ at zero. This is the twisted case of Proposition~\ref{ht:thm:trunc} of Volume II and of Section~\ref{sec:ch10:positivity} of Volume I, and Theorem~\ref{tw:thm:above} is the analogue for the reciprocal. It holds for no $\alpha<1$, since $F_d(s)$ behaves like $(s-1)^{-1/\varphi(q)}$ and is unbounded near $s=1$.
+
+\begin{theorem}\label{tw:thm:limit}
+Put $\kappa=1/\varphi(q)$ and let $G$ have the gamma law with shape $\kappa$ and rate one. As $\alpha\downarrow1$, $(\alpha-1)X_\alpha\Rightarrow G$ and $(\alpha-1)^2\tau_{X_\alpha}\Rightarrow\tau_G$, the hitting time of the independent level $G$. For $s=\sqrt{2u}>0$,
+\[
+\mathbb E\,e^{-u\tau_G}=(1+s)^{-\kappa}=\exp\Big(-\int_0^\infty\log\Big(1+\frac{s^2}{t^2}\Big)\frac{\kappa}{\pi}\,\frac{dt}{1+t^2}\Big).
+\]
+So $\tau_G$ is a generalised gamma convolution whose Thorin measure, in the variable $t$, is $\kappa$ times the Cauchy density on the half line, of total mass $\kappa/2$.
+\end{theorem}
+
+\begin{proof}
+Since $A_d$ has a simple pole at $1$ with residue $\kappa$, $F_d(s)=(s-1)^{-\kappa}H(s)$ with $H$ analytic and nonzero near $1$. With $\varepsilon=\alpha-1$, $\mathbb E\,e^{-w\varepsilon X_\alpha}=F_d(1+\varepsilon(1+w))/F_d(1+\varepsilon)\to(1+w)^{-\kappa}$, the transform of $G$. Brownian scaling gives $\varepsilon^2\tau_{X_\alpha}\overset d=\tau_{\varepsilon X_\alpha}$, and the transform at $u$ is the limit at $w=\sqrt{2u}$. For the integral form differentiate in $s$: $\int_0^\infty\frac{2s\,dt}{(t^2+s^2)(1+t^2)}=\frac\pi{1+s}$.
+\end{proof}
+
+\begin{proposition}\label{tw:prop:lemma}
+The L\'evy measure of $G$ is $\kappa e^{-x}dx/x$, and integrating the sine squared lemma against it gives
+\[
+(1+s)^{\kappa}e^{-\kappa s}=\exp\Big(-\int_0^\infty\log\Big(1+\frac{s^2}{t^2}\Big)\frac\kappa\pi\Big(1-\frac1{1+t^2}\Big)dt\Big),
+\]
+$\kappa/\pi$ times Lebesgue measure minus the Cauchy measure of Theorem~\ref{tw:thm:limit}.
+\end{proposition}
+
+\begin{proof}
+Integrate $e^{-sx}+sx-1=\frac x\pi\int_0^\infty\log(1+s^2/t^2)(1-\cos xt)\,dt$ against $\kappa e^{-x}dx/x$. The left side gives $\kappa(s-\log(1+s))$, and $\int_0^\infty e^{-x}(1-\cos xt)\,dx=1-\frac1{1+t^2}$.
+\end{proof}
+
+For $\kappa=\frac13$ (the identities hold for every $\kappa>0$) both closed forms agree with numerical quadrature to twelve digits at $u=s^2/2=0.3,2,10$.
+
+\subsection{Below level one: a signed density}
+
+Below $\alpha=1$ the series diverges. Compensate the pole at $s=1$ by $A_d^c(s)=A_d(s)-\frac1{\varphi(q)(s-1)}$ and define, by the same formulas,
+\[
+T^c_\alpha(t)=\frac{A_d^c(\alpha)-\Re A_d^c(\alpha+it)}{\pi},\qquad U^c_\alpha(t)=\frac{T^c_\alpha(t)}t .
+\]
+For $\alpha>1$ the compensation removes the pole part, the density of the L\'evy measure $e^xdx/\varphi(q)$. For $\alpha<1$ this is a definition: no representation as a Thorin measure is claimed, and the density is signed. Computed values are normalised per unit of $z'=t^2/2$, the density $U^c_\alpha(t)=T^c_\alpha(t)/t$, and the values below are those of $U^c_\alpha$.
+
+\begin{proposition}[Spikes with signs]\label{tw:prop:spikes}
+Let $z_0=\beta_0+i\gamma$ with $\gamma>0$, and suppose that $z_0$ is the only zero of the two families in a disc around it and that no zero of either family lies on $[\beta_0,1)$. Then as $\alpha\downarrow\beta_0$,
+\[
+U^c_\alpha(\gamma)=\frac{N(z_0)-N_d(z_0)}{\varphi(q)\,\pi\gamma\,(\alpha-\beta_0)}+O(1).
+\]
+A zero of the family $L(s,\psi)$ gives a spike to $+\infty$ and a zero of a twist a spike to $-\infty$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{tw:prop:Fd}, $A_d$ has residue $-(N(z_0)-N_d(z_0))/\varphi(q)$ at $z_0$, so $\Re A_d^c(\alpha+i\gamma)=-(N-N_d)/(\varphi(q)(\alpha-\beta_0))+O(1)$. The term $A_d^c(\alpha)$ stays bounded because $A_d^c$ is analytic on the real segment.
+\end{proof}
+
+\begin{example}[$q=1$, $d=23$]\label{tw:ex:d23}
+Here $F_d=\zeta/L(\cdot,\chi_{23})$ and $A_d=-\zeta'/\zeta+L'/L(\cdot,\chi_{23})$. Above level one the density is nonnegative with peaks at the ordinates of $\zeta$ and troughs at those of $L(s,\chi_{23})$. Below it the density is signed (Theorem~\ref{tw:thm:univ} and Proposition~\ref{tw:prop:fekete}). For $0<t\le40$ the extreme values of $U^c_\alpha$, computed in double precision, are as follows.
+\begin{center}
+\begin{tabular}{ccc}
+$\alpha$ & minimum & maximum\\
+\hline
+$0.9$ & $-0.261$ & $+0.035$\\
+$0.7$ & $-0.528$ & $+0.102$\\
+$0.55$ & $-2.18$ at $t=2.87$ & $+0.45$ at $t=14.135$
+\end{tabular}
+\end{center}
+The minimum at $\alpha=0.55$ sits at the first zero of $L(s,\chi_{23})$ (ordinate $2.8713$) and the maximum at the first zero of $\zeta$ (ordinate $14.1347$). The count of sign changes of the completed function $(23/\pi)^{(s+1)/2}\Gamma(\frac{s+1}2)L(s,\chi_{23})$ on the critical line gives $26$ zeros of the twist below height $40$, against $6$ for $\zeta$ (a scan with step $0.01$, not certified by the argument principle), which is why the negative spikes dominate.
+
+Pole only compensation is already negative at $\alpha=\frac32$, so the negative values of $U^c_\alpha$ do not come from the level or the twist. The long range mean over $t$ of $\pi T^c_\alpha$ is, for $\alpha>1$, $A^c_d(\alpha)$, and for $\zeta$ alone $A^c(\frac32)=A(\frac32)-2=-0.4948$; on the grid $t=0.1k\le40$ the share of negative values of $\pi T^c_{3/2}$ is $0.968$ for $\zeta$ and $1.000$ for $d=23$ (ball arithmetic at the grid points). For the completed twist alone, $\Re\frac{\xi'}\xi(\alpha+it,\chi_d)-\frac{\xi'}\xi(\alpha,\chi_d)$ is positive at every grid point of step $0.01$ in $(0,30]$, for $d=23$ and $d=9239$ and $\alpha=1.5,0.99,0.7,0.55$, a grid statement only.
+\end{example}
+
+\begin{remark}[Zeta alone is already signed below one]\label{tw:rem:zeta}
+The positivity constrained deconvolution of Volume II assumes a nonnegative Thorin measure at the lower level. For $\zeta$ with the simple compensation $-\zeta'/\zeta-1/(s-1)$, the density $U^c_\alpha$ has minimum $-0.0310$ at $t=4.19$ for $\alpha=0.95$ and $-0.0371$ at $t=3.59$ for $\alpha=0.6$. So below level one positivity depends on the normalisation, and the reciprocal $\Xi$ normalisation with the gamma factor and $s(s-1)$ is the one under which it is posed. For the twisted family the assumption is false by a wide margin, as the table shows, and a signed target needs separate positive and negative components.
+\end{remark}
+
+The compensated density is signed for every twist, and for $q=1$ this can be said precisely at every level $\frac12<\alpha<1$ with $L(\alpha,\chi_d)\ne0$. The theorem below is Nick Polson's universality theorem from his chapter on the quadratic twist (1 December 2026, unrefereed), with the base point hypothesis made explicit.
+
+\begin{theorem}[Universality below level one]\label{tw:thm:univ}
+Let $q=1$, let $d\equiv7\pmod8$ be prime and $\frac12<\alpha<1$. Then $\Re A^c_d(\alpha+it)$ is unbounded above and below as $t\to\infty$. If $L(\alpha,\chi_d)\ne0$, then
+\[
+\limsup_{t\to\infty}T^c_\alpha(t)=+\infty,\qquad\liminf_{t\to\infty}T^c_\alpha(t)=-\infty,
+\]
+and the same holds for $(A_d(\alpha)-\Re A_d(\alpha+it))/\pi$. No other hypothesis on the zeros is used. The condition $L(\alpha,\chi_d)\ne0$ holds for $\alpha>\frac78$ by \cite{OAI26a}, for $d=23,9239$ by Proposition~\ref{tw:prop:fekete}, and for $d=7$ at every $\alpha>0$, since the partial sums of $\chi_7$ are nonnegative.
+\end{theorem}
+
+\begin{proof}
+The functions $\zeta$ and $L(s,\chi_d)$ are not equivalent, so Voronin's joint universality theorem \cite{Voronin75} applies to the pair. Fix a closed disc $K$ about $\alpha$ inside $\frac12<\Re s<1$ and a real $M$. The target pair $(1,\exp(M(s-\alpha)))$ is zero free on $K$, so for every $\epsilon>0$ there are unbounded $\tau$ with $|\zeta(s+i\tau)-1|<\epsilon$ and $|L(s+i\tau,\chi_d)-e^{M(s-\alpha)}|<\epsilon$ on $K$. Both functions are then zero free on $K$ for small $\epsilon$, and Cauchy's estimate on a smaller concentric disc gives $\zeta'/\zeta(\alpha+i\tau)\to0$ and $L'/L(\alpha+i\tau,\chi_d)\to M$ as $\epsilon\to0$ along such $\tau$. Since $1/(\alpha+i\tau-1)\to0$, this gives $A^c_d(\alpha+i\tau)\to M$ and $A_d(\alpha+i\tau)\to M$, which is the first sentence, $M$ being arbitrary. If $L(\alpha,\chi_d)\ne0$, then $A^c_d(\alpha)$ and $A_d(\alpha)$ are finite, and taking $M\to-\infty$ and $M\to+\infty$ gives the two limits.
+\end{proof}
+
+\begin{remark}\label{tw:rem:univ}
+(a) The same proof works for every $q$, with the $2\varphi(q)$ functions $L(s,\psi)$, $L(s,\psi\chi_d)$, which are pairwise not equivalent since $d\nmid q$.
+(b) For $d=7$ the uncompensated gap $A_7(\alpha)-\Re A_7(\alpha+it)$ is negative for $0.05\le t\le60$ at $\alpha=0.9$ (upper bound $-0.092$, largest peak $-7.734117$ at $t=14.12018$) and at $\alpha=0.75$ (upper bound $-1.12\cdot10^{-4}$, largest peak $-0.018304$ at $t=14.13185$). This is certified in ball arithmetic at 100 bits by interval subdivision (6050 and 7564 leaves, no failures); near $t=0$ the gap behaves like $\frac{t^2}2A_7''(\alpha)$ with $A_7''(0.9)=-1999.78206972370$ and $A_7''(0.75)=-127.706298833201$ (enclosures below $10^{-23}$), and the piece $(0,0.05)$ is not certified. The theorem forces arbitrarily large positive values higher up.
+(c) Let $\xi(s)=\frac12s(s-1)\pi^{-s/2}\Gamma(\frac s2)\zeta(s)$ and $\xi(s,\chi_d)=(d/\pi)^{(s+1)/2}\Gamma(\frac{s+1}2)L(s,\chi_d)$. If $L(\alpha,\chi_d)\ne0$, neither $\xi(\alpha)\xi(\alpha+w,\chi_d)/(\xi(\alpha+w)\xi(\alpha,\chi_d))$ nor its reciprocal is, as a function of $u=w^2/2$, the Laplace transform of a generalised gamma convolution \cite{Bondesson}: its Thorin density on the cut would be $\mp G_\alpha(r)/(\pi r)$ with $G_\alpha(r)=\Re A^c_d(\alpha+ir)+\frac12\log d+o(1)$, which changes sign by the theorem. This excludes generalised gamma convolutions only, not infinite divisibility.
+\end{remark}
+
+
+\section{The opposite sign principle}\label{tw:sec:opposite}
+
+\subsection{A signed Landau lemma}
+
+Proposition~\ref{mq:prop:onesided}(1) is a Landau argument for the signed combination $Z_{q,d}$. We state the argument in the form in which the twisted family uses it, with the divisor left abstract. The proof is that of Proposition~\ref{mq:prop:onesided}(1).
+
+\begin{lemma}[Signed Landau lemma]\label{tw:lem:signed}
+Let $G(s)=\int_1^\infty g(y)y^{-s}dy$ converge for $\Re s>1$, with $g$ locally bounded, and suppose $G$ continues meromorphically to $\Re s>\beta_*$, analytic on $[1,\infty)$, with simple poles at points $z$ with residues $r(z)$. Let $\beta_*<\beta<1$. If $g(y)\le y^{\beta-1}$ for all large $y$ and $r(u)\ge0$ at every real pole $u\in(\beta,1)$, then $G$ is analytic in $\Re s>\beta$. In particular $r(z)=0$ at every $z$ with $\Re z>\beta$.
+\end{lemma}
+
+\begin{proof}
+This is Theorem~\ref{ov2:thm:landau} in the variable $y=e^u$, applied to $\tilde g(u)=g(e^u)e^{(1-\beta)u}$, whose transform is $G(\cdot+\beta)$ (the growth bound of the theorem serves only to define the transform for large $\Re s$, which the convergence of $G$ provides). A real pole of $G(\cdot+\beta)$ at $z>0$ is a pole of $G$ at $u=\beta+z\in(\beta,1)$, since $G$ is analytic on $[1,\infty)$; it is simple, and its residue $r(u)\ge0$ is positive because a pole has nonzero residue. The bound $g(y)\le y^{\beta-1}$ is $\tilde g\le1$. So $G(\cdot+\beta)$ has no pole in $\Re z>0$, that is, $G$ is analytic in $\Re s>\beta$.
+\end{proof}
+
+For $g=R^\natural_{q,d}$ and $G=M_R$, Proposition~\ref{tw:prop:Fd} and the ramp transform \eqref{tw:eq:ramp} below give
+\begin{equation}\label{tw:eq:MR}
+M_R(s)=\frac{A_d(s)}{s(s-1)}-\frac1{\varphi(q)(s-1)^2}-\frac{c_d}{s-1},\qquad r(z)=\frac{N(z)-N_d(z)}{\varphi(q)\,z(1-z)},
+\end{equation}
+the form of the constant $c_d$ being exactly the one that removes the pole of $M_R$ at $s=1$ (checked for $q=1$). On $(0,1)$ the factor $1/(z(z-1))$ is negative and the residue of $A_d$ is $-(N-N_d)/\varphi(q)$, so the two signs cancel and $r(u)\ge0$ exactly when $N(u)\ge N_d(u)$: only the twists can spoil the hypothesis, and only on the real segment. What the lemma needs from the kernel is constant sign on $(0,1)$, which the ramp provides (Section~\ref{tw:sec:relu}). Two features deserve naming. Only one sign of the divisor is controlled, on the real segment and at the one point $\rho$ under study, so global positivity of anything is never needed. And the zero density estimate that chooses $d$ with no zeros of the twists in a box is what supplies the remaining hypothesis, as in Proposition~\ref{mq:prop:family}(2).
+
+\subsection{The square root is sharp}
+
+Proposition~\ref{mq:prop:family}(3) shows, under GRH and for $q=1$, $d=7,23,9239$, that no bound $R^\natural_{1,d}(x)\le\epsilon(x)x^{-1/2}$ with $\epsilon\to0$ holds. The lemma gives a version with other hypotheses, for every $q$ and every $d$ as above.
+
+\begin{proposition}[No one sided bound below one half]\label{tw:prop:sharp}
+Fix $d$ and $0<\beta<\frac12$. Suppose that
+\begin{enumerate}
+\item[(a)] no $L(s,\psi\chi_d)$, $\psi$ modulo $q$, vanishes on the real segment $[\beta,1)$, and
+\item[(b)] some zero $\rho$ with $\Re\rho=\frac12$ has $N(\rho)>N_d(\rho)$.
+\end{enumerate}
+Then $R^\natural_{q,d}(y)>y^{\beta-1}$ for arbitrarily large $y$.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{tw:lem:signed} with $G=M_R$ and $\beta_*=0$; the residue condition holds by (a) and \eqref{tw:eq:MR}. If $R^\natural_{q,d}(y)\le y^{\beta-1}$ for all large $y$, then $M_R$ is analytic in $\Re s>\beta$, so its residue $(N(\rho)-N_d(\rho))/(\varphi(q)\rho(1-\rho))\ne0$ at $\rho$ vanishes. This is a contradiction.
+\end{proof}
+
+No GRH is assumed in Proposition~\ref{tw:prop:sharp}, and the conclusion has no logarithmic refinement: Proposition~\ref{mq:prop:family}(3) is stronger where it applies. For $q=1$ and $d=23$ or $9239$, hypothesis (a) holds unconditionally, because $\zeta$ has no real zero in $(0,1)$ and $L(\sigma,\chi_d)>0$ there by Proposition~\ref{tw:prop:fekete} below; hypothesis (b) asks only that some zero of $\zeta$ on the line is not a zero of $L(s,\chi_d)$. For $q=18480$, (a) covers $\varphi(q)=3840$ real segments and under GRH amounts to $L(\frac12,\psi\chi_d)\ne0$ for all $\psi$, a Chowla type statement that has not been checked.
+
+\begin{remark}[What this says about the depth of the construction]\label{tw:rem:depth}
+Consider a construction of the shape of the edition's, with $d$ fixed independently of $x$, that proves for every large integer $x$ a bound $R^\natural_{q,d}(x)\le x^{\varepsilon}/m(x)$, with $m(x)$ a gain such as the number of theta lifts. By Chebyshev's bound $R^\natural_{q,d}$ changes by $O(1/y)$ between consecutive integers, so for $2\varepsilon<\eta<\frac12$, $m(x)\ge x^{1/2+\eta}$ for all large $x$ would give $R^\natural_{q,d}(y)\le y^{\beta-1}$ with $\beta=\frac12-\eta+2\varepsilon<\frac12$ for all large $y$, against Proposition~\ref{tw:prop:sharp}. So under (a) and (b) the gain satisfies $m(x)<x^{1/2+\eta}$ for infinitely many $x$, for every $\eta>2\varepsilon$. This is Landau's omega theorem restated, and it is a liminf statement: it does not say that the gain is at most $x^{1/2+o(1)}$ at every $x$. It says nothing about any other construction, and nothing about the cost of a lift. If the cost of $m$ lifts is $m^\kappa$ against a budget $x^{1+o(1)}$ with $\kappa<2$, then $x^{1/\kappa-o(1)}$ lifts are affordable at every large $x$, and the statement forces some other step of the construction to fail at that depth, not necessarily the cost. The exponent one half is the truth for $R^\natural_{q,d}$ because of the zeros on the critical line, and the quadratic balance of (M), $x/m$ against $m$, is consistent with it; nothing more is proved here.
+\end{remark}
+
+\subsection{A Stieltjes criterion for the unsmoothed bound}\label{tw:sub:stieltjes}
+
+The material of this subsection is from Nick Polson's chapter on the quadratic twist (1 December 2026, unrefereed), with the statements restricted to what is proved. Take $q=1$ and $d\equiv7\pmod8$ prime. Put $D_d(x)=\sum_{n\le x}\Lambda(n)(1-\chi_d(n))-x+1$ and $D(v)=D_d(e^v)$, so that, for $\Re s>1$,
+\[
+\begin{gathered}G(s)=\int_0^\infty D(v)e^{-sv}dv=\frac{A^c_d(s)}s,\\ h_C(v)=Ce^{\beta v}-D(v),\qquad H_C(s)=\frac C{s-\beta}-G(s).\end{gathered}
+\]
+The function $G$ here is not that of Lemma~\ref{tw:lem:signed}. From the definitions of Section~\ref{tw:sec:setting}, $R^\natural_{1,d}(y)=-\int_y^\infty(D_d(t)-1)t^{-2}dt$ (partial summation gives $\sum_{n\le y}\lambda(n)(\frac1n-\frac1y)=\int_1^yt^{-2}\sum_{n\le t}\lambda(n)\,dt$, and the constants are those for which $R^\natural_{1,d}\to0$). So an upper bound for $D_d$ is a lower bound for $R^\natural_{1,d}$, the opposite direction to the one sided bound of the edition. Landau's argument works in both directions, and the direction decides which real zeros need separate control. Here a real zero $u$ of $L(s,\chi_d)$ of order $m$ gives $G$ the residue $m/u>0$ and $H_C$ the residue $-m/u<0$, impossible at an abscissa of convergence, so such zeros are excluded by the bound itself. For $R^\natural$ they must be excluded by hypothesis ($r(u)\ge0$ in Lemma~\ref{tw:lem:signed}, supplied by Lemma~\ref{ov2:lem:box}).
+
+\begin{remark}[The Bernstein form]\label{tw:rem:bernstein}
+Let $0<\beta<1$ and $C\ge0$. Then $D(v)\le Ce^{\beta v}$ for all $v\ge0$ if and only if $H_C$ is completely monotone on $(1,\infty)$. If so, the Landau argument of Lemma~\ref{tw:lem:signed} shows that $\int_0^\infty h_C(v)e^{-sv}dv$ converges for $\Re s>\beta$, so $H_C$ is completely monotone on $(\beta,\infty)$, $L(\sigma,\chi_d)\ne0$ for $\sigma\in(\beta,1)$, and $\operatorname{ord}_\rho\big((s-1)\zeta(s)\big)=\operatorname{ord}_\rho L(s,\chi_d)$ for $\Re\rho>\beta$.
+\end{remark}
+
+\begin{proof}
+For $\Re s>1$, $H_C(s)=\int_0^\infty h_C(v)e^{-sv}dv$. If $h_C\ge0$ this is completely monotone. Conversely, by Bernstein's theorem \cite{Widder41} a completely monotone $H_C$ on $(1,\infty)$ is the Laplace transform of a nonnegative measure on $[0,\infty)$, which by uniqueness of the transform is $h_C\,dv$; since $D$ is right continuous, $h_C\ge0$ everywhere. For the second part apply the proof of Lemma~\ref{tw:lem:signed} to $G$ and $Ce^{\beta v}$ (with $y=e^v$ and $g(y)=D_d(y)/y$): $G=A^c_d/s$ is meromorphic with poles of positive residue at the real zeros of $L(s,\chi_d)$ in $(0,1)$ ($\zeta$ has none), analytic on $[1,\infty)$, so the abscissa of convergence of $\int h_Ce^{-sv}dv$ is at most $\beta$, and a nonnegative Laplace integral is completely monotone where it converges. Then $G$ is analytic in $\Re s>\beta$, so $A^c_d$ has no pole there. The residue of $A^c_d$ at $\rho\ne1$ is $\operatorname{ord}_\rho L-\operatorname{ord}_\rho\zeta$, and at $\rho=1$ the pole is removed by the compensation, which gives the orders (with $(s-1)\zeta$ at $\rho=1$) and the absence of real zeros of $L$ in $(\beta,1)$.
+\end{proof}
+
+\begin{theorem}[A Stieltjes criterion at one point]\label{tw:thm:stieltjes}
+Let $0<\beta<1$, $C\ge0$, and let $s_0>\beta$ be real with $G$ holomorphic at $s_0$ (for $s_0<1$ this asks $L(s_0,\chi_d)\ne0$). Put
+\[
+\mu_j(C)=(-1)^jH_C^{(j)}(s_0)=\frac{C\,j!}{(s_0-\beta)^{j+1}}-(-1)^jG^{(j)}(s_0),\qquad j\ge0.
+\]
+Then $D(v)\le Ce^{\beta v}$ for all $v\ge0$ if and only if $(\mu_j(C))_{j\ge0}$ is a Stieltjes moment sequence, that is, if and only if for every $N$ both $[\mu_{i+j}]_{i,j<N}$ and $[\mu_{i+j+1}]_{i,j<N}$ are positive semidefinite.
+\end{theorem}
+
+\begin{proof}
+If $D\le Ce^{\beta v}$, then by Remark~\ref{tw:rem:bernstein} $H_C(s)=\int_0^\infty h_C(v)e^{-sv}dv$ for $\Re s>\beta$, so $\mu_j=\int_0^\infty v^je^{-s_0v}h_C(v)\,dv$, the moments of a nonnegative measure on $[0,\infty)$. Conversely let $\mu_j=\int v^j\,dm(v)$ with $m\ge0$ on $[0,\infty)$ (the Hankel condition is the Stieltjes criterion). The Taylor series $\sum_j\mu_j(-z)^j/j!$ of $H_C(s_0+z)$ has a positive radius $R_1$, because $H_C$ is meromorphic, so $\int e^{\varepsilon v}dm<\infty$ for $\varepsilon<R_1$ and $\Phi(z)=\int e^{-zv}dm(v)$ is holomorphic on $\Re z>-R_1$ and equals $H_C(s_0+z)$ for $|z|<R_1$ (termwise integration). By the identity theorem for meromorphic functions, $H_C(s)=\Phi(s-s_0)$ on $\Re s>s_0-R_1$: $H_C$ is meromorphic there, so its apparent poles are removable. For $\Re s>\max(1,s_0-R_1)$ compare the two Laplace transforms: $\int e^{-sv}h_C\,dv=\int e^{-sv}e^{s_0v}dm(v)$. Uniqueness gives $h_C\,dv=e^{s_0v}dm\ge0$, hence $h_C\ge0$ by right continuity.
+\end{proof}
+
+The equivalence is for one fixed triple $(d,\beta,C)$. Selection of $d$ (Proposition~\ref{mq:prop:family}(2)) is a separate implication. The example $d=7$, $\beta=0.9$, $C=0$ is false although $\Re s>\frac78$ is zero free, since $D_7(3)=2\log3-2=0.197>0$.
+
+Put $a_j=j!/(s_0-\beta)^{j+1}$ and $g_j=(-1)^jG^{(j)}(s_0)$. The matrices $[a_{i+j+l}]_{i,j<N}$, $l=0,1$, are positive definite, so the least constant $C^*_N(\beta;s_0)$ passing both $N\times N$ tests is the larger of the largest generalised eigenvalues of the pencils $([g_{i+j+l}],[a_{i+j+l}])$, $l=0,1$. It is nondecreasing in $N$, and the bound holds with $C$ if and only if $C\ge\sup_NC^*_N$. For $d=7$ and $s_0=4$ the values are in Table~\ref{tw:tab:s04} (Taylor coefficients of $G$ at $4$ by ball arithmetic at 400 bits, generalised eigenvalues in 120 digit arithmetic, maximum over the two pencils; computed, not interval certified; all 32 entries equal those of Nick Polson's chapter to the printed digits).
+
+\begin{table}[ht]
+\centering
+\caption{$C^*_N(\beta;4)$ for $d=7$.}\label{tw:tab:s04}
+\begin{tabular}{rrrrrrrrr}
+$\beta$ & $N=1$ & $2$ & $4$ & $6$ & $8$ & $10$ & $12$ & $14$\\
+\hline
+$0.30$ & $-0.277$ & $-0.138$ & $-0.074$ & $-0.049$ & $0.065$ & $0.168$ & $0.241$ & $0.312$\\
+$0.50$ & $-0.262$ & $-0.133$ & $-0.072$ & $-0.033$ & $0.028$ & $0.077$ & $0.128$ & $0.152$\\
+$0.60$ & $-0.255$ & $-0.130$ & $-0.069$ & $-0.021$ & $0.017$ & $0.050$ & $0.095$ & $0.105$\\
+$0.75$ & $-0.244$ & $-0.126$ & $-0.049$ & $-0.010$ & $0.008$ & $0.025$ & $0.058$ & $0.064$
+\end{tabular}
+\end{table}
+
+Two checks: $G(4)=-0.0749838352697532$ ($\pm4\cdot10^{-17}$), and the column $N=1$ is $(4-\beta)G(4)$; $G^{(8)}(4)=-0.0754481056739$ agrees with the prime power integral to $10^7$ to $5\cdot10^{-13}$. The value $\beta=0.3$ is false for every $C$, unconditionally: the zero $\frac12+4.4757i$ of $L(s,\chi_7)$ (certified after Proposition~\ref{tw:prop:const}) is not a zero of $\zeta$, so Remark~\ref{tw:rem:bernstein} fails. Yet $C=0.32$ passes every test with $N\le14$. At $s_0=0.75$, for $\beta\in\{0.3,0.5,0.6\}$ every $C^*_N(\beta;0.75)$ with $N\le14$ is negative ($N=4$: $-1.69\cdot10^{-3}$, $-5.8\cdot10^{-6}$, $-6.0\cdot10^{-8}$; $N=14$: $-1.3\cdot10^{-10}$, $-1.0\cdot10^{-19}$, $-8.3\cdot10^{-27}$), so $C=0$ passes although $D_7(3)>0$ refutes it. The reason is that the Taylor coefficients at $0.75$ are dominated by the pole of $G$ at $s=0$, with residue $A^c_7(0)=-0.384330174147501$ ($\pm2\cdot10^{-16}$): the ratios $|g_j/(j\,g_{j-1})|$ equal $4/3$ for $j=20$ to $30$.
+
+\begin{remark}[How far a single probe sees]\label{tw:rem:blind}
+For real $s>\beta$, $(-1)^kH_C^{(k)}(s)=k!\,s^{-k-1}\,\mathbb E\,h_C(V)$ with $V\sim\mathrm{Gamma}(k+1,\ \mathrm{rate}\ s)$, and the window weights $e^{\rho v}$ against $e^{\beta v}$ by $r(s)^{k+1}$ in modulus, $r(s)=(s-\beta)/\sqrt{(s-\beta-\delta)^2+\gamma^2}$ for $\rho=\beta+\delta+i\gamma$, $\delta>0$, $\gamma\ne0$, $s>\beta+\delta$. Then $\sup r=\sqrt{1+\delta^2/\gamma^2}$, attained at $s^*=\beta+(\gamma^2+\delta^2)/\delta$; $r(s)>1$ if and only if $s>\beta+(\gamma^2+\delta^2)/(2\delta)$; and $r(s)<(1-\beta)/|\gamma|$ for $s<1$. So for the model $D(v)=\Re(a\,e^{\rho v})$, which violates every bound $Ce^{\beta v}$, every single probe $(-1)^kH_C^{(k)}(s)$, $s>\beta+\delta$, is nonnegative while $(k+1)\log(1+\delta^2/\gamma^2)\le2\log(C/|a|)$. This concerns single probes: positive probes do not make the Hankel matrices positive, and by Theorem~\ref{tw:thm:stieltjes} a false triple fails some finite Hankel test. For $d=7$ the first zero of $L(s,\chi_7)$ is at $\gamma_1=4.475738283728683$ (ball enclosure $\pm5\cdot10^{-25}$); with $\beta=0.3$ and $\delta=0.2$ one has $2/\log(1+\delta^2/\gamma_1^2)=1002.611$, $s^*=100.661$, $r(4)=0.6512$, $r>1$ only for $s>50.48$, and $\sup r=1.000998$.
+\end{remark}
+
+\begin{proposition}\label{tw:prop:notid}
+Let $0<\beta<1$, $C>0$ and $s_0>1$. The measure $e^{-s_0v}h_C(v)\,dv$ on $[0,\infty)$ is not a positive multiple of an infinitely divisible law. In particular it is not a generalised gamma convolution.
+\end{proposition}
+
+\begin{proof}
+If $h_C$ takes a negative value, right continuity gives a negative interval and the measure is not positive. Otherwise $Z=H_C(s_0)>0$ and $f=e^{-s_0v}h_C/Z$ is a probability density on $[0,\infty)$ with lower endpoint $0$, so if it were infinitely divisible with L\'evy measure $\nu$ the drift would be $0$ and $vf(v)=\int_{(0,v]}f(v-y)\,y\,\nu(dy)$ (Laplace uniqueness, right continuous versions). On $[0,v_1)$, with $v_1=\log m_1$ and $m_1$ the least prime power with $\lambda(m_1)>0$, $h_C=Ce^{\beta v}+e^v-1$, so $f(0+)=C/Z$ and $f$ is continuous there. At $v_1$ the left side jumps by $-v_1e^{-s_0v_1}\lambda(m_1)/Z$, and the right side jumps only through an atom of $\nu$ at $v_1$ acting on $f(0+)$. Hence $\nu(\{v_1\})=-e^{-s_0v_1}\lambda(m_1)/C<0$, which is impossible. The class of generalised gamma convolutions is contained in the infinitely divisible laws \cite{Bondesson}.
+\end{proof}
+
+\begin{proposition}[The constant at exponent one half]\label{tw:prop:const}
+Let $q=1$, $d\equiv7\pmod8$ prime, $L(\frac12,\chi_d)\ne0$, and suppose $D_d(x)\le C\sqrt x$ for all large $x$. Then $C\ge|\operatorname{ord}_\rho L(s,\chi_d)-\operatorname{ord}_\rho\zeta(s)|/|\rho|$ for every zero $\rho=\frac12+i\gamma$ of $\zeta(s)L(s,\chi_d)$. No other hypothesis on the zeros is used.
+\end{proposition}
+
+\begin{proof}
+Let $D(v)\le Ce^{v/2}$ for $v\ge v_0$. Keep $C$ fixed and add the negative part of $Ce^{v/2}-D(v)$ on $[0,v_0]$: this adds an entire function $E(s)$, so that $H(s)=C/(s-\frac12)-G(s)+E(s)$ is the Laplace transform of a nonnegative function. It converges for $\Re s>\frac12$ by the argument of Remark~\ref{tw:rem:bernstein}, since $\zeta(\frac12)\ne0$ and $L(\frac12,\chi_d)\ne0$ keep $s=\frac12$ regular. Then $|H(\sigma+i\gamma)|\le H(\sigma)$ for $\sigma>\frac12$. Multiply by $\sigma-\frac12$ and let $\sigma$ decrease to $\frac12$: the left side tends to the modulus of the residue of $G$ at $\rho$, which is $|\operatorname{ord}_\rho L-\operatorname{ord}_\rho\zeta|/|\rho|$, and the right side to $C$.
+\end{proof}
+
+For $d=7$ the zero $\rho_1=\frac12+4.475738283728683\,i$ of $L(s,\chi_7)$ is on the critical line (a certified sign change of the Hardy function in ball arithmetic) and is not a zero of $\zeta$ (there is none below height $14$), so $C\ge1/|\rho_1|=0.222046$. Here $L(\frac12,\chi_7)=1.1465857$ (computed; positive by the partial sums of $\chi_7$). For comparison, the largest value of $D_7(x)/\sqrt x$ for $1\le x\le10^7$ is $2.140805$, at $x=7293683$ (double precision, about $10^{-12}$). Proposition~\ref{tw:prop:sharp} and Proposition~\ref{mq:prop:family}(3) treat the smoothed remainder $R^\natural$ (the latter under GRH); the proposition above is the unsmoothed, unconditional companion.
+
+\begin{proposition}[Variance of the unsmoothed error]\label{tw:prop:law}
+Assume GRH for $\zeta$ and $L(s,\chi_d)$, $d\equiv7\pmod8$ prime, and for $\gamma\ge0$ put $a_\gamma=\operatorname{ord}_{1/2+i\gamma}L(s,\chi_d)-\operatorname{ord}_{1/2+i\gamma}\zeta(s)$. Then $e^{-v/2}D_d(e^v)$ has logarithmic mean $2a_0$ and logarithmic variance $2\sum_{\gamma>0}a_\gamma^2/(\frac14+\gamma^2)$. If $L(\frac12,\chi_d)\ne0$ and the nontrivial zeros of $\zeta(s)L(s,\chi_d)$ are simple, the mean is $0$ and the variance is $\sum_\rho|\rho|^{-2}=F_0+c_{\chi_d}$ (equation \eqref{mq:eq:cchi}). If moreover the distinct positive ordinates are linearly independent over $\mathbb Q$, there is a limiting distribution, that of $\sum_L2\cos U_\rho/|\rho|-\sum_\zeta2\cos U'_\rho/|\rho|$ with independent uniform phases, whose support is unbounded both ways, so no bound $D_d(x)\le C\sqrt x$ holds.
+\end{proposition}
+
+\begin{proof}
+Under GRH the explicit formulas for $\psi(x)$ and $\psi(x,\chi_d)$ give $D_d(x)=\sum_\rho a_\rho x^\rho/\rho+O(\log^2x)$ over the zeros of the two functions, with net multiplicities $a_\rho$, so $e^{-v/2}D_d(e^v)$ is an almost periodic function of $v$ up to $o(1)$ in the logarithmic mean: the centre contributes the constant $2a_0$, the pair $\frac12\pm i\gamma$ the term $2\Re(a_\gamma e^{i\gamma v}/\rho)$, of mean square $2a_\gamma^2/(\frac14+\gamma^2)$, and distinct frequencies are orthogonal. The simple zero case follows from $c_{\chi_d}=\sum_{\rho_L}|\rho|^{-2}$ and the same sum for $\zeta$, $F_0$. The limiting distribution is the Kronecker and Weyl equidistribution of $(\gamma v)$ on the torus, as in Rubinstein and Sarnak \cite{RubinsteinSarnak94}. For $d=7$, $F_0+c_{\chi_7}=0.0461914+0.2552360=0.3014274$, and the exact logarithmic mean and variance of $D_7(x)/\sqrt x$ over $10^3\le x\le10^7$ are $0.01825$ and $0.31010$ (long double). The method is classical; the book has the smoothed form in Proposition~\ref{mq:prop:family}(3).
+\end{proof}
+
+
+\subsection{A target for the reciprocal $\Xi$ programme}
+
+\begin{remark}\label{tw:rem:xi}
+The reciprocal $\Xi$ function is a quasi generalised gamma convolution whose Thorin mixing measure is signed (Chapter~\ref{n:ch:nakamura}), and positivity is proved only above level $\frac78$. The twisted family suggests another target, offered as a heuristic: do not prove that a signed measure is nonnegative, but pair it with a comparison family whose negative atoms are absent where they would matter, chosen by an averaging argument. The condition to verify is then one sided and local: eventual nonnegativity of a single function on the real axis, and no negative spike in one box.
+\end{remark}
+
+\section{The period as a gamma regulariser}\label{tw:sec:gamma}
+
+The linear term of the size comparison in the edition, as described in \cite{Rub26b}, is the constant $\frac{L'}{L}(1,\chi_d)-\gamma_E$, which the CM period supplies through the Chowla and Selberg formula \cite{ChowlaSelberg67}. In the language of this book the gamma function acts as the regulariser, and the constant has a short closed form.
+
+\begin{proposition}\label{tw:prop:gamma}
+Let $d>3$ be a prime with $d\equiv3\pmod4$ and class number $h$. Then
+\begin{gather*}
+\frac{L'}{L}(1,\chi_d)=\gamma_E+\log2\pi-\frac1h\sum_{a=1}^{d-1}\chi_d(a)\log\Gamma\Big(\frac ad\Big),\\
+c_1=\log2\pi-1-\frac1h\sum_{a=1}^{d-1}\chi_d(a)\log\Gamma\Big(\frac ad\Big).
+\end{gather*}
+\end{proposition}
+
+\begin{proof}
+Lerch's formula gives $\sum_a\chi_d(a)\log\Gamma(a/d)=L'(0,\chi_d)+L(0,\chi_d)\log d$, and $L(0,\chi_d)=h$ for these $d$. The completed function $(d/\pi)^{(s+1)/2}\Gamma(\frac{s+1}2)L(s,\chi_d)$ is invariant under $s\mapsto1-s$. Taking logarithmic derivatives at $s=0$ and $s=1$ and adding, with $\psi(\frac12)+\psi(1)=-2\gamma_E-2\log2$,
+\begin{equation}\label{tw:eq:fe}
+\frac{L'}{L}(0,\chi_d)+\frac{L'}{L}(1,\chi_d)=\log\frac\pi d+\gamma_E+\log2 .
+\end{equation}
+Eliminate $\frac{L'}{L}(0,\chi_d)=h^{-1}\sum_a\chi_d(a)\log\Gamma(a/d)-\log d$.
+\end{proof}
+
+\begin{proposition}\label{tw:prop:lerch}
+Let $d>3$ be a prime with $d\equiv3\pmod4$ and class number $h$, let $z_1,\dots,z_h$ be reduced points of the classes of discriminant $-d$, and $y_j=\Im z_j$. Then
+\[
+\frac{L'}{L}(1,\chi_d)=\gamma_E-\log(2\sqrt d)+\frac1h\sum_{j=1}^h\Big(\frac{\pi y_j}3-\log y_j-4\sum_{n\ge1}\log\bigl|1-e^{2\pi inz_j}\bigr|\Big).
+\]
+\end{proposition}
+
+\begin{proof}
+Hecke's formula gives $(\sqrt d/2\pi)^s\Gamma(s)\zeta_K(s)=\sum_jE^*(z_j,s)$ for $K=\mathbb Q(\sqrt{-d})$, where Kronecker's limit formula reads $E^*(z,s)=\frac1{2(s-1)}+\frac12(\gamma_E-\log4\pi)-\log(\sqrt y\,|\eta(z)|^2)+O(s-1)$. With $\zeta_K=\zeta L(\cdot,\chi_d)$ and $L(1,\chi_d)=\pi h/\sqrt d$, the left side has residue $h/2$ and constant term $\frac h2\big(\frac{L'}L(1,\chi_d)+\log\frac{\sqrt d}{2\pi}\big)$. Compare constant terms and use $-2\log|\eta(z)|^2=\frac{\pi y}3-4\sum_n\log|1-e^{2\pi inz}|$.
+\end{proof}
+
+This is the class group form of Proposition~\ref{tw:prop:gamma}, which expresses the same $\frac{L'}L(1,\chi_d)$ through $d-1$ values of $\log\Gamma$; their numerical agreement is not recomputed here.
+
+Recomputed to many digits, the formula of Proposition~\ref{tw:prop:gamma} gives the following. For $d=23$ ($h=3$) it gives $\frac{L'}{L}(1,\chi_{23})=-0.42212094803844732551$, which agrees with the Stieltjes constant formula
+\[
+L'(1,\chi)=-L(1,\chi)\log d-d^{-1}\sum_a\chi(a)\gamma_1(a/d)
+\]
+and with the route through \eqref{tw:eq:fe}, and $\sum_a\chi_{23}(a)\log\Gamma(a/23)=8.511641038048$. For $d=9239$ one finds $h=139$, $\frac{L'}{L}(1,\chi_{9239})=-1.89702615053799$ and $c_1=-3.47424181543952$. These give $c_{\chi_d}=\log(d/\pi)-\gamma_E+2\frac{L'}{L}(1,\chi_d)=0.5693$ and $3.6152$, the values quoted in Proposition~\ref{mq:prop:family}(3), by \eqref{mq:eq:cchi}.
+
+Malmsten's integral $\log\Gamma(x)=\int_0^\infty[(x-1)e^{-t}-(e^{-t}-e^{-xt})/(1-e^{-t})]\,dt/t$, together with $\sum_a a\chi_d(a)=-dh$ and $\sum_a\chi_d(a)=0$, turns the character sum into one Laplace type integral:
+\begin{equation}\label{tw:eq:binet}
+\sum_{a=1}^{d-1}\chi_d(a)\log\Gamma\Big(\frac ad\Big)=\int_0^\infty\bigl(\Theta_d(t)-he^{-t}\bigr)\frac{dt}t,\qquad \Theta_d(t)=\sum_{n\ge1}\chi_d(n)e^{-nt/d}.
+\end{equation}
+So the constant that the period must match is the total mass of the density $(\Theta_d(t)-he^{-t})/t$, a character twisted version of the L\'evy density of $\log\Gamma$. The constant $F_0=2+\gamma_E-\log4\pi$ of Theorem~\ref{qt:thm:sharp} has the same structure.
+
+\begin{proposition}[Fekete positivity for $d=23$ and $d=9239$]\label{tw:prop:fekete}
+Let $f_d(x)=\sum_{a=1}^{d-1}\chi_d(a)x^a$. For $d=23$ and $d=9239$, $f_d$ has no zero in $(0,1)$ (certified by exact root isolation, not by a grid), so $f_d>0$ on $(0,1)$. Consequently $L(\sigma,\chi_d)>0$ for $0<\sigma<1$ unconditionally, and $\Theta_d(t)>he^{-t}$ for all $t>0$, with $h=3$ and $h=139$ respectively.
+\end{proposition}
+
+\begin{proof}
+Since $\chi_d$ has period $d$, $\sum_{n\ge1}\chi_d(n)e^{-nu}=f_d(e^{-u})/(1-e^{-du})$, and $\Gamma(s)L(s,\chi_d)=\int_0^\infty u^{s-1}\sum_n\chi_d(n)e^{-nu}du$ for $\Re s>0$; positivity of $f_d$ on $(0,1)$ therefore gives $L(\sigma,\chi_d)>0$ for $\sigma>0$ (Fekete's argument). The statement for $f_d$ is the certified computation: an exact Descartes bisection on $f_d(x)/(x(x-1))$, of degree $9236$ for $d=9239$, finds no root in $(0,1)$, and $f_d(x)/(x(x-1))$ is negative near $x=0$, so $f_d>0$ on $(0,1)$. For the last claim put $x=e^{-t/d}$; then $\Theta_d(t)-he^{-t}=\bigl(f_d(x)-hx^d(1-x^d)\bigr)/(1-x^d)$, and the numerator, after stripping the factors $x$ and $(x-1)^2$, has no root in $(0,1)$ (degree $18475$ for $d=9239$), again certified exactly, and is positive.
+\end{proof}
+
+The shortened proof, as described in \cite{Rub26b}, does not need this positivity; the point here is that it holds for the two fields of the examples, so the density of \eqref{tw:eq:binet} is nonnegative for them and the period is the mass of a positive measure.
+
+\section{The ramps are ReLU units}\label{tw:sec:relu}
+
+Multiplying the ramp by $y$ gives $y(1/n-1/y)_+=\operatorname{ReLU}(y/n-1)$ with $\operatorname{ReLU}(v)=\max(v,0)$, so
+\[
+y\,S_d(y)=\sum_{n\equiv1\,(q)}\lambda(n)\operatorname{ReLU}\Big(\frac yn-1\Big).
+\]
+This is a network with one hidden layer, one ReLU unit per prime power, input weight $1/n$, bias $-1$ and output weight $\lambda(n)\ge0$; it is piecewise linear in $y$ with a kink at each odd power of an inert prime and at each power of $d$. In the edition, as described in \cite{Rub26b}, the divisibility is booked by the same units with residue dependent biases, and the weight at a residue decides whether a unit is switched off at the short cutoff $x$ or at the long cutoff $x_1$. We use only the unit.
+
+\subsection{Why a ramp and not a step}
+
+Chebyshev counts with steps, $\psi(y)=\sum\Lambda(n)\mathbf 1_{n\le y}$. A ramp is the integral of a step, so the prime sum is a Riesz mean of order one, and for $n\ge1$, $\Re s>1$,
+\begin{equation}\label{tw:eq:ramp}
+\int_1^\infty\Big(\frac1n-\frac1y\Big)_+y^{-s}dy=n^{-s}\Big(\frac1{s-1}-\frac1s\Big)=\frac{n^{-s}}{s(s-1)}.
+\end{equation}
+The factor $1/(s(s-1))$ makes the explicit formula converge, with weights $1/(z(1-z))$ on the zeros, and it has constant sign on $(0,1)$, where it is negative. It is the negative $1/(s(1-s))$ that is positive there, and with the residue $-(N-N_d)/\varphi(q)$ of $A_d$ it gives the weight $r(u)$ of \eqref{tw:eq:MR}, which is what the hypothesis of Lemma~\ref{tw:lem:signed} needs. A kernel whose transform changed sign on $(0,1)$ would break that hypothesis. In the edition, as described in \cite{Rub26b}, the ramp is not a design choice: the CM congruences produce divisibility $N/p^j$ at a residue only by spending the order assigned to its partner, which is a ReLU with bias equal to that order, so another kernel would change the construction.
+
+\subsection{Rounding once per prime}
+
+Legendre's exponent of $p$ in $N!$ is $\sum_j\lfloor N/p^j\rfloor$: a floor inside every prime power, for all primes up to $N$. The exponent in the edition's construction, as described in \cite{Rub26b}, is of the form $\lfloor\sum_j(N/p^j-B)_+\rfloor$, one floor after a ReLU sum, and the bias $B$ switches every unit off beyond the cutoff $N/B$. Only the primes up to $N/B$ are rounded. Weighted by $\log p$ and divided by $N$, the two losses are
+\[
+\Delta_{\rm Ch}(N)=\frac1N\sum_{n\le N}\Lambda(n)\Big\{\frac Nn\Big\},\qquad \Delta_B(N)=\frac1N\sum_{p\le N/B}\log p\,\Big\{\sum_{j\ge1}\Big(\frac N{p^j}-B\Big)_+\Big\}.
+\]
+The first tends to $1-\gamma_E=0.4228$ by Theorem~\ref{sw:thm:hurwitz} (the mean of the sawtooth over the primes). The second is at most $\theta(N/B)/N\approx1/B$, and on average about half of that, $1/(2B)$, since each rounded prime loses a fractional part of mean $\frac12$ (a heuristic). Computed at $B=50$, $\Delta_{\rm Ch}$ has mean $0.4228$ for $N\in[10^6,3\cdot10^6)$ and $\Delta_B$ has mean $0.0095$ for $N\in[10^4,10^5)$ and $0.0097$ to $0.0100$ for $N\in[10^5,10^8]$, against $1/(2B)=0.0100$. So the sawtooth that costs $0.42$ in Chebyshev's argument costs $0.01$ after ReLU truncation, because the loss is cut off rather than cancelled. The proof works with a shallow network in $y$ whose units sit at prime powers, and it does not need the network to be positive: it needs the network minus its mean to be small from above.
+
+\section{The Thorin readout of the remainder}\label{tw:sec:readout}
+
+\subsection{The readout and the filter}
+
+Each unit $\lambda(n)\operatorname{ReLU}(y/n-1)$ adds the atom $\lambda(n)\delta_{\log n}$ to the measure behind $A_d$, and at level $\alpha>1$ the lemma turns it into the ripple $\lambda(n)n^{-\alpha}(1-\cos(t\log n))/\pi$ of \eqref{tw:eq:T}. So the twisted density is a linear readout of the ReLU layer, one positive ripple per unit.
+
+Below level one the remainder is read instead. For $\alpha$ such that $\int_1^\infty|R^\natural_{q,d}|y^{-\alpha}dy$ converges (for example $\alpha>1$, or $\alpha>\beta$ when the hypotheses of Lemma~\ref{tw:lem:signed} hold, by its proof), put
+\begin{equation}\label{tw:eq:UR}
+U^R_\alpha(t)=\frac1{\pi t}\int_1^\infty R^\natural_{q,d}(y)\,y^{-\alpha}\bigl(1-\cos(t\log y)\bigr)\,dy=\frac{M_R(\alpha)-\Re M_R(\alpha+it)}{\pi t}.
+\end{equation}
+Since $M_R=A_d/(s(s-1))$ plus terms at $s=1$, the ramp acts as the filter $1/(s(s-1))$ on the twisted density. At a zero $\rho=\frac12+i\gamma$ the residue of $M_R$ is $(N(\rho)-N_d(\rho))/(\varphi(q)(\frac14+\gamma^2))$. So a zero that gives the twisted density a bump of height about $(N-N_d)/(\varphi(q)\pi\gamma(\alpha-\frac12))$ gives the readout the same bump multiplied by $-1/(\frac14+\gamma^2)$: the ramp damps each zero by $1/(\frac14+\gamma^2)$ and reverses its sign, which is what makes the explicit formula converge and why the zeros are nearly invisible in the readout.
+
+For $q=1$ and $d=23$ the integral \eqref{tw:eq:UR}, computed from the network up to $y=10^7$, was compared with the right side computed from $\zeta'/\zeta$ and $L'/L(\cdot,\chi_{23})$. Over $t\in\{0.3,1,2,3,5,8,14.13\}$ the largest difference is $1.7\times10^{-5}$ at $\alpha=1$ (the readout has size $0.36$) and $9.3\times10^{-4}$ at $\alpha=0.75$ (size $0.60$). Extending the cutoff to $10^8$ lowers these to $2.4\times10^{-6}$ and $3.7\times10^{-4}$, so the residual difference is truncation. Below level one the closed form requires the Mellin integral of $R_1$ to converge at $\alpha$, that is, no zero of $\zeta L(s,\chi_{23})$ to the right of $\alpha$, which holds under GRH.
+
+\subsection{Slack and a one sided bound}
+
+Suppose $R^\natural_{q,d}(y)\le Cy^{\beta-1}$ for $y\ge Y$, and put $g(y)=Cy^{\beta-1}-R^\natural_{q,d}(y)$, nonnegative on $[Y,\infty)$. Let $U^C_\alpha$ and $U^g_\alpha$ be the readouts \eqref{tw:eq:UR} of $Cy^{\beta-1}$ and of $g$, and split $U^g_\alpha=U^{g,\rm tail}_\alpha+U^{g,\rm head}_\alpha$ at $Y$. A direct integration gives, with $\delta=\alpha-\beta$,
+\[
+U^C_\alpha(t)=\frac C\pi\cdot\frac t{\delta(\delta^2+t^2)} .
+\]
+
+\begin{proposition}[Domination of the readout]\label{tw:prop:slack}
+Let $\alpha>\beta$ be a level at which the integrals converge. Then for every $t>0$,
+\[
+U^R_\alpha(t)=U^C_\alpha(t)-U^{g,\rm tail}_\alpha(t)-U^{g,\rm head}_\alpha(t)\le U^C_\alpha(t)-U^{g,\rm head}_\alpha(t).
+\]
+\end{proposition}
+
+\begin{proof}
+$R^\natural_{q,d}=Cy^{\beta-1}-g$, and $U^{g,\rm tail}_\alpha\ge0$ because its integrand is nonnegative ($g\ge0$ and $1-\cos\ge0$).
+\end{proof}
+
+The proposition is elementary, and convergence is the real content: it is supplied by Lemma~\ref{tw:lem:signed} (the abscissa of $\int g\,y^{-s}dy$ is at most $\beta$ under the sign condition), not by the one sided bound alone, which gives no upper bound on $g$.
+
+\subsection{The example $d=9239$, $q=1$}
+
+An exact evaluation of $R_1$ between prime powers ($R_1=A-B/y-\log y-c_1$ on each interval, endpoints and interior critical points), with all the terms $\lambda(n)$ up to $10^8$ (the $2{,}881{,}528$ inert primes, $47$ odd powers of them, and $d$ and $d^2=85{,}359{,}121$ with $\lambda=\log d$), gives
+\[
+-1.531\le\sqrt y\,R_1(y)\le1.910\qquad(50\le y\le10^8),
+\]
+with the minimum near $y\approx1.1\times10^5$ and the maximum near $y\approx1.05\times10^6$; on $[2,50]$ the maximum of $\sqrt yR_1(y)$ is higher, and $2/\sqrt y-R_1(y)$ reaches $-1.367$ there. Taking $C=2$ and $\beta=\frac12$, the minimum of $2/\sqrt y-R_1(y)$ on $[50,10^8]$ is $8.7\times10^{-5}$, attained at $y\approx1.05\times10^6$: positive, and nothing can be deduced for $y>10^8$. In particular these data do not make $2y^{-1/2}$ a bound: under GRH, the linear independence of the ordinates and the absence of zeros common to $\zeta$ and $L(s,\chi_{9239})$, Proposition~\ref{mq:prop:family}(3) gives $\limsup\sqrt yR_1(y)=F_0+c_{\chi_{9239}}=3.661>2$, so $R_1(y)\le2y^{-1/2}$ fails at arbitrarily large $y$, far beyond $10^8$. With $C=4$ the minimum of $4/\sqrt y-R_1$ on $[50,10^8]$ is $5.1\times10^{-4}$ (at the end point). The scale $y^{-1/2}$ is the one Proposition~\ref{tw:prop:sharp} says cannot be lowered, and ranges up to $10^8$ are consistent with that statement rather than a confirmation of it.
+
+In the edition the one sided bound is formally verified in Lean, not refereed \cite{Alp26}, with exponent $-\frac12+6\varepsilon$ and a coefficient depending on $q$, in Proposition~\ref{mq:prop:family}(3), for the pair $q=18480$, $d=9239$, and not for the statistic with $q=1$ used here. The readout of the slack is a way of seeing what that bound means in Thorin terms: the tail of $g$ is a nonnegative L\'evy density at every level above $\beta$, which the lemma reads as a nonnegative Thorin density. The statement of Nakamura's theorem, that RH is equivalent to Thorin positivity of $\xi$ at every level, is a different and as hard a statement; the shortened proof, as described in \cite{Rub26b}, uses positivity of a twisted object only, and in this chapter we have not improved any step of it.
+
+The network reading is not a new route to the Riemann hypothesis: it rewrites the readout, the ledger, the gain and the cost of a proof of this shape without removing any. The readout is Landau's lemma (Lemma~\ref{tw:lem:signed}): a one sided bound on a ramp sum makes its Mellin transform analytic (under the residue sign condition of Lemma~\ref{tw:lem:signed}) to the right of the exponent of the bound, so an off line zero, which would be a pole there, is excluded. Under hypotheses (a) and (b) of Proposition~\ref{tw:prop:sharp} no construction of this shape gains $x^{1/2+\eta}$ at all large $x$, for $\eta>2\varepsilon$ with $d$ fixed (Remark~\ref{tw:rem:depth}), and the one input for which we see no approximation theoretic substitute is an exact lower bound, which in the proof comes from integrality.

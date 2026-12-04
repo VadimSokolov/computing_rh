@@ -1,0 +1,46 @@
+% Volume III, chapter "Theorems A, B and C of the shortened proof", closing section: the chain from the criterion of Chapter~\ref{mq:ch:main} to RH and GRH, with the status of every step. Rules: misc/vol3/ALPOGE_DECISION.md.
+\section{The proof assembled: our account and its inputs}\label{asm:sec:proof}
+
+\begin{theorem}[Alp\"oge and Claude \cite{Alp26}]\label{asm:thm:rh}
+The Riemann hypothesis holds, and so does the generalised Riemann hypothesis for Dirichlet $L$ functions.
+\end{theorem}
+
+This proof is formally verified in Lean 4 \cite{Alp26,LeanFRO26}; it has not been refereed, and no human readable proof exists yet. This section gives our account of the proof. Some steps are proved in this book, and the others are statements formally verified in the edition, named as such. The account follows the descriptions of \cite{Rub26b}: matching a description to the formal statements is a human reading, and the steps below that rest on the edition are stated as the outline states them, not checked against it.
+
+\paragraph{Step 1 (the criterion; proved in this book).} For $q\ge1$ put $q_0=18480\,q$, and let $\mathcal P$ be the set of primes $d_K\equiv q_0/2-1\pmod{q_0}$, as in the edition according to \cite{Rub26b}. The outline reports that the factor $11$ of $18480$ is not used and that both editions, rebuilt with $1680=2^4\cdot3\cdot5\cdot7$ in place of $18480$, compile with the same axioms \cite{Rub26b}; this has not been checked here. In this section $d_K$ is the prime of Section~\ref{thc:sec:setting}, and $\mathcal P$ plays the role of $\mathcal D$ in Proposition~\ref{mq:prop:family}(2), since $\mathcal D$ is the gain sum and $d$ the dimension in Theorem~\ref{thc:thm:C}. These $d_K$ are admissible in Proposition~\ref{mq:prop:family}(2) for the modulus $q_0$. Indeed $18480=16\cdot1155$, so $16\mid q_0$ and $q_0/2\equiv0\pmod 8$, whence $d_K\equiv-1\equiv7\pmod8$. Since $d_K$ is odd and $2(d_K+1)\equiv q_0\equiv0\pmod{q_0}$, any common divisor of $d_K$ and $q_0$ divides $2(d_K+1)-2d_K=2$, so $d_K$ is prime to $q_0$. Finally $\mathrm{lcm}(8,q_0)=q_0$, so $\mathcal P$ is the set of all primes in one residue class modulo $\mathrm{lcm}(8,q_0)$, which contains infinitely many primes by Dirichlet's theorem, and it has relative density one in that class.
+
+By Proposition~\ref{mq:prop:family}(2), whose proof uses Heath-Brown's large sieve (cited there), the following holds. If $R^\natural_{q_0,d_K}(x)\le x^{\beta-1}$ for all large $x$ and every $d_K\in\mathcal P$, then no $L(s,\psi)$ with $\psi$ modulo $q_0$ vanishes in $\Re s>\beta$. Now let $\beta$ decrease to $\frac12$, and let $q$ range over all moduli. Every modulus divides some $q_0$, and for $\psi$ modulo $q$ with induced character $\psi'$ modulo $q_0$, $L(s,\psi')$ is $L(s,\psi)$ times finitely many Euler factors, which vanish only on $\Re s=0$. So $L(s,\psi)$ has no zero in $\Re s>\beta$ for every $\beta>\frac12$ and every $\psi$. By the functional equation the zeros of the primitive $L(s,\psi^*)$ in the critical strip are symmetric about $\Re s=\frac12$, and this is the generalised Riemann hypothesis for Dirichlet $L$ functions. The principal character gives $\zeta(s)$, and so the Riemann hypothesis.
+
+This replaces the Landau type criterion of the edition by the criterion of this book. The book's $R^\natural_{q,d}=U_q-V_{q,d}$ is the remainder of the prime sum with weight $\Lambda(n)(1-\chi_d(n))$ on $n\equiv1\pmod q$, as set out before Proposition~\ref{mq:prop:family} and used in item (3) of that proposition and in Section~\ref{tw:sec:setting}. That this is the edition's remainder is the description of \cite{Jin26,Rub26b}, which we have not checked against the Lean statements. The criterion itself, as a statement about $R^\natural_{q,d}$, is proved in this book.
+
+\paragraph{Step 2 (the one sided bound; formally verified in the edition, arithmetic in this book).} For every $d_K\in\mathcal P$ and every $\varepsilon\in(0,\frac1{100})$,
+\[
+R^\natural_{q_0,d_K}(x)\le\bigl(128\varphi(q_0)+18\bigr)\,x^{-1/2+6\varepsilon}\qquad(x\text{ large}),
+\]
+by the edition \cite{Alp26}, as described in \cite{Rub26b}. This is the hypothesis of Step 1 for every $\beta>\frac12$, taking $6\varepsilon<\beta-\frac12$. The main inequality of the edition, on which this bound rests, comes from the error budget \eqref{abc:eq:budget}, whose sharper constants are Proposition~\ref{abc:prop:sharp}; this proposition is proved in this book from the two halves of the main inequality, namely Theorems A and B on one side and Theorem C on the other. The remaining reduction, from the main inequality to the bound for $R^\natural_{q_0,d_K}$, is the edition's. The bound itself is formally verified in the edition, not refereed.
+
+\paragraph{Step 3 (the upper half: Theorems A and B; formally verified in the edition).} Theorems A and B give the independent target forms of covolume at most $n(\mathcal A-m\varrho+\mathcal E)$ and index $\Delta$, the inputs of \eqref{abc:eq:budget}. The book's account of them is Section~\ref{abc:sec:cover}, where Theorem B is read as a covering step and two sharper covering bounds with explicit thresholds are proved, and Section~\ref{abc:sec:A}, which lists the small sharpenings available in Theorem A. The book does not prove Theorem A or Theorem B. They are formally verified in the edition, not refereed.
+
+\paragraph{Step 4 (the lower half: Theorem C; proved in this book from four inputs).} Theorem~\ref{thc:thm:C} states that integral target forms are long: $d(\mathcal A-3fa\log^4b)\le\mu+2\Delta$, where $d$ is the dimension of Theorem~\ref{thc:thm:C}. Its proof is Sections~\ref{thc:sec:heights} to~\ref{thc:sec:assembly} (the heights, the engine, the target forms, the triangle of arrows, the factorisation of the determinant, the twists with small ratios and the assembly), and it is proved in this book from the four inputs below. Each of them is formally verified in the edition, not refereed, and none is proved here. They are Input R, Rallis' formula for the first lifts (Proposition~\ref{thc:in:rallis}), Input S, the squares of the triangle (Proposition~\ref{thc:in:squares}), Input L, single lifts at good twists (Proposition~\ref{thc:in:single}), and Input X, auxiliary forms (Proposition~\ref{thc:in:aux}). The further statements marked as taken from the edition in Section~\ref{thc:sec:target} and the sections that follow it (Lemma~\ref{thc:lem:targetfacts}, Corollary~\ref{thc:cor:inj}, Proposition~\ref{thc:prop:chaingram0}, Lemma~\ref{thc:lem:singledet}, Lemma~\ref{thc:lem:scalarheight}) have the same status.
+
+\paragraph{The ledger.} Table~\ref{asm:tab:ledger} lists the steps with their statements and status.
+
+\begin{table}[t]
+\centering
+\small
+\caption{The chain, with the status of each step.}\label{asm:tab:ledger}
+\begin{tabular}{@{}p{0.06\linewidth}p{0.30\linewidth}p{0.24\linewidth}p{0.27\linewidth}@{}}
+\toprule
+step & statement & where & status\\
+\midrule
+1 & The bound for $R^\natural_{q_0,d_K}$ at every $d_K\in\mathcal P$ gives GRH for Dirichlet $L$ functions, and RH & Proposition~\ref{mq:prop:family}(2) & proved in this book\\
+2 & $R^\natural_{q_0,d_K}(x)\le(128\varphi(q_0)+18)x^{-1/2+6\varepsilon}$ & \cite{Alp26}; \eqref{abc:eq:budget}, Proposition~\ref{abc:prop:sharp} & formally verified in the edition, not refereed; the form for $R^\natural$ as described in \cite{Jin26,Rub26b}\\
+2a & The error budget from the two halves of the main inequality & \eqref{abc:eq:budget}, Proposition~\ref{abc:prop:sharp} & proved in this book from the inputs below\\
+3 & Theorems A and B: independent target forms of bounded covolume and index & Sections~\ref{abc:sec:cover}, \ref{abc:sec:A} (account only) & formally verified in the edition, not refereed\\
+4 & Theorem C: $d(\mathcal A-3fa\log^4b)\le\mu+2\Delta$ & Theorem~\ref{thc:thm:C} & proved in this book from the inputs below\\
+4a & Inputs R, S, L, X and the further statements of Step 4 & Propositions~\ref{thc:in:rallis}, \ref{thc:in:squares}, \ref{thc:in:single}, \ref{thc:in:aux} & formally verified in the edition, not refereed\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What a human proof still needs.} Prose proofs of Theorems A and B, of the four inputs R, S, L and X and of the further statements of the edition named in Step 4, together with the reduction from the main inequality to the bound of Step 2 in a form that can be checked by hand. Nothing else in the chain: Step 1 and the assembly of Theorem C are proved in this book, and the rest is the list above. The readings of the chapter on twisted Thorin measures and ReLU ramps (beginning at Section~\ref{tw:sec:setting}) and of Section~\ref{otc:sec:modular} are not used in the chain. The inequality (M) of Chapter~\ref{mq:ch:main} is the book's formulation; it is not shown here to be the main inequality of the edition, and nothing above uses it.

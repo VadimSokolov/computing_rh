@@ -105,7 +105,7 @@ The exact boundary of $T_1$ is continuous; its boundedness on $[1,\infty)$, whic
 \[
 \E\,b(T_1)=\lim_{t\to\infty}\E\big[(b_\infty-B_t)\mathbf 1\{H_b>t\}\big]=\sqrt{\frac\pi2}\times\frac{\sum_\rho\rho^{-1}}{\sqrt\pi}=\frac{1}{\sqrt2}\sum_\rho\frac1\rho=0.0163311 ,
 \]
-the first equality by optional stopping, since $P(H_b>t)\to0$. So, if the boundary is bounded on $[1,\infty)$, Wald's identity $\E B_{H_b}=0$, which holds for every crossing time of finite mean, fails here, and the defect is exactly $\sum_\rho\rho^{-1}/\sqrt2$. Numerically, integrating the computed boundary against the law of $T_1$ gives $\E\,b(T_1)=0.0163370$. The defect is also the level of the stable summand of $T_1$: since $\E e^{-uH_a}=e^{-a\sqrt{2u}}$, the variable $S$ of Proposition~\ref{bp:prop:v1min} has the law of the first passage time $H_{b_1/\sqrt2}$ (Section~\ref{ri:sec:kill}).
+the first equality by optional stopping, since $P(H_b>t)\to0$. So, if the boundary is bounded on $[1,\infty)$, Wald's identity $\E B_{H_b}=0$, which holds for every crossing time of finite mean, fails here, and the defect is exactly $\sum_\rho\rho^{-1}/\sqrt2$. Numerically, integrating the computed boundary against the law of $T_1$ gives $\E\,b(T_1)=0.0163370$. The defect is also the level of the stable summand of $T_1$: since $\E e^{-uH_a}=e^{-a\sqrt{2u}}$, the variable $S$ of Proposition~\ref{bp:prop:v1min} has the law of the first passage time $H_{b_1/\sqrt2}$.
 
 Simulating $1.5\times10^5$ Brownian paths against the exact boundary on $[0,1]$, with a Brownian bridge crossing correction, gives a Kolmogorov distance of $0.0019$ between the simulated and exact survival functions, at the level of the Monte Carlo noise. Figure~\ref{bp:fig:rs1} shows the boundary and the survival check.
 
@@ -160,25 +160,3 @@ $\alpha$ & $\frac{\xi'}{\xi}(\alpha)$ & tail constant $\frac{\xi'}{\xi}(\alpha)/
 \label{bp:tab:alpha}
 \end{table}
 
-\subsection{Boundaries across the basepoints}\label{bp:sec:across}
-
-We solved the Volterra equation \eqref{eq:ch19:volterra} \cite{Peskir02} at $\alpha=0.6$ and $0.75$, with the law of $T_\alpha$ from Theorem~\ref{bp:thm:alpha}. As at the basepoint one, the distribution function comes from Talbot inversion of $\varphi_\alpha(u)/u$ for $t<0.03$ and from the subordination identity beyond, with $3\times10^5$ draws of $\widetilde T_\alpha$, made under RH as a sum of exponential variables over the first $200$ zeros plus a gamma variable with the mean and variance of the remaining terms. The bottom left panel of Figure~\ref{pm:fig:paths} in Section~\ref{ch:sato} draws the four boundaries together.
-
-In the small time zone and the bulk the boundaries are close: they start near the reflection level $0.50$, and at $t=0.02$ they are at $0.072$ for the centre and at $0.080$, $0.092$ and $0.111$ for $\alpha=0.6$, $0.75$ and $1$. They differ in the right tail. At the centre the survival function is exponential with rate $\gamma_1^2$, and the boundary is asymptotically linear with slope $-\sqrt2\gamma_1=-19.99$ and the logarithmic correction $\frac{3}{2\sqrt2\gamma_1}\log t$; the slope of the computed boundary over $[0.2,0.3]$ is $-19.77$ (Section~\ref{sec:ch19:zones}). Above the centre the exact boundaries flatten: each stays within $0.011$ of its level at $t=100$, the end of the computation, from $t=0.1$ on, and within $10^{-3}$ from $t=1$ on. As $\alpha\downarrow\frac12$ the flat level moves down, towards the linear boundary of the centre.
-
-The Wald type identity of Section~\ref{bp:sec:rs1} extends to every basepoint above the centre. The density of $T_\alpha$ is again continuous and positive on $(0,\infty)$, so its boundary is continuous \cite[Theorem 8.2]{EkstromJanson16}, and as computed it is bounded up to $t=100$. Granting boundedness at infinity, again observed, not proved, Lemma~\ref{bp:lem:wald} and the stable tail $P(T_\alpha>t)\sim b_\alpha(\pi t)^{-1/2}$ of Theorem~\ref{bp:thm:alpha} give $\E\,b(T_\alpha)=b_\alpha/\sqrt2$, so Wald's identity $\E B_{H_b}=0$ fails by exactly $b_\alpha/\sqrt2$. Table~\ref{bp:tab:across} compares the identity and the tail constant with the computed values; all six pairs agree to within $6\times10^{-4}$ in relative terms. The tangent approximation fails in the right tail at every basepoint above the centre, for the reason given in Section~\ref{bp:sec:rs1}.
-
-\begin{table}[htbp]
-\centering\small
-\begin{tabular}{cccccc}
-\toprule
-$\alpha$ & flat level & $\E\,b(T_\alpha)$ & $b_\alpha/\sqrt2$ & $\sqrt{100}\,P(T_\alpha>100)$ & $b_\alpha/\sqrt\pi$\\
-\midrule
-0.6 & $-0.33384$ & 0.0032687 & 0.0032675 & 0.0026083 & 0.0026071\\
-0.75 & $-0.25537$ & 0.0081710 & 0.0081680 & 0.0065203 & 0.0065171\\
-1 & $-0.19277$ & 0.016337 & 0.016331 & 0.013037 & 0.013030\\
-\bottomrule
-\end{tabular}
-\caption{Exact Brownian boundaries above the centre: the flat level, the mean boundary value $\E\,b(T_\alpha)$ at the crossing, obtained by integrating the computed boundary against the law of $T_\alpha$, against the Wald type identity, and the computed $\sqrt{100}\,P(T_\alpha>100)$ against the tail constant of Theorem~\ref{bp:thm:alpha}. Computed for $\alpha=0.6$, $0.75$ and $1$.}
-\label{bp:tab:across}
-\end{table}

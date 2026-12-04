@@ -1,105 +1,49 @@
-% Chapter nc_v3_intro: Introduction of Volume III, the path question. Sources: Nick's draft misc/reviews/nick-volume3/vol3/ch1_intro.tex (3-23, 52-76, 78-95, 97-126, 128-154, 177-225, 227-302, 304-315, 317-326) and preface.tex, rewritten for the merged order; referee U01; 17 Nov 2026.
+% Chapter nc_v3_intro: Introduction of Volume III, "Chebyshev, Landau and Thorin: Our Version of the Proof of the Riemann Hypothesis for Dirichlet L Functions". Sources: the old introduction of this file (17 Nov 2026), misc/vol3/restructure/vol3_classify.md section 3, our_version_of_proof.tex (Outline), reconcile_OURV.md; 1 Dec 2026.
 \label{v3:ch:intro}
-The two earlier volumes built a machine. Volume I gave the theory: the L\'evy and Thorin representations of the Riemann xi function, the $2\sin^2$ lemma that carries the one to the other, and the reciprocal xi function as an extended generalised gamma convolution. Volume II turned to computation: the Thorin measure at level one, its descent into the critical strip by Cauchy deconvolution, and the numerical methods that go with it. This volume asks one question of that machine, and tries to answer it as carefully as we can.
+\section{The theorem}\label{v3:sec:theorem}
 
-\section{The question}\label{v3:sec:question}
+For every Dirichlet character $\chi$, the $L$ function $L(s,\chi)$ has no zero with $\re s>\frac12$. By the functional equation every zero in the critical strip then lies on the critical line, and the case of the trivial character is the Riemann Hypothesis. This is Theorem~\ref{ov1:thm:rh}. It is the theorem of Alp\"oge and Claude, formally verified in Lean~4 and not refereed \cite{Alp26,LeanFRO26}. The readable Lean edition, which this volume follows, is that of Sernau \cite{Ser26}, and an earlier architecture of the proof is described in the outline of Slijep\v{c}evi\'c \cite{Slij26a}. Nothing in this volume is an independent proof: the proof of Part~I is a conditional proof in prose, from eleven inputs and the further statements of the edition named in Section~\ref{thc:sec:setting} (the table of the inputs is Table~\ref{ov1:tab:inputs}, and the ledger of what is proved where is Table~\ref{ov1:tab:ledger} in Section~\ref{ov1:sec:ledger}). The half plane $\re s>\frac78$ is a theorem proved earlier \cite{OAI26a}.
 
-Is there a path to the Riemann Hypothesis from the Thorin programme?
+\section{Three names}\label{v3:sec:names}
 
-The question has a precise form. The Thorin measure at level $\alpha\ge1$ is positive, and it is computed from the primes. At the centre of the strip it is $\sum_{\gamma>0}\delta_{\gamma^2}$ if and only if RH holds. A path is a proof that positivity survives the descent from level one to level $\frac12$, or a proof of one of the statements equivalent to that positivity. The book already contains several such statements. We list the ones that matter here, with the labels at which they are proved.
+The analytic half of the proof has three ingredients, and each gives its name to a part of the volume.
 
-The target in its density form is Proposition~\ref{pol:prop:pf}. Let $Y$ be the reciprocal Xi law and $Z$ a standard normal variable independent of $Y$. Then $X=Z\sqrt{2Y}$ has a smooth symmetric density $f_X$ with characteristic function $\xi(\frac12)/\xi(\frac12+t)$, and RH holds if and only if $f_X$ is a P\'olya frequency function of every order, that is, if and only if every determinant $\det[f_X(x_i-y_j)]$ with $x_1<\dots<x_k$ and $y_1<\dots<y_k$ is nonnegative. The conditions for $k=1,2,3,\dots$ form a ladder. Rung one is $f_X\ge0$, rung two log concavity. Throughout this volume we write $F$ for $f_X$ and call it the Riemann density.
+\paragraph{Chebyshev} The prime remainder $R_{d,q}$ is a smoothed Chebyshev count of the prime powers in a residue class that are not squares modulo an odd prime $d$ prime to $q$, with its main term removed. Its weight is nonnegative: a L\'evy measure, as in the chapters on Chebyshev's error.
 
-The target in its book forms is Section~\ref{route:sec:target}, where six statements are proved equivalent to RH. Among them are the descent in level (the minimum of the Thorin density at the origin persists from level one to level $\frac12$), Cauchy deconvolution to the line through positive measures, Weil positivity, and the ferromagnetic form of P\'olya's law.
+\paragraph{Landau} Landau's theorem, in the form with signed residues, whose real poles are simple with positive residue (Theorem~\ref{ov2:thm:landau}), turns a one sided bound on a function into the absence of poles of its transform to the right of a point. Applied to the prime remainder, a one sided bound (Proposition~\ref{ov2:prop:bound}) gives a zero free half plane (Proposition~\ref{ov2:prop:crit}).
 
-What can be done is to ask which roads are closed, how far each open road has been walked, and what exactly is missing at its end.
+\paragraph{Thorin} The transform of the prime remainder sees a signed Thorin measure with Cauchy weights, supported on the zeros of the $L$ functions of the class and of their quadratic twists. The signs are the reason Landau's theorem is needed in its signed form, and the Thorin measures are what Volumes I and II studied.
 
-\section{A guide to the six parts}\label{v3:sec:guide}
+\paragraph{The arithmetic half} The one sided bound is reached from a main inequality, $m\cdot{\rm rem}\le f\,a\,(\log b)^5$ (the edition's \texttt{star\_inequality}), which is obtained by bounding the height of one determinant of theta lifts from above (Theorems A and B: short integral forms, and few translates of them that span) and from below (Theorem C: the product formula at every place). It is not the inequality (M) of Chapter~\ref{mq:ch:main}; see Section~\ref{ov1:sec:ledger}.
 
-The chapters are arranged in six parts, each chapter opening with a short note of its contents.
+\section{A map of the volume}\label{v3:sec:guide}
 
-\subsection*{Part I. The question and the tools}
+\subsection*{Part I. The proof}
 
-\paragraph{Routes, filters and the target} This chapter combines material moved from Volume I with new sections. It assembles the results of that volume into one route to RH, states which steps are theorems, and states the one that is missing (Section~\ref{route:sec:target} opens it). It compares the route with curves over finite fields, where RH is a theorem, states three filters that rule out whole classes of argument, sets out the path in detail (from Section~\ref{d:sec:kinds} on) and ends with a work plan.
+The Introduction, the Outline (the argument in ten steps, the eleven inputs of Table~\ref{ov1:tab:inputs}, the ledger of Section~\ref{ov1:sec:ledger}), the analytic half (the remainder identity, Lemma~\ref{ov2:lem:rem}; Landau, Theorem~\ref{ov2:thm:landau}; the criterion, Proposition~\ref{ov2:prop:crit}; the one sided bound, Proposition~\ref{ov2:prop:bound}), Theorems A and B (Theorems~\ref{ov3:thm:ourA} and \ref{ov3:thm:ourB}), and Theorem C with the comparison that closes the main inequality (Section~\ref{ov4:sec:comparison}, followed by the proof of Theorem C, Section~\ref{thc:sec:setting}).
 
-\paragraph{The toolkit and the cosine (Chapter~\ref{ch:cosine})} The objects and the short proofs of the facts on which everything rests, and then a solved model. The cosine takes the place of $\Xi$. Every quantity has a closed form, and a quadruple of zeros planted off the line shows what each instrument does when RH fails. The chapter also introduces the Davenport and Heilbronn control (Section~\ref{v3:sec:habits}).
+\subsection*{Part II. Chebyshev}
 
-\subsection*{Part II. Levels: the Thorin measure across the strip}
+The classical sources (Chapter~\ref{ch:classics}), Chebyshev's error as L\'evy measures and the Thorin ladder (Chapter~\ref{ct:ch:cheb}), as a Wiener spectrum with the level criterion (Chapter~\ref{cw:ch:wiener}), the Thorin measure in terms of the log gamma function (Chapter~\ref{lg:ch:logg}), and zeros from the primes (Chapter~\ref{xf:ch:primes}).
 
-\paragraph{Nakamura's measure (Chapter~\ref{n:ch:nakamura})} Nakamura showed that $\xi(\sigma-it)/\xi(\sigma)$ is a characteristic function whose L\'evy measure is signed. The chapter shows that one measure serves every level, and that its only negative mass is the prime number theorem density. The criteria of P\'olya and Gneiting, which would give positivity from convexity, are defeated by the oscillation of the prime term.
+\subsection*{Part III. Landau}
 
-\paragraph{The gamma factor and the primes (Chapter~\ref{g:ch:gammaprimes})} For that measure to be the measure of an entire function with the right zeros, several cancellations must occur, some carried by the gamma factor, one on average by the primes, and a remainder made of the zeros. The chapter asks whether the gamma function has an Euler product behind this, and brings in Schoenberg and Curry: the law of the Riemann density is a limit of splines whose knots are the reciprocal zeros.
+The one sided bound as a lattice inequality (Section~\ref{lt:sec:chord} opens it), the quasi Riemann hypothesis and the floor seven eighths (Section~\ref{qrh:sec:claims}), the Thorin ladder and the quasi Riemann floor (Chapter~\ref{qt:ch:ladder}), Thorin positivity outside a set of density zero (Chapter~\ref{dz:ch:density}), and what the Euler product and the functional equation force (Section~\ref{rg:sec:target}).
 
-\paragraph{Bondesson's letter (Chapter~\ref{bo:ch:bondesson})} A letter of Bondesson proves that $e^{-\gamma\sqrt u}/\Gamma(1+\sqrt u)$ is a generalised gamma convolution transform. The chapter takes the letter as far as it goes: the gamma block in closed form, the level criterion, the archimedean and arithmetic parts of the Thorin measure, and the descent from the levels $\frac34$ and $\frac78$.
+\subsection*{Part IV. Thorin}
 
-\paragraph{The ledger and the oscillator (Chapter~\ref{bo:ch:ledger})} The cancellation ledger of the explicit formula, the Fej\'er criterion that makes every zero pay positively (Section~\ref{bo:sec:fejerledger}), and the oscillator, a function of the cutoff alone whose values lie in a band of explicit width under RH.
+Bondesson's letter and the levels three quarters and seven eighths (Chapter~\ref{bo:ch:bondesson}), the cancellation ledger, the Fej\'er criterion and the oscillator (Chapter~\ref{bo:ch:ledger}), families and level one from the primes (Chapter~\ref{bo:ch:families}), and the twisted Thorin measures, including the quadratic twist (Section~\ref{tw:sec:setting} opens it).
 
-\paragraph{Families and level one (Chapter~\ref{bo:ch:families})} What the oscillator can do beyond $\zeta$ and beyond the critical line: families of $L$ functions, the level one inequality with its proof from the primes, the control, the step from the half plane $\frac78$ of \cite{OAI26a} to a level just below it, and a Dirichlet character of conductor $12$.
+\subsection*{Part V. The main inequality and the arithmetic half}
 
-\paragraph{The classical sources (Chapter~\ref{ch:classics})} The oscillator has ancestors. The chapter reads four of them: von Mangoldt's proof of Riemann's formula, Ramanujan on highly composite numbers, the long paper of Hardy and Littlewood with the criterion of Riesz, and the book of Hardy, Littlewood and P\'olya.
+Stepanov's method and the Riesz mean, the model of the proof (Chapter~\ref{st:ch:stepanov}), the inequality (M) (Chapter~\ref{mq:ch:main}), the remaining chapter on Theorems A, B and C, with its sharpenings, models and readings (Section~\ref{abc:sec:cover} opens it), and the primes as a portfolio of calls (Chapter~\ref{gbm:ch:main}).
 
-\paragraph{Chebyshev's error and the ladder (Chapter~\ref{ct:ch:cheb})} Chebyshev's two memoirs and the statistics of $\psi(x)-x$ read as Thorin measures.
+\subsection*{Part VI. Other roads}
 
-\paragraph{Iwaniec's approach} This chapter is moved from Volume II (Section~\ref{iw:sec:approach} opens it). It reports the approach of Iwaniec to the level of the Thorin measure, and the dictionary between his objects and ours.
+Routes, filters and the target (Section~\ref{route:sec:target} opens it), the cosine (Chapter~\ref{ch:cosine}), Nakamura's measure (Chapter~\ref{n:ch:nakamura}) and random walk maxima and the Cauchy process (Chapter~\ref{cw:ch:cwalk}); the roads through latent variables, the Kolmogorov law and Mellin transforms are in Volume~I (Section~\ref{lvz:sec:template} opens the first, Chapters~\ref{kr:ch:route} and~\ref{ml:ch:mellin}), and the gamma factor and the primes and Ma\'slanka's series are in Volume~II (Chapters~\ref{g:ch:gammaprimes} and~\ref{mh:ch:maslanka}). The closing chapter (Chapter~\ref{chap:conclusions}) says what is proved, what is quoted and what is left. The four chapters after it concern the inequality (E): a short probabilistic account of the whole deduction from it (Section~\ref{sp:sec:short} opens it), its proof in outline and the paths to it (Section~\ref{ie:sec:ie}), towards a constructive proof (Section~\ref{ce:sec:ce}), and its equivalent and averaged forms (Section~\ref{fe:sec:fe}).
 
-\paragraph{The quasi Riemann hypothesis} One moved chapter, in three parts, reads the zero free half planes for Dirichlet and Hecke $L$ functions against the instruments of the volume. Section~\ref{qrh:sec:claims} states what is proved, by whom, and with what status.
+The chains of Thorin measures (Chapters~\ref{b:ch:chain}, \ref{l:ch:bohr}, \ref{h:ch:chains}), the Berry Keating operator (Chapter~\ref{ch:bk}), the spins (Chapter~\ref{f:ch:ferro}) and Barndorff-Nielsen's tools (Chapter~\ref{bn:ch:bn}) are now in Volume I, and the lessons of computation are in Volume II.
 
-\subsection*{Part III. Total positivity and the heat flow}
+\section{Status conventions}\label{v3:sec:status}
 
-\paragraph{The P\'olya frequency ladder (Chapter~\ref{p:ch:path})} The central chapter of the part. For $x>\pi/4$ the Riemann density is a residue expansion whose signs alternate exactly when consecutive zeros are simple and on the line, and rung $k$ holds in this far field whenever the first $k$ zeros are simple and on the line. The difficulty sits in the near field. The chapter proves that $F$ is strictly log concave (Theorem~\ref{p:thm:m1}), by ball arithmetic. It then proves the detection rung theorem: if the zeros below the lowest zero off the line are $m$ simple zeros on the line and that zero is one simple quadruple, the ladder fails at rung $m+1$. A finite set of rungs therefore sees only finitely many zeros, and the content of RH lies in a mechanism that proves all rungs at once. It embeds $F$ in the de Bruijn and Newman heat flow.
-
-\paragraph{Kernels, splines and Hankel ladders (Chapter~\ref{c:ch:cand})} Two candidate mechanisms for that step are tested against the control. Euler factors are totally positive on their own lattices, and what they build is total positivity of Riemann's kernel, which stops at a finite order and does not see the zeros. Spline knots built from primes converge to the ordinates of the zeros whether or not the zeros lie on the line. Both fail in their naive form.
-
-\subsection*{Part IV. Chains}
-
-\paragraph{The birth and death chain (Chapter~\ref{b:ch:chain})} The Stieltjes continued fraction of the Thorin measure at the centre is computed from the moments of P\'olya's kernel, and its coefficients are read as the rates of a birth and death chain. RH holds if and only if every rate is positive. The rates are conjectured to follow a closed law of Bohr and Sommerfeld type (Conjecture~\ref{b:conj:bs}), carried by the gamma factor, multiplied by an arithmetic fluctuation of a few per cent. RH is the statement that the fluctuation never reaches $-1$.
-
-\paragraph{The Bohr and Sommerfeld law (Chapter~\ref{l:ch:bohr})} The law for the gamma chain has two halves. The chapter proves the direct half: the chain defined by the law has the counting function of the smooth zeros. The inverse half is not proved, and the chapter says what is needed.
-
-\paragraph{Chains at every level (Chapter~\ref{h:ch:chains})} The chain at the centre is placed at the bottom of a family indexed by a level $\alpha>\frac12$. The rates at level $\alpha$ are all positive if no zero has real part $\beta\ge\alpha$, and, under the proviso of Theorem~\ref{h:thm:crit}, only if no zero has real part $\beta>\alpha$. Above $\alpha=1$ the rung is the Euler product, at $\alpha=1$ it is the theorem of Hadamard and de la Vall\'ee Poussin, and RH is the rung at $\frac12$. In every computed case each zero to the right of the level costs two negative rates (Conjecture~\ref{h:conj:count}).
-
-\paragraph{Linear response of the rates (Chapter~\ref{ch:progress})} An exact formula for the response of every rate to every zero, which shows which zeros carry the arithmetic fluctuation, an exact determinant formula for a pair of zeros off the line, and a collision experiment.
-
-\paragraph{The Berry Keating operator} This chapter is moved from Volume I (Section~\ref{ch:bk} opens it).
-
-\subsection*{Part V. Spins}
-
-\paragraph{Spins and instruments (Chapter~\ref{f:ch:ferro})} P\'olya's density read as a spin in the sense of Lee and Yang. A ferromagnetic law is a hitting time in disguise, so P\'olya's approach and the Thorin programme are one question.
-
-\subsection*{Part VI. What is forced, and is there a path}
-
-\paragraph{What the Euler product and the functional equation force} This chapter is moved from Volume II (Section~\ref{rg:sec:target} opens it). It asks what the two structural properties of $\zeta$ force on the zeros, and ends in one sign condition that sits next to the Fej\'er criterion of Chapter~\ref{bo:ch:ledger}.
-
-\paragraph{Is there a path? (Chapter~\ref{chap:conclusions})} The closing chapter gathers the equivalent forms of the target, the roads that are closed, the record of the control on every test, and the open problems of this volume in one numbered list (Section~\ref{fin:sec:open}).
-
-\section{What is proved in this volume}\label{v3:sec:proved}
-
-The status words are those of the book: proved, computed (floating point), certified (ball arithmetic only), conditional on a named hypothesis, heuristic, open. Each item below carries one of them. The chapter that proves it is named.
-\begin{itemize}
-\item The Riemann density $F$ is strictly log concave on the real line, hence strictly positive (Theorem~\ref{p:thm:m1}, Chapter~\ref{p:ch:path}). Status: certified. This settles the PF$_2$ part of Problem~\ref{pol:op:pf2} of Volume I.
-\item If the zeros below the lowest zero off the line are $m$ simple zeros on the line and that zero is one simple quadruple, rung $m+1$ of the ladder fails (Theorem~\ref{p:thm:detect}, Chapter~\ref{p:ch:path}). Status: proved. For the Davenport and Heilbronn control, with $43$ zeros on the line below the first quadruple, the theorem predicts, under hypotheses checked only numerically, that fixed configurations of up to $43$ points pass in the far field and that rung $44$ fails (computed).
-\item The smooth window theorem: under RH the last cutoff at which the smoothed ledger at level $\frac12+\delta$ is negative, multiplied by $\sqrt\delta$, tends to an explicit constant as $\delta\to0$ (Theorem~\ref{bo:thm:smooth}, Chapter~\ref{bo:ch:ledger}). Status: conditional on RH, with an effective bracket.
-\item The Fej\'er ledger holds at every height. For every length $L>0$ the Ces\`aro truncated Thorin density is a sum over zeros of kernels that are nonnegative whenever the level lies to the right of the zero, minus an explicit gamma term (Theorem~\ref{bo:thm:cesaro}, Section~\ref{bo:sec:fejerledger}). Status: proved, with no condition on the cutoff.
-\item The value distribution of the ledger at a level $\alpha\in(\frac12,1)$ has a limit law with a smooth density and support the whole line (Theorem~\ref{bo:thm:limitlaw}, Section~\ref{bo:sec:values}). Status: proved, with no hypothesis. The limit law is due to Kershner and Wintner~\cite{KershnerWintner37}, and the chapter says what it adds.
-\item Chebyshev's Gamma ratio is a generalised gamma convolution (Theorem~\ref{ct:thm:chebggc}, Chapter~\ref{ct:ch:cheb}). Status: proved.
-\item The direct half of the Bohr and Sommerfeld law (Chapter~\ref{l:ch:bohr}). Status: proved, to leading order, with the error term of Theorem~\ref{l:thm:law}. Its numerical agreement is computed.
-\item Positivity of the Thorin measure of the reciprocal Xi function at every level $\alpha>\frac78$, and the GGC property of the compensated function on each such rung (Theorem~\ref{dz:thm:qrh}, Section~\ref{dz:sec:qrh}). Status: proved, from the theorem of \cite{OAI26a}.
-\item Under RH the oscillator takes its values in a band of width $0.09242$ (Theorem~\ref{bo:thm:osc}, Chapter~\ref{bo:ch:ledger}). Status: conditional on RH.
-\end{itemize}
-What is conditional, and on what. Statements marked RH assume the Riemann Hypothesis and are used only to read what RH would imply. Statements marked GRH assume it for the $L$ functions named. Statements marked LI assume the linear independence of the ordinates of the zeros over the rationals. The half plane $\re s>\frac78$ for Dirichlet and Hecke $L$ functions is proved in \cite{OAI26a}, and Section~\ref{qrh:sec:claims} records its status. Statements below $\frac78$ that need a zero free half plane stay conditional on a named hypothesis $(\mathrm Q_\theta)$.
-
-\section{What is not proved}\label{v3:sec:notproved}
-
-Nothing in this volume proves the Riemann Hypothesis. The step below level $\frac78$ is open: no argument in the volume shows that the positivity of the Thorin measure at level $\frac78$, which follows from \cite{OAI26a}, survives to any level in $(\frac12,\frac78)$ without an input of the strength of a zero free half plane. The finite tests, however long, see only finitely many zeros, as the detection rung theorem shows. A proof would have to supply a mechanism that holds at every order at once.
-
-\section{Two habits}\label{v3:sec:habits}
-
-Two habits run through the volume.
-
-The first is a control. The Davenport and Heilbronn function has a functional equation of the same shape as $\xi$, a Dirichlet series and a zero counting function of the same shape, no Euler product, and zeros off the critical line. Every test we build is run on it as well. A test that the control passes is not a test of RH, and an argument that would apply equally to the control is wrong.
-
-The second is a ledger of evidence. Each statement is marked with one of the words listed in Section~\ref{v3:sec:proved}, and one convention serves the whole volume. A heuristic is a plausibility argument and nothing more. We have tried never to let one status pass for another.
-
-\section{How the volume was written}\label{v3:sec:written}
-
-The volume grew from notes of Nicholas Polson, written in November 2026 as a sequence of chapters, each beginning from a question about the one before. The notes were refereed chapter by chapter, and their numbers were recomputed. Where a number could not be recomputed it is marked. Statements that are already in Volumes I and II are cited by label and not repeated, except in the chapters on Bondesson, which keep the whole text with credit. Results that are new in a chapter are credited there to an unrefereed note of Polson (November 2026). We make no claim of priority beyond what a chapter says. The normalisation is the book's throughout: $u=w^2$, atoms at $\gamma^2$, and $\xi$ with Riemann's factor $\frac12$.
+The status words are those of the book: proved, computed (floating point), certified (ball arithmetic only), conditional on a named hypothesis, heuristic, open, and, for statements of the Lean edition, formally verified and not refereed. Statements marked RH assume the Riemann Hypothesis, statements marked GRH assume it for the $L$ functions named, and those marked LI assume the linear independence of the ordinates of the zeros over the rationals. A quoted statement keeps the status of its source, and a statement matched to a Lean declaration is matched by a human reading, not by a formal check of the prose. Every chapter marks its theorems, and we make no claim of priority beyond what a chapter says. The normalisation is the book's throughout: $u=w^2$, atoms at $\gamma^2$, and $\xi$ with Riemann's factor $\frac12$.

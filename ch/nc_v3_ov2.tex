@@ -1,0 +1,392 @@
+% Chapter ov, part 2: the analytic half of the proof of Theorem ov1:thm:rh in prose (the criterion, Landau with signed residues, the prime remainder, admissible data, the one sided bound, existence of data). Sources: misc/reviews/nick-our-version-1dec/source/our_version_of_proof/our_version_of_proof.tex (Chapter 2, OV lines 170 to 521), corrections C14 to C39 of misc/reviews/nick-our-version-1dec/review/reconcile_OURV.md, Lemma ov2:lem:box moved from ch/nc_v3_mq.tex, Hopper checks misc/vol3/verify/OURV/results_O1.md.
+\section{The analytic half: from the main inequality to the one sided bound}\label{ov2:sec:chain}
+
+This section writes out, for a human reader, the analytic half of the proof: the reduction of the Riemann hypothesis for Dirichlet $L$ functions to one inequality between heights. Every step is proved here from classical inputs that we list, except the inequality itself, which is the arithmetic half and which we state as an input. The data and the main inequality are those of the Lean edition \cite{Ser26}, and every quoted statement carries the name of its declaration. The endgame is short: because the bound is available for all large arguments, Landau's classical theorem with a sign condition on residues suffices. The objects are named in the language of this book: the weight is a L\'evy measure, and the transform sees a signed Thorin measure with Cauchy weights. So this section proves a conditional statement: if the main inequality holds for all admissible data, then the hypothesis holds. The theorem is Theorem~\ref{ov1:thm:rh}, stated in the outline, and its proof is at the end of this section.
+
+The proof is a chain of five links.
+\begin{enumerate}
+\item \emph{A prime remainder.} For a prime $d$ and a modulus $q$ one forms a smoothed count $R_{d,q}(y)$ of the prime powers $n\equiv1$ modulo $q$ that are not squares modulo $d$. Its transform is meromorphic, with poles at the zeros of the $L$ functions modulo $q$ and of their twists by the Legendre symbol of $d$ (Section~\ref{ov2:sec:rem}).
+\item \emph{A theorem of Landau with signed residues.} If such a transform has only simple poles on the positive real axis, with positive residues, and the function is bounded above, then the transform has no poles to the right (Section~\ref{ov2:sec:landau}).
+\item \emph{The prime is chosen after the zero.} Given a hypothetical zero, there is a prime $d$ in a prescribed class whose twists have no zero in the box below it, so that the residues that matter are positive (Lemma~\ref{ov2:lem:box} and Proposition~\ref{ov2:prop:crit}).
+\item \emph{The one sided bound.} For $d$ in the class $q_0/2-1$ modulo $q_0$, with $18480\mid q_0$, one has $R_{d,q_0}(y)\le y^{-1/2+\varepsilon}$ for large $y$. This is where the input enters: the remainder is expressed through a quantity attached to \emph{admissible data}, and the input bounds that quantity (Sections~\ref{ov2:sec:data} to~\ref{ov2:sec:bound}).
+\item \emph{Data exist} at every large scale (Section~\ref{ov2:sec:exist}).
+\end{enumerate}
+Links 1, 2, 3 give a criterion (Proposition~\ref{ov2:prop:crit}); links 4 and 5 verify its hypothesis; Section~\ref{ov2:sec:end} concludes.
+
+\emph{Classical inputs used without proof.} The analytic continuation and functional equation of Dirichlet $L$ functions, and $L(1,\chi)\ne0$ for $\chi$ nonprincipal (for Section~\ref{ov2w:sec:window}, $L(s,\chi)\ne0$ on $\re s=1$). Chebyshev's bound $\vartheta(y)\le y\log4$. The prime number theorem in progressions for a fixed modulus with an error $O(t(\log t)^{-A})$. The theorem of Siegel and Walfisz \cite[Ch.~22]{Davenport}. Landau's theorem on Laplace transforms of nonnegative functions \cite{Landau05}. For Lemma~\ref{ov2:lem:box}: the inequality of P\'olya and Vinogradov for imprimitive characters, the transformation of the theta series of a Dirichlet character \cite{Davenport}, and the three lines theorem. The finiteness of the class number. That a prime congruent to $1$ modulo $4$ is a sum of two squares. The threshold in the final bound is not effective, because Siegel's theorem is not.
+
+\subsection{The prime remainder}\label{ov2:sec:rem}
+
+Let $d$ be an odd prime, $q\ge1$ an integer prime to $d$, $\Lambda$ the von Mangoldt function. Put
+\[
+\lambda_{d,q}(n)=\Lambda(n)\Big(1-\Big(\frac nd\Big)\Big)\ \text{ if }n\equiv1\ (\mathrm{mod}\ q),\qquad0\ \text{ otherwise,}
+\]
+so $0\le\lambda_{d,q}\le2\Lambda$. Let $E_{d,q}(t)=\sum_{n\le t}\lambda_{d,q}(n)-t/\varphi(q)$, let $c_{d,q}=\int_1^\infty E_{d,q}(t)t^{-2}dt$, and define the \emph{prime remainder}
+\begin{equation}\label{ov2:eq:R}
+\begin{aligned}
+R_{d,q}(y)&=\sum_{n\le y}\lambda_{d,q}(n)\Big(\frac1n-\frac1y\Big)-\frac{\log y}{\varphi(q)}-c_{d,q}\\
+&=\int_1^yE_{d,q}(t)\frac{dt}{t^2}-c_{d,q}\qquad(y\ge1).
+\end{aligned}
+\end{equation}
+The two forms agree by partial summation. When $d$ is fixed we drop it from the notation. In the notation of Chapter~\ref{mq:ch:main}, $R_{d,q}=R^\natural_{q,d}$.
+
+\begin{lemma}[Chebyshev and Mertens]\label{ov2:lem:cheb}
+For $x\ge0$, $\sum_{n\le x}\Lambda(n)\le3x$. For $x\ge1$, $\big|\sum_{n\le x}\Lambda(n)/n-\log x\big|\le3+\log2$.
+\end{lemma}
+
+\begin{proof}
+The sum $\sum_{n\le x}\Lambda(n)$ is $\sum_{k\ge1}\vartheta(x^{1/k})$. The term $k=1$ is at most $x\log4$; there are fewer than $\log x/\log2$ further terms, each at most $\sqrt x\log4$, in all at most $2\sqrt x\log x\le\frac4ex$. For the second claim use $\log k!=\sum_{n\le k}\Lambda(n)\lfloor k/n\rfloor$ and $k\log k-k\le\log k!\le k\log k$ with the first claim.
+\end{proof}
+
+\begin{lemma}[Slow variation]\label{ov2:lem:slow}
+For $1\le y\le z$, $|R_q(z)-R_q(y)|\le6(z-y)/y$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{ov2:eq:R} the difference is $\int_y^zE_q(t)t^{-2}dt$, and $|E_q(t)|\le6t$ by Lemma~\ref{ov2:lem:cheb}, since $0\le\sum_{n\le t}\lambda_q(n)\le6t$ and $0\le t/\varphi(q)\le t$; so the difference is at most $6\log(z/y)\le6(z-y)/y$.
+\end{proof}
+
+\begin{theorem}[The remainder tends to zero]\label{ov2:thm:pnt}
+Let $d$ be an odd prime and $q$ prime to $d$. Then $\int_1^\infty|E_q(t)|t^{-2}dt<\infty$, so $R_q(y)=-\int_y^\infty E_q(t)t^{-2}dt$, and for every $B\ge0$ there is $y_B$ with $|R_q(y)|\le(\log y)^{-B}$ for $y\ge y_B$.
+\end{theorem}
+
+\begin{proof}
+Let $M=qd$. The integers $n\equiv1$ modulo $q$ prime to $d$ are those in $d-1$ classes $b$ modulo $M$, which map bijectively onto the nonzero classes modulo $d$. The prime number theorem for the fixed modulus $M$ gives $\sum_{n\le t,\,n\equiv b}\Lambda(n)=t/\varphi(M)+O(t(\log t)^{-A})$ for each $A$. Weighting by $1-(\frac bd)$ and summing, the main terms give $(d-1)t/\varphi(M)=t/\varphi(q)$, because $\sum_b(\frac bd)=0$; the powers of $d$ contribute $O(\log t)$. So $|E_q(t)|\le Ct(\log t)^{-A}$. With $A=B+2$, $\int_y^\infty|E_q|t^{-2}dt\le\frac{C}{B+1}(\log y)^{-B-1}$.
+\end{proof}
+
+\begin{proposition}[Transform and residues]\label{ov2:prop:res}
+Let $d\equiv7$ modulo $8$ be prime and $q$ prime to $d$. Then $|R_q(e^v)|\le Ce^v$; the function
+\[
+F_q(s)=\int_0^\infty R_q(e^v)e^{(1-s)v}dv\qquad(\re s>2)
+\]
+extends to a meromorphic function on $\mathbb{C}$, holomorphic at $s=1$, with at most simple poles in $\re s>0$; and for $\rho\ne1$, $\re\rho>0$, its residue at $\rho$ is
+\begin{equation}\label{ov2:eq:res}
+r_q(\rho)=\frac{1}{\varphi(q)\,\rho(1-\rho)}\sum_{\xi\ \mathrm{mod}\ q}\Big(\operatorname{ord}_\rho L(\cdot,\xi)-\operatorname{ord}_\rho L\big(\cdot,\xi(\tfrac{\cdot}{d})\big)\Big).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Growth.} By \eqref{ov2:eq:R} and $|E_q(t)|\le6t$, $|R_q(y)|\le6\log y+|c_q|$.
+
+\emph{A Mellin transform.} For $\re s>1$, with $y=e^v$, $F_q(s)=\int_1^\infty R_q(y)y^{-s}dy$. Insert the second form of \eqref{ov2:eq:R} and exchange the integrals:
+\[
+F_q(s)=\frac{1}{s-1}\Big(\int_1^\infty E_q(t)t^{-s-1}dt-c_q\Big).
+\]
+With $D_q(s)=\sum_n\lambda_q(n)n^{-s}$ one has $\int_1^\infty\sum_{n\le t}\lambda_q(n)t^{-s-1}dt=D_q(s)/s$, and $\int_1^\infty\frac{t}{\varphi(q)}t^{-s-1}dt=\frac{1}{\varphi(q)(s-1)}$. So, with $G_q(s)=D_q(s)-\frac{s}{\varphi(q)(s-1)}$,
+\begin{equation}\label{ov2:eq:F}
+\int_1^\infty E_q(t)t^{-s-1}dt=\frac{G_q(s)}{s},\qquad F_q(s)=\frac{1}{s-1}\Big(\frac{G_q(s)}{s}-c_q\Big).
+\end{equation}
+
+\emph{Logarithmic derivatives.} By orthogonality of characters, $\lambda_q(n)=\frac{1}{\varphi(q)}\sum_\xi\big(\Lambda(n)\xi(n)-\Lambda(n)\xi(n)(\frac nd)\big)$. Hence
+\[
+G_q(s)=\frac{1}{\varphi(q)}\sum_\xi\Big(-\frac{L'}{L}(s,\xi)+\frac{L'}{L}\big(s,\xi(\tfrac{\cdot}{d})\big)\Big)-\frac{s}{\varphi(q)(s-1)} .
+\]
+The twisted characters $\xi(\frac{\cdot}{d})$ modulo $qd$ are never principal, since some $n\equiv1$ modulo $q$ is not a square modulo $d$. So their $L$ functions are entire and do not vanish at $1$. The right side is therefore meromorphic on $\mathbb{C}$ with at most simple poles, and at $\rho\ne1$ its residue is $\frac1{\varphi(q)}\sum_\xi(\operatorname{ord}_\rho L(\cdot,\xi(\frac{\cdot}{d}))-\operatorname{ord}_\rho L(\cdot,\xi))$. At $s=1$ the pole of $-L'/L(s,\chi_0)$ cancels the polar part of $\frac{s}{\varphi(q)(s-1)}$, so $G_q$ is holomorphic at $1$.
+
+\emph{The constant.} Let $s\to1$ from the right in the first identity of \eqref{ov2:eq:F}. By Theorem~\ref{ov2:thm:pnt} and dominated convergence the left side tends to $c_q$. So $c_q=G_q(1)$.
+
+\emph{Continuation.} With $h=G_q/s$, \eqref{ov2:eq:F} reads $F_q(s)=(h(s)-h(1))/(s-1)$: meromorphic on $\mathbb{C}$, holomorphic at $1$, and at $\rho\ne1$ with $\re\rho>0$ its residue is that of $G_q$ divided by $\rho(\rho-1)$, which is \eqref{ov2:eq:res}.
+\end{proof}
+
+\begin{remark}[In the language of this book]
+The weight $\lambda_{d,q}\ge0$ is a L\'evy measure. Formula \eqref{ov2:eq:res} says that the transform sees the zeros of the $L$ functions modulo $q$ with a positive sign and those of the twists with a negative sign, each with the Cauchy weight $1/(\rho(1-\rho))$.
+\end{remark}
+
+\subsection{Landau's theorem with signed residues}\label{ov2:sec:landau}
+
+Classical Landau: if $f\ge0$ for all large $u$, the Laplace transform of $f$ is singular at the real point of its abscissa of convergence. We need a variant in which $f$ is only bounded above, and the missing sign is supplied by the residues at real poles.
+
+\begin{theorem}[Landau with signed residues]\label{ov2:thm:landau}
+Let $g:[0,\infty)\to\mathbb{R}$ be measurable with $|g(u)|\le C_0e^{2u}$, and suppose its transform $\widehat g(s)=\int_0^\infty g(u)e^{-su}du$, $\re s>2$, extends to a meromorphic function on $\re s>0$ whose poles on the positive real axis are all simple, with positive residue. If $g(u)\le1$ for all large $u$, then $\widehat g$ has no pole in $\re s>0$.
+\end{theorem}
+
+\begin{proof}
+Let $h=1-g$, so $h(u)\ge0$ for $u\ge u_1$, and $\widehat h(s)=\frac1s-\widehat g(s)$ for $\re s>2$. Let $\sigma_c$ be the abscissa of convergence of $\int_0^\infty h(u)e^{-su}du$; it is at most $2$. Suppose $\sigma_c>0$. By Landau's theorem the real point $\sigma_c$ is a singularity of $\widehat h$. The only singularities of $\frac1s-\widehat g$ on the positive real axis are the real poles of $\widehat g$, so $\sigma_c$ is such a pole, simple with residue $c>0$, and $\widehat h(s)=-\frac{c}{s-\sigma_c}+O(1)$ near it: $\widehat h(s)\to-\infty$ as $s$ decreases to $\sigma_c$ along the real axis. But for real $s>\sigma_c$,
+\[
+\widehat h(s)=\int_0^{u_1}h(u)e^{-su}du+\int_{u_1}^\infty h(u)e^{-su}du\ge-\int_0^{u_1}|h(u)|du ,
+\]
+which is bounded below. This is a contradiction. So $\sigma_c\le0$, the integral defines a holomorphic function on $\re s>0$, and $\widehat g=\frac1s-\widehat h$ has no pole there.
+\end{proof}
+
+The positive residue plays the part that the sign of the function plays in the classical statement: a pole with positive residue on the real axis would force the transform of an eventually nonnegative function to minus infinity.
+
+\begin{remark}[The window form]
+The Lean edition uses Theorem~\ref{ov2:thm:landau} in this form, with an eventual bound \cite[\texttt{IsPolar.landau}]{Ser26}. The form in which the bound is assumed only on windows $[U,\lambda U]$ belongs to the earlier architecture of \cite[Proposition~2.2]{Slij26a} and is not needed here. Simplicity cannot be dropped: $g(u)=1-(u-1)e^u$ has $g\le1$ for $u\ge1$, and $\widehat g(s)=\frac1s-\frac1{(s-1)^2}+\frac1{s-1}$ has a double pole at $1$ with residue $1$.
+\end{remark}
+
+\subsection{Choosing the prime after the zero}\label{ov2:sec:prime}
+
+The prime $d$ must be chosen after the zero $\rho$ is given, in a prescribed class modulo $q_0$, with no zero of the twists in a box. This is the content of the following lemma, a zero density statement for the twists by Legendre symbols, proved here from the inequality of P\'olya and Vinogradov, the theta transformation and the three lines theorem.
+
+\begin{lemma}[Twists avoiding a box]\label{ov2:lem:box}
+Let $q\ge1$, $\frac12<\beta<1$, $T_0\ge0$, and let $a$ be a reduced residue class modulo $\mathrm{lcm}(8,q)$ with $a\equiv7\pmod8$. For $\eta>0$ with $9\eta<\beta-\frac12$, all but $O_{q,\eta,T_0}(X^{1-\eta/2})$ primes $d\le X$ in the class have $L(s,\psi\chi_d)\ne0$ for every $\psi$ modulo $q$ and every $s$ with $\Re s\ge\beta$, $|\Im s|\le T_0$. In particular such primes $d$ exist in the class, and they have positive relative density in it.
+\end{lemma}
+
+The class of $d_0$ in Proposition~\ref{ov2:prop:crit} qualifies, since $8\mid q_0$ and $d_0\equiv7\pmod8$. The statement is classical in substance, being a consequence of \cite{HeathBrown95}; the proof below is elementary and gives the weaker saving $X^{-\eta/2}$.
+
+\begin{proof}
+Write $\chi_d(n)=(\frac nd)$, let $\psi_0$ be the primitive character inducing $\psi$, of conductor $q_1\mid q$, and $\chi=\psi_0\chi_d$. Since $d\nmid q$, $\chi$ is primitive of conductor $Q=q_1d$, and $L(s,\psi\chi_d)$ differs from $L(s,\chi)$ by finitely many factors $1-\chi(p)p^{-s}$, which do not vanish for $\Re s>0$. So it suffices to treat $L(s,\chi)$ for the finitely many $\psi_0$. For a prime $d\equiv7\pmod8$, quadratic reciprocity and $(\frac2d)=1$ give
+\[
+\chi_d(n)=\Big(\frac{-d}{n_{\rm odd}}\Big)\qquad(n\ge1),
+\]
+with $n_{\rm odd}$ the odd part of $n$. Also $\chi_d(-1)=-1$, so the parity of $\chi$ is fixed by $\psi_0$: let $j\in\{0,1\}$ be $0$ for even $\chi$ and $1$ for odd. Put $g_j(u)=u^je^{-\pi u^2}$, $T=(qX)^{1/2}$, so that $Q\le T^2$, and
+\[
+\theta_\chi(t)=\sum_{n\ge1}\chi(n)g_j(nt),\qquad\theta_{\mu\chi}(t)=\sum_{n\ge1}\mu(n)\chi(n)g_j(nt).
+\]
+
+\emph{Mean square over $d$.} Let $c$ be a sequence with $|c(n)|\le1$ and $\theta_{d,c}(t)=\sum_nc(n)(\frac{-d}{n_{\rm odd}})g_j(nt)$, for every integer $d\le X$. For $t\ge1/T$, $\sum_{d\le X}|\theta_{d,c}(t)|^2\ll_\eta T^2t^{-1-2\eta}$. Indeed, expanding the square gives $\sum_{n,m}c(n)\overline{c(m)}g_j(nt)g_j(mt)S_{n,m}$ with $S_{n,m}=\sum_{d\le X}(\frac{-d}{k})$, $k=n_{\rm odd}m_{\rm odd}$. Now $(\frac{-d}{k})=(\frac{-1}k)(\frac dk)$, a constant sign times a character of $d$ modulo $k$, which is principal exactly when $k$ is a square, that is when $nm$ or $2nm$ is a square. In the principal case $|S_{n,m}|\le X\le T^2$, and $g_j(u)\ll_\eta u^{-1/2-\eta}$ with $n=av^2$, $m=aw^2$, $a$ squarefree, gives a convergent sum $\sum a^{-1-2\eta}\sum v^{-1-2\eta}\sum w^{-1-2\eta}$ (the case $2nm$ a square is the same for the pair $2n,m$), so this part is $\ll_\eta T^2t^{-1-2\eta}$. Otherwise the P\'olya and Vinogradov inequality, valid for imprimitive characters, gives $S_{n,m}\ll\sqrt{nm}\log(2nm)$, and with $g_j(u)\ll_\eta u^{-3/2-\eta}$ this part is $\ll_\eta t^{-3-2\eta}\le T^2t^{-1-2\eta}$.
+
+\emph{Counting.} By Cauchy and Schwarz, $\sum_{d\le X}|\theta_{d,c}(t)|\ll T^2t^{-1/2-\eta}$, so $\sum_{d\le X}\int_{1/T}^\infty|\theta_{d,c}(t)|t^{-1/2}dt\ll_\eta T^{2+\eta}$, and by Markov's inequality all but $O_\eta(T^{2-\eta})=O_{q,\eta}(X^{1-\eta/2})$ integers $d\le X$ have this integral at most $\frac12T^{2\eta}$. Take $c=\psi_0$ and $c=\mu\psi_0$, for each of the finitely many $\psi_0$, and call a prime $d\equiv a$ good if both integrals are at most $\frac12T^{2\eta}$ for all $\psi_0$. The class contains $\gg_qX/\log X$ primes $d\le X$, so all but $O(X^{1-\eta/2})$ of them are good.
+
+\emph{The theta transformation.} For $\chi$ primitive of conductor $Q>1$, $|\theta_\chi(t)|=(\sqrt Q\,t)^{-1}|\theta_{\bar\chi}(1/(Qt))|$. This is Davenport's transformation of $\sum_{n\in\mathbb Z}\chi(n)e^{-\pi n^2x/Q}$ for even $\chi$, and of $\sum_{n\in\mathbb Z}n\chi(n)e^{-\pi n^2x/Q}$ for odd $\chi$ \cite{Davenport}, at $x=Qt^2$ with $|\tau(\bar\chi)|=\sqrt Q$: the powers $x^{-1/2}$, $x^{-3/2}$ and the factor $t$ in $g_1$ combine to $(\sqrt Qt)^{-1}$ in both parities. Substituting $u=1/(Qt)$ and using $|\theta_{\bar\chi}|=|\theta_\chi|$ (as $g_j$ is real) and $T/Q\ge1/T$,
+\[
+\int_0^{1/T}|\theta_\chi(t)|\frac{dt}{\sqrt t}=\int_{T/Q}^\infty|\theta_\chi(u)|\frac{du}{\sqrt u}\le\int_{1/T}^\infty|\theta_\chi(u)|\frac{du}{\sqrt u}.
+\]
+
+\emph{The detector.} Let $G_j(s)=\frac12\pi^{-(s+j)/2}\Gamma(\frac{s+j}2)$. For $\Re s>1$, since $\int_0^\infty g_j(nt)t^{s-1}dt=n^{-s}G_j(s)$, $\int_0^\infty\theta_\chi(t)t^{s-1}dt=G_jL(s,\chi)$ and $\int_0^\infty\theta_{\mu\chi}(t)t^{s-1}dt=G_j/L(s,\chi)$. By the transformation $\theta_\chi$ decays faster than any power at $0$ and at $\infty$, so the first integral is entire and equals $G_jL$. For a good $d$ and $\Re s=\frac12$, by the display above, $|G_jL(s,\chi)|\le2\int_{1/T}^\infty|\theta_\chi|t^{-1/2}dt\le T^{2\eta}$. Let $B(s)=\int_{1/T}^\infty t^{s-1}\theta_{\mu\chi}(t)dt$, entire with $|B(s)|\le\frac12T^{2\eta}$ on $\Re s=\frac12$, and $\mathcal H=G_j^2-G_jL(s,\chi)B$, analytic and bounded on $\frac12\le\Re s\le2$. On $\Re s=\frac12$, $|\mathcal H|\le C+\frac12T^{4\eta}$ with $C=\sup|G_j|^2$. On $\Re s=2$ the second Mellin formula gives $\mathcal H=G_jL(s,\chi)\int_0^{1/T}t^{s-1}\theta_{\mu\chi}(t)dt$, and $\sum_n|g_j(nt)|\ll1/t$ for $0<t\le1$ makes the integral $O(1/T)$, so $|\mathcal H|\le C'/T$. The constants do not depend on $d$. By the three lines theorem, for $\Re s=\sigma$ and $\vartheta=(\sigma-\frac12)/\frac32$, $|\mathcal H(s)|\ll T^{4\eta-\vartheta}$, which is $\ll T^{-2\eta}$ once $\sigma\ge\frac12+9\eta$, uniformly in the good $d$.
+
+\emph{Conclusion.} If $L(\rho,\chi)=0$ with $\frac12+9\eta\le\Re\rho\le1$ and $|\Im\rho|\le T_0$, then $\mathcal H(\rho)=G_j(\rho)^2$, and $|G_j|^2$ is bounded below by a positive constant depending only on $T_0$ on this compact set, because $\Gamma$ has no zeros. This contradicts $|\mathcal H(\rho)|\ll T^{-2\eta}$ for $X$ large. Since $9\eta<\beta-\frac12$ and $L(s,\chi)\ne0$ for $\Re s>1$, every good $d$ has the property, for all large $X$, and the exceptional primes are $O(X^{1-\eta/2})$.
+\end{proof}
+
+\begin{proposition}[The one sided criterion]\label{ov2:prop:crit}
+Let $8\mid q_0$, let $d_0\equiv7$ modulo $8$ be prime to $q_0$, and $\beta>\frac12$. Suppose that for every prime $d\equiv d_0$ modulo $q_0$ there is $x_d$ with $R_{d,q_0}(x)\le x^{\beta-1}$ for all real $x\ge x_d$. Then $L(\rho,\psi)\ne0$ for every character $\psi$ modulo $q_0$ and every $\rho\ne1$ with $\re\rho>\beta$.
+\end{proposition}
+
+\begin{proof}
+Fix $\psi$, $\rho$, and $H=|\im\rho|$. If $\beta\ge1$ then $\re\rho>1$ and $L(\rho,\psi)\ne0$ by the Euler product, so let $\beta<1$. By Lemma~\ref{ov2:lem:box} (with $q=q_0$: since $8\mid q_0$, $\mathrm{lcm}(8,q_0)=q_0$ and the class of $d_0$ qualifies) choose a prime $d\equiv d_0$ modulo $q_0$ none of whose twists vanishes in the box $\re s\ge\beta$, $|\im s|\le H$. In the box, \eqref{ov2:eq:res} becomes
+\[
+r(s)=\frac{n(s)}{\varphi(q_0)\,s(1-s)},\qquad n(s)=\sum_\xi\operatorname{ord}_sL(\cdot,\xi)\ge0 .
+\]
+At a real $x\in(\beta,1)$, $x(1-x)>0$ and $r(x)\ge0$; at real $x>1$, $n(x)=0$ by the Euler product. So every real pole of $F=F_{q_0}$ to the right of $\beta$ is simple, by Proposition~\ref{ov2:prop:res}, and has positive residue.
+
+Let $g(u)=R_{d,q_0}(e^u)e^{(1-\beta)u}$. By Proposition~\ref{ov2:prop:res}, $|g(u)|\le Ce^{2u}$, and its transform is $F(\cdot+\beta)$, meromorphic on $\re z>0$, whose poles on the positive real axis have positive residue by the last paragraph. By hypothesis $g(u)\le1$ for large $u$. Theorem~\ref{ov2:thm:landau} shows that $F(\cdot+\beta)$ has no pole in $\re z>0$. Thus $F$ has no pole at $\rho$, $r(\rho)=0$, $n(\rho)=0$, and $L(\rho,\psi)\ne0$.
+\end{proof}
+
+Note the division of labour. The hypothesis is needed for all primes $d$ in a class, because $d$ is chosen only after $\rho$; the box needs only finite height, because the twisted orders must vanish only on the real segment, to give the residues their sign, and at $\rho$ itself, to turn the absence of a pole into the absence of a zero. In the language of this book: the Thorin measure of the ratio is signed, and the prime is chosen so that it is positive where it matters.
+
+\subsection{Admissible data}\label{ov2:sec:data}
+
+The bound on $R_{d,q_0}$ comes from arithmetic geometry, and the interface is a list of integers.
+
+\emph{Parameter pair.} $P=(q_0,d)$ with $18480\mid q_0$ and $d$ a prime, $d\equiv q_0/2-1$ modulo $q_0$. Then $d\equiv7$ modulo $8$ and $d$ is prime to $q_0$. Let $K=\mathbb{Q}(\sqrt{-d})$, $\chi_K=(\frac{\cdot}{d})$. For $s\ge0$ put $l_0(s)=3^{\lfloor\log_3s\rfloor+4}$, $T(s)=3\,l_0(s)\,2^s$, $q_1(s)=q_0T(s)$, $q_2(s)=(q_0d)^{s+6}$, and let $E_s=K(\zeta)$ with $\zeta$ a primitive $q_1(s)$th root of unity, a CM field whose infinite places $\Phi_s$ are identified with $(\mathbb{Z}/q_1(s))^\times$. A constant $C_P\ge q_0$ depending on $P$ alone is fixed, the constant \texttt{Parameters.constantBound} of \cite{Ser26}; only $C_P\ge q_0$ is used in this section.
+
+\emph{Admissible data over $P$} consist of:
+\begin{itemize}
+\item scales: positive integers $x,x_1,b$ with $10^{12}C_P\le\log\log b$, $100\log\log b\le\log x$, $10^6\log x\le\log x_1$, $10^6\log x_1\le\log b$, $6\log\log x_1\le\log\log b$;
+\item ranks: $m$ a power of $2$ with $\sqrt x\le m\le2\sqrt x$, $r$ a power of $3$ with $x^5\le r\le3x^5$, an exponent $s$ with $2^s=m^{22}$, $s\le32\log x$, and $q_1(s)x_1\mid b$; one writes $k=r+1-m$, $t=5r$, $a=xb$, and $E,\Phi,f=\#\Phi$ for $E_s,\Phi_s,\#\Phi_s$;
+\item $b$ places: a set $\Phi_b\subseteq\Phi$ of places of class $-1$ modulo $q_0$, with $T(s)\le\#\Phi_b\cdot\log b$, and \emph{sparse} for the primes up to $kt$ (there are no members $\sigma,\tau,\rho$, distinct or not, with $\tau/\sigma\equiv\pm\ell^i$ and $\rho/\sigma\equiv\pm\ell^j$, the two signs independent, modulo the part of $q_1$ prime to $\ell$, for a prime $\ell\le kt$ and $0<i<j<l_0$);
+\item weights: $\kappa(\tau)=b$ for $\tau\in\Phi_b$ and $\kappa(\tau)=a/x_1$ otherwise;
+\item levels: distinct primes $p_0,p_1\equiv1$ modulo $q_2^2$ in $[b^{10},b^{11}]$ with $M=p_0p_1=\pi\bar\pi$ for some $\pi\in O_K$, and a prime $N\equiv1$ modulo $q_2^2$ with $N=\varpi\bar\varpi$ for some $\varpi\in O_E$ and $U\le\log N\le U+\sqrt{\log b}$, where $U=\frac mf\sum_{\tau\in\Phi}\log\kappa(\tau)+(m-1)\log\frac{M\,{\rm rd}(E)}{2\pi}-\frac{15}2\log b$ and ${\rm rd}(E)$ is the root discriminant of $E$.
+\end{itemize}
+Let $\Phi_a$ be the set of places of class $1$ modulo $q_0$.
+
+\begin{lemma}[Sizes]\label{ov2:lem:sizes}
+For admissible data: $\#\Phi_a=T(s)$ and $f=\varphi(q_0)\#\Phi_a$; $\#\Phi_a\le\#\Phi_b\log b$; $x^{11}\le2^s\le f\le q_1\le x^{12}$.
+\end{lemma}
+
+\begin{proof}
+Every prime factor of $q_1=q_0T(s)$ divides $q_0$, so $\varphi(q_1)=\varphi(q_0)T(s)$, and the places of class $1$ are the kernel of reduction modulo $q_0$, of order $T(s)$. The second claim is the condition on $\Phi_b$. For the third, $2^s=m^{22}\ge x^{11}$, and $q_1\le243\cdot32\cdot2^{22}q_0\log x\cdot x^{11}\le x^{12}$ because $\log x\ge10^{14}q_0$.
+\end{proof}
+
+\subsection{Prime sums, the total remainder, and the input}\label{ov2:sec:input}
+
+Let $\Lambda_K(n)=\Lambda(n)(1-\chi_K(n))$ and $(y)_+=\max(y,0)$. For a place $\sigma$ and an integer $\nu$, $-\nu\sigma$ denotes the place $\sigma$ multiplied by the class of $-\nu$ (by the identity if $\nu$ is not prime to $q_1$). The \emph{prime sum} and the \emph{total remainder} of the data are
+\begin{gather*}
+s_{\rm fin}(y,\sigma)=\sum_{1\le\nu\le a}\Lambda_K(\nu)\Big(\frac y\nu-\kappa(-\nu\sigma)\Big)_+,\\
+{\rm rem}=\sum_{\tau\in\Phi_a}\big(s_{\rm fin}(a,\tau)-s_{\rm main}\big),\\
+s_{\rm main}=a\Big(\log a-\frac1f\sum_{\tau\in\Phi}\log\kappa(\tau)+c_1\Big),
+\end{gather*}
+with $c_1=\frac{L'}{L}(1,\chi_K)-\gamma-1$.
+
+\medskip
+\noindent\textsc{Input} (the main inequality \cite[\texttt{star\_inequality}]{Ser26}; formally verified, not refereed). \emph{For admissible data over a parameter pair,}
+\[
+m\cdot{\rm rem}\le f\,a\,(\log b)^5 .
+\]
+
+This is the whole arithmetic half of the proof. In the edition it is obtained by bounding the height of one determinant of theta lifts from above (Theorems A and B: short integral forms, and few translates of them that span) and from below (Theorem C, the product formula at every place). We use it as a black box.
+
+\begin{lemma}[The remainder constant]\label{ov2:lem:const}
+For a prime $d\equiv7$ modulo $8$, $c_{d,1}=\frac{L'}{L}(1,\chi_K)-\gamma-1=c_1$.
+\end{lemma}
+
+\begin{proof}
+This is the identity $c_q=G_q(1)$ of Proposition~\ref{ov2:prop:res} for $q=1$: $D_1=-\zeta'/\zeta+L'/L(\cdot,\chi_K)$, and $-\zeta'/\zeta(s)-\frac{s}{s-1}\to-\gamma-1$ as $s\to1$.
+\end{proof}
+
+\begin{lemma}[The total remainder is a combination of prime remainders]\label{ov2:lem:rem}
+For admissible data,
+\[
+{\rm rem}=a\Big(\#\Phi_b\big(R_{q_0}(x)-R_{q_0}(x_1)\big)+\#\Phi_a\,R_1(x_1)\Big).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $S_q(y)=\sum_{n\le y}\lambda_q(n)(\frac1n-\frac1y)=R_q(y)+\frac{\log y}{\varphi(q)}+c_q$.
+
+\emph{A cut off sum.} For $1\le y\le a$, $\sum_{\nu\le a}\lambda_q(\nu)(\frac a\nu-\frac ay)_+=a\,S_q(y)$, since the term vanishes for $\nu>y$.
+
+\emph{Which places are $b$ places.} Let $\tau\in\Phi_a$. The class of $-\nu\tau$ modulo $q_0$ is $-\nu$ if $\nu$ is prime to $q_1$ and $1$ otherwise. Since $b$ places have class $-1$: if $\nu\not\equiv1$ modulo $q_0$, no $-\nu\tau$ is a $b$ place; if $\nu\equiv1$, multiplication by $-\nu$ maps $\Phi_a$ bijectively onto the places of class $-1$, and exactly $\#\Phi_b$ of the $\tau\in\Phi_a$ have $-\nu\tau\in\Phi_b$.
+
+\emph{Summation.} The weight is $a/x$ on $\Phi_b$ and $a/x_1$ elsewhere, so $(\frac a\nu-\kappa(\sigma))_+=(\frac a\nu-\frac a{x_1})_++1_{\sigma\in\Phi_b}\big[(\frac a\nu-\frac ax)_+-(\frac a\nu-\frac a{x_1})_+\big]$. Summing over $\tau\in\Phi_a$ and then over $\nu$, with $\Lambda_K=\lambda_1$ and $\Lambda_K1_{\nu\equiv1}=\lambda_{q_0}$,
+\[
+\sum_{\tau\in\Phi_a}s_{\rm fin}(a,\tau)=a\Big(\#\Phi_a\,S_1(x_1)+\#\Phi_b\big(S_{q_0}(x)-S_{q_0}(x_1)\big)\Big).
+\]
+
+\emph{The expected value.} $\sum_\tau\log\kappa(\tau)=f(\log a-\log x_1)-\#\Phi_b(\log x-\log x_1)$ and $f=\varphi(q_0)\#\Phi_a$, so $\#\Phi_a\,s_{\rm main}=a\big(\#\Phi_a(\log x_1+c_1)+\#\Phi_b\frac{\log x-\log x_1}{\varphi(q_0)}\big)$. Subtracting, the logarithms cancel, $c_{q_0}$ cancels between $x$ and $x_1$, and $c_{d,1}=c_1$ by Lemma~\ref{ov2:lem:const}.
+\end{proof}
+
+So the data are built to make the prime remainder appear: the $b$ places have class $-1$ so that the sum sees the $n\equiv1$ modulo $q_0$; the two weights $a/x$ and $a/x_1$ place the cut offs at $x$ and $x_1$; and the constant $c_1$ in $s_{\rm main}$ is exactly the remainder constant.
+
+\subsection{The one sided bound}\label{ov2:sec:bound}
+
+\begin{lemma}\label{ov2:lem:step}
+For admissible data,
+\[
+R_{q_0}(x)\le\frac{\varphi(q_0)(\log b)^6}{m}+|R_{q_0}(x_1)|+\log b\,|R_1(x_1)| .
+\]
+\end{lemma}
+
+\begin{proof}
+Solve Lemma~\ref{ov2:lem:rem} for $R_{q_0}(x)$: it equals $\frac{{\rm rem}}{a\#\Phi_b}+R_{q_0}(x_1)-\frac{\#\Phi_a}{\#\Phi_b}R_1(x_1)$. By the Input, ${\rm rem}/(a\#\Phi_b)\le f(\log b)^5/(m\#\Phi_b)=\varphi(q_0)\frac{\#\Phi_a}{\#\Phi_b}(\log b)^5/m$, and $\#\Phi_a/\#\Phi_b\le\log b$ by Lemma~\ref{ov2:lem:sizes}.
+\end{proof}
+
+\begin{proposition}[The one sided bound]\label{ov2:prop:bound}
+Let $18480\mid q_0$, $d$ a prime with $d\equiv q_0/2-1$ modulo $q_0$, and $\varepsilon>0$. Assume the Input. Then there is $y_0$ with $R_{d,q_0}(y)\le y^{-1/2+\varepsilon}$ for all real $y\ge y_0$.
+\end{proposition}
+
+\begin{proof}
+Let $\delta=\min(\frac1{200},\frac\varepsilon7)$. By Proposition~\ref{ov2:prop:exist} below, for every large integer $x$ there are admissible data with scale $x$, $m\ge\sqrt x$, $\log b\le2x^\delta$ and $\log x_1\ge x^{\delta/12}$. Fix $B\ge24/\delta$. By Theorem~\ref{ov2:thm:pnt}, for large $x$ both $|R_{q_0}(x_1)|$ and $|R_1(x_1)|$ are at most $(\log x_1)^{-B}\le x^{-\delta B/12}\le x^{-2}$. Lemma~\ref{ov2:lem:step} gives
+\[
+R_{q_0}(x)\le\frac{\varphi(q_0)(2x^\delta)^6}{x^{1/2}}+x^{-2}+2x^\delta x^{-2}\le Cx^{-1/2+6\delta}
+\]
+with $C=64\varphi(q_0)+3$, for large integers $x$ (this is the edition's \texttt{eventually\_\allowbreak primeRemainder\_\allowbreak natCast\_\allowbreak le}). For real $y$, with $n=\lfloor y\rfloor$, Lemma~\ref{ov2:lem:slow} gives $R_{q_0}(y)\le R_{q_0}(n)+12/y$, whence $R_{q_0}(y)\le(2C+12)y^{-1/2+6\delta}=(128\varphi(q_0)+18)y^{-1/2+6\delta}\le y^{-1/2+7\delta}$ for large $y$.
+\end{proof}
+
+Two features of this step deserve notice. The terms at $x_1$ are controlled only by the prime number theorem, with a power of $\log x_1$, and this is why $x_1$ must be as large as $\exp(x^{\delta/12})$; in turn $\log b$ must exceed $(\log x_1)^6$, and the factor $(\log b)^6$ costs $x^{6\delta}$. And the bound is one sided because the Input is: nothing is claimed from below.
+
+\emph{Status of the constants.} At integers the bound $(64\varphi(q_0)+3)\,x^{-1/2+6\delta}$ is a statement of the edition, formally verified and not refereed. For real $y$ the bound $(128\varphi(q_0)+18)\,y^{-1/2+6\delta}$ is proved in this book, by Lemma~\ref{ov2:lem:slow} with the constant $6$, from the integer bound. At $q_0=18480$ one has $\varphi(q_0)=3840$ and the two coefficients are $245763$ and $491538$.
+
+\begin{remark}[A numerical check]
+For $q_0=18480$ and $d=9239$ one has $c_{9239,18480}=-0.0037218$, and $\sqrt y\,R(y)$ lies in $[-0.0141,\,0.0812]$ over the integers $10^8\le y\le10^{12}$. The envelope is $C^\natural_{q_0,d}=19.5343$ of Proposition~\ref{mq:prop:family}(3), so at these arguments the values stay far inside it. The coefficient $491538$ of the bound says nothing at such $y$: the statement is for large $y$, with an exponent $-\frac12+6\delta$ above $-\frac12$.
+\end{remark}
+
+\subsection{Choosing the second scale by a Landau window}\label{ov2w:sec:window}
+
+Let $\Phi_a,\Phi_b$ be as in Section~\ref{ov2:sec:data} (the tops and thick places of the edition, whose modulus $N_0$ is our $q_0$). Solving Lemma~\ref{ov2:lem:rem} for $R_{q_0}(x)$, as in the proof of Lemma~\ref{ov2:lem:step}, the contribution at the second scale is $R_{q_0}(x_1)-cR_1(x_1)$, where $c=\#\Phi_a/\#\Phi_b$. The compact edition chooses $x_1$ after $c$ \cite[compact edition, \texttt{IsPolar.\allowbreak{}exists\_\allowbreak{}window\_\allowbreak{}sub\_\allowbreak{}mul\_\allowbreak{}le}]{Ser26}. In this subsection Lean names refer to the compact edition (folder \texttt{grh-compact}) of \cite{Ser26}, formally verified and not refereed \cite{Alp26,LeanFRO26}.
+
+The compact edition builds its own admissible data, with level primes supplied for the powers of a fixed modulus, and with real logarithms $\log x$, $\log x_1$, $\log b$ in place of the integer scales of Section~\ref{ov2:sec:data}. Lemma~\ref{ov2:lem:rem} and the Input of Section~\ref{ov2:sec:input} are proved in this book for the data of Section~\ref{ov2:sec:data} only. Proposition~\ref{ov2w:prop:bound} is stated for the compact edition's data and is formally verified there, not refereed. The window lemma below concerns only $R_q$ and $R_1$, and its written proof is complete, so it is a result proved here. As for the two routes, with $\log b$ of size $x^\varepsilon$ (written $x^\delta$ in Proposition~\ref{ov2:prop:bound}), the prime number theorem at $x_1$ gives the coefficient $64\varphi(q_0)+3$ at exponent $6\varepsilon$ for integers, and coefficient one at exponent $7\varepsilon$ for real $x$; the window gives the coefficient $\varphi(q_0)$ at exponent $6\varepsilon$, plus $x^{-10^6}$, directly for real $x$. Neither makes the threshold effective.
+
+\begin{definition}[Polar transform]\label{ov2w:def:polar}
+For $G:\mathbb R\to\mathbb R$ and $r:\mathbb C\to\mathbb C$, \texttt{Is\allowbreak{}Polar}$(G,r)$ means that $G$ is Borel measurable and there exist $C\in\mathbb R$ and a meromorphic function $F:\mathbb C\to\mathbb C$ with the following properties. For every real $v\ge0$, $|G(v)|\le Ce^v$. For every complex $s$ with $\re s>2$, $F(s)=\int_0^\infty G(v)e^{(1-s)v}\,dv$. The function $s\mapsto(s-1)F(s)$ is holomorphic in a neighbourhood of each point with $\re s\ge1$. For every complex $\rho$ with $\re\rho>0$, $\lim_{z\to\rho,\,z\ne\rho}(z-\rho)F(z)=r(\rho)$.
+\end{definition}
+
+The product $(s-1)F(s)$ has value zero at $1$, so $F$ extends holomorphically across $1$ and $r(1)=0$. Fix a prime $d\equiv7\pmod{8}$ and an integer $q\ge1$ prime to $d$. For $j\in\{q,1\}$ take $G_j(v)=R_{d,j}(e^v)$ for $v\ge0$ and zero for $v<0$. Proposition~\ref{ov2:prop:res} and classical nonvanishing on $\re s\ge1$ give these polar pairs. Writing $L_\xi=L(\cdot,\xi)$ and $\chi_K=(\frac{\cdot}{d})$, their residues at every $\rho\ne1$ with $\re\rho>0$ are
+\[
+r_j(\rho)=\frac{1}{\varphi(j)\rho(1-\rho)}\sum_{\xi\bmod j}\bigl(\operatorname{ord}_\rho L_\xi-\operatorname{ord}_\rho L_{\xi\chi_K}\bigr).
+\]
+
+\begin{lemma}[Landau window]\label{ov2w:lem:window}
+For every two polar pairs $(G,r),(H,r')$ there exists $T\in\mathbb R$ such that for every real $t\ge T$ and every real $c\in[0,e^t]$ there exists $u\in[t,t^2]$ with $G(u)-cH(u)\le e^{-t}$. For $(G,H)=(G_q,G_1)$ this reads $R_q(e^u)-cR_1(e^u)\le e^{-t}$.
+\end{lemma}
+
+\begin{proof}
+Fill in the removable values of the transforms $F_G,F_H$ at $1$. The closed disc $|s-4|\le3$ lies in $\re s\ge1$. By compactness both transforms are holomorphic on $|s-4|<3+\delta$ for some $\delta>0$. For each $3<R<\min(4,3+\delta)$ let $M_R$ bound both moduli on $|s-4|=R$ and both growth constants. For $J\in\{G,H\}$, every $t\ge M_R$ and every integer $k\ge0$,
+\[
+|J(v)|\le te^v\quad(v\ge0),\qquad \left|\int_0^\infty v^ke^{-3v}J(v)\,dv\right|\le k!\,t/R^k .
+\]
+Indeed the integral equals $(-1)^k F_J^{(k)}(4)$ by differentiation under the integral, with integrable majorant $M_Rv^ke^{-v}$ for $\re s\ge3$. Cauchy's estimate on the circle gives the bound.
+
+Fix such an $R$, put $\Delta=\log(R/3)$ and take $t\ge\max\{M_R,9,99/\Delta\}$ and $k=\lceil t^2/9\rceil$. Suppose $D(v)=G(v)-cH(v)-e^{-t}>0$ throughout $[t,t^2]$. Since $t(1+c)+1\le(1+t)e^t\le e^{2t}$, we have $e^{-3v}D(v)\ge-e^{2t-2v}$ for $v\ge0$. For $v<t$ the exponent $7t-Rv$ is at least $2t-2v$, and for $v>t^2$ the exponent $2t-t^2-v$ is at least $2t-2v$. Thus $v^k(e^{7t-Rv}+e^{2t-t^2-v}+e^{-3v}D(v))\ge0$ on $[0,\infty)$.
+
+Integrate, using $\int_0^\infty v^ke^{-av}\,dv=k!/a^{k+1}$ for $a>0$. The two moment bounds give
+\[
+\frac{e^{-t}}{3^{k+1}}\le\frac{e^{7t}}{R^{k+1}}+e^{2t-t^2}+\frac{t(1+c)}{R^k}.
+\]
+Divide by the left hand side. The first and last ratios are $e^{8t-(k+1)\Delta}$ and $3t(1+c)e^{t-k\Delta}$. Since $k\Delta\ge11t$, they are at most $e^{-3t}$ and $3e^{-8t}$. The middle ratio is $e^{3t-t^2+(k+1)\log3}\le e^{-3t}$ since $(k+1)\log3\le2(t^2/9+2)\le t^2-6t$ for $t\ge9$. Each is less than a third, a contradiction.
+\end{proof}
+
+\begin{proposition}[The compact bound]\label{ov2w:prop:bound}
+Let $q_0$ be a positive multiple of $18480$, let $d$ be a prime with $d\equiv q_0/2-1\pmod{q_0}$, and let $0<\varepsilon<1/100$. Under the main inequality for the compact edition's admissible data there exists $x_0(q_0,d,\varepsilon)$ such that every real $x\ge x_0(q_0,d,\varepsilon)$ satisfies
+\begin{equation}\label{ov2w:eq:bound}
+R_{q_0}(x)\le\varphi(q_0)x^{6\varepsilon-1/2}+x^{-10^6}\le x^{8\varepsilon-1/2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $t=10^6\log x$. For every large real $x$, \texttt{exists\_\allowbreak{}data} gives $\log b=x^\varepsilon$, $m\ge\sqrt x$, $0<\#\Phi_a\le\#\Phi_b\log b$ and an initial $\log x_1=x^{\varepsilon/6}\ge t^2$. Thus $0\le c\le x^\varepsilon\le e^t$. Choose $u$ by Lemma~\ref{ov2w:lem:window} and set $x_1=e^u$. The compact data store a real logarithm, as described above. The lower constraint $u\ge t$ holds, and decreasing the initial logarithm preserves $10^6u\le\log b$ and $u^6\le\log b$. The sets of places are fixed and the datum supplies a level prime for every permitted target, including the one for the new weights.
+
+For these data \texttt{Data.\allowbreak{}remainder\_\allowbreak{}eq} gives the identity of Lemma~\ref{ov2:lem:rem} in the compact edition, and \texttt{star\_\allowbreak{}inequality} gives $m\,{\rm rem}\le fa(\log b)^5$. Since $f=\varphi(q_0)\#\Phi_a$,
+\[
+R_{q_0}(x)=\frac{{\rm rem}}{a\#\Phi_b}+R_{q_0}(e^u)-cR_1(e^u)\le\frac{\varphi(q_0)c(\log b)^5}{m}+e^{-t}.
+\]
+Substitution gives the first inequality in \eqref{ov2w:eq:bound}. The second holds once $x^{2\varepsilon}\ge\varphi(q_0)+1$, and the resulting bound $R_{q_0}(x)\le x^{8\varepsilon-1/2}$ is \cite[compact edition, \texttt{eventually\_\allowbreak{}primeError\_\allowbreak{}le\_\allowbreak{}rpow}]{Ser26}. Given any $\eta>0$, choosing $0<\varepsilon<\min(1/100,\eta/8)$ gives $R_{q_0}(x)\le x^{-1/2+\eta}$, hence (E) of \eqref{sp:eq:E} with $k=0$.
+\end{proof}
+
+\subsection{Existence of admissible data}\label{ov2:sec:exist}
+
+\begin{proposition}\label{ov2:prop:exist}
+Let $P$ be a parameter pair and $0<\varepsilon<\frac1{100}$. There is $x_0$ such that for every integer $x\ge x_0$ there are admissible data over $P$ with scale $x$, $x_1=\lfloor\exp(x^{\varepsilon/6})\rfloor$, $b$ the least multiple of $q_1(s)x_1$ exceeding $\exp(x^\varepsilon)$, $m$ the least power of $2$ at least $\sqrt x$, and $r$ the least power of $3$ at least $x^5$. In particular $x^{\varepsilon/6}-1\le\log x_1$ and $x^\varepsilon\le\log b\le x^\varepsilon+1$.
+\end{proposition}
+
+\begin{proof}
+\emph{Scales and ranks.} With $y=\log x$ and $W=x^{\varepsilon/6}$: $s=22\log_2m\le32y$, $l_0(s)\le81s$, $2^s=m^{22}<2^{22}x^{11}$, and $q_1(s)\le7776\cdot2^{22}q_0yx^{11}$. Since $b$ is the least multiple of $Q=q_1(s)x_1$ above $Z=\exp(x^\varepsilon)$ and $Q\le Z$ for large $x$, $Z<b\le2Z$. The five conditions on the scales are then checked directly: $\log\log b\ge\varepsilon y\ge10^{12}C_P$; $100\log\log b\le100\varepsilon y+100\log2\le y$ because $\varepsilon<\frac1{100}$; $\log x_1\ge W-1\ge10^6y$; $10^6\log x_1\le10^6W\le W^6=x^\varepsilon\le\log b$; and $6\log\log x_1\le6\log W=\log x^\varepsilon$. Each holds for large $x$ because exponentials in $y$ outgrow powers of $y$.
+
+\emph{Primes in windows.} For every $A\ge1$ there is $U_0(A)$ such that for $U\ge U_0(A)$ and $1\le q\le U^A$ there is a prime $p\equiv1$ modulo $q$ with $U<\log p\le U+1$. Indeed by the theorem of Siegel and Walfisz the sum of $\Lambda(n)$ over $n\equiv1$ modulo $q$ in $(e^U,e^{U+1}]$ is at least $e^U\big((e-1)U^{-A}-4Ce^{-c\sqrt U}\big)$, and proper prime powers contribute at most $3(U+1)^2e^{U/2}$. The moduli needed are $q_2(s)^2=(q_0d)^{2s+12}\le(\log b)^{A_0}$ with $A_0=\lceil70\log(q_0d)/\varepsilon\rceil$, which is a fixed power of $\log b$ precisely because $s\le32\log x$ and $\log b\ge x^\varepsilon$.
+
+\emph{The $b$ places.} By Lemma~\ref{ov2:lem:behrend} below, with $L=kt$, $n=\lceil72/\varepsilon\rceil$ and $W=x^{\varepsilon/6}$, there is a set $\Phi_b$ of places of class $-1$ modulo $q_0$, sparse for the primes up to $kt$, with $T(s)\le\#\Phi_b\,W^6\le\#\Phi_b\log b$.
+
+\emph{The levels.} Choose primes $p\equiv1$ modulo $q_2^2$ with $\log p$ in each of $h+1$ unit windows inside $[10\log b,11\log b]$, where $h$ is the class number of $K$. Each splits in $K$; by the pigeonhole principle applied to the classes of primes above them, two of them, $p_0$ and $p_1$, have primes $\mathfrak p_0\mid p_0$, $\mathfrak p_1\mid p_1$ in the same class, so $\mathfrak p_0\overline{\mathfrak p_1}=(\pi)$ and $p_0p_1=\pi\bar\pi$ with $\pi\in O_K$. For $N$: a prime $N\equiv1$ modulo $q_2^2$ with $U\le\log N\le U+1$ exists by the same lemma, since $U\ge m\log b$ for large $x$ and so $q_2^2\le U^{A_0}$; and since $N\equiv1$ modulo $4$, $N=u^2+v^2=\varpi\bar\varpi$ with $\varpi=u+iv\in O_E$, because $4\mid q_1$ gives $i\in E$.
+\end{proof}
+
+The two statements on norms are formally verified in the edition \cite[\texttt{Parameters.\allowbreak{}exists\_\allowbreak{}prime\_\allowbreak{}pair\_\allowbreak{}norm}, \texttt{Parameters.\allowbreak{}exists\_\allowbreak{}prime\_\allowbreak{}log\_\allowbreak{}mem\_\allowbreak{}Icc\_\allowbreak{}mul\_\allowbreak{}star\_\allowbreak{}eq}]{Ser26}.
+
+\begin{lemma}[A sparse set of Behrend type]\label{ov2:lem:behrend}
+Let $s\ge1$, $L\ge0$, $n\ge1$ be integers and $W\ge1$ real with $W\le2^s\le W^n$, $(2l_0)^n\le W$, $3l_0n2^n\le W^3$ and $2l_0(L+1)<2^s$, where $l_0=l_0(s)$. Then there is a set $\mathcal T\subseteq\Phi_s$ of places of class $-1$ modulo $q_0$, sparse for the primes up to $L$, with $T(s)\le\#\mathcal T\cdot W^6$.
+\end{lemma}
+
+\begin{proof}
+Let $g=1+3l_0q_0$. Its class modulo the $2$ part of $q_1$ has order exactly $2^s$, and $g\equiv1$ modulo $q_0$ and modulo $3l_0$. The set will be the places of the classes $-g^e$ with $e$ in a set $S$ of exponents.
+
+\emph{Exponents on a sphere.} Let $H$ be the largest power of $2$ with $H^n\le2^s/W$, and $B=2l_0H$, so $B^n\le2^s$. Among the $H^n$ vectors $v\in\{0,\dots,H-1\}^n$ the squared norm takes at most $nH^2$ values, so some sphere $\Sigma$ contains at least $H^n/(nH^2)$ of them. Let $S=\{\sum_\nu v_\nu B^{\nu-1}:v\in\Sigma\}\subseteq[0,2^s)$.
+
+\emph{No weighted progressions.} If $e_1,e_2,e_3\in S$ and $\alpha,\alpha'\ge1$ with $\alpha+\alpha'\le2l_0$ satisfy $(\alpha+\alpha')e_2\equiv\alpha e_1+\alpha'e_3$ modulo $2^s$, then $e_1=e_2=e_3$. Indeed both sides are base $B$ expansions with digits below $B$, so the congruence is an equality of vectors $(\alpha+\alpha')v_2=\alpha v_1+\alpha'v_3$; three points of a sphere with one a proper convex combination of the other two coincide, by strict convexity:
+\[
+\alpha\alpha'\|v_1-v_3\|^2=(\alpha+\alpha')\big(\alpha\|v_1\|^2+\alpha'\|v_3\|^2\big)-\|\alpha v_1+\alpha'v_3\|^2=0 .
+\]
+
+\emph{Size.} $\#\mathcal T=\#S\ge H^n/(nH^2)$, and $2^s<W(2H)^n$, $H\le W$, so $T(s)=3l_02^s<\frac{H^n}{nH^2}\cdot3l_0n2^n\cdot W\cdot H^2\le\#\mathcal T\cdot W^6$.
+
+\emph{Sparseness.} Let $\sigma,\tau,\rho\in\mathcal T$, of classes $-g^{e_1},-g^{e_2},-g^{e_3}$ (the exponents may coincide), and suppose $\tau/\sigma\equiv\pm\ell^i$ and $\rho/\sigma\equiv\pm\ell^j$ modulo the part of $q_1$ prime to $\ell$, for a prime $\ell\le L$ and $0<i<j<l_0$. The signs of the classes cancel in the quotients, so $g^{e_2-e_1}\equiv\pm\ell^i$ and $g^{e_3-e_1}\equiv\pm\ell^j$. Squaring removes the signs: $g^{2(e_2-e_1)}\equiv\ell^{2i}$ and $g^{2(e_3-e_1)}\equiv\ell^{2j}$.
+
+Let $\ell$ be odd, and let $v=v_2(q_0)$, so the $2$ part of $q_1$ is $2^{s+v}$ and divides the modulus. Since $v_2(g-1)=v$, lifting the exponent gives $v_2(g^n-1)=v+v_2(n)$ for $n\ge1$, so $g$ has order exactly $2^s$ modulo $2^{s+v}$, and $g^A\equiv g^{A'}$ modulo $2^{s+v}$ if and only if $A\equiv A'$ modulo $2^s$. Raise the first congruence to the power $j$ and the second to the power $i$: both sides become $\ell^{2ij}$, so $2j(e_2-e_1)\equiv2i(e_3-e_1)$ modulo $2^s$, that is
+\[
+2j\,e_2\equiv2(j-i)\,e_1+2i\,e_3\pmod{2^s}.
+\]
+This has the form above with $\alpha=2(j-i)\ge1$, $\alpha'=2i\ge1$ and $\alpha+\alpha'=2j\le2l_0$. So $e_1=e_2=e_3$, and then $\ell^{2i}\equiv1$ modulo $2^{s+v}$. But $\ell^2\equiv1$ modulo $8$, so by lifting the exponent $v_2(\ell^{2i}-1)=v_2(\ell^2-1)+v_2(i)$, and $2^{v_2(\ell^2-1)}\le2(\ell+1)$ because one of $\ell-1$, $\ell+1$ has $2$ adic valuation exactly $1$. Hence $2^{s+v}\le2(\ell+1)i\le2(L+1)l_0<2^s$, which is absurd.
+
+Let $\ell=2$. The part of $q_1$ prime to $2$ is divisible by $3l_0=3^a$, say, and $g\equiv1$ modulo $3l_0$, so $\pm2^i\equiv1$ and hence $4^i\equiv1$ modulo $3^a$. By lifting the exponent $v_3(4^i-1)=1+v_3(i)$, so $3^{a-1}=l_0$ divides $i$, against $0<i<l_0$.
+\end{proof}
+
+This is the one place where a result from additive combinatorics enters, and its only purpose is the inequality $\#\Phi_a\le\#\Phi_b\log b$ together with sparseness, which the arithmetic half needs for a local estimate. The sparseness is formally verified in the edition as \texttt{Parameters.exists\_large\_isSparse} \cite{Ser26}.
+
+\subsection{Conclusion of the proof}\label{ov2:sec:end}
+
+\begin{proof}[Proof of Theorem~\ref{ov1:thm:rh}]
+Let $\chi$ be a character modulo $N$ and $\re s>\frac12$, $s\ne1$. Choose $\frac12<\beta<\re s$, and put $q_0=18480N$, $d_0=q_0/2-1$. Then $8\mid q_0$, $d_0\equiv7$ modulo $8$, and $d_0$ is prime to $q_0$. For every prime $d\equiv d_0$ modulo $q_0$, Proposition~\ref{ov2:prop:bound} with $\varepsilon=\beta-\frac12$ gives $R_{d,q_0}(x)\le x^{\beta-1}$ for large $x$. By Proposition~\ref{ov2:prop:crit}, $L(s,\chi')\ne0$ for the character $\chi'$ modulo $q_0$ induced by $\chi$. Since $L(s,\chi')=L(s,\chi)\prod_{p\mid q_0,\,p\nmid N}(1-\chi(p)p^{-s})$, also $L(s,\chi)\ne0$. At $s=1$, $L(1,\chi)\ne0$ for $\chi$ nonprincipal is classical.
+
+For the critical line: if $L(s,\chi)=0$ with $0<\re s<\frac12$, pass to the primitive character $\chi^*$ inducing $\chi$, for which also $L(s,\chi^*)=0$; the functional equation of the completed function, whose gamma factor has no zero or pole in $\re s>0$, gives $L(1-\bar s,\chi^*)=0$ with $\re(1-\bar s)>\frac12$ and $1-\bar s\ne1$, contradicting the first part. For $\zeta$ this is the Riemann hypothesis.
+\end{proof}
+
+\subsection{A ledger}\label{ov2:sec:status}
+
+\emph{What the analytic half uses of the arithmetic half.} One inequality, $m\cdot{\rm rem}\le fa(\log b)^5$, for the data of Proposition~\ref{ov2:prop:exist}. Nothing else about forms, lifts or heights enters this section.
+
+\emph{Where each condition on the data is used here.} Class $-1$ for the $b$ places: Lemma~\ref{ov2:lem:rem}. $\#\Phi_a\le\#\Phi_b\log b$: Lemma~\ref{ov2:lem:step}. $m\ge\sqrt x$: the exponent $-\frac12$. $q_1x_1\mid b$: the weights are integers. The conditions on scales, sparseness, the levels $M$ and $N$, the ranks $r,k,t$: only in the Input.
+
+\emph{Where the proof is not effective.} The threshold $x_0$ in Proposition~\ref{ov2:prop:exist} depends on the constant in the theorem of Siegel and Walfisz, and $y_B$ in Theorem~\ref{ov2:thm:pnt} on a possible exceptional zero of the fixed modulus $qd$. The conclusion is a statement about zeros and does not need the thresholds.
+
+\emph{Constants.} The constant in Proposition~\ref{ov2:prop:bound} for real arguments is $128\varphi(q_0)+18$, from the slow variation constant $6$. The edition states the real bound as $y^{-1/2+\varepsilon}$ \cite[\texttt{eventually\_primeRemainder\_le\_rpow}]{Ser26}; its proof uses the constant $13$ and passes through $128\varphi(q_0)+32$. For the Thorin reading of $R$, the envelope under the hypothesis, and the identification of the remainder constant with Lerch's formula, see Section~\ref{tw:sec:setting} and the chapter that contains it.
+
+\medskip
+\noindent\textit{Status.} Proved in full above, given the classical inputs listed in the first section and assuming the Input. Each quoted statement is matched to the Lean edition \cite{Ser26}, whose theorem is formally verified and not refereed \cite{Alp26,LeanFRO26}. Theorem~\ref{ov1:thm:rh} is therefore proved here conditionally, and nothing in this section proves the Riemann hypothesis independently.

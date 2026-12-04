@@ -1,0 +1,75 @@
+% Volume III, Part "Our version of the proof", chapter 4: Theorem C and the comparison that turns Theorems A, B and C into the main inequality. Sources: misc/reviews/nick-our-version-1dec/source/our_version_of_proof/our_version_of_proof.tex (Chapter 4, lines 722 to 772), reconciled in misc/reviews/nick-our-version-1dec/review/reconcile_OURV.md (C55 to C58); the error budget moved here from ch/nc_v3_abc.tex (lines 6 to 29), refereed in misc/reviews/nick-chapters-29nov/review/opus_U4.md. The proof of Theorem C is ch/nc_v3_thc.tex, which follows this file.
+\section{Theorem C and the comparison}\label{ov4:sec:comparison}
+
+Theorem C is the lower bound of the proof of Alp\"oge and Claude: integral forms are long. It is the analogue of the statement that a nonzero integer is at least one, and with Theorems A and B it gives the main inequality that the analytic half takes as its input. Theorem C is formally verified in the Lean edition \cite{Alp26,LeanFRO26}, not refereed, and we read it in the readable edition \cite{Ser26}. This chapter does two things. It writes the comparison that turns Theorems A, B and C into the main inequality, in full (Proposition~\ref{ov4:prop:comp} and Section~\ref{abc:sec:budget}). The proof of Theorem C itself follows in the next sections, from its inputs, each of which is a statement of the Lean edition; Theorem C is stated once, as Theorem~\ref{thc:thm:C}.
+
+Two numbers measure a finite family of target forms: the covolume, the archimedean size of the Gram determinant of the lifted family in every conjugate, and the index, the distance from integrality at every place (Definition~\ref{thc:def:indexcov}). A family that nearly fills the target space cannot be both nearly integral and short. In the notation of Section~\ref{thc:sec:setting}, with $\mathcal A$ the main amount, $\varrho$ the total remainder of the data (${\rm rem}$ in Table~\ref{ov1:tab:notation}), $\mathcal E=fa(\log b)^4$ and $L=\log b$, the three theorems say the following.
+\begin{itemize}
+\item[(A)] The ramified source forms are spanned by forms $\varphi$, integral at every prime, whose images $s\,p\,\varphi$ under the normalised Poincar\'e map $p$ and any element $s$ of the finite group $\bar G$ satisfy $\|s\,p\,\varphi\|_\sigma^2\le\exp(\mathcal A-m\varrho+\mathcal E)$ for every conjugation $\sigma$; and a family of such images, with $s$ in a set $\Xi$, has index at most $|\Xi|\mathsf u\cdot2fa L^3$ (Theorems~\ref{ov3:thm:ourA} and~\ref{ov3:thm:ourA2}).
+\item[(B)] $d>0$, and there is a set $\Xi\subseteq\bar G$ with $|\Xi|\mathsf u\le5\,d\log(1+2b^2)$ whose translates span a space of dimension at least $(1-4/b^2)d$ (Theorem~\ref{ov3:thm:ourB}).
+\item[(C)] Theorem~\ref{thc:thm:C}: independent target forms, at least $(1-4/b^2)d$ of them, of covolume at most $\mu$ and index at most $\Delta$, satisfy $d(\mathcal A-3\mathcal E)\le\mu+2\Delta$.
+\end{itemize}
+The sense of $\mathsf u$ and $\Xi$ is fixed in the next section.
+
+\begin{proposition}[The comparison]\label{ov4:prop:comp}
+Theorems A, B and C, together with $\mathcal A\ge0$ (the edition proves $\mathcal A\ge x^4fa$, \texttt{le\_mainAmount} and \texttt{mainAmount\_nonneg} in \cite{Ser26}), imply the main inequality $m\varrho\le fa(\log b)^5$.
+\end{proposition}
+
+The proof is the budget of the next section, followed by the rounding.
+
+This is the Stepanov pattern: the same lattice is small by A and B and large by C, and the huge common term $d\mathcal A$ cancels, leaving an inequality between errors. All of the analytic number theory of the final result is in the term $m\varrho$ that A carries in its exponent; C contributes no prime sum of its own, only the fact that the full amount $\mathcal A$ must be paid in every dimension.
+
+\begin{remark}[A toy twisted lattice]\label{ov4:rem:toy}
+The frame of the proof of Theorem C, Theorem~\ref{thc:thm:engine} below, was tested in a toy twisted lattice over $\mathbb Q(i)$, with index, covolume and volumes computed exactly. In two hand chosen instances the sum that the theorem asserts nonnegative is $\log5$ and $0$ (equality); in $10^4$ random instances it was never negative (the least value was $2\log2$). This is a check of the statement, not part of the proof.
+\end{remark}
+
+\section{The error budget of the main inequality}\label{abc:sec:budget}
+
+Write $\mathcal E=fa(\log b)^4$ and let $\mathcal A$ be the main amount of Section~\ref{thc:sec:setting}. The edition's main inequality \cite[\texttt{star\_inequality}]{Ser26} is $m\varrho\le fa(\log b)^5$, where $\varrho$ is the total remainder. The deduction takes three inputs. Choose $\Xi$ by Theorem B and, by Theorem A, a basis $y_1,\dots,y_n$ of the span of the translates among the images of short integral forms; then $(1-4/b^2)d\le n\le d$, and by Hadamard's inequality the family has covolume $\mu\le n(\mathcal A-m\varrho+\mathcal E)$ and index
+\[
+\Delta\le|\Xi|\,\mathsf u\cdot2fa(\log b)^3\le10\,d\log(1+2b^2)\,fa(\log b)^3,
+\]
+where $\Xi=t\subseteq\bar G$ is the set of translates of Theorem B and $\mathsf u=\dim S^{\rm ram}$, in the notation of Section~\ref{ov3:sub:stmt}. Theorem C (Theorem~\ref{thc:thm:C}) gives $d(\mathcal A-3\mathcal E)\le\mu+2\Delta$. Combining,
+\begin{equation}\label{abc:eq:budget}
+n\,m\varrho\le(n-d)\mathcal A+(3d+n)\mathcal E+2\Delta .
+\end{equation}
+Since $\mathcal A\ge0$ (\texttt{mainAmount\_nonneg} of \cite{Ser26}, from $\mathcal A\ge x^4fa$) and $n\le d$ we may drop $(n-d)\mathcal A\le0$. Here $n\ge(1-4/b^2)d\ge d/2>0$, because $b^2\ge8$ and $d>0$, and $\log(1+2b^2)\le3L$, because $b^3\ge1+2b^2$. Dividing by $n\ge d/2$ gives $m\varrho\le7\mathcal E+4\Delta/d$, and $4\Delta/d\le40\log(1+2b^2)fa(\log b)^3\le120\,\mathcal E$, so
+\[
+m\varrho\le127\,fa(\log b)^4\le fa(\log b)^5,
+\]
+since $\log b\ge127$, as $b\ge x_1^{10^6}$. This is the main inequality, and the proof of Proposition~\ref{ov4:prop:comp}. The size of $b$ enters only through $b^2\ge8$, $\log(1+2b^2)\le3L$ and the rounding to $127$.
+
+\begin{proposition}\label{abc:prop:sharp}
+Under the same inputs, and with $n\le d$, $\mathcal A\ge0$, $\mathcal E\ge0$ and $b>2$,
+\[
+m\varrho\le\Big(4+\frac{12}{b^2-4}\Big)\mathcal E+\frac{2\Delta}{(1-4/b^2)\,d}.
+\]
+\end{proposition}
+
+\begin{proof}
+Drop $(n-d)\mathcal A\le0$ in \eqref{abc:eq:budget} and divide by $n\ge(1-4/b^2)d$, using $(3d+n)/n\le3/(1-4/b^2)+1=4+12/(b^2-4)$.
+\end{proof}
+
+In units of $fa(\log b)^4$, and with $\log(1+2b^2)\approx2\log b$ for large $b$, the right side in \cite{Rub26b} is $7+80$, the rounding $\log(1+2b^2)\le3L$ gives $7+120=127\le\log b$, the edition arranges the same inputs as $8+40\log(1+2b^2)/\log b$ (\texttt{star\_inequality} \cite{Ser26}), and Proposition~\ref{abc:prop:sharp} gives $4+40$. Evaluated exactly, the right side of Proposition~\ref{abc:prop:sharp} has maximum $1+27/5+36\log19/\log3=102.885$ over $b\ge3$ and all $d$, attained at $b=3$, so every value is below $127$. The index is proportional to $|\Xi|\mathsf u$, the total dimension of the translates used in Theorem B, and that is where an improvement counts.
+
+\subsection*{An exponent $C$ form of the squeeze}\label{abc:sec:robust}
+
+The squeeze above uses the fixed exponent $5$. The analytic half needs less. For $C\ge1$ write $(\mathrm S1_C)$ to $(\mathrm S4_C)$ for the following weakened forms of the data and of the inputs (A), (B) and (C) of this chapter, with $L=\log b$. $(\mathrm S1_C)$: at every large integer $x$ there are data with $m\ge\sqrt x\,L^{-C}$, $L\le x^{C\epsilon}$, $\log x_1\ge x^{\epsilon/C}$, $f\le\varphi(q_0)L^C\#\Phi_b$ and $\#\Phi_a\le L^C\#\Phi_b$, with $\#\Phi_b>0$ and $L\to\infty$. $(\mathrm S2_C)$: (A) with the size error $faL^C$ in place of $\mathcal E$ and the index bound $|\Xi|\mathsf u\,faL^C$ in place of $|\Xi|\mathsf u\cdot2faL^3$. $(\mathrm S3_C)$: $d\ge1$ and a set $\Xi$ with $|\Xi|\mathsf u\le L^Cd$ whose translates span at least $n_0$ dimensions, where $dL^{-C}\le n_0\le d$. $(\mathrm S4_C)$: $d(\mathcal A-faL^C)\le\mu+2\Delta$ for independent families of rank at least $n_0$. The flat inequality $(\mathrm M^\flat)$ is the statement that for $q_0=18480$ there is $C\ge1$ such that for every prime $d_0\equiv9239\pmod{18480}$, every $0<\epsilon<1/100$ and every large integer $x$ there are data with $m\ge\sqrt x\,L^{-C}$, $L\le x^{C\epsilon}$, $\log x_1\ge x^{\epsilon/C}$, $f\le\varphi(q_0)L^C\#\Phi_b$, $\#\Phi_a\le L^C\#\Phi_b$ and $m\varrho\le faL^C$.
+
+\begin{proposition}[The squeeze is robust]\label{abc:prop:robust}
+Conditional on $(\mathrm S1_C)$ to $(\mathrm S4_C)$: on common data with $\mathcal A\ge0$, $(\mathrm S2_C)$ to $(\mathrm S4_C)$ give $m\varrho\le faL^{4C+1}$ for large $L$. With $(\mathrm S1_C)$ for the class modulo $18480$ they give $(\mathrm M^\flat)$ with exponent $4C+1$, and $R_{q_0}(x)\le x^{-1/2+16C^2\epsilon}$ at every large integer $x$, for fixed $d_0$ and $\epsilon$. Moreover $(\mathrm M^\flat)$ with exponent $C$ alone gives $R_{q_0}(x)\le x^{-1/2+4C^2\epsilon}$. Hence the weak form of (E) (Proposition~\ref{ie:prop:minimal}) and the Riemann Hypothesis for $\zeta$ follow from $(\mathrm M^\flat)$.
+\end{proposition}
+
+\begin{proof}
+Choose $n\ge n_0$ independent images, as in the proof of Proposition~\ref{ov4:prop:comp}. By Hadamard's inequality $\mu\le n(\mathcal A-m\varrho+faL^C)$, and by $(\mathrm S2_C)$ and $(\mathrm S3_C)$ the index is at most $\Delta\le dfaL^{2C}$. Then $(\mathrm S4_C)$ gives $n\,m\varrho\le(n-d)\mathcal A+(n+d)faL^C+2dfaL^{2C}$, and with $\mathcal A\ge0$ and $d/n\le L^C$,
+\[
+m\varrho\le(1+d/n)faL^C+2dfaL^{2C}/n\le fa(L^C+L^{2C}+2L^{3C})\le faL^{4C+1}.
+\]
+Raising $C$ to $4C+1$ relaxes the other five clauses, which gives $(\mathrm M^\flat)$. For the bound on $R_{q_0}$ solve the defining identity of the remainder for $R_{q_0}(x)$ and use both place bounds: $R_{q_0}(x)\le\varphi(q_0)L^{5C+1}/m+O_{q_0,d_0}((1+L^C)e^{-c'\sqrt{\log x_1}})$. The first term is at most $\varphi(q_0)x^{-1/2+(6C+1)C\epsilon}$, the second is below every fixed negative power of $x$ since $\sqrt{\log x_1}\ge x^{\epsilon/(2C)}$, and the spare exponent absorbs the constant. Starting from $(\mathrm M^\flat)$ itself the first term is $\varphi(q_0)L^{2C}/m$, whence $x^{-1/2+4C^2\epsilon}$. As $\epsilon$ is arbitrary, Lemma~\ref{ov2:lem:slow} passes from integers to all real $y$, as in the proof of Proposition~\ref{ov2:prop:bound}, and the one sided criterion of Proposition~\ref{ov2:prop:crit}, applied with every prime $d_0\equiv9239\pmod{18480}$, gives the conclusion.
+\end{proof}
+
+\begin{remark}[Full rank without completion]\label{abc:rem:full}
+Assume (Q1), $\sum_{s\in\bar G}s\,p(S^{\rm ram})=\mathcal T$, and (Q2), $\mathsf u\le b^2L^C$, together with the pairing and factorisation inputs of Theorem~\ref{thc:thm:C} (Input R, Theorem~\ref{thc:thm:factor} and Input L for the volume bound) and one allowed family of twists with the volume bound $B_C=faL^C$ in place of the completion by auxiliary forms. Conditional on these hypotheses and on (A) and (B) as stated above, with $b\le fa$, a basis chosen among the translates has rank exactly $d$ and the same squeeze gives $m\varrho\le faL^{C+5}$ for large $L$, so Input X is not needed. The remark is a record of what that route would require and nothing more: (Q2) fails in the source model of Seo (the ramified subspace has dimension at least $\frac12\binom{a+3}{3}$ on the scales of the data), so the statement is vacuous there. Proposition~\ref{ie:prop:source} returns to this.
+\end{remark}
+
+The next sections prove Theorem~\ref{thc:thm:C}, beginning with its setting in Section~\ref{thc:sec:setting}.

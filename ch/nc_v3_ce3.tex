@@ -1,0 +1,199 @@
+% Input at the end of ce:sec:cmchain of ch/nc_v3_ce2.tex. Merged 3 Dec 2026 from the companion note on our own depth (condensed).
+\subsection{Sharing of sizes along the CM family and the cut at the orders}\label{ce:sec:sharing}
+
+This subsection studies the size half of the depth mechanism for the model family of first theta lifts over $\mathbb Q(i)$, whose norms are complete $L$ values (Proposition~\ref{ce:cm:norm}), with no scale and no remainder. Write $R(x)=R_{q_0}(x)$ for the twisted remainder of the short deduction (Section~\ref{sp:sec:short}), $q_0=18480$. The Gram squeeze (Theorem~\ref{ie:thm:J}, with Proposition~\ref{ce:prop:depth}) turns a family of jets into an inequality $J(G^\sigma)/n+m\,\mathrm{rem}\le\mathcal B\,P(u)$, where $m$ is the depth, rem is the remainder at the scale $x$ and $\mathcal B$ is the budget of sizes not matched by integrality, in the notation of Section~\ref{ie:sec:ie}. It is an implication from size and integrality hypotheses on the same lattice and the same jets; a bound for a signed sum of real logarithms does not supply the size hypothesis for every conjugate of every jet. At depth one the twisted Chebyshev inequality makes $\mathcal B$ of order $faL^4$, and the squeeze gives a bound of Chebyshev's strength. The Riemann Hypothesis needs $m\ge\sqrt x$ with $\mathcal B$ unchanged up to powers of $L$, and any fixed power $m\ge x^\eta$ would give the half plane $\operatorname{Re}s>1-\eta$ (Theorem~\ref{ce:thm:strip}).
+
+A chain of $m$ lifts that serves the squeeze must meet three conditions at once. (I) \emph{Integrality}: each lift carries one copy of the main amount, so that the divisibilities add up to $m$ copies. (S) \emph{Sharing}: the sizes not matched by integrality add up to $O(\mathcal B)$, not to $m\mathcal B$. (X) \emph{One scale}: each lift carries the twisted sum cut at the same scale $x$, so that what is left over is $m$ copies of the same remainder $R(x)$. Condition (I) is multiplicative; for the first lifts it holds at every inert prime $p\ge7$ with at least the Lubin and Tate rate, up to the digit sum (Theorem~\ref{ce:cm:radius}), and for the later lifts of a tower it needs assumption (A) of the previous subsection, which is open and is not used here. We prove the analogue of (S) for the family of first lifts $f_1,\dots,f_m$ and examine what (X) would require. Whether the family can serve as a chain for the squeeze is not addressed. Status words: results marked proved are proved here; those marked conditional rest on the two theorems of Coleman as cited (Lemma~\ref{ce:sh:coleman}), which were not checked against the originals; those marked computed are computations.
+
+\paragraph{The first lifts and their norms.} For $k\ge1$ let $\lambda_k((\alpha))=(\alpha/|\alpha|)^{4k}$ on the nonzero ideals of $\mathbb Z[i]$, well defined since $i^4=1$, and let $f_j$ be the first lifts of Proposition~\ref{ce:cm:norm}. These are $m$ separate first lifts, not the successive lifts of one tower. By Rankin and Selberg (Proposition~\ref{ce:cm:norm}), $\|f_j\|^2=\frac8\pi\Gamma(4j+1)(4\pi)^{-4j-1}L(1,\chi_{-4})L(1,\lambda_{2j})$, with $\lambda_{2j}=\hat\psi_{2j}$. The Gamma factor is the Stirling term of the size, $L(1,\chi_{-4})=\pi/4$ is the complete value, one copy per lift, and $L(1,\lambda_{2j})$ is a Katz number times explicit periods, with algebraic part $\kappa(2,4j-1)$ of the valuations of Theorem~\ref{ce:cm:radius}; its absolute value is the part of the size whose fluctuation we study. For $\delta>0$ put
+\[
+c_\delta=-\log(1-2^{-1-\delta})-\sum_{p\equiv3\,(4)}\log(1-p^{-2-2\delta}),\qquad S_m(\delta)=\sum_{j\le m}\log L(1+\delta,\lambda_{2j})-m\,c_\delta .
+\]
+
+\begin{lemma}[Distance from the lines of symmetry]\label{ce:sh:dist}
+Let $\pi=a+bi$ be a Gaussian prime of odd norm $p$ with $ab\ne0$, and $k\ge1$. Write $\pi^k=A+Bi$ and $\mu(\pi^k)=\min(|A|,|B|,|A+B|,|A-B|)$. Then $\mu(\pi^k)\ge1$ and, with $\theta=\arg\pi$, $|\sin4k\theta|\ge2\mu(\pi^k)/(\pi\,p^{k/2})$.
+\end{lemma}
+
+\begin{proof}
+The eight lines $\mathbb R\,i^\nu$ and $\mathbb R(1+i)i^\nu$ consist of the associates of rational multiples of $1$ and of $1+i$. If $\pi^k$ lay on one, then $\pi^k=un$ or $un(1+i)$ with $u$ a unit and $n\in\mathbb Z$; since $\pi\nmid1+i$, $\pi\mid n$, hence $\bar\pi\mid n$, so $\bar\pi\mid\pi^k$, but $\pi,\bar\pi$ are not associate when $ab\ne0$. So $A,B,A\pm B$ are nonzero integers and the distance from $A+Bi$ to the nearest line is at least $\mu/\sqrt2$. Let $\eta\le\frac\pi8$ be the distance from $\arg(A+Bi)$ to $\frac\pi4\mathbb Z$. Then $\sin\eta\ge\mu/(\sqrt2p^{k/2})$ and $|\sin4k\theta|=\sin4\eta\ge8\eta/\pi\ge8\sin\eta/\pi$.
+\end{proof}
+
+\begin{lemma}[Selberg's upper bound sieve; classical]\label{ce:sh:sieve}
+There is an absolute $C_2$ such that for all integers $b\ge1$ and real $X\ge2$, $\#\{X<a\le2X:\ a^2+b^2\ \text{prime}\}\le C_2\frac b{\varphi(b)}\frac X{\log X}$, and likewise for $a^2+(a-b)^2$.
+\end{lemma}
+
+\begin{proof}[Sketch]
+Sift by the odd primes $p\le z=X^{1/4}$. For $a^2+b^2$ and odd $p\nmid b$ the condition $p\mid a^2+b^2$ excludes $\rho(p)=1+\chi_{-4}(p)$ classes, and for $p\mid b$ the class $a\equiv0$; $2a^2-2ba+b^2$ has discriminant $-4b^2$ and the same $\rho(p)$ away from $2$. Selberg's sieve of dimension one (Halberstam and Richert \cite[Theorem 4.1]{HalberstamRichert74}) bounds the survivors by $X/G(z)+O(z^2(\log z)^3)$, with $G(z)=\sum_{d<z,\,d\mid P(z)}\prod_{p\mid d}\frac{\rho(p)}{p-\rho(p)}$. The uniform bound $G(z)\gg\frac{\varphi(b)}b\log z$ comes from comparing the local products with $b=1$, where Mertens' formula in the two progressions modulo $4$ gives $\log z$: a split prime $q\mid b$ changes the local factor by $\frac{q-2}{q-1}$, an inert prime $q\mid b$ raises it, and restricting to $q\le z^\kappa$ keeps half of the mass in $d<z$.
+\end{proof}
+
+\begin{theorem}[Sharing at $\delta>0$; proved]\label{ce:sh:share}
+There is an absolute constant $C$ such that $|S_m(\delta)|\le C\delta^{-1}$ for all $\delta\in(0,1]$ and all $m\ge1$.
+\end{theorem}
+
+\begin{proof}
+For $\operatorname{Re}s>1$, $\log L(s,\lambda_{2j})=\sum_{\mathfrak p}\sum_{k\ge1}\lambda_{2j}(\mathfrak p)^k/(kN\mathfrak p^{ks})$. The prime $1+i$ and the inert primes have $\lambda_{2j}=1$ (their generators have argument in $\frac\pi4\mathbb Z$) and contribute exactly $c_\delta$ for each $j$. A split $p=\pi\bar\pi$ contributes $\sum_k\frac2{kp^{k(1+\delta)}}\cos(8jk\theta)$, and summing over $j\le m$ gives a geometric sum bounded by $1/|\sin4k\theta|$. By Lemma~\ref{ce:sh:dist}, the terms with $k\ge2$ total at most $\pi\sum_pp^{-1-2\delta}(1-p^{-1/2})^{-1}=O(\delta^{-1})$. The terms with $k=1$ are at most $\pi p^{-1/2-\delta}/\mu(\pi)$. By the eightfold symmetry it suffices to take $\pi=a+bi$ with $0<b<a$, where $p^{1/2}\ge a$ and $\mu(\pi)=\min(b,a-b)$, and we bound $\Sigma_1=\sum b^{-1}a^{-1-2\delta}$ and $\Sigma_2=\sum(a-b)^{-1}a^{-1-2\delta}$ over $a+bi$ prime. Dropping primality gives only $\sum_{a\ge2}2(1+\log a)a^{-1-2\delta}=O(\delta^{-2})$. To keep primality, split $a$ dyadically, $X<a\le2X$, and fix $b$ (respectively $h=a-b$); Lemma~\ref{ce:sh:sieve} applied to $a^2+b^2$ (respectively $a^2+(a-h)^2$) gives, for $\Sigma=\Sigma_1,\Sigma_2$ alike,
+\[
+\Sigma\le C_2\sum_{b\ge1}\frac1{\varphi(b)}\sum_{X=2^i\ge b/2}\frac{X^{-2\delta}}{\log2X}.
+\]
+The inner sum is at most $C\log(2+1/(\delta\log(b+1)))$ when $\delta\log(b+1)\le1$ and at most $C(b+1)^{-\delta}/(\delta\log(b+1))$ otherwise. Since $\sum_{b\le B}1/\varphi(b)=O(\log B)$, partial summation in $u=\log b$ gives $\Sigma\le C\int_0^{1/\delta}\log(2+\frac1{\delta u})\,du+C\int_{1/\delta}^\infty\frac{e^{-\delta u}}{\delta u}\,du=O(\delta^{-1})$.
+\end{proof}
+
+\noindent No matching lower bound is claimed.
+
+\paragraph{Sharing at $s=1$.} At $s=1$ the Euler product does not converge absolutely, and we pass to it through a zero free region.
+
+\begin{lemma}[Classical]\label{ce:sh:zf}
+There are absolute constants $c,C_0>0$ such that for $k\ge1$ the function $L(s,\lambda_k)$ has no zero in $\sigma\ge1-c/\log(k+3)$, $|t|\le1$, and $|L'/L(\sigma,\lambda_k)|\le C_0(\log(k+3))^2$ for $1\le\sigma\le2$.
+\end{lemma}
+
+\begin{proof}[Sketch]
+$L(s,\lambda_k)$ is entire of degree $2$ with analytic conductor $\asymp k^2$ near $s=1$. Theorem 5.10 of Iwaniec and Kowalski \cite{IwaniecKowalski04} does not give the region by itself, since $L(s,\lambda_k)=L(s,\bar\lambda_k)$ makes the function self dual and the theorem then leaves one real zero open. The region follows from the classical positivity argument with $3+4\cos v+\cos2v\ge0$ applied to $\zeta_{\mathbb Q(i)}$, $L(s+it,\lambda_k)$ and $L(s+2it,\lambda_{2k})$, where $\lambda_k^2=\lambda_{2k}\ne1$. For $1\le\sigma\le2$ the partial fraction expansion \cite[Proposition 5.7]{IwaniecKowalski04} has $O(\log k)$ zeros at distance at least $c/\log(k+3)$ from $s$, giving $O((\log k)^2)$.
+\end{proof}
+
+\begin{theorem}[Sharing at $s=1$; proved]\label{ce:sh:share1}
+Let $c_0=-\log\frac12-\sum_{p\equiv3\,(4)}\log(1-p^{-2})=0.84850\ldots$. Then $S_m:=\sum_{j\le m}\log L(1,\lambda_{2j})-m\,c_0=O(m^{1/2}\log m)$. In particular $\frac1m\sum_{j\le m}\log L(1,\lambda_{2j})=c_0+O(m^{-1/2}\log m)$.
+\end{theorem}
+
+\begin{proof}
+For $0<\delta\le1$, $|\log L(1,\lambda_{2j})-\log L(1+\delta,\lambda_{2j})|\le C_0\delta(\log(2j+3))^2$ by Lemma~\ref{ce:sh:zf}, and $|c_\delta-c_0|\le C_1\delta$. With Theorem~\ref{ce:sh:share}, $|S_m|\le C/\delta+C_0\delta m(\log(2m+3))^2+C_1\delta m$, and $\delta=m^{-1/2}(\log m)^{-1}$ gives the bound for $m\ge3$.
+\end{proof}
+
+\noindent\emph{Computed.} From the closed form of $L(1,\lambda_{2j})$ in Katz numbers (Proposition~\ref{ce:cm:norm}), at $80$ and $140$ digits:
+\[
+\begin{array}{c|cccccccc}
+m&1&10&50&100&250&500&750&1000\\\hline
+S_m&-0.44&-0.57&-1.26&-0.65&-1.12&-1.07&-1.32&-1.37
+\end{array}
+\]
+and $-1.68\le S_m\le-0.44$ for every $m\le1000$. The computation suggests that $S_m$ stays small. Boundedness for unrestricted $m$ is open; Theorem~\ref{ce:sh:share1} proves a defect of square root size, which is already $o(m)$.
+
+The loss in Theorem~\ref{ce:sh:share1} comes from passing from $1+\delta$ to $1$ through the zero free region of a single $L$ function. Granted two theorems of Coleman (Lemma~\ref{ce:sh:coleman}), averaging over the family removes it: by a zero density estimate all but $m^\epsilon$ of the $L(s,\lambda_k)$, $k\le2m$, have no zeros near $s=1$, and for those $\log L(1,\lambda_k)$ is a short Euler sum. The statements concern $L(s,M)=\zeta(s)L(s,\chi_K)\prod_{1\le k\le M}L(s,\lambda_k)$ and the count $N(\sigma,M,T)$ of its zeros $\beta+i\gamma$ with $\beta\ge\sigma$, $|\gamma|\le T$.
+
+\begin{lemma}[Coleman, as cited; hypothesis]\label{ce:sh:coleman}
+\emph{(i)} \cite[Theorem 2]{Coleman1990b} There is $c>0$ such that $L(s,M)\ne0$ for $\operatorname{Re}s\ge1-c\,(\log((|\mathrm{Im}\,s|+3)M))^{-2/3}(\log\log((|\mathrm{Im}\,s|+3)M))^{-1/3}$, apart from the pole at $s=1$. \emph{(ii)} \cite[Corollary 8.2]{Coleman1990a} For every $\epsilon>0$ there is $B$ with $N(\sigma,M,T)\ll_\epsilon(M^2+T^2)^{(12/5+\epsilon)(1-\sigma)}(\log MT)^B$ for $\frac12\le\sigma\le1$ and $M,T\ge2$.
+\end{lemma}
+
+\noindent The exact form of Lemma~\ref{ce:sh:coleman}, and its application to the characters $\lambda_k$, are taken from the citations \cite{Coleman1990a,Coleman1990b} and from their quotation by Panidapu and Thorner \cite{PanidapuThorner23}, and were not checked against the originals. Everything below that rests on it is conditional.
+
+\begin{lemma}[A short Euler sum off the exceptional set; conditional on Lemma~\ref{ce:sh:coleman}]\label{ce:sh:short}
+Let $k\ge1$, $T\ge2$, $0<\eta\le\frac14$, $y\ge2$, and suppose $L(s,\lambda_k)\ne0$ in $\{\sigma\ge1-\eta,\ |t|\le T\}$. Then
+\[
+\log L(1,\lambda_k)=\sum_{\mathfrak a}\frac{\Lambda(\mathfrak a)\lambda_k(\mathfrak a)}{N\mathfrak a\log N\mathfrak a}e^{-N\mathfrak a/y}+O\Bigl(\frac{\log(kT)}{\eta^2}\,y^{-\eta/2}+e^{-T}(\log kT)^{C}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+The sum is $\frac1{2\pi i}\int_{(1)}\log L(1+u,\lambda_k)\Gamma(u)y^u\,du$. Move the line to $\operatorname{Re}u=-\frac\eta2$ for $|\mathrm{Im}\,u|\le T-1$, with horizontal joins to $\operatorname{Re}u=0$ and the line $\operatorname{Re}u=0$ beyond; the only pole crossed is that of $\Gamma$ at $u=0$, which gives $\log L(1,\lambda_k)$. Borel and Carath\'eodory on discs centred at $\frac54+it$ in the given rectangle give $|\log L(1+u,\lambda_k)|\ll\log(kT)/\eta$, and $\int|\Gamma(u)|\,|du|\ll\eta^{-1}$ on the central segment; on each join the length $\eta/2$ cancels one factor $\eta^{-1}$. For $|\mathrm{Im}\,u|>T-1$ on $\operatorname{Re}u=0$ the same argument inside the region of Lemma~\ref{ce:sh:coleman}(i) gives $|\log L(1+it,\lambda_k)|\ll(\log kt)^{C}$, absorbed by $|\Gamma(u)|\ll e^{-\pi|t|/2}$.
+\end{proof}
+
+\begin{theorem}[Sharing at $s=1$, defect $m^\epsilon$; conditional on Lemma~\ref{ce:sh:coleman}]\label{ce:sh:shareeps}
+For every $\epsilon>0$, $S_m=\sum_{j\le m}\log L(1,\lambda_{2j})-m\,c_0\ll_\epsilon m^\epsilon$.
+\end{theorem}
+
+\begin{proof}
+Take $\epsilon\le1$, $\eta=\epsilon/5$, $T=(\log m)^2$, $y=m^{6/\eta}$, and let $E$ be the set of $j\le m$ for which $L(s,\lambda_{2j})$ has a zero with $\beta\ge1-\eta$, $|\gamma|\le T$. By Lemma~\ref{ce:sh:coleman}(ii) with $M=2m$, $|E|\ll m^{(24/5+2\nu)\eta}(\log m)^B\ll m^\epsilon$ for $\nu=\frac1{40}$. For $j\in E$ apply Lemma~\ref{ce:sh:short} at the half width $\omega\asymp(\log m)^{-2/3}(\log\log m)^{-1/3}$ of the region of Lemma~\ref{ce:sh:coleman}(i), with $y_E=\exp(6\omega^{-1}\log\log m)$, to get $|\log L(1,\lambda_{2j})|\ll\log\log m$; replacing $\log L(1,\lambda_{2j})$ by the short sum at $y$ then costs $O(m^\epsilon\log m)$ over $E$. For $j\notin E$ the replacement costs $O(m^{-2})$ each. Summing the short sums over $j\le m$, the prime $1+i$ and the inert primes give $m\,c_0$ minus a tail $O(m\,y^{-1/2})=O(m^{-1})$, and the split primes give at most $\sum_{p^\ell\le y^2}\pi p^{-\ell/2}\mu(\pi^\ell)^{-1}+O(1)\ll(\log y)^2$ by Lemma~\ref{ce:sh:dist} and the lattice sum of Theorem~\ref{ce:sh:share}. So $S_m\ll m^\epsilon\log m+(\log m)^2\epsilon^{-2}\ll_\epsilon m^{2\epsilon}$, and the theorem follows on replacing $\epsilon$ by $\epsilon/2$.
+\end{proof}
+
+\noindent So, granted Lemma~\ref{ce:sh:coleman}, the defect is $m^\epsilon$, against the small fluctuation the computations suggest, and the average cost of a lift converges at rate $m^{-1+\epsilon}$. We have not checked that Coleman's results apply to the characters of the other eight fields of class number one; taken as cited, Theorem~\ref{ce:sh:shareeps} holds over each of the nine fields below, with Lemma~\ref{ce:sh:distK} in place of Lemma~\ref{ce:sh:dist}.
+
+\begin{theorem}[The mean size of the CM family]\label{ce:sh:depth}
+Along the family $f_1,\dots,f_m$, with $\Gamma_j=\frac8\pi\Gamma(4j+1)(4\pi)^{-4j-1}$:
+\emph{(i)} (proved) $\bigl|\frac1m\sum_{j\le m}\log(\|f_j\|^2/\Gamma_j)-\log L(1,\chi_{-4})-c_0\bigr|\le C\,m^{-1/2}\log m$;
+\emph{(ii)} (conditional on Lemma~\ref{ce:sh:coleman}) the error is at most $C_\epsilon m^{-1+\epsilon}$ for every $\epsilon>0$;
+\emph{(iii)} (proved) at every inert prime to which Theorem~\ref{ce:cm:radius} applies, $v_p(\kappa(2,4j-1))\ge\frac{2(4j-1)}{p^2-1}-\frac{s_p(4j-1)}{p-1}-\frac1{p+1}$.
+\end{theorem}
+
+\begin{proof}
+Take logarithms in the formula for $\|f_j\|^2$ and average; Theorem~\ref{ce:sh:share1} gives (i) and Theorem~\ref{ce:sh:shareeps} gives (ii). Part (iii) is Theorem~\ref{ce:cm:radius} at $r=4j-1$, with Proposition~\ref{ce:cm:norm}.
+\end{proof}
+
+\noindent The theorem shows the two halves of the depth mechanism side by side, for a family without a remainder. The part of the size not given by the Stirling factor, the level and the complete value $L(1,\chi_{-4})=\pi/4$ has mean $c_0$, with total fluctuation $O(m^{1/2}\log m)$ (proved) and $O(m^\epsilon)$ (conditional), and each lift carries the Lubin and Tate rate at the inert primes $p\ge7$ up to the digit sum. The two facts are not combined into an inequality: no scale, remainder, budget or jets enter, the averaged identity is not a depth inequality, and it says nothing about zeros. The value $L(1,\chi_{-4})$ cancels identically and is known in closed form.
+
+\paragraph{Every field of class number one.} The argument uses nothing special to $\mathbb Q(i)$. For one of the nine fields $K$, with $w$ units, character $\chi_K$ and $\mathcal O_K$ principal, let $\lambda_{K,k}((\alpha))=(\alpha/|\alpha|)^{wk}$, let $f_{K,j}$ be the theta series of $(\alpha)\mapsto\alpha^{wj}$, a cusp form of weight $wj+1$, level $|D_K|$ and character $\chi_K$, and put $c_0(K)=-\sum_{p\ \mathrm{ramified}}\log(1-\frac1p)-\sum_{p\ \mathrm{inert}}\log(1-\frac1{p^2})$.
+
+\begin{lemma}[The lines of symmetry of $\mathcal O_K$; proved]\label{ce:sh:distK}
+Let $\pi$ be a prime of $\mathcal O_K$ of split norm $p$, $\theta=\arg\pi$ and $\ell\ge1$. For each of the $w$ lines through $0$ with argument in $\frac\pi w\mathbb Z$, spanned by a primitive vector $v$ of $\mathcal O_K$, let $m_v$ be the least positive value of $|\mathrm{Im}(\gamma\bar v)|$ over $\gamma\in\mathcal O_K$, put $\mu_v(\beta)=|\mathrm{Im}(\beta\bar v)|/m_v$ (a nonnegative integer) and $\mu_K=\min_v\mu_v$. Then $\mu_K(\pi^\ell)\ge1$ and $|\sin(w\ell\theta)|\ge c_K\,\mu_K(\pi^\ell)\,p^{-\ell/2}$, with $c_K=\frac{2w}\pi\min_vm_v/|v|>0$.
+\end{lemma}
+
+\begin{proof}
+$w\ell\theta\in\pi\mathbb Z$ exactly when $\pi^\ell$ lies on one of the $w$ lines. A point of $\mathcal O_K$ on the line of $v$ is $nv$ with $n\in\mathbb Z$, and $\pi\nmid v$ since $v$ is a unit times $1$ or a unit times the generator of a ramified prime; if $\pi^\ell=nv$ then $\pi\mid n$, so $\bar\pi\mid\pi^\ell$, impossible. The distance from $\beta$ to the line of $v$ is $m_v\mu_v(\beta)/|v|$, and the argument of Lemma~\ref{ce:sh:dist} applies with $\frac\pi{2w}$ in place of $\frac\pi8$.
+\end{proof}
+
+\begin{theorem}[Sharing over every field of class number one; proved, given the zero free region]\label{ce:sh:shareK}
+For each of the nine fields $K$, $\sum_{j\le m}\log L(1,\lambda_{K,2j})=m\,c_0(K)+O_K(m^{1/2}\log m)$.
+\end{theorem}
+
+\begin{proof}
+The ramified and inert primes have $\lambda_{K,2j}=1$ and give $m\,c_\delta(K)$ at $1+\delta$ (with $c_\delta(K)$ defined from $c_0(K)$ as $c_\delta$ is from $c_0$), and a split prime gives terms bounded by $\frac2{\ell p^{\ell(1+\delta)}}|\sin(w\ell\theta)|^{-1}$. Lemma~\ref{ce:sh:distK} and the proof of Theorem~\ref{ce:sh:share} apply: for each line take an integral basis $(v,u)$ with $v$ along the line and write $\pi=av+bu$; the norm $Q(a,b)=Aa^2+Bab+Cb^2$, $A=N(v)$, is a quadratic polynomial in $a$ for fixed $b$, with $\rho(q)=1+\chi_K(q)$ for $q\nmid2AD_Kb$, to which Lemma~\ref{ce:sh:sieve} applies with the same proof, omitting the primes dividing $2AD_K$ from the sifting range. For $D_K=-7$ the prime $2$ splits and, for odd $b$, has $\rho(2)=2$, a fixed prime divisor, and the norms are then prime only when equal to $2$, so the count is bounded and the bound holds trivially. This gives $O_K(\delta^{-1})$ uniformly in $m$. The passage to $s=1$ is as in Theorem~\ref{ce:sh:share1}, with the zero free region of Lemma~\ref{ce:sh:zf} taken over, not proved here, for the Hecke characters of every imaginary quadratic field.
+\end{proof}
+
+\begin{corollary}[The averaged size over every field of class number one]\label{ce:sh:depthK}
+For each of the nine fields, with $\Gamma_{K,j}=c_K'\Gamma(wj+1)(4\pi)^{-wj-1}$,
+\[
+\frac1m\sum_{j\le m}\log\frac{\|f_{K,j}\|^2}{\Gamma_{K,j}}=\log L(1,\chi_K)+c_0(K)+O_K(m^{-1/2}\log m)
+\]
+(proved, given the zero free region as in Theorem~\ref{ce:sh:shareK}), with the error $O_{K,\epsilon}(m^{-1+\epsilon})$ conditional on Lemma~\ref{ce:sh:coleman} for the characters $\lambda_{K,k}$. The integrality half is that of Theorems~\ref{ce:cm:radius} and~\ref{ce:cm:ell} and Corollary~\ref{ce:cm:seven}, given the analogue of Proposition~\ref{ce:cm:norm} at the CM points other than $i$, which is not proved here; no statement is made at the inert primes $2$ and $3$.
+\end{corollary}
+
+\begin{proof}
+By Rankin and Selberg as in Proposition~\ref{ce:cm:norm}, with $b_n=\sum_{N\mathfrak a=n}\lambda_{K,j}(\mathfrak a)$ and $D=|D_K|$, $\zeta^{(D)}(2s)\sum_n|b_n|^2n^{-s}=\prod_{p\mid D}(1-p^{-s})\,\zeta_K(s)\,L(s,\lambda_{K,2j})$, where $\zeta_K=\zeta\,L(\cdot,\chi_K)$. The factor at the ramified primes does not depend on $j$ and is absorbed in $\Gamma_{K,j}$. Unfolding and taking the residue at $s=1$ gives $\|f_{K,j}\|^2=\Gamma_{K,j}L(1,\chi_K)L(1,\lambda_{K,2j})$. Average and apply Theorem~\ref{ce:sh:shareK}, or Theorem~\ref{ce:sh:shareeps} over $K$ for the rate $m^{-1+\epsilon}$.
+\end{proof}
+
+\noindent\emph{Computed.} With $L(1,\lambda_{K,2j})$ computed from the approximate functional equation (root number taken to be $+1$; it agrees with the closed form at $\mathbb Q(i)$, where $L(1,\lambda_2)=1.501229$ in both), the fluctuation $S_m(K)=\sum_{j\le m}\log L(1,\lambda_{K,2j})-m\,c_0(K)$ stays bounded in the computation for $m\le150$ in all nine fields:
+\[
+{\small\setlength{\arraycolsep}{3pt}\begin{array}{c|ccccccccc}
+-D&3&4&7&8&11&19&43&67&163\\\hline
+c_0&0.752&0.849&0.329&0.768&0.420&0.471&0.497&0.500&0.500\\
+\min S_m&-1.27&-1.43&-2.37&-1.78&-2.22&-2.08&-1.48&-1.21&-0.78\\
+\max S_m&-0.35&-0.44&-0.35&-0.57&-0.27&-0.22&-0.16&-0.13&-0.08
+\end{array}}
+\]
+The true defect appears to be $O(1)$ in every field; a uniform bound is open. What the averaged identity determines is still the complete constant $\log L(1,\chi_K)$, which is known in closed form. The progression $d\equiv9239\bmod18480$ of the twists of the short deduction is a different requirement.
+
+\paragraph{What separates the family from the cut.} \emph{Weights over $\mathbb Q(i)$ are angular.} The chain has one free parameter, the weight.
+
+\begin{theorem}[Weights act on angles, not on norms; over $\mathbb Q(i)$; proved]\label{ce:sh:angular}
+For any finitely supported real weights $(w_j)$ and $\delta>0$,
+\[
+\sum_jw_j\log L(1+\delta,\lambda_{2j})=W\,c_\delta+\sum_{p=\pi\bar\pi}\sum_{k\ge1}\frac{2\,\widehat w(8k\theta_\pi)}{kp^{k(1+\delta)}},
+\]
+where $W=\sum_jw_j$, $\widehat w(\phi)=\sum_jw_j\cos j\phi$, and the sum is over the rational split primes, each once. So the prime $1+i$ and every inert prime enter with the same total weight $W$, whatever their size, and a split prime enters only through its angle.
+\end{theorem}
+
+\begin{proof}
+The Euler product, as in the proof of Theorem~\ref{ce:sh:share}.
+\end{proof}
+
+\noindent Hence no weighting of the chain over $\mathbb Q(i)$ cuts the inert half of the twisted sum at $x$ (proved): the first order term of an inert prime enters only through $W\log L(1,\chi_{-4})$, which is complete. The split primes enter only through their angles, and whether a weighting can approximate a cut of the split half is not decided.
+
+\emph{Many fields only average.} Replace the chain over one field by $m$ lifts over $m$ fields $K_{d_1},\dots,K_{d_m}$ with $d_i\equiv9239\bmod18480$. If each lift could be cut at $x$, the squeeze would bound the average $\frac1m\sum_iR_{d_i}(x)$. But the twisted half of such averages is already within reach (Theorem~\ref{fe:thm:twmean}, and the large sieve for real characters of Heath Brown \cite{HeathBrown95}, valid for $x\le d^{4/3}$). So many fields add nothing: averaging over the fields removes only the twisted half and keeps $R_0$ whole (Proposition~\ref{ce:prop:average}(a),(c)), and depth is sought for a single twist within a single field.
+
+\emph{Orders cut at a scale.} One field does contain a cut at $x$, namely its orders. Let $N_x=\prod_{p\le x}p$ and $\mathcal O_N$ the order of conductor $N$ in $\mathbb Z[i]$.
+
+\begin{proposition}[The cut in the class number of an order; proved]\label{ce:sh:orders}
+For $x\ge3$, $\log h(\mathcal O_{N_x})=\vartheta(x)-\log2-\log P_x$, where $P_x=\prod_{p\le x}(1-\chi_{-4}(p)/p)^{-1}$ and $\vartheta(x)=\sum_{p\le x}\log p$. So the remainder $\log L(1,\chi_{-4})-\log P_x$ of the twisted Euler product at scale $x$ equals $\log L(1,\chi_{-4})+\log h(\mathcal O_{N_x})-\vartheta(x)+\log2$, and the Euler product cut at exactly $x$ is $N_x/(2h(\mathcal O_{N_x}))$.
+\end{proposition}
+
+\begin{proof}
+For an order of conductor $N$ in a field of class number one, $h(\mathcal O_N)=\frac N{[\mathcal O_K^\times:\mathcal O_N^\times]}\prod_{p\mid N}(1-\frac{\chi_K(p)}p)$ \cite[Theorem 7.24]{Cox13}, and $[\mathbb Z[i]^\times:\mathcal O_N^\times]=2$ for $N>1$.
+\end{proof}
+
+\noindent The product $P_x$ is an Euler product at a fixed character over the primes up to $x$; it is not claimed to equal the remainder $R(x)$ of the short deduction, which carries a Ces\`aro weight and a restriction to a residue class. To use the cut, the norms of lifts over $\mathcal O_{N_x}$ would have to carry $h(\mathcal O_{N_x})$, which we have not shown, and since such lifts have level about $N_x^2$, with $\log N_x=\vartheta(x)\sim x$, we expect their budget to be of size $x$, against the $L^C$ that the squeeze allows. At best the three conditions are met separately: (I) and (S) along the weights of the maximal order (Theorems~\ref{ce:sh:share1} and~\ref{ce:sh:depth}), and the cut along the conductors, in the class number, at an expected budget of size $x$.
+
+\emph{Integrality at the orders (computed).} We tested the integrality of the first lifts at the four CM points of class number one that are not maximal orders: $2i$ (discriminant $-16$), $\sqrt{-3}$ ($-12$), $\frac{1+3\sqrt{-3}}2$ ($-27$) and $1+\sqrt{-7}$ ($-28$), of conductors $2$, $2$, $3$, $2$. Their invariants $B=E_2^*E_6/E_4^2$ are the rationals $\frac{63}{121}$, $\frac{11}{25}$, $\frac{253}{400}$, $\frac{4617}{7225}$ (identified numerically, to $80$ digits), and $j=66^3$, $2^4\cdot3^3\cdot5^3$, $-2^{15}\cdot3\cdot5^3$, $255^3$.
+
+\begin{theorem}[Integrality at the orders; computed]\label{ce:sh:ordint}
+At each of these four points, for every prime $5\le p<60$ inert in the field and prime to the conductor, and every $1\le r\le150$, the normalised solution of Ramanujan's system satisfies the Lubin and Tate bound $v_p(a_r)\ge-\frac r{p+1}$ (for $X$, $-\frac{r+1}{p+1}$), with equality attained at some $r>75$ in every disc whose supersingular invariant is neither $0$ nor $1728$; at every split prime in this range $v_p(a_r)>-\frac r{p-1}$ strictly.
+\end{theorem}
+
+\noindent In the elliptic discs ($p=7,11$ for $-16$; $5,11$ for $-12$; $5,11,23$ for $-27$; $5,17,19$ for $-28$) the bound is a theorem given the values of $B$ (identified numerically), with exactness at the boundary, by the M\"obius symmetry of Lemma~\ref{ce:cm:mob} and Theorem~\ref{ce:cm:ell}: in each case $v_p(X_0)=v_p(B)+\frac23v_p(j)-\frac12v_p(j-1728)=0$. So at the four orders and in the computed range the conductor costs nothing at the primes prime to it. What a squeeze over the orders would still have to pay is the size of the conductor itself, $\vartheta(x)$, and that is where Open problem~\ref{ce:sh:one} sits.
+
+\emph{Where the orders sit.} For an inert $p\ge7$, the CM points of the order of conductor $p$ are the quasi canonical lifts of level one, exactly the zeros of the hypergeometric series on the boundary circle (Corollary~\ref{ce:cm:qczeros}, Theorem~\ref{ce:cm:inerthalf}; for split $p$ see Theorem~\ref{ce:cm:splithalf}). So at an inert $p$ the $p$ adic expansion at the maximal order does not reach the orders of conductor $p$ that carry the cut: each such conductor needs its own expansion, and expanding from the maximal order does not by itself lower the budget (this is an interpretation of the proved statement).
+
+\begin{openproblem}[One field, one scale, a small budget]\label{ce:sh:one}
+Find, for every large $x$, a family of theta lifts over one imaginary quadratic field $K$ of class number one, of length $m\ge x^\eta$, with integrality (I) at every member, whose norms carry, beyond Stirling terms matched by integrality, the twisted sum cut at $x$, with a shared defect $O(L^C)$, where $L$ is the logarithmic quantity of the budget of the squeeze: that is, realise the cut of Proposition~\ref{ce:sh:orders} at a budget bounded by a power of $L$ rather than linear in $x$, while keeping a sharing of the type of Theorem~\ref{ce:sh:share1}. In its strongest form, the budget problem of the short deduction asks for the three conditions (I), (S), (X) at once, for the twists $d\equiv9239\bmod18480$ and with $\eta=\frac12$.
+\end{openproblem}
+
+\noindent A solution of Open problem~\ref{ce:sh:one} with $\eta=\frac12$, for the fields of the deduction and with integrality at every member, would solve the budget problem of the short deduction, and with the deduction would give the Riemann Hypothesis relative to it; any fixed $\eta>0$, with (I), would give a zero free strip. Even so, a solution of Open problem~\ref{ce:sh:one} is not as it stands a solution of that budget problem: the transfer from a cut Euler product of one field to the common remainder and the independent jets of the actual twists $d\equiv9239\bmod18480$ would still have to be produced, and this is not claimed. The natural candidates are families over the orders $\mathcal O_N$ with $N\mid N_x$, weighted so that the conductor costs cancel in the squeeze as the Stirling terms do. For the four orders of class number one, Theorem~\ref{ce:sh:ordint} shows in the computed range that integrality is intact at the primes prime to the conductor; for $N\mid N_x$, whose CM points are not rational, this is open, as is the cancellation of the conductor costs.
+
+\paragraph{Status.} Proved, with three classical inputs (the zero free region for Hecke $L$ functions, Selberg's upper bound sieve, the class number formula for orders): sharing at $\delta>0$ with defect $O(\delta^{-1})$ uniform in $m$ (Theorem~\ref{ce:sh:share}); sharing at $s=1$ with defect $O(m^{1/2}\log m)$, also over every field of class number one with the zero free region taken over (Theorems~\ref{ce:sh:share1} and~\ref{ce:sh:shareK}); the averaged size identity (Theorem~\ref{ce:sh:depth}, Corollary~\ref{ce:sh:depthK}), which is not a depth inequality and says nothing about zeros; that no weighting over $\mathbb Q(i)$ cuts the inert half (Theorem~\ref{ce:sh:angular}); and the class number form of the cut (Proposition~\ref{ce:sh:orders}). Conditional on Coleman's two results as cited: the defect $O(m^\epsilon)$ and the error $O(m^{-1+\epsilon})$. Computed: the tables for $m\le1000$ and $m\le150$, and the integrality at the four non maximal orders (Theorem~\ref{ce:sh:ordint}). Open: the budget problem of the short deduction, Open problem~\ref{ce:sh:one}, the split half of the cut, and boundedness of $S_m$. We know of no route from the twisted Chebyshev inequality alone to a zero free strip.

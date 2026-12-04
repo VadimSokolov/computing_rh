@@ -1,0 +1,520 @@
+% Volume III, chapter "Theorems A, B and C of the shortened proof": Theorem C (integral forms are long), the prose proof from named inputs. Sources: misc/reviews/nick-theorem-c/source/theorem_c/theorem_c.tex (c0 to c13), refereed in misc/reviews/nick-chapters-29nov/review/opus_U7.md (M1 to M9 applied).
+\section{Theorem C and its setting}\label{thc:sec:setting}
+
+Theorem C is the lower half of the main inequality of the edition \cite{Alp26}, in the form it takes in Sernau's readable edition \cite{Ser26} (\texttt{New.Data.integral\_forms\_long}). It says that a family of target forms that spans almost all of the target cannot be short and integral at once: its covolume plus twice its index is at least $d(\mathcal A-3fa\log^4b)$, where $d$ is the dimension of the target and $\mathcal A$ is the main amount, the quantity that cancels against the upper bound of Theorems A and B. This section states the theorem and defines every symbol it needs. The inequality (M) of Chapter~\ref{mq:ch:main} is not the main inequality of the edition, and the letters $b,k,m,n$ below carry the edition's meaning in this section onwards, not their meaning in (M).
+
+\paragraph{Status.} Every statement here is either proved in the text, from the statements it names, or carries the tag (edition): formally verified in Lean as part of the edition \cite{Alp26,LeanFRO26}, not refereed, and not reproved here. The Lean check certifies the formal statement, not our paraphrase of it. The proof of Theorem C below uses four inputs (Propositions~\ref{thc:in:rallis}, \ref{thc:in:squares}, \ref{thc:in:single}, \ref{thc:in:aux}) and a few further statements of the edition (Lemmas~\ref{thc:lem:targetfacts} and \ref{thc:lem:singledet}, the Gram identity of Corollary~\ref{thc:cor:inj}, the index bookkeeping inside Proposition~\ref{thc:prop:chaingram0}, the comparisons of scales, and the ramification of the ratios in Section~\ref{thc:sec:ratios}). The rest is proved in the text.
+
+\subsection{The data}
+
+The parameters are a multiple $q_0$ of $18480$ and a prime $d_K\equiv q_0/2-1\pmod{q_0}$; they fix the imaginary quadratic field $K=\mathbb Q(\sqrt{-d_K})$ (the pair $q_0=18480$, $d_K=9239$ is that of Proposition~\ref{mq:prop:family}(3)). The data grow with the length $x$ of the prime sum. They fix a CM field $E\supset K$ with $f$ infinite places, weights $\kappa(\sigma)$ at those places, a set of chosen places, and the numbers
+\[
+x_1\ \ (x^{10^6}\le x_1),\quad b\ \ (x_1^{10^6}\le b),\quad a=xb,\quad m,\quad r,\quad t=5r,\quad k=r+1-m,
+\]
+with $(\log b)^{100}\le x$; here $m$ is the number of lifts, $r$ the rank of the spaces $W_j$ below, and $t$ the rank added by each lift. All the inequalities between these numbers used below follow from the ranges of the scales and the ranks, through one lemma of the edition that compares two quantities by bounds on their logarithms. They are three: $2m^2tx_1\le b$, $b\le fa\log^4b$ and $8x_1^2+4/b\le b$; each follows at once from the ranges.
+
+For a nonnegative integer $j$ put $s_\infty(j)=\log j!+j\log(M/\Omega)$, where $M$ is the level and $\Omega$ a period fixed by the data, and for an infinite place $\sigma$ let $s_{\rm fin}(y,\sigma)$ be the prime sum of Section~\ref{ov2:sec:input}. The direction amount and the main amount are
+\[
+\mathcal D=\sum_\sigma\bigl(s_\infty(\kappa(\sigma))-s_{\rm fin}(\kappa(\sigma),\sigma)\bigr),\qquad \mathcal A=mk\,\mathcal D .
+\]
+Theorem C never looks inside $\mathcal D$: it enters only through the heights of single lifts (Proposition~\ref{thc:in:single}).
+
+\subsection{Spaces, forms and lifts}
+
+The edition works with hermitian spaces over $E$ and their unitary groups. There is a chain of spaces $Y_0,Y_1,\dots,Y_m$, where $Y_0$ has a basis (the stem) and $Y_j$ is obtained from it by adding $j$ blocks of $t$ indices, and $Y_m$ is definite. For $1\le j\le m$ there are spaces $W_j$ of rank $r$ and definite spaces $V_j$ of rank $r+t$. A central idempotent $e_0$ of the group algebra of $\prod_w\mathrm{GL}_r(k_w)$ (over the residue fields at the chosen places) acts on the forms of principal level on $Y_0$; its image is the space of good forms, and the target is
+\[
+\mathcal T=\{\text{good forms on }Y_0\},\qquad d=\dim_{\mathbb C}\mathcal T .
+\]
+A tame character $\vartheta$ is an automorphic character of $\mathrm U(1)$ of weight zero whose tame part is supported on a finite set $Q$ of places; write $\mathrm{Nm}\,Q=\prod_{w\in Q}q_w$. It is an $m$ fold twist if $\psi_w^n\ne1$ for all $w\in Q$ and $1\le n\le m$, where $\psi$ is its tame part. The trivial twist $1$ has $Q=\emptyset$. For an $m$ fold twist $\vartheta$ the chain of theta lifts, restricted to the target, is a linear map
+\[
+\Theta_\vartheta:\mathcal T\to\{\text{algebraic forms on }Y_m\text{ of the level }J_\vartheta\},
+\]
+where $J_\vartheta$ is the subgroup of the principal level that is block upper triangular modulo $Q$, with a character built from the tame characters of the lifts on the diagonal blocks. For $1\le j\le m$ the $j$th single lift on good forms is a map $u_{j,\vartheta}$ from the good forms on $W_j$ to forms on $V_j$.
+
+The volume of a linear map $u$ between finite dimensional Hilbert spaces is $\det(u^*u)$. The two volumes of Theorem C are
+\[
+Z(\vartheta)=\det(\Theta_\vartheta^*\Theta_\vartheta),\qquad Z_j(\vartheta^j)=\det(u_{j,\vartheta^j}^*u_{j,\vartheta^j}).
+\]
+Both are positive (Theorem~\ref{thc:thm:factor}).
+
+\subsection{Ratios of Hecke values}
+
+For a character $\nu$ of $\mathrm U(1)(\mathbb A)$, an integer $z$ and a tame character $\vartheta$, the ratio of $\nu$ at $z$ and $\vartheta$ is
+\[
+\frac{|L^S(z,(\nu\vartheta)^{-1})|}{|L^S(z,\nu^{-1})|},
+\]
+where both partial Hecke $L$ functions omit the Euler factors at the chosen places and their conjugates, and the numerator also omits those at $Q$. Let $\chi_j$ be the character of the $j$th lift at the trivial twist; the $\chi_j$ form a geometric progression in $j$. For $1\le i<j\le m$ let $\mathcal R_{ij}(\vartheta)$ be the product over $1\le z\le t$ of the ratios of $\chi_j/\chi_i$ at $z$ and $\vartheta^{\,j-i}$, and for $0\le i,j<m$ let the turn ratio $\tau_{ij}(\vartheta)$ be the same product for $\chi_{i+1}\chi_{j+1}$ at $\vartheta^{\,j+1}$. All are nonnegative and equal $1$ at the trivial twist. Put
+\[
+c_Q=(\mathrm{Nm}\,Q)^{rt}\prod_{w\in Q}\ \prod_{t<i\le t+r}(1-q_w^{-i}).
+\]
+For functions $c,g$ of the $m$ fold twist write $c\sim g$ if there are a real $C\ge0$ and an integer $e$, independent of $\vartheta$, with $|c(\vartheta)|^2=C(\mathrm{Nm}\,Q)^eg(\vartheta)^2$ for all $\vartheta$; the case $C=0$ is allowed, and the relation is multiplicative.
+
+\subsection{Places and the statement}
+
+A place is a pair $\iota=(\ell,\iota)$ of a prime $\ell$ and a field isomorphism $\iota:\mathbb C\to\overline{\mathbb Q}_\ell$; we write $\iota\mid\ell$. Such isomorphisms exist (axiom of choice) and none is continuous; each is used only to transport the $\ell$ adic absolute value to $\mathbb C$: $\|z\|_\iota=|\iota(z)|_\ell$. The conjugate place is $\bar\iota(z)=\iota(\bar z)$, with the same prime. The archimedean places are all the automorphisms $\sigma$ of $\mathbb C$.
+
+The target forms form a twisted lattice (Section~\ref{thc:sec:target}), and the index $\Delta$ and the covolume $\mu$ of a finite family of target forms are defined there (Definition~\ref{thc:def:indexcov}).
+
+\begin{theorem}[Theorem C, integral forms are long; edition, reduced here to the inputs]\label{thc:thm:C}
+Let $y_1,\dots,y_n$ be independent target forms with $n\ge(1-4/b^2)d$. If $y$ has index at most $\Delta$ and covolume at most $\mu$ in the target lattice, then
+\[
+d\,\bigl(\mathcal A-3fa\log^4b\bigr)\ \le\ \mu+2\Delta .
+\]
+\end{theorem}
+
+The proof is in Section~\ref{thc:sec:assembly}. It is formally verified in the edition \cite{Alp26}, not refereed; the chapter proves it from the inputs listed in the status paragraph.
+
+\section{Heights over all places}\label{thc:sec:heights}
+
+\begin{definition}\label{thc:def:height}
+Let $y=(y_\iota)$ be a family of complex numbers, one for each place. Say that $y$ has height at most $\lambda$, written $\mathrm{ht}(y)\le\lambda$, if there are a multiplier $H\in\mathbb C^\times$, a real $\alpha$ and reals $h_\ell\ge0$, one for each prime, such that
+\begin{enumerate}
+\item $|\sigma(H)|\le e^{\alpha}$ for every automorphism $\sigma$ of $\mathbb C$;
+\item $\|Hy_\iota\|_\iota\le\ell^{h_\ell}$ for every $\iota\mid\ell$;
+\item $\alpha+\sum_{\ell\in S}h_\ell\log\ell\le\lambda$ for every finite set $S$ of primes.
+\end{enumerate}
+\end{definition}
+
+The multiplier $H$, and so the archimedean bound, is common to all places, while $y_\iota$ may depend on $\iota$: each prime may use its own twist. Nothing is asked of the archimedean size of $y_\iota$ itself. For a constant rational family $y_\iota=q$ the least $\lambda$ is $-\log|q|$, by Lemmas~\ref{thc:lem:calculus} and \ref{thc:lem:negle} below. So a height bound is not the usual logarithmic height: it is a signed size after clearing denominators, and it can be negative.
+
+\begin{lemma}\label{thc:lem:calculus}
+\begin{enumerate}
+\item If $\|y_\iota\|_\iota\le e^{e_\ell}$ for all $\iota\mid\ell$, with reals $e_\ell$ of any sign and $\sum_{\ell\in S}e_\ell\le\lambda$ for all finite $S$, then $\mathrm{ht}(y)\le\lambda$.
+\item If $\mathrm{ht}(y)\le\lambda\le\lambda'$ and $\|y'_\iota\|_\iota\le\|y_\iota\|_\iota$ for all $\iota$, then $\mathrm{ht}(y')\le\lambda'$.
+\item If $\mathrm{ht}(y)\le\lambda$ and $\mathrm{ht}(y')\le\lambda'$ then $\mathrm{ht}(yy')\le\lambda+\lambda'$; hence heights add over finite products and $\mathrm{ht}(y^n)\le n\lambda$.
+\item If $H\ne0$ and $|\sigma H|\le e^\lambda$ for all $\sigma$, the constant family $H^{-1}$ has height at most $\lambda$.
+\item If $\mathrm{ht}(y)\le\lambda$ and $N_\iota$ is a natural number prime to $\ell$ for each $\iota\mid\ell$, then for any rational exponents $e_\iota$ the family $N_\iota^{e_\iota}y_\iota$ has height at most $\lambda$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Take $H=1$, $\alpha=0$, $h_\ell=\max(e_\ell,0)/\log\ell$; for finite $S$ let $S_+$ be the primes of $S$ with $e_\ell>0$, so that $\sum_Sh_\ell\log\ell=\sum_{S_+}e_\ell\le\lambda$. (2) Keep $H,\alpha,h_\ell$. (3) Take $HH'$, $\alpha+\alpha'$, $h_\ell+h'_\ell$; the archimedean bound multiplies because $\sigma$ is a ring map, the $\ell$ adic one because $\|\cdot\|_\iota$ is multiplicative. (4) Take the multiplier $H$, $\alpha=\lambda$, $h_\ell=0$. (5) The positive real $N_\iota^{e_\iota}$ is algebraic and every root of a unit at $\ell$ is a unit at $\ell$, so $\|N_\iota^{e_\iota}\|_\iota=1$; apply (2).
+\end{proof}
+
+Part (5) is why powers of $\mathrm{Nm}\,Q$ cost nothing: the twist at $\iota\mid\ell$ is always chosen with $\mathrm{Nm}\,Q$ prime to $\ell$.
+
+\begin{lemma}[Liouville type bound]\label{thc:lem:negle}
+Let $z\ne0$. If the constant family $z$ has height at most $\lambda$ and $|\sigma z|\le e^{\lambda'}$ for every automorphism $\sigma$ of $\mathbb C$, then $-\lambda\le\lambda'$. In particular, if the constant family $1$ has height at most $\lambda$ then $\lambda\ge0$.
+\end{lemma}
+
+\begin{proof}
+Take $H,\alpha,h_\ell$ for the height of $z$ and put $w=Hz\ne0$. Then $|\sigma w|\le e^{\alpha+\lambda'}$ for all $\sigma$ and $\|w\|_\iota\le\ell^{h_\ell}$ for all $\iota\mid\ell$.
+
+First, $w$ is algebraic. If not, for each $N$ the number $\ell^{-N}w$ is also transcendental, so some automorphism $\tau$ of $\mathbb C$ maps $w$ to it. The composite $\iota\tau$ is again an isomorphism $\mathbb C\to\overline{\mathbb Q}_\ell$, so $\|\ell^{-N}w\|_\iota=\|\tau w\|_\iota=\|w\|_{\iota\tau}\le\ell^{h_\ell}$ for every $N$. But $\|\ell^{-N}w\|_\iota=\ell^N\|w\|_\iota$ with $\|w\|_\iota\ne0$, which exceeds $\ell^{h_\ell}$ for $N$ large.
+
+Let $n$ be the degree of $w$ and $q\in\mathbb Q^\times$ its norm, the product of the conjugates $w_i=\tau_iw$, where each $\tau_i$ is an automorphism of $\mathbb C$ (extend the isomorphism $\mathbb Q(w)\to\mathbb Q(w_i)$ to $\mathbb C$, which is algebraically closed of the same transcendence degree over both fields). Then $\log|q|=\sum_i\log|\tau_iw|\le n(\alpha+\lambda')$, and, fixing $\iota\mid\ell$, $\log|q|_\ell=\sum_i\log\|w\|_{\iota\tau_i}\le nh_\ell\log\ell$. Let $M$ exceed the absolute values of the numerator and the denominator of $q$. The product formula for $q$ reads $\log|q|+\sum_{\ell<M}\log|q|_\ell=0$ (for $\ell\mid$ numerator or denominator the term is $-v_\ell(q)\log\ell$, whose sum is $-\log|q|$ by unique factorisation; the other primes contribute $0$). Hence
+\[
+0\le n(\alpha+\lambda')+n\sum_{\ell<M}h_\ell\log\ell\le n(\lambda+\lambda'),
+\]
+and we divide by $n$. For the special case take $z=1$ and $\lambda'=0$.
+\end{proof}
+
+Lemma~\ref{thc:lem:negle} is the whole of the arithmetic in Theorem C. Everything else arranges that a particular nonzero number, the Gram determinant of the untwisted lifts of a basis, has computable height and computable conjugates.
+
+\section{Twisted lattices and the engine}\label{thc:sec:lattices}
+
+For $\iota\mid\ell$ let $\mathcal O_\iota=\{z\in\mathbb C:\|z\|_\iota\le1\}$, the valuation ring induced by $\iota$. A square matrix $u$ over $\mathcal O_\iota$ carries a family $y$ into an $\mathcal O_\iota$ module $M$ with loss $\alpha$ if every combination $\sum_pu_{sp}y_p$ lies in $M$ and $\|\det u\|_\iota\ge\ell^{-\alpha}$. Block diagonal matrices carry unions with added losses.
+
+\begin{definition}\label{thc:def:tl}
+A twisted lattice $L$ on a complex vector space $V$, with twists $\xi$ in an index set with a distinguished trivial twist $1$, consists of
+\begin{enumerate}
+\item for each twist $\xi$ a linear map $\Theta_\xi:V\to S_\xi$ to an inner product space;
+\item for each $\xi$ and each place $\iota$ an $\mathcal O_\iota$ submodule $L_{\xi,\iota}\subset S_\xi$ (the vectors integral at $\iota$);
+\item for each prime $\ell$ a set of twists allowed at $\ell$, such that, for $\xi$ allowed at $\ell$ and $\iota\mid\ell$, the inner product of a vector of $L_{\xi,\bar\iota}$ with a vector of $L_{\xi,\iota}$ lies in $\mathcal O_\iota$;
+\item coordinates on $S_1$ in which the inner product has a rational Gram matrix.
+\end{enumerate}
+A vector $v\in V$ is integral at $\iota\mid\ell$ if $\Theta_\xi v\in L_{\xi,\iota}$ for every $\xi$ allowed at $\ell$.
+\end{definition}
+
+Integrality at $\ell$ is tested against all twists allowed at $\ell$; size is measured only for the trivial twist. A covolume bound is a statement about $\Theta_1$, an index bound a statement about every allowed twist at once.
+
+\begin{definition}\label{thc:def:indexcov}
+Let $y=(y_s)$ be a finite family in $V$.
+\begin{enumerate}
+\item $y$ has index at most $\Delta$ if there are $\Delta_\ell\ge0$ with $\sum_{\ell\in S}\Delta_\ell\log\ell\le\Delta$ for every finite set $S$ of primes and, for every $\iota\mid\ell$, a matrix over $\mathcal O_\iota$, independent of the twist, that carries $y$ into the vectors integral at $\iota$ with loss $\Delta_\ell$.
+\item For an automorphism $\sigma$ of $\mathbb C$ let $\|v\|_\sigma^2=\langle\sigma\Theta_1v,\sigma\Theta_1v\rangle$, where $\sigma$ is applied to the coordinates of $\Theta_1v$ and the pairing uses the rational Gram matrix. Then $y$ has covolume at most $\mu$ if $|\det\langle\sigma\Theta_1y_s,\sigma\Theta_1y_p\rangle|\le e^\mu$ for every $\sigma$.
+\end{enumerate}
+The volume of a twist is $Z(\xi)=\det(\Theta_\xi^*\Theta_\xi)$ (once $V$ is finite dimensional with an inner product), nonzero when $\Theta_\xi$ is injective.
+\end{definition}
+
+For a family $w$ write $\mathrm{Gram}(\xi)=\det\langle\Theta_\xi w_s,\Theta_\xi w_p\rangle$.
+
+\begin{lemma}\label{thc:lem:gram}
+\begin{enumerate}
+\item If $y$ has covolume at most $\mu$ then $|\sigma\,\mathrm{Gram}(1)|\le e^\mu$ for every $\sigma$, where $\mathrm{Gram}(1)$ is formed from $y$.
+\item If $\|z_i\|_\sigma^2\le e^h$ for all $i\le n'$ and all $\sigma$, then $z$ has covolume at most $n'h$, and if moreover $y$ has covolume at most $\mu$ then the union of $y$ and $z$ has covolume at most $\mu+n'h$.
+\item Let $\xi$ be allowed at $\ell$ and $\iota\mid\ell$. Suppose $u$ carries $y$ into the integral vectors at $\iota$ and $u'$ carries $y$ into those at $\bar\iota$, both with loss $\alpha$, and that $\gamma\Theta_\xi z_i$ is integral at $\iota$ and at $\bar\iota$ for $i\le n'$. With $\mathrm{Gram}(\xi)$ formed from $y,z$,
+\[
+\bigl\|\iota\bigl(|\gamma|^{2n'}\mathrm{Gram}(\xi)\bigr)\bigr\|_\ell\le\ell^{2\alpha}.
+\]
+\item Let $y$ have index at most $\Delta$, let $\xi_\iota$ be allowed at the prime of $\iota$ for every $\iota$, and let $\gamma_\iota\Theta_{\xi_\iota}z_i$ be integral at $\iota$ and $\bar\iota$. Then the family $\iota\mapsto|\gamma_\iota|^{2n'}\mathrm{Gram}(\xi_\iota)$ has height at most $2\Delta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since the Gram matrix $G$ of the coordinates is rational, $\sigma\langle\Theta_1v,\Theta_1w\rangle=\langle\sigma'\Theta_1v,\sigma\Theta_1w\rangle$ with $\sigma'(z)=\overline{\sigma(\bar z)}$. So $\sigma\,\mathrm{Gram}(1)$ is an inner product, in the exterior power carrying the positive definite form induced by $G$, of $\sigma'\Theta_1y_1\wedge\cdots$ with $\sigma\Theta_1y_1\wedge\cdots$. By the Cauchy and Schwarz inequality its modulus is at most the geometric mean of the two Gram determinants for $\sigma'$ and $\sigma$, both at most $e^\mu$.
+
+(2) The matrix $\langle\sigma\Theta_1v_s,\sigma\Theta_1v_p\rangle$ is hermitian positive semidefinite. Hadamard's inequality bounds its determinant by the product of its diagonal entries, which gives the first claim; Fischer's inequality bounds the determinant of a positive semidefinite block matrix by the product of the determinants of the diagonal blocks, which gives the second.
+
+(3) The block diagonal matrices $v=\mathrm{diag}(u,\gamma I_{n'})$ at $\iota$ and $v'=\mathrm{diag}(u',\gamma I_{n'})$ at $\bar\iota$ carry $\Theta_\xi(y,z)$ into $L_{\xi,\iota}$ and $L_{\xi,\bar\iota}$ (for the $y$ part, integral vectors have integral images under every allowed twist). The matrix of inner products of $v'\Theta_\xi(y,z)$ with $v\Theta_\xi(y,z)$ has entries in $\mathcal O_\iota$ by Definition~\ref{thc:def:tl}(3), so its determinant $\overline{\det v'}\,\mathrm{Gram}(\xi)\det v$ has $\iota$ norm at most $1$. Now $\|\iota(\gamma\bar\gamma)\|_\ell=\|\iota\gamma\|\,\|\bar\iota\gamma\|$, and $\|\iota\det u\|,\|\bar\iota\det u'\|\ge\ell^{-\alpha}$. Rearrange.
+
+(4) The index gives matrices at $\iota$ and at $\bar\iota$ (same prime) with loss $\Delta_\ell$, independent of the twist. By (3), $\|\iota(\cdots)\|\le e^{2\Delta_\ell\log\ell}$; apply Lemma~\ref{thc:lem:calculus}(1).
+\end{proof}
+
+\begin{remark}[Hadamard's inequality as entropy]\label{thc:rem:entropy}
+For a positive definite hermitian matrix $G$ of order $n$, $J(G)=\sum_i\log G_{ii}-\log\det G\ge0$ is the total correlation $\sum_ih(X_i)-h(X)$ of a centred circular complex Gaussian vector $X$ with covariance $G$, since $h(X)=\log((\pi e)^n\det G)$; so Hadamard's inequality is the subadditivity of entropy \cite{CoverThomas06}. For real $G$ and a real Gaussian vector, $J$ is twice the total correlation. The Hadamard step in the proof of Lemma~\ref{thc:lem:gram}(2) discards $J$; a gain from it would have to hold at every conjugate, that is with the infimum of $J$ over the conjugates of $G$.
+\end{remark}
+
+\begin{lemma}[The entropy ladder]\label{thc:lem:ladder}
+Let $G$ be positive definite hermitian of order $n$, the covariance of a circular complex Gaussian vector $X$. Let $v_i$ be the conditional variance of $X_i$ given $X_1,\dots,X_{i-1}$, and split the indices into blocks $B$. Then
+\[
+\log\det G=\sum_i\log v_i\ \le\ \sum_B\log\det G_{BB}\ \le\ \sum_i\log G_{ii}.
+\]
+\end{lemma}
+
+\begin{proof}
+The equality is the chain rule $h(X)=\sum_ih(X_i\mid X_1,\dots,X_{i-1})$. Conditioning reduces entropy, within blocks and between them. The first inequality is Fischer's, the second Hadamard's.
+\end{proof}
+
+So a bound on the Gram determinant may be reached from a bound on the diagonal, on blocks, or on the squared Gram and Schmidt lengths $v_i$, each weaker than the one before, and only the last is necessary. The gap between the right side and the left is the total correlation $J$ above, and between the middle and the left it is the total correlation between blocks.
+
+\begin{theorem}[The engine: a twist for each prime]\label{thc:thm:engine}
+Let $L$ be a twisted lattice on $V$ with every $\Theta_\xi$ injective. Let $y_1,\dots,y_n,z_1,\dots,z_{n'}$ be a basis of $V$ and choose for each place $\iota$ a twist $\xi_\iota$ allowed at the prime of $\iota$. Suppose
+\begin{enumerate}
+\item $y$ has covolume at most $\mu$ and index at most $\Delta$;
+\item there are $\gamma(\xi)\ne0$ such that $\gamma(\xi)\Theta_\xi z_i$ is integral at every $\iota\mid\ell$ for which $\xi$ is allowed at $\ell$;
+\item $\|z_i\|_\sigma^2\le e^{B_{\rm sh}}$ for all $i$ and $\sigma$;
+\item the families $|\gamma(\xi_\iota)|^{-2}$ and $Z(1)/Z(\xi_\iota)$ have heights at most $B_{\rm den}$ and $B_{\rm vol}$.
+\end{enumerate}
+Then
+\[
+\mu+2\Delta+n'(B_{\rm sh}+B_{\rm den})+B_{\rm vol}\ \ge\ 0 .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $w=(y,z)$ and form $\mathrm{Gram}(\xi)$ from $w$. Since $w$ is a basis, $\mathrm{Gram}(\xi)=Z(\xi)\det(B^*B)$, where $B$ expresses $w$ in an orthonormal basis of $V$; the second factor does not depend on $\xi$. Hence for every $\iota$
+\[
+\mathrm{Gram}(1)=\Bigl(|\gamma(\xi_\iota)|^{2n'}\mathrm{Gram}(\xi_\iota)\Bigr)\cdot\Bigl(|\gamma(\xi_\iota)|^{-2}\Bigr)^{n'}\cdot\frac{Z(1)}{Z(\xi_\iota)},
+\]
+where $Z(\xi_\iota)\ne0$ by injectivity. The three factors have heights at most $2\Delta$ (Lemma~\ref{thc:lem:gram}(4)), $n'B_{\rm den}$ and $B_{\rm vol}$ (Lemma~\ref{thc:lem:calculus}(3)). So the constant family $\mathrm{Gram}(1)$ has height at most $2\Delta+n'B_{\rm den}+B_{\rm vol}$. It is nonzero, because $w$ is independent and $\Theta_1$ is injective. By Lemma~\ref{thc:lem:gram}(2) the basis has covolume at most $\mu+n'B_{\rm sh}$, so $|\sigma\,\mathrm{Gram}(1)|\le e^{\mu+n'B_{\rm sh}}$ for every $\sigma$ by Lemma~\ref{thc:lem:gram}(1). Lemma~\ref{thc:lem:negle} gives $-(2\Delta+n'B_{\rm den}+B_{\rm vol})\le\mu+n'B_{\rm sh}$.
+\end{proof}
+
+\section{The target forms as a twisted lattice}\label{thc:sec:target}
+
+The target forms have no evident integral structure of their own; the edition gives them one by declaring a target form integral when its lifts are. The target lattice has the $m$ fold twists as twists, with trivial twist $1$; the maps $\Theta_\vartheta:\mathcal T\to\{\text{forms on }Y_m\text{ of the level }J_\vartheta\}$, the chain of lifts; at $\iota$, the forms on $Y_m$ all of whose values lie in the unit ball of the $\ell$ adic gauge on the Weyl module (for the embedding given by $\iota$); $\vartheta$ allowed at $\ell$ when $\mathrm{Nm}\,Q(\vartheta)$ is prime to $\ell$; and the rational coordinates on the forms for $\vartheta=1$ given by the values at the classes of the definite group.
+
+\begin{lemma}[edition]\label{thc:lem:targetfacts}
+\begin{enumerate}
+\item A target form $y$ is integral at $\iota\mid\ell$ if and only if $\Theta_\vartheta y$ is integral at $\iota$ for every $\vartheta$ with $\mathrm{Nm}\,Q$ prime to $\ell$.
+\item $\|y\|_\sigma^2$ is the conjugated norm of $\Theta_1y$: the sum over classes of the squared Weyl norms of $\sigma(\Theta_1y(g_c))$.
+\item The volume of the lattice at $\vartheta$ is $Z(\vartheta)=\det(\Theta_\vartheta^*\Theta_\vartheta)$.
+\item Every $\Theta_\vartheta$ is injective.
+\end{enumerate}
+\end{lemma}
+
+Parts (1) and (3) unwind the definitions. Part (2) uses that the level $J_\vartheta$ is small enough that the stabiliser of each class is trivial, so all weights in the Petersson sum are $1$. Part (4) has content: it is Corollary~\ref{thc:cor:inj} below, proved from the triangle.
+
+\section{Triangles of arrows}\label{thc:sec:triangle}
+
+This section is pure linear algebra; nothing in it knows about theta lifts. It is the device that reduces the chain of $m$ lifts, most of which lie outside the range of Rallis' inner product formula, to $m$ first lifts, each of which lies inside it.
+
+\subsection{The data of a triangle}
+
+Fix a parameter set $I$ (in the application, the $m$ fold twists). For each $\vartheta\in I$ we have inner product spaces $F_{i,n}$ for $i,n\ge0$ (the node $(i,n)$); arrows along the rows $\mathsf a(i,n):F_{i,n}\to F_{i,n+1}$ and arrows down $\mathsf d(i,n):F_{i,n+1}\to F_{i+1,n}$; positive integer weights $w(n)$; and isometries $j_i:V\to F_{i,0}$ from a fixed inner product space $V$ (the copies of $V$). We drop $\vartheta$ from the notation. In the application $F_{i,n}$ is attached to the interval $[i+1,i+n]$ of blocks, $\mathsf a$ adds the greatest block and $\mathsf d$ is the adjoint of the map that adds the least block. The weighted chain of row $i$ is
+\[
+X(i,n)=\bigl(w(n-1)\mathsf a(i,n-1)\bigr)\circ\cdots\circ\bigl(w(0)\mathsf a(i,0)\bigr):F_{i,0}\to F_{i,n},\qquad X(i,0)=\mathrm{id}.
+\]
+The square at $(i,n)$ commutes up to $\beta$ if on $F_{i,n+1}$
+\[
+w(n)\,\mathsf a(i+1,n)\circ \mathsf d(i,n)=\frac{w(n+2)}{\bar\beta}\,\mathsf d(i,n+1)\circ \mathsf a(i,n+1),
+\]
+with the convention that the scalar on the right is $0$ where $\beta=0$. It obeys the adjoint law with constant $\varkappa$ if every $z\in F_{i,n+2}$ has a vector $x\in F_{i,n+1}$ with $\langle \mathsf a(i,n+1)v,z\rangle=\langle v,x\rangle$ for all $v$ and $\langle \mathsf d(i,n)x,v'\rangle=\varkappa\langle \mathsf d(i,n+1)z,\mathsf a(i+1,n)v'\rangle$ for all $v'\in F_{i+1,n}$.
+
+\begin{definition}\label{thc:def:triangle}
+The data form a triangle of size $m$ if, for all $\vartheta$:
+\begin{enumerate}
+\item every square with $i+n+1<m$ commutes up to some $\beta$;
+\item for $i<m$ and $z\in F_{i,1}$, $\langle z,\mathsf a(i,0)j_iy\rangle=\langle \mathsf d(i,0)z,j_{i+1}y\rangle$;
+\item $\mathsf d(i,0)\mathsf a(i,0)$ maps $j_i(V)$ into $j_{i+1}(V)$;
+\item $\mathsf d(i,0)\mathsf a(i,0)$ is injective on $j_i(V)$.
+\end{enumerate}
+It has square moduli $\mathcal L(p,q)$ (a family of positive functions of $\vartheta$) if each square at $(i,n)$ commutes up to some $\beta$ with $\beta\sim\mathcal L(i+1,i+n+2)$ and obeys the adjoint law with a constant $\varkappa\sim1$.
+\end{definition}
+
+\subsection{Moving $\mathsf d$ past a chain}
+
+The pair $(i,n)$ satisfies the chain law with constant $\beta$ if on $j_i(V)$
+\[
+X(i+1,n)\circ \mathsf d(i,0)\circ \mathsf a(i,0)=\frac{w(n+1)}{w(1)w(0)\bar\beta}\,\mathsf d(i,n)\circ X(i,n+1),
+\]
+and the chain adjoint law with constant $\varkappa$ if $\langle z,\mathsf a(i,n)X(i,n)j_iy\rangle=\varkappa\langle \mathsf d(i,n)z,X(i+1,n)j_{i+1}y\rangle$ for all $y\in V$ and $z\in F_{i,n+1}$.
+
+\begin{lemma}\label{thc:lem:chaincomm}
+In a triangle with nonzero weights, for $i+n<m$ the pair $(i,n)$ satisfies the chain law with some $\beta$, and under square moduli $\beta\sim\prod_{i+1<q\le i+1+n}\mathcal L(i+1,q)$. Under square moduli the chain adjoint law holds with some $\varkappa\sim1$.
+\end{lemma}
+
+\begin{proof}
+For $n=0$ take $\beta=1$: $X(i+1,0)$ is the identity and $X(i,1)=w(0)\mathsf a(i,0)$. Suppose the chain law holds at $(i,n)$ with $\beta$ and the square at $(i,n)$ commutes up to $\beta'$. For $y\in j_i(V)$ put $v=X(i,n+1)y$. Then
+\begin{align*}
+X(i+1,n+1)\,\mathsf d\,\mathsf a\,y&=w(n)\,\mathsf a(i+1,n)\,X(i+1,n)\,\mathsf d\,\mathsf a\,y\\
+&=\frac{w(n+1)}{w(1)w(0)\bar\beta}\,w(n)\,\mathsf a(i+1,n)\,\mathsf d(i,n)\,v\\
+&=\frac{w(n+1)}{w(1)w(0)\bar\beta}\cdot\frac{w(n+2)}{\bar\beta'}\,\mathsf d(i,n+1)\,\mathsf a(i,n+1)\,v\\
+&=\frac{w(n+2)}{w(1)w(0)\overline{\beta\beta'}}\,\mathsf d(i,n+1)\,X(i,n+2)\,y,
+\end{align*}
+using the square in the third step and $X(i,n+2)=w(n+1)\mathsf a(i,n+1)X(i,n+1)$ in the last. This is the law at $(i,n+1)$ with $\beta\beta'$; the moduli multiply. The adjoint law is proved the same way by induction on $n$: $n=0$ is condition (2) of Definition~\ref{thc:def:triangle} with $\varkappa=1$, and the step uses the adjoint law of the square, the moduli multiplying.
+\end{proof}
+
+\subsection{Injectivity, and why no square constant vanishes}
+
+\begin{lemma}\label{thc:lem:triinj}
+In a triangle with nonzero weights, for $i+n\le m$ the chain $X(i,n)$ is injective on $j_i(V)$.
+\end{lemma}
+
+\begin{proof}
+Induction on $n$, for all $i$ at once. For $n=0$, $j_i$ is an isometry. Suppose $X(i,n+1)j_iy=0$ with $i+n+1\le m$. By condition (3) write $\mathsf d(i,0)\mathsf a(i,0)j_iy=j_{i+1}x$. By Lemma~\ref{thc:lem:chaincomm}, $X(i+1,n)j_{i+1}x$ is a scalar multiple of $\mathsf d(i,n)X(i,n+1)j_iy=0$, whatever the scalar is, even zero. By induction at $(i+1,n)$, $x=0$, so $\mathsf d(i,0)\mathsf a(i,0)j_iy=0$ and condition (4) gives $y=0$.
+\end{proof}
+
+\begin{lemma}\label{thc:lem:sqnonzero}
+Let $V\ne0$ and let the weights be nonzero. If $i+n<m$ and the chain law holds at $(i,n)$ with $\beta$, then $\beta$ vanishes at no parameter. Consequently, if $i+n+1<m$ and the square at $(i,n)$ commutes up to $\beta'$, then $\beta'$ vanishes at no parameter.
+\end{lemma}
+
+\begin{proof}
+If $\beta(\vartheta)=0$ the chain law says that $X(i+1,n)\,\mathsf d(i,0)\mathsf a(i,0)$ is zero on $j_i(V)$. Pick $y\ne0$ in $V$. Then $\mathsf d(i,0)\mathsf a(i,0)j_iy=j_{i+1}x$ with $x\ne0$ by condition (4), and $X(i+1,n)j_{i+1}x\ne0$ by Lemma~\ref{thc:lem:triinj}, a contradiction. For the second claim, the chain law at $(i,n+1)$ holds with $\beta\beta'$ by the inductive step of Lemma~\ref{thc:lem:chaincomm}; this product is nonzero by the first claim, so $\beta'\ne0$.
+\end{proof}
+
+\begin{remark}
+So in a triangle, whenever the data are not zero, no constant of a commuting square can vanish, because the injectivity of the chain comes from the first arrows alone. What this argument cannot decide is the size of the modulus constant $C$ in $|\beta|^2=C(\mathrm{Nm}\,Q)^e\mathcal R^2$; this does not matter for Theorem C, since only the ratio of the constant at $\vartheta$ and at $1$ enters (Theorem~\ref{thc:thm:chaingram}), where $C$ cancels.
+\end{remark}
+
+\subsection{The Gram form of a full chain}
+
+\begin{lemma}\label{thc:lem:gramstep}
+In a triangle with nonzero weights and $V\ne0$, let $i+n<m$, let the chain law hold at $(i,n)$ with $\beta$ and the chain adjoint law with $\varkappa$, and let $j_{i+1}x'=\mathsf d(i,0)\mathsf a(i,0)j_ix$. Then for all $z\in V$
+\begin{multline*}
+\langle X(i,n+1)j_ix,X(i,n+1)j_iz\rangle\\
+=\varkappa\,\beta\,\frac{w(0)w(1)w(n)}{w(n+1)}\,\langle X(i+1,n)j_{i+1}x',X(i+1,n)j_{i+1}z\rangle .
+\end{multline*}
+\end{lemma}
+
+\begin{proof}
+Put $v=X(i,n+1)j_ix$. The left side is $w(n)\langle v,\mathsf a(i,n)X(i,n)j_iz\rangle=w(n)\varkappa\langle \mathsf d(i,n)v,X(i+1,n)j_{i+1}z\rangle$ by the chain adjoint law. By Lemma~\ref{thc:lem:sqnonzero} $\beta\ne0$, and the chain law gives $\mathsf d(i,n)v=\frac{w(1)w(0)\bar\beta}{w(n+1)}X(i+1,n)j_{i+1}x'$. Substitute; the inner product is conjugate linear in the first slot, so $\bar\beta$ becomes $\beta$.
+\end{proof}
+
+\begin{theorem}\label{thc:thm:trigram}
+Take a triangle of size $m$ with nonzero weights and square moduli $\mathcal L$. Suppose that on a subspace $U\subset V$ the first arrows have Gram forms
+\[
+w(0)\langle \mathsf a(i,0)j_ix,\mathsf a(i,0)j_iy\rangle=C_i\langle x,S_iy\rangle\qquad(x\in V,\ y\in U,\ i<m),
+\]
+with endomorphisms $S_i$ of $U$ and constants $C_i\sim1$. Then for $x\in V$ and $y\in U$
+\[
+\langle X(0,m)j_0x,X(0,m)j_0y\rangle=\varkappa\,\frac{w(0)\,w(1)^m}{w(m)}\,\langle x,S_0S_1\cdots S_{m-1}y\rangle,
+\]
+with $\varkappa\sim\prod_{1\le p<q\le m}\mathcal L(p,q)$.
+\end{theorem}
+
+\begin{proof}
+We prove, by descending induction on $i$, the same statement for row $i$ with $n=m-i$ arrows, factor $w(0)w(1)^n/w(n)$, operator $T_i=S_i\cdots S_{m-1}$ and constant $\sim\prod_{i<p<q\le m}\mathcal L(p,q)$. For $i=m$ there are no arrows, the factor is $1$, and the claim says that $j_m$ is an isometry. For the step from $i+1$ to $i$ let $x\in V$ and define $x'$ by $j_{i+1}x'=\mathsf d(i,0)\mathsf a(i,0)j_ix$. For $v\in U$, conditions (2) and (3) and the Gram hypothesis give
+\[
+\langle x',v\rangle=\langle \mathsf d(i,0)\mathsf a(i,0)j_ix,j_{i+1}v\rangle=\langle \mathsf a(i,0)j_ix,\mathsf a(i,0)j_iv\rangle=\frac{C_i}{w(0)}\langle x,S_iv\rangle .
+\]
+Lemma~\ref{thc:lem:gramstep} (with Lemma~\ref{thc:lem:chaincomm} supplying $\beta$ and $\varkappa$), the induction hypothesis at row $i+1$ applied to $x'$ and $y$, and the display with $v=T_{i+1}y$ give
+\begin{multline*}
+\langle X(i,n+1)j_ix,X(i,n+1)j_iy\rangle\\=\varkappa\beta\frac{w(0)w(1)w(n)}{w(n+1)}\cdot\varkappa_{i+1}\frac{w(0)w(1)^n}{w(n)}\cdot\frac{C_i}{w(0)}\langle x,S_iT_{i+1}y\rangle .
+\end{multline*}
+The weights combine to $w(0)w(1)^{n+1}/w(n+1)$, and the constant $\varkappa\beta\varkappa_{i+1}C_i$ is $\sim\prod_{i+1<q\le m}\mathcal L(i+1,q)\cdot\prod_{i+1<p<q\le m}\mathcal L(p,q)=\prod_{i<p<q\le m}\mathcal L(p,q)$.
+\end{proof}
+
+\section{The chain of theta lifts and the factorisation of $Z$}\label{thc:sec:chain}
+
+\subsection{The triangle of lifts}
+
+The triangle to which Section~\ref{thc:sec:triangle} is applied has at the node $(i,n)$ the space of forms attached to the interval $[i+1,i+n]$ of blocks (the stem, with the blocks $i+1,\dots,i+n$ each of $t$ indices); the nodes $(i,0)$ carry $Y_0$ with its sign changed $i$ times. The arrow $\mathsf a(i,n)$ is the theta lift along a right pair that adds the last block, the descent $\mathsf d(i,n)$ is a transposed lift along a left pair that removes the first block, both with finite datum modulo the chosen places and $Q$, and the copies $j_i$ embed the forms at $(0,0)$ of the base level. The weight $w(n)=N_n$ is the order of the general linear group of the node modulo the chosen places and $Q$; a lift multiplied by $N_n$ is the lift for the Haar measure that gives the principal level volume $1$. The orders of block upper triangular groups factor (edition): $\#P_j(R)=\#\mathrm{GL}_N(R)\,(\#\mathrm{GL}_t(R))^j\,(\#R)^{\varepsilon}$ with $\varepsilon$ independent of the ring $R$; this is what makes the weights cancel below.
+
+\begin{proposition}[Input R: Rallis' formula for the first lifts; edition]\label{thc:in:rallis}
+For $i<m$ there is a constant $C$ such that for every twist $\vartheta$ and every base form $y$:
+\begin{enumerate}
+\item if $\langle v,x\rangle=\langle \mathsf a(i,0)j_iy,\mathsf a(i,0)j_ix\rangle$ for all $x$, then $v$ is a base form, and $v=0$ forces $y=0$;
+\item $N_0\langle \mathsf a(i,0)j_ix,\mathsf a(i,0)j_iy\rangle$ is the sum of a convergent series over cosets of finite points, each term $C$ times the Rallis term at the coset and a multiple of $\langle x,gy\rangle$.
+\end{enumerate}
+For the single lifts, for $1\le j\le m$ there is $c_j\ne0$ with $u_{j,\vartheta}^*u_{j,\vartheta}=c_jc_QR_j(\vartheta)$ on the forms of the level considered on $W_j$, where $R_j(\vartheta)$ is the series of Rallis' formula (a spherical Hecke operator); the single lift is injective.
+\end{proposition}
+
+The first lift from $W_j$, of rank $r$, goes to a definite space of rank $r+t=6r$, far inside the convergent range of the Siegel and Weil formula, so Rallis' inner product formula applies directly; this is where the edition relies on the classical theory.
+
+\begin{proposition}[Input S: the squares of the triangle; edition]\label{thc:in:squares}
+With suitable descents, the lifts $\mathsf a$, the weights $N$ and the copies $j$ form a triangle of size $m$ in the sense of Definition~\ref{thc:def:triangle}, with square moduli $\mathcal L(p,q)=\mathcal R_{pq}$: the square at $(i,n)$ commutes up to $\beta\sim\mathcal R_{i+1,i+n+2}$ and obeys the adjoint law with a constant $\varkappa\sim1$.
+\end{proposition}
+
+\begin{corollary}[edition]\label{thc:cor:inj}
+For every $m$ fold twist $\vartheta$ the chain $\Theta_\vartheta$ is injective on the target. For $x,y$ of principal level on $Y_0$,
+\[
+\langle\Theta_\vartheta x,\Theta_\vartheta y\rangle=[K_0:J_\vartheta]\cdot\dim(\text{weight})\cdot\langle X(0,m)x,X(0,m)y\rangle,
+\]
+where $[K_0:J_\vartheta]$ is the index of the last level and the dimension is that of the weight on $Y_m$.
+\end{corollary}
+
+\begin{proof}
+The identity is the edition's; it unwinds the definition of the algebraic form: its function is the chain of lifts, the weights of the lifts are the indices of principal levels, namely the orders $N_n$, and the Petersson product on the definite group is the class sum. By Input R(1) and Input S the triangle conditions hold, so Lemma~\ref{thc:lem:triinj} makes $X(0,m)$ injective on the base forms. If $\Theta_\vartheta y=0$ then $\langle X(0,m)y,X(0,m)y\rangle=0$, so $y=0$.
+\end{proof}
+
+\subsection{The norm of the chain}
+
+Write $R(\vartheta)=R_1(\vartheta)R_2(\vartheta^2)\cdots R_m(\vartheta^m)$, acting on $\mathcal T$.
+
+\begin{proposition}[edition]\label{thc:prop:chaingram0}
+There are numbers $c(\vartheta)$ with $c\sim\prod_{1\le i<j\le m}\mathcal R_{ij}$ and $\langle\Theta_\vartheta x,\Theta_\vartheta y\rangle=c(\vartheta)\,c_Q^{\,m}\langle x,R(\vartheta)y\rangle$ for $x,y\in\mathcal T$.
+\end{proposition}
+
+It follows from Theorem~\ref{thc:thm:trigram} applied to the triangle of lifts with $V$ the base forms and $U=\mathcal T$: the square moduli are $\mathcal R_{pq}$ by Input S, and the Gram hypothesis on the first arrows is Input R(2) (dividing by the number of matrices modulo the chosen places changes $C_i$ by a factor $\sim1$). Combined with Corollary~\ref{thc:cor:inj}, what stands in front of $\langle x,R(\vartheta)y\rangle$ is the constant of the theorem times the index of the last level, whose dependence on $\vartheta$ is a power of $\mathrm{Nm}\,Q$ times the factor $c_Q^{\,m}$ and the orders $N_n$, which cancel. This index bookkeeping is the part we take from the edition without reproducing it.
+
+\begin{theorem}\label{thc:thm:chaingram}
+There are $C>0$, an integer $e$ and numbers $c(\vartheta)$ such that for all $m$ fold twists $\vartheta$
+\[
+|c(\vartheta)|=C(\mathrm{Nm}\,Q)^{e/2}\prod_{1\le i<j\le m}\mathcal R_{ij}(\vartheta)\qquad\text{and}\qquad\Theta_\vartheta^*\Theta_\vartheta=c(\vartheta)\,c_Q^{\,m}R(\vartheta).
+\]
+\end{theorem}
+
+\begin{proof}
+Take $c$ from Proposition~\ref{thc:prop:chaingram0}; the Gram identity there is the operator identity, by testing against all $x$. Put $\mathcal R(\vartheta)=\prod_{i<j}\mathcal R_{ij}(\vartheta)\ge0$, so $\mathcal R(1)=1$. If $c(1)=0$ then $\Theta_1y=0$ for every $y\in\mathcal T$, hence $y=0$ by Corollary~\ref{thc:cor:inj}; so $\mathcal T=0$, every endomorphism is $0$, and the statement holds with $C=1$, $e=0$, $c(\vartheta)=\mathcal R(\vartheta)$. If $c(1)\ne0$, then $|c(\vartheta)|^2=C_0(\mathrm{Nm}\,Q)^e\mathcal R(\vartheta)^2$ at $\vartheta$ and at $1$ gives $C_0=|c(1)|^2>0$ and $|c(\vartheta)/c(1)|=(\mathrm{Nm}\,Q)^{e/2}\mathcal R(\vartheta)$; take $C=|c(1)|$.
+\end{proof}
+
+\subsection{Determinants}
+
+If $\langle ux,uy\rangle=\alpha\langle x,Sy\rangle$ for a linear map $u:U\to V$ between finite dimensional inner product spaces, an endomorphism $S$ of $U$ and $\alpha\in\mathbb C$, then $u^*u=\alpha S$ and $\det(u^*u)=\alpha^{\dim U}\det S$. For an injective $u$ the operator $u^*u$ is positive definite, so $\det(u^*u)>0$; thus $Z(\vartheta)>0$ and $Z_j(\vartheta^j)>0$ (Input R and Corollary~\ref{thc:cor:inj}).
+
+\begin{lemma}[edition]\label{thc:lem:singledet}
+For each $1\le j\le m$ there is $A_j\ne0$ such that for every tame character $\vartheta$
+\[
+Z_j(\vartheta)=(A_jc_Q)^{d}\det\bigl(R_j(\vartheta)\big|_{\mathcal T}\bigr).
+\]
+\end{lemma}
+
+The content beyond Input R is that the Rallis series has the same determinant on the good forms on $W_j$ (of dimension $d$) and on the target; the edition matches eigensystems through the good tuple idempotents.
+
+\begin{theorem}[Factorisation of the determinant]\label{thc:thm:factor}
+There is an integer $e$ such that for every $m$ fold twist $\vartheta$ all the volumes are positive and
+\[
+\frac{Z(1)}{Z(\vartheta)}=\Bigl((\mathrm{Nm}\,Q)^{e/2}\prod_{1\le i<j\le m}\mathcal R_{ij}(\vartheta)\Bigr)^{-d}\ \prod_{j=1}^{m}\frac{Z_j(1)}{Z_j(\vartheta^j)} .
+\]
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thc:thm:chaingram}, $Z(\vartheta)=(c(\vartheta)c_Q^m)^d\det R(\vartheta)=(c(\vartheta)c_Q^m)^d\prod_j\det R_j(\vartheta^j)$. All the powers $\vartheta^j$ have the same set $Q$, because $\vartheta$ is an $m$ fold twist, hence the same $c_Q$. By Lemma~\ref{thc:lem:singledet}, $\det R_j(\vartheta^j)=Z_j(\vartheta^j)/(A_jc_Q)^d$, which is legitimate since $A_j\ne0$ and $c_Q\ne0$. The powers of $c_Q$ cancel and
+\[
+Z(\vartheta)=\Bigl(\frac{c(\vartheta)}{A_1\cdots A_m}\Bigr)^d\prod_{j=1}^mZ_j(\vartheta^j).
+\]
+Since $Z$ and the $Z_j$ are positive reals we may replace $c(\vartheta)/\prod A_j$ by its modulus $C'(\mathrm{Nm}\,Q)^{e/2}\mathcal R(\vartheta)$, with $C'=C/\prod|A_j|>0$. Divide by the same identity at $\vartheta=1$, where $\mathrm{Nm}\,Q=1$ and $\mathcal R(1)=1$; the constant $C'$ cancels.
+\end{proof}
+
+This is the reason the chain was built. The volume of the chain, which carries the target lattice, is a product of the volumes of $m$ single lifts, each of which can be studied by congruences (Input L below), corrected by an explicit power of the Hecke ratios $\mathcal R_{ij}$, which the choice of twists controls.
+
+\section{Twists with small ratios}\label{thc:sec:ratios}
+
+A critical pair $(\nu,z)$ is an integer $1\le z\le t$ and a character $\nu$ of $\mathrm U(1)(\mathbb A)$ of weight $-c$ with $z\le c(v)\le4b$ at every infinite place and tame part supported on the chosen places; it is ramified if its tame part is nontrivial exactly at the chosen places.
+
+\begin{definition}\label{thc:def:smallratios}
+A family of $m$ fold twists $\xi_\iota$, one for each place $\iota\mid\ell$, has small ratios if $\mathrm{Nm}\,Q(\xi_\iota)$ is prime to $\ell$ (that is, $\xi_\iota$ is allowed at $\ell$ in the target lattice) and, for $1\le j\le m$, every ramified pair $(\nu,z)$ and both signs, the family of inverse ratios $\iota\mapsto\bigl(|L^S(z,(\nu\xi_\iota^{\pm j})^{-1})|/|L^S(z,\nu^{-1})|\bigr)^{-1}$ has height at most $x_1$.
+\end{definition}
+
+The second condition says that the $\ell$ adic size of the twisted $L$ value is not much below that of the untwisted one, uniformly in $\ell$; it is part of what the single lift input provides.
+
+\begin{lemma}[edition]\label{thc:lem:scalarheight}
+Let $\xi_\iota$ have small ratios and let $e$ be an integer. Then the family $\iota\mapsto\bigl((\mathrm{Nm}\,Q(\xi_\iota))^{e/2}\prod_{1\le i<j\le m}\mathcal R_{ij}(\xi_\iota)\bigr)^{-1}$ has height at most $m^2tx_1$. The same holds with the $m^2$ turn ratios $\tau_{ij}$, $0\le i,j<m$, in place of the $\mathcal R_{ij}$.
+\end{lemma}
+
+The mechanism is this. Each $\mathcal R_{ij}$ is a product over $1\le z\le t$ of ratios of the character $\chi_j/\chi_i$, which depends only on $j-i$ and is ramified at the chosen places (its tame part is a power of order above $8m$ of a fixed family, with exponent below $8m$); the turn ratios are of the same kind. The inverse of the product is the product of the inverses; the factor $(\mathrm{Nm}\,Q)^{-e/2}$ costs nothing by Lemma~\ref{thc:lem:calculus}(5), and each of the at most $tm^2$ inverse ratios has height at most $x_1$ by Definition~\ref{thc:def:smallratios}, so Lemma~\ref{thc:lem:calculus}(3) gives the bound. (The edition also has to verify that the characters concerned are critical pairs, with the infinity type in the range $z\le c(v)\le4b$; this is part of the edition's statement and we do not reproduce it.)
+
+\begin{corollary}\label{thc:cor:gammaheight}
+Let $\xi_\iota$ have small ratios and let
+\[
+|\gamma(\vartheta)|=(\mathrm{Nm}\,Q)^{e/2}\prod_{0\le i,j<m}\tau_{ij}(\vartheta).
+\]
+Then $\mathrm{ht}(|\gamma(\xi_\iota)|^{-2})\le2m^2tx_1\le b$.
+\end{corollary}
+
+\begin{proof}
+$|\gamma|^{-2}$ is the square of the inverse in Lemma~\ref{thc:lem:scalarheight} for the turn ratios; apply Lemma~\ref{thc:lem:calculus}(3) and $2m^2tx_1\le b$.
+\end{proof}
+
+\section{The two remaining inputs and the assembly}\label{thc:sec:assembly}
+
+\begin{proposition}[Input L: single lifts at good twists; edition]\label{thc:in:single}
+There is a family of $m$ fold twists $\xi_\iota$, one for each place, with small ratios, such that for $1\le j\le m$
+\[
+\mathrm{ht}\Bigl(\iota\mapsto\frac{Z_j(1)}{Z_j(\xi_\iota^{\,j})}\Bigr)\ \le\ d\Bigl(\frac{fa\log^4b}{m}-k\,\mathcal D\Bigr).
+\]
+\end{proposition}
+
+In the edition this is the Selmer group argument (the existence of a regular family of twists, with a budget for the denominators of the projections to the lifts) followed by a height computation for the single lift volume. The term $-k\mathcal D$ is the gain: it is where the size of a derivative of order $\kappa(\sigma)$, less its divisibility, enters, once per lift and per unit of $k=r+1-m$.
+
+The four inputs of Theorem C in Table~\ref{ov1:tab:inputs} (C1 to C4) correspond to those of this section as follows. C1 is Input X (Proposition~\ref{thc:in:aux}, with $\gamma(\vartheta)\ne0$, and Definition~\ref{thc:def:aux} with the bound $\exp(2x_1^2b^2)$). C2 is Theorem~\ref{thc:thm:factor}, which is proved here from Inputs R and S. C3, together with C4, is Input L (Proposition~\ref{thc:in:single}), whose family of twists is the edition's regular family \cite[\texttt{IsRegularFamily}]{Ser26}; the budget for the denominators of the projections is the edition's \texttt{denominatorBudget}, equal to $fa(\log b)^3/(mk)$, so that $mk\log b$ times it is $fa(\log b)^4$ by definition. The final inequality is the edition's \texttt{integral\_forms\_long}, and the inequality of Theorem~\ref{thc:thm:engine} is \texttt{TwistedLattice.covolume\_add\_index\_nonneg} \cite{Ser26}.
+
+\begin{definition}\label{thc:def:aux}
+A target form $y$ is auxiliary for scalars $\gamma(\vartheta)$ if for every $m$ fold twist $\vartheta$ and every $\iota\mid\ell$ with $\ell\nmid\mathrm{Nm}\,Q(\vartheta)$ the lift $\gamma(\vartheta)\Theta_\vartheta y$ is integral at $\iota$, and every conjugate of the untwisted lift satisfies $\|\Theta_1y\|_\sigma^2\le\exp(2x_1^2b^2)$.
+\end{definition}
+
+\begin{proposition}[Input X: auxiliary forms; edition]\label{thc:in:aux}
+There are an integer $e$ and numbers $\gamma(\vartheta)\ne0$ with $\gamma(1)=1$ and $|\gamma(\vartheta)|=(\mathrm{Nm}\,Q)^{e/2}\prod_{0\le i,j<m}\tau_{ij}(\vartheta)$, such that the auxiliary forms for $\gamma$ span $\mathcal T$.
+\end{proposition}
+
+Integrality is carried back to $Y_0$ from the last path of a grid through turns, each a square identity with a constant of modulus a turn ratio.
+
+\begin{lemma}\label{thc:lem:completion}
+If $y_1,\dots,y_n$ are independent in $V$ and a set $S$ spans $V$, there are $z_1,\dots,z_{n'}\in S$ with $y,z$ a basis and $\dim V=n+n'$. If moreover $n\ge(1-4/b^2)d$ and $d=n+n'$, then $n'(2x_1^2b^2+b)\le db$.
+\end{lemma}
+
+\begin{proof}
+Extend greedily: while $y$ with the chosen $z$ does not span, some member of $S$ lies outside the span; add it. For the bound, $n'\le4d/b^2$, so $n'(2x_1^2b^2+b)\le4d(2x_1^2+1/b)=d(8x_1^2+4/b)\le db$, using $8x_1^2+4/b\le b$.
+\end{proof}
+
+\begin{theorem}[The inverse ratio]\label{thc:thm:invratio}
+Let $\xi_\iota$ have small ratios and satisfy the bound of Input L. Then
+\[
+\mathrm{ht}\Bigl(\iota\mapsto\frac{Z(1)}{Z(\xi_\iota)}\Bigr)\ \le\ d\,\bigl(b+fa\log^4b-\mathcal A\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thc:thm:factor} the family is the $d$th power of the inverse scalar of Lemma~\ref{thc:lem:scalarheight} times $\prod_{j=1}^mZ_j(1)/Z_j(\xi_\iota^j)$. By Lemmas~\ref{thc:lem:scalarheight} and \ref{thc:lem:calculus}(3) the first factor has height at most $d\,m^2tx_1\le d\,b$. The product has height at most $m\cdot d(fa\log^4b/m-k\mathcal D)=d(fa\log^4b-mk\mathcal D)=d(fa\log^4b-\mathcal A)$. Add.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thc:thm:C}]
+Take $\xi_\iota$ from Input L and $e,\gamma$ from Input X. Complete $y$ to a basis $y,z$ of $\mathcal T$ with auxiliary forms $z_1,\dots,z_{n'}$ (Lemma~\ref{thc:lem:completion}). We check the hypotheses of Theorem~\ref{thc:thm:engine} for the target lattice.
+\begin{enumerate}
+\item Every $\Theta_\vartheta$ is injective: Corollary~\ref{thc:cor:inj}.
+\item $\xi_\iota$ is allowed at the prime of $\iota$: Definition~\ref{thc:def:smallratios}.
+\item $\gamma(\vartheta)\ne0$ and $\gamma(\vartheta)\Theta_\vartheta z_i$ is integral at every $\iota\mid\ell$ with $\vartheta$ allowed at $\ell$, since allowed means $\ell\nmid\mathrm{Nm}\,Q(\vartheta)$ and the $z_i$ are auxiliary.
+\item $\|z_i\|_\sigma^2=\|\Theta_1z_i\|_\sigma^2\le\exp(2x_1^2b^2)$ by Lemma~\ref{thc:lem:targetfacts}(2), so $B_{\rm sh}=2x_1^2b^2$.
+\item $B_{\rm den}=b$ by Corollary~\ref{thc:cor:gammaheight}.
+\item $B_{\rm vol}=d(b+fa\log^4b-\mathcal A)$ by Theorem~\ref{thc:thm:invratio} and Lemma~\ref{thc:lem:targetfacts}(3).
+\end{enumerate}
+Theorem~\ref{thc:thm:engine} gives $0\le\mu+2\Delta+n'(2x_1^2b^2+b)+d(b+fa\log^4b-\mathcal A)$. By Lemma~\ref{thc:lem:completion} the third term is at most $db$, so
+\[
+0\le\mu+2\Delta+2db+d\,fa\log^4b-d\mathcal A\le\mu+2\Delta+3d\,fa\log^4b-d\mathcal A,
+\]
+using $b\le fa\log^4b$ twice.
+\end{proof}
+
+\begin{remark}[What is affordable]\label{thc:rem:afford}
+Conditional on Input X with the bounds $B_{\rm sh}=2x_1^2b^2$ and $B_{\rm den}=b$ used above (and so on the formally verified, unrefereed inputs of the status paragraph), the completion of Lemma~\ref{thc:lem:completion} is not the only possibility. A smaller fraction $0<u\le1/2$ of auxiliary forms would be permitted if $u(B_{\rm sh}+B_{\rm den})$ stayed within the loss $fa\log^4b$ per dimension and the translate cost at that fraction were bounded by $d$ times a fixed power of $\log b$. Theorem~\ref{ov3:thm:ourB} gives its translate cost only at its fixed fraction, so this is a requirement and not a result. For the quoted bounds the permitted fraction from this calculation is $fa\log^4b/(2x_1^2b^2+b)=b^{-1+o(1)}$, on the data of Proposition~\ref{ov2:prop:exist} and Lemma~\ref{ov2:lem:sizes} where $a=xb$, $f\le x^{12}$, $\log x_1\le(\log b)^{1/6}$ and $x^\epsilon\le\log b$. The completion needs only $n'\le4d/b^2$, which is inside it. A saving by a fixed power of $\log b$ alone does not pay the cost.
+\end{remark}
+
+\subsection{How the losses are spent}
+
+\begin{center}
+\small\begin{tabular}{@{}p{0.40\linewidth}p{0.22\linewidth}p{0.30\linewidth}@{}}
+\toprule
+source & cost per dimension & where\\
+\midrule
+completion: auxiliary forms, scalars $\gamma$ & $b$ & Lemma~\ref{thc:lem:completion}, Corollary~\ref{thc:cor:gammaheight}\\
+ratios $\mathcal R_{ij}$ in the chain & $m^2tx_1\le b$ & Lemma~\ref{thc:lem:scalarheight}\\
+single lifts, denominators & $fa\log^4b$ & Input L\\
+single lifts, gain & $-mk\mathcal D=-\mathcal A$ & Input L\\
+\midrule
+total & $\mathcal A-3fa\log^4b$ on the left & Theorem~\ref{thc:thm:C}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{What the proof rests on.} Inputs R and S are of a kind a specialist can assess: Rallis' formula in the convergent range is classical, and the squares are an exchange identity plus finite linear algebra. Inputs L and X are where most of the mathematics of Theorem C lies: the first is the Selmer group argument (a twist for each prime whose first $m$ powers have short Selmer groups), the second the construction of short integral forms by turns along a grid. All four, and the further statements named in the status paragraph, are formally verified in the edition \cite{Alp26}, not refereed. What the chapter adds is the reduction of Theorem C to them: the heights, the engine, the triangle and the factorisation, with the assembly arithmetic, are proved above.

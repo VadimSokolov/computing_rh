@@ -1,0 +1,179 @@
+% Volume III, chapter "Theorems A, B and C: sharpenings, models and readings": an exact one variable model of the Gram determinant of Theorem C, and a map of the proof of Theorem C in the exposition of the compact edition. Source: misc/reviews/nick-chapters-29nov-v2/source/rh_chapters_29nov_for_vadim/9_theorem_c_harder/theorem_c_harder.tex, refereed in misc/reviews/nick-chapters-29nov-v2/review/opus_V6.md (M1 to M8 applied); numbers from the Hopper recomputation (misc/vol3/verify/LEMA/results.md, section V6).
+\section{An exact model of the Gram determinant of Theorem C in one variable}\label{exc:sec:model}
+
+The Gram model of Section~\ref{otc:sec:modular} has a shifted family for which the determinant can be evaluated exactly. Nothing in this section proves, or comes close to proving, Theorem~\ref{thc:thm:C}: the model has no main term, no index and no covolume bound, and the closed form below is an identity for a determinant, not an inequality of the type of Theorem~\ref{thc:thm:C}. Its use is to show what an exact evaluation does and does not carry. The symbols are those of Section~\ref{thc:sec:setting} where they overlap; the Hankel size is written $g$ and the shift $u\in\{1,5\}$ to avoid its letters.
+
+Let $A_n=\mathrm{sl}^{(n)}(0)$ be the derivatives of the lemniscate sine ($A_n=0$ unless $n\equiv1\pmod4$; $A_1,A_5,A_9,A_{13}=1,-12,3024,-4390848$, Theorem~\ref{mql:thm:kummer}). For $u\in\{1,5\}$ put
+\[
+\Upsilon_g(u)=\det\bigl(A_{u+4(i+j)}\bigr)_{0\le i,j<g}.
+\]
+
+\paragraph{Reduction to Hankel determinants.} In the normalisation of Section~\ref{otc:sec:modular} the Gram determinant of the $g$ vectors $\sum_{j<g}A_{e_j+4i}z^{e_j}$, $e_j=u+4j$, for the norm $\langle z^e,z^e\rangle=e!$, is $H=\det(MWM^{T})$ with $M_{ij}=A_{u+4(i+j)}$ and $W=\operatorname{diag}(e_j!)$. The matrix $M$ is square, so
+\begin{equation}\label{exc:eq:gram}
+\log H=2\log|\Upsilon_g(u)|+\sum_{j<g}\log e_j!\,.
+\end{equation}
+(With the weights $1/e!$ on the coefficients instead, as in some versions of the outline, $H$ would be $\Upsilon_g(u)^2/\prod e_j!$; the shares of the primes below depend on this choice, and we follow Section~\ref{otc:sec:modular} throughout.)
+
+\paragraph{The closed forms.} The Hankel determinants of the lemniscate derivatives come from Rogers' continued fraction for the Jacobi function $\mathrm{sn}$ at the lemniscatic modulus $k^2=-1$ (Rogers \cite{Rogers07}, Flajolet \cite{Flajolet80}, Milne \cite{Milne02}); for $u=1$ the evaluation is Theorem~\ref{mqg:thm:hankel} (with its proof, and $H_g=\Upsilon_g(1)$ there). The same fraction gives the shifted family, by the odd contraction in place of the even one.
+
+\begin{proposition}[Hankel determinants of the lemniscate derivatives]\label{exc:prop:hankel}
+For every $g\ge1$,
+\[
+\Upsilon_g(1)=\prod_{i=1}^{g-1}\bigl[(4i-3)(4i-2)^2(4i-1)^2(4i)^2(4i+1)\bigr]^{g-i},
+\]
+\[
+\Upsilon_g(5)=(-12)^g\prod_{i=1}^{g-1}\bigl[(4i-1)(4i)^2(4i+1)^2(4i+2)^2(4i+3)\bigr]^{g-i}.
+\]
+\end{proposition}
+
+\begin{proof}
+For $\mathrm{sl}=\mathrm{sn}(\cdot,i)$ the Rogers fraction has all $b_n=0$ and $\lambda_n=-(2n-1)(2n)^2(2n+1)$, so it is a fraction in $z^2$ whose even and odd contractions are Jacobi fractions with $\alpha_i=\lambda_{2i-1}\lambda_{2i}$, respectively $\alpha_i=\lambda_{2i}\lambda_{2i+1}$, and with first coefficients $1$, respectively $\lambda_1=-12=A_5$. The Heilermann formula for the Hankel determinants of a Jacobi fraction (the one used for Theorem~\ref{mqg:thm:hankel}) gives $A_u^g\prod_{1\le i<g}\alpha_i^{g-i}$ in both cases. The products $\lambda_{2i-1}\lambda_{2i}$ and $\lambda_{2i}\lambda_{2i+1}$ are the two bracketed products. The product runs over $i\ge1$: the term $i=0$ would be zero and does not occur.
+\end{proof}
+
+The formulas were verified exactly (exact integer determinants) for both $u=1$ and $u=5$ and every $g\le64$. For a general modulus (the values $k^2=0.3$, $k=\sqrt2-1$ and $k^2=-1$, size at most $8$) the Hankel determinants of $\mathrm{sn}$ agree with $\prod_{i<g}\lambda_i^{g-i}$ (with $\lambda_n=k^2(2n-1)(2n)^2(2n+1)$) and the Jacobi fraction with $b_n=-(1+k^2)(2n+1)^2$, to the working precision of a numerical check with relative error below $10^{-240}$.
+
+\begin{corollary}[Exact Gram determinant of the model]\label{exc:cor:exact}
+For $u\in\{1,5\}$ the Gram determinant $H$ above is the positive integer given by \eqref{exc:eq:gram} and Proposition~\ref{exc:prop:hankel}. There is no error term.
+\end{corollary}
+
+\paragraph{What the formula says about primes.} The factor $(4i-3)(4i-2)^2(4i-1)^2(4i)^2(4i+1)$ is a product of integers at most $4i+1$, so every prime divisor of $\Upsilon_g(1)$ is at most $4g-3$ (Corollary~\ref{mqg:cor:sym}). Exact factorisation gives the following (the logarithm is that of the exact determinant).
+
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$g$ & $\log\Upsilon_g(1)$ & inert share & split share & largest prime\\
+\midrule
+4 & 73.91 & 0.438 & 0.187 & 13\\
+8 & 477.74 & 0.457 & 0.252 & 29\\
+16 & 2650.25 & 0.468 & 0.298 & 61\\
+32 & 13541.39 & 0.481 & 0.324 & 113\\
+64 & 65811.20 & 0.489 & 0.345 & 251\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The shares are those of $\log\Upsilon_g(1)$ carried by the primes $\equiv3\pmod4$ (inert in $\mathbb Q(i)$) and $\equiv1\pmod4$ (split); the rest is the share of $2$ ($0.375$, $0.290$, $0.234$, $0.195$, $0.166$). Largest prime means the largest prime at most $4g-3$ that divides $\Upsilon_g(1)$, which is $4g-3$ itself only when that number is prime. The inert share appears to tend to one half (an extrapolation from five values) and the split share is below it, in line with $v_p(\Upsilon_g(1))\sim4g^2/(p-1)$ at inert and split primes alike (Corollary~\ref{mqg:cor:sym}).
+
+Three remarks say how little the exactness carries.
+
+\begin{remark}[Smoothness is a feature of the shifts $1$ and $5$]\label{exc:rem:smooth}
+That $\Upsilon_g(1)$ is a product of integers at most $4g-3$, and so a smooth number, is special to the shifts where Rogers' fraction applies directly. The outline \cite{Rub26b} reports large prime factors in the same determinants for the shifts $101$ and $501$ (not seen by us), where no closed form of this kind is known. The exact formula is therefore not a model of the arithmetic of Theorem~\ref{thc:thm:C}: it is a model of the structure of one family in which Legendre's formula applies.
+\end{remark}
+
+\begin{remark}[No prime sum information]\label{exc:rem:legendre}
+By \eqref{exc:eq:gram} and Legendre's formula every prime enters $\log H$ with an explicit multiplicity, split primes as much as inert ones. In the model, the lemniscate analogue of Theorem A (Theorem~\ref{abc:thm:lem}; the divisibility of the derivatives at the inert primes, with the remainder $E_3(x)$ of the prime sum over $p\equiv3\pmod4$) would be compared with a value that is already fixed by factorials. Reading the two against each other can give Chebyshev type information; we see no way to extract the square root cancellation of the prime sum from it, but this is a reading and not a theorem. As in Section~\ref{otc:sec:modular}, the inert primes carry only a fraction of $\log H$, so divisibility at the inert primes alone cannot match the main term. What Theorem~\ref{thc:thm:C} needs beyond the model is a lower bound for a quantity in which inert and split primes enter differently; in the proof this is where twists enter (Section~\ref{exc:sec:map}), and an exact formula that treats all primes alike does not supply it.
+\end{remark}
+
+\begin{remark}[Addition formulas]\label{exc:rem:addition}
+Rogers derived the continued fraction from the addition theorem for $\mathrm{sn}$. The exact evaluation of the main term in the proof of Theorem~\ref{thc:thm:C} comes from Rallis' inner product formula (Input R, Proposition~\ref{thc:in:rallis}), which is of the same kind for theta lifts. Whether Gram matrices of CM theta derivatives along a chain admit a Rogers type evaluation as products of local factors is a question we cannot answer.
+\end{remark}
+
+\paragraph{Positivity, and determinacy.} The closed forms give a positivity statement, which is again a property of the model.
+
+\begin{proposition}[Stieltjes positivity of the lemniscate moments]\label{exc:prop:stieltjes}
+$A_{4m+1}=(-1)^m|A_{4m+1}|$, and there is a positive measure $\mathsf m$ on $[0,\infty)$ with $|A_{4m+1}|=\int_0^\infty t^m\,d\mathsf m(t)$ for all $m\ge0$. Equivalently, $\sum_m|A_{4m+1}|(-y)^m$ is, as a formal series, the expansion of the Stieltjes fraction $1/(1+w_1y/(1+w_2y/(1+\cdots)))$ with $w_n=(2n-1)(2n)^2(2n+1)>0$. The moment problem is indeterminate: the measure $\mathsf m$ exists and is not unique.
+\end{proposition}
+
+\begin{proof}
+Replacing $y$ by $-y$ turns the coefficients $\lambda_n<0$ of the contracted fraction into $w_n=-\lambda_n>0$ and the sign pattern into $(-1)^m$. By Proposition~\ref{exc:prop:hankel} both Hankel families of $|A_{4m+1}|$ are positive: $\det(|A_{4(i+j)+1}|)=\Upsilon_g(1)>0$ and $\det(|A_{4(i+j)+5}|)=12^g\prod(\cdots)>0$. By Stieltjes' theorem a sequence with both families positive is the moment sequence of a positive measure on $[0,\infty)$. For determinacy write the Stieltjes fraction of $\sum_m|A_{4m+1}|(-1)^mz^{-m-1}$ as $1/(\varsigma_0z+1/(\varsigma_1+1/(\varsigma_2z+\cdots)))$, with $\varsigma_0=1$ and $\varsigma_n=1/(w_n\varsigma_{n-1})$ for $n\ge1$. Then $\varsigma_{2n}=\prod_{i\le n}w_{2i-1}/w_{2i}=\prod_{i\le n}(4i-3)(4i-2)^2/((4i)^2(4i+1))$ and $\varsigma_{2n+1}=\varsigma_1\prod_{i\le n}w_{2i}/w_{2i+1}=\varsigma_1\prod_{i\le n}(4i-1)(4i)^2/((4i+2)^2(4i+3))$, both of order $n^{-2}$, so $\sum_n\varsigma_n<\infty$. By Stieltjes' criterion (a Stieltjes moment problem is determinate if and only if this series diverges) the problem is indeterminate. The moments grow like $(4m+1)!\,R^{-4m}$ with $R=\varpi/\sqrt2$ ($\varpi$ the lemniscate constant), too fast for Carleman's condition, in agreement.
+\end{proof}
+
+The sign pattern holds for $m<500$ and both Hankel positivities were verified exactly for $g\le10$. The coefficients $\varsigma_n$ are all positive (exact rationals, $n\le10^4$), $n^2\varsigma_n$ tends to two limits according to the parity of $n$, and the partial sums of $\sum_{n\ge1}\varsigma_n$ are $0.1917$ at $n=10$, $0.2146$ at $n=10^3$ and $0.2148$ at $n=10^4$, increasing to a limit of about $0.2149$. To first order one representing measure is the image of $4R^{-2}se^{-s}ds$ under $s\mapsto(s/R)^4$, which reproduces $|A_{4m+1}|\sim4(4m+1)!\,R^{-4m-2}$ (checked for $m\le500$). Positivity of this kind is of the type of the positivity statements of the Thorin programme (Chapter~\ref{mq:ch:main} and its sequel), and like the Hankel formula it is blind to the arithmetic of the primes.
+
+\section{Theorem C in the natural language manuscript}\label{exc:sec:map}
+
+The compact edition of the Lean proof has a natural language exposition \cite{Jin26}, by K. Jin, of the argument attributed to Alp\"oge and Claude. The proof itself is formally verified in Lean as part of the edition \cite{Alp26,LeanFRO26}, not refereed; the exposition is an unrefereed working draft, and what follows describes it as written (``as described in \cite{Jin26}''). Matching its steps with the inputs of Sections~\ref{thc:sec:setting} to \ref{thc:sec:assembly} is a human reading, compared with the TeX sources of the exposition by a referee, not a formal statement.
+
+\paragraph{The proposition.} Theorem C appears there as the proposition ``Lower bound for the covolume'': for independent $y_1,\dots,y_n$ in the good space with $n\ge(1-4/b^2)d$, index at most $\Delta$, and every conjugate volume at most $e^{V}$, one has
+\[
+d\,(\mathcal A-3fa\log^4b)\le V+2\Delta,
+\]
+which is Theorem~\ref{thc:thm:C} with $\mu=V$ (the exposition writes $D$, $H$ and $\delta$ for $d$, $\mathcal A$ and $\Delta$). Put $\mathcal B=fa\log^4b$ for the loss, and write $B_0=\mathcal B'/(mk)$ with $\mathcal B'=fa(\log b)^3$, so that $\mathcal B'\log b=\mathcal B$; the exposition's $\mathfrak U=\mathcal A/(mk)=\mathcal D$ in the notation of Section~\ref{thc:sec:setting}.
+
+\paragraph{The ten steps.} The proof runs through the following steps, all in the notation just fixed.
+\begin{enumerate}
+\item \emph{Heights.} A family indexed by places has height at most $C$ if there are a multiplier $z\in\mathbb C^\times$ and local bounds with $|\sigma z|\le e^{A}$ at every automorphism $\sigma$, $\|zF_\iota\|_\iota\le\ell^{E_\ell}$ and $A+\sum_\ell E_\ell\log\ell\le C$. The key fact is that height $\le C$ for the constant family $1$ forces $C\ge0$ (the product formula): this is Definition~\ref{thc:def:height} and its consequence in Section~\ref{thc:sec:heights}, in which the quantity at a place may depend on the place, so that the twist can vary with the prime.
+\item \emph{The objects.} The squared volumes of the single lifts and of the chain are $Z_j$ and $Z$ of Section~\ref{thc:sec:setting}.
+\item \emph{Rallis and the rank one values.} The volumes of single lifts are evaluated through Hecke $L$ values, and the height of the scalar ratios is bounded by $10mx^{999}+k(6B_0-\mathcal D)$. This is where the main term $\mathcal A$ enters.
+\item \emph{Exchange.} A normalised exchange theorem and a determinant matching proposition for the comparison forms, which carry scalars whose squares are ratios of Gamma type factors.
+\item \emph{The finite places.} For a twist satisfying the strict Selmer bounds, the comparison Gram determinant on the original lattice is bounded at $\ell$ by $\exp(dr B_\ell\log\ell)$, using the integral relations of lift projections (denominators) and the Galois representations of row and column systems.
+\item \emph{One lift.} Steps 3 to 5 give $\mathrm{ht}(Z_j(1)/Z_j(\vartheta_\iota^{\,j}))\le dk(B_0\log b-\mathcal D)$, which is the bound $d(\mathcal B/m-k\mathcal D)$ of Proposition~\ref{thc:in:single}.
+\item \emph{The chain.} A weighted triangle of lifts and a passage from single lifts to the chain give $Z(\vartheta)=|c(\vartheta)|^d\prod_jZ_j$ with a height bound $2m^2tx^{999}$ on the scalar, hence $\mathrm{ht}(Z(1)^2/Z(\vartheta_\iota)^2)\le2d(2\mathcal B-\mathcal A)$. This is the triangle and the factorisation of Sections~\ref{thc:sec:triangle} and \ref{thc:sec:chain}.
+\item \emph{Completion.} Complementary forms, $d-n$ of them, are constructed through an explicit period identity from an enlarged unitary group, with controlled denominators and archimedean size; with Cauchy and Schwarz in the exterior power and the index condition at the finite places they give $\mathrm{ht}(Z(\vartheta_\iota)/Z(1))\le V+2\Delta+db$.
+\item \emph{Conclusion.} The product of the two ratios of steps 7 and 8, squared appropriately, is $1$, so its height is nonnegative by step 1. This gives $d(\mathcal A-2\mathcal B-b)\le V+2\Delta$, and $b\le\mathcal B$ gives the proposition.
+\item \emph{The twists.} One tame anticyclotomic character $\vartheta_\iota$ at each place, whose first $m$ powers satisfy at once the Selmer length bounds and the normalised $L$ value bounds, with budgets $\sum_\ell B_\ell\log\ell\le B_0$ over every finite set of primes. It is built by Galois representations for the cuts, local conditions at auxiliary primes, a polynomial specialisation lemma proved with Gauss norms on discs, and a uniform bound for odd cocycles; the crystalline, first order return and row and column appendices supply its inputs.
+\end{enumerate}
+
+\paragraph{Matching with the inputs.} The proof of Theorem~\ref{thc:thm:C} in Section~\ref{thc:sec:assembly} takes four statements of the edition as inputs and proves the rest. The table gives, for each input, the steps of the exposition that correspond to it.
+
+\begin{center}
+\small
+\begin{tabular}{p{1.7in}p{3.15in}}
+\toprule
+Input of Section~\ref{thc:sec:assembly} & Steps of the exposition\\
+\midrule
+R, Rallis' formula (Proposition~\ref{thc:in:rallis}) & 3 and 4 (volumes through Hecke values, comparison forms)\\
+S, the squares of the triangle (Proposition~\ref{thc:in:squares}) & 4 and 7 (exchange and the chain identity)\\
+L, single lifts at good twists (Proposition~\ref{thc:in:single}) & 5, 6 and 10 (finite places, one lift, simultaneous twists)\\
+X, auxiliary forms (Proposition~\ref{thc:in:aux}) & 8 (completion)\\
+Section~\ref{thc:sec:heights}, product formula and heights & 1 and 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Where the twist and the denominator enter.} Step 10 is the hard statement that Input L packages: for each place $\iota$ there is one finite order tame character $\vartheta_\iota$ such that every power $\vartheta_\iota^{\,j}$, $1\le j\le m$, satisfies the determinant bound and the bounds on the inverses of the values, the engine being a lemma on the length of the strict Selmer cocycles of the twisted lattice. The denominator budget at $\ell$ of step 5 has the shape
+\[
+B_\ell=h_2^{27}\bigl(c_\ell+v_\ell(X_{\rm odd})\bigr)+4fL_\ell,\qquad h_2=r^8,
+\]
+as described in \cite{Jin26}, where $c_\ell$ comes from the order of a product of finite general linear groups, $X_{\rm odd}$ bounds an odd class group term and $L_\ell$ is built from factorial valuations. The factorial piece lives at primes up to about twice a parameter of the data, which is where the lemniscate models show their structural excess (Section~\ref{otc:sec:modular}). That correspondence is a heuristic reading, and the models of this chapter do not prove it.
+
+\paragraph{The archimedean values.} In the rank one step each present Euler factor of a Hecke $L$ function at $h'>7m/2$ is bounded in the exposition by $2\,\mathrm{N}w^{-2}$ in absolute logarithm, summing to at most $4f$. For a unitary character $\chi$ of a CM field of degree $2f$ one has $|\log L(h',\chi)|\le\log\zeta_E(h')\le2f\log\zeta(h')$, about $2f\cdot2^{-h'}$ for large $h'$, since $\log L$ is the integral of $\chi$ against the nonnegative L\'evy measure of $\log\zeta_E$. The gain is real and irrelevant to the proof: these terms are absorbed in $B_0$, which is much larger than $x^{1001}$.
+
+\section{Sharpenings of the exposition}\label{exc:sec:sharp}
+
+This section reads the exposition \cite{Jin26} again and asks where its own inequalities give more than it carries forward. The exposition is an unrefereed natural language text, and the Lean proof it describes is formally verified, not refereed \cite{Alp26,LeanFRO26}. Everything below is derived here from the exposition's inequalities, not formally verified, and concerns the natural language text, not the Lean edition. We use the exposition's notation: $\log b=x^{\varepsilon}$ with $0<\varepsilon<1/100$ fixed, $\eta=b^{-2}$, $\mathcal B=fa(\log b)^3$, $\mathcal B_{\rm cov}=\mathcal B\log b$, $f=\varphi(q_0)|A|$, and $\sqrt x\le m\le2\sqrt x$. In the covering step, $D$ is the target dimension, $d_c\ge1$ the dimension of the image adjoined at each step and $t$ the current defect, with $t=1$ at the start. The exposition proves that each adjoined image lowers the defect by at least $(t/2-\eta)d_c/D$, stops when $t\le4\eta$, and then charges the potential $5D\log(1+t/\eta)$, so that the translates $T$ have index cost $|T|\,d_c\,\mathcal B$ with $|T|\,d_c\le5D\log(1+b^2)$. The main inequality of the Lean edition is not used here.
+
+\begin{proposition}[Sharper covering]\label{exc:prop:cover}
+Under the drop estimate above, and for $b\ge1000$, the construction stops after adjoining translates with $|T|\,d_c\le2DK$, where $K=\log\frac{1-2\eta}{2\eta}=2\log b-\log2+o(1)$. Hence $|T|\,d_c\le(4\log b+O(1))D$, against $10D\log b$ for the exposition's potential: the ratio tends to $0.40$ ($0.386$ at $\log b=10$).
+\end{proposition}
+
+\begin{proof}
+Put $u=t-2\eta$ and $z=d_c/(2D)$. A step lowers $t$ by at least $(t/2-\eta)d_c/D=zu$, so $u'\le(1-z)u$, and the construction stops once $u\le2\eta$. Start from $u_0=1-2\eta$. Dimension argument. If $z\ge1$ the first step stops the construction, and the cost is $d_c=2Dz$; the defect cannot drop by more than $1$, so $z(1-2\eta)\le1$ and $z\le1/(1-2\eta)\le K$ for $b\ge1000$, whence the cost is at most $2DK$. If $0<z<1$, a step that does not stop leaves $u>2\eta$, so at most $k<K/(-\log(1-z))$ steps precede the last. The series gives $-\log(1-z)\ge z+z^2/2+z^3/4+\cdots=z/(1-z/2)$, hence $k<K(1-z/2)/z$ and the total cost, last step included, is at most $2Dz(k+1)\le2D\big(K(1-z/2)+z\big)\le2DK$, since $K\ge2$. The last step is thus charged its own $d_c$ and no bound $d_c\le D$ is assumed.
+\end{proof}
+
+The exposition's potential gives the same shape with the factor $5$ where this proof has $2$. The book's Theorem~\ref{abc:thm:cover} needs an operator norm hypothesis, which this proof does not.
+
+\paragraph{The constant $12$.} The exposition combines the two covolume bounds into $m\mathcal R\le4\mathcal B_{\rm cov}+4x^{99}+2\delta/D$, with $\delta\le|T|\,d_c\,\mathcal B$ the index. With $\delta\le5D\log(1+b^2)\mathcal B$ the last term is $(20+o(1))\mathcal B_{\rm cov}$, so $m\mathcal R\le(24+o(1))\mathcal B_{\rm cov}$, which the exposition rounds to $\mathcal B_{\rm cov}\log b$. With Proposition~\ref{exc:prop:cover}, $2\delta/D\le4K\mathcal B\le(8+o(1))\mathcal B_{\rm cov}$, and since $a\ge xb$ and $f\ge1$ give $x^{99}=o(\mathcal B)$,
+\[
+m\mathcal R\le(12+o(1))\mathcal B_{\rm cov}=(12+o(1))\,fa(\log b)^4 .
+\]
+The same constant $12$ is reached for the outline in Section~\ref{abc:sec:cover}, under the operator norm hypothesis.
+
+\paragraph{The Behrend ratio.} The exposition constructs $B$ from a Behrend type set with a fixed integer $\varkappa>264/\varepsilon$ and proves $|A|\le243s\,2^s$ and $|B|>2^s/(2^\varkappa\varkappa\,x^{\varepsilon/6}(2^{22}x^{11})^{2/\varkappa})$ with $s\le32\log x$; it observes the strict inequality $22/\varkappa<\varepsilon/12$ at the end of the construction and then uses only $|A|\le|B|\log b=|B|x^{\varepsilon}$. Carrying the saving into the final division, the same inequalities give
+\[
+\frac{|A|}{|B|}<243s\,\varkappa\,2^\varkappa\,x^{\varepsilon/6}(2^{22}x^{11})^{2/\varkappa}\le C_\varkappa(\log x)\,x^{\varepsilon/4-\gamma},\qquad\gamma=\frac\varepsilon{12}-\frac{22}\varkappa>0,
+\]
+so that $|A|/|B|=o(x^{\varepsilon/4})$. The credit for the $\varepsilon/4$ saving belongs to the exposition.
+
+\begin{proposition}[Sharpened second scale bound]\label{exc:prop:sharp}
+For each fixed $\varepsilon\in(0,1/100)$, derived here from the exposition's inequalities, not formally verified,
+\[
+R_{q_0}(x)\le(12+o(1))\,\varphi(q_0)\,x^{-1/2+17\varepsilon/4}+O_{q_0,d,\varepsilon}(x^{-2}),
+\]
+in place of the exposition's $\varphi(q_0)x^{-1/2+6\varepsilon}+O(x^{-2})$.
+\end{proposition}
+
+\begin{proof}
+The distribution identity of the exposition is $\mathcal R=a\{|B|(R_{q_0}(x)-R_{q_0}(x_1))+|A|R_1(x_1)\}$. Divide the displayed bound for $m\mathcal R$ by $ma|B|$ and use $f=\varphi(q_0)|A|$:
+\[
+R_{q_0}(x)\le(12+o(1))\varphi(q_0)\frac{|A|}{|B|}\frac{(\log b)^4}m+|R_{q_0}(x_1)|+\frac{|A|}{|B|}|R_1(x_1)|.
+\]
+Insert $|A|/|B|\le x^{\varepsilon/4}$, $(\log b)^4=x^{4\varepsilon}$, $m\ge\sqrt x$ and the exposition's bounds $O(x^{-3})$ for both tails; the exponent is $4\varepsilon+\varepsilon/4-1/2$.
+\end{proof}
+
+In the passage to all characters the condition $\varepsilon<(\beta-\frac12)/6$ may be relaxed to $\varepsilon<\frac4{17}(\beta-\frac12)$, keeping $\varepsilon<1/100$.
+
+\begin{remark}[Smaller scales, conditional]\label{exc:rem:small}
+A reading of the exposition suggests that $\log b=x^{\varepsilon}$ could be replaced by scales with $\log\log b$ of order $\sqrt{\log x\log\log x}$, using the prime number theorem for a fixed modulus at the second scale, a Linnik type estimate for the marked primes and a Behrend parameter growing with $x$, and that the loss would then be $x^{-1/2}\exp\big(78\sqrt{\log x\log\log x}\big)$ for large $x$, the constant $78$ being the corrected value (the ratio $|A|/|B|$ is bounded by $e^{6\ell}$, $\ell=\log\log x_1$, and the expression at $\log x=10^8$ takes the value $76.3$, not $76$; the grid check agrees). This rests on a one pass reading of every lower bound on $b$ and $x_1$ in the exposition and on the transfer of its comparison propositions to the new scales, neither of which has been verified. We state it as an expectation only, not verified.
+\end{remark}

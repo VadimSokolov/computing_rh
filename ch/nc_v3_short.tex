@@ -1,0 +1,264 @@
+% Volume III, last chapter: a short probabilistic deduction of the Riemann hypothesis from one inequality (prefix sp:). Source: misc/papers/short_proof_v3/a_short_probabilistic_proof.tex; reviews misc/reviews/nick-short-proof-1dec*/review. Numbers: misc/vol3/verify/SHORT*/results*.md.
+\section{A short deduction of the Riemann hypothesis from one inequality}\label{sp:sec:short}
+
+We deduce the Riemann hypothesis from a single statement, (E) below, which we extract from the construction of Alp\"oge and Claude, formally verified in Lean and not refereed \cite{Alp26,LeanFRO26}, as written by Liu \cite{Liu26c}, and which we do not prove here. The arithmetic geometry lies in the source of (E) in \cite{Liu26c}, not in the statement. It is a one sided bound for a mean of twisted prime sums, which there comes from an entropy inequality for a positive definite matrix. The aim is to show how little the deduction depends on arithmetic: the rest is probability and classical analysis, and most of it is already in this volume, so that the chapter states those results in one line and cites them.
+
+Status. This is a conditional deduction. The theorem itself, the Riemann hypothesis and its extension to Dirichlet $L$ functions, is formally verified in Lean and not refereed \cite{Alp26,LeanFRO26,Ser26}. The half plane $\Re s>\frac78$ is a theorem \cite{OAI26a}. The inequality (E) is not the edition's main inequality of Part~I (Section~\ref{ov1:sec:outline}), which is $m\cdot{\rm rem}\le fa(\log b)^5$ of \cite{Ser26}, and it is not the inequality (M) of Chapter~\ref{mq:ch:main}; no implication between (E) and either is claimed, and (E) is the form of the arithmetic input that the deduction below uses.
+
+\subsection{The idea in four lines}\label{sp:sec:idea}
+
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item The Riemann hypothesis says that one measure, the Thorin measure $\mathcal U$ of the reciprocal $\xi$ function, is nonnegative: it is the sum of atoms $\delta_{\gamma^2}$ over the positive ordinates $\gamma$ of the zeros, with multiplicity (Theorem~\ref{cx:thm:rhmin}, Corollary~\ref{cor:hcm}, Corollary~\ref{pol:cor:equiv}). The generalised gamma convolutions are those of Thorin \cite{Thorin} and Bondesson \cite{Bondesson}.
+\item Whether a measure is nonnegative can be decided on the real line: a Laplace transform of a nonnegative measure first fails at a real point (Landau, Theorem~\ref{ov2:thm:landau}), and complete monotonicity is a condition on $s>0$ alone (Bernstein, Bondesson). No complex zero has to be located.
+\item On the prime side $\mathcal U$ appears, through the kernel $2\sin^2$ (Lemma~\ref{rz:lem:P1}, Theorem~\ref{gl:thm:sinsq}), as the slack in the sharp Chebyshev inequality (Theorem~\ref{qt:thm:sharp}, credited to Zhao there), a one sided bound for a Ces\`aro mean $R$ of Chebyshev's prime sum (so $R(x)=\mathcal G(x)/x$) with the constant $F_0=2+\gamma_{\rm E}-\log4\pi$. A bound for $R$ from above shows the measure.
+\item The bound for $R$, in a twisted form and only for sparse $x$, is the single assumption and the only place where new arithmetic enters. Its source is an entropy inequality for one positive definite matrix.
+\end{enumerate}
+
+What is claimed is this. The deduction of the Riemann hypothesis from (E) is complete for the modulus $8$ and for the modulus $18480$ of \cite{Liu26c}: in both cases the twist is chosen by an elementary count (Proposition~\ref{sp:prop:anyq}); the density theorem of Heath-Brown \cite{HeathBrown95} is needed only for $(\mathrm E_\Theta)$ with $\Theta>\frac12$. Hypothesis (E) is not proved here. In \cite{Liu26c} it follows from Propositions 5.1 and 5.2, by Proposition 5.3, the choice of parameters of Section 4 of \cite{Liu26c} and Proposition 47.1; we follow that reduction (Theorem~\ref{sp:thm:C} and Section~\ref{sp:sec:outline}) but not the proofs of Propositions 5.1 and 5.2.
+
+\subsection{What the volume already proves}\label{sp:sec:known}
+
+The deduction uses only the following, each proved elsewhere in this volume or in Volumes I and II. Notation: $\Lambda$ is von Mangoldt's function, $h=\log x$, $q$ a modulus with $8\mid q$, $\varphi=\varphi(q)$, $d$ a prime in a fixed reduced class modulo $q$ with $d\equiv7\bmod8$, $\psi_d=(\cdot/d)$, $\lambda_d(n)=\mathbb 1\{n\equiv1\bmod q\}\Lambda(n)(1-\psi_d(n))$, and $R_d(x)=\sum_{n\le x}\lambda_d(n)(\frac1n-\frac1x)-\frac{\log x}{\varphi}-c_d$ the remainder, with $c_d$ its constant (Section~\ref{ov2:sec:rem}). $Z(s)=(s-1)\prod_{\chi\bmod q}L(s,\chi)$, $Z_d(s)=\prod_{\chi\bmod q}L(s,\chi\psi_d)$, and $m(\rho)$, $m_d(\rho)$ are their orders of vanishing at $\rho$. The classical case is $q=1$ without twist, with remainder $R$.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Thorin form and real line criterion:} Theorem~\ref{cx:thm:rhmin} and Corollary~\ref{cor:hcm}.
+\item \emph{The $2\sin^2$ lemma:} Lemma~\ref{rz:lem:P1}, Theorem~\ref{gl:thm:sinsq}. The kernel is nonnegative, so it carries positivity of a L\'evy measure to positivity of a Thorin density.
+\item \emph{The sharp Chebyshev inequality with $F_0$:} Theorem~\ref{qt:thm:sharp}, whose items give, with Proposition~\ref{qt:prop:riesz} for the equivalence of $R(x)\le Cx^{\beta-1}$ for every $\beta>\frac12$, that of the sharp inequality and of the Riemann hypothesis, and the slack as a $2\sin^2$ transport of the Thorin measure. For $2\le x\le2\cdot10^{10}$ the slack is positive, with minimum $0.0214972$ near $x=3.4186\cdot10^7$, and at least $0.0244$ on $[10^8,2\cdot10^{10}]$ (computed at every prime power and at the interior extremum of every gap, in floating point).
+\item \emph{Random evaluation, Ces\`aro means and sparse arguments:} Proposition~\ref{mq:prop:means} and Remark~\ref{mq:rem:sparse}. The means are $R_d^{(k)}(x)=\E R_d(xV_k)$ with $V_k$ of density $k(1-v)^{k-1}$ on $(0,1)$ and $R_d^{(0)}=R_d$, and a bound $R_d^{(k)}(x)\le x^{\beta-1}$ on a set meeting every interval $[y,y+y^\theta]$, $\theta\le\beta$, gives one of the same form, with another constant, for all large $x$.
+\item \emph{Landau's theorem with signed residues, the transform and residues of $R_d$, the twists avoiding a box, the one sided criterion:} Theorem~\ref{ov2:thm:landau}, Proposition~\ref{ov2:prop:res}, Lemma~\ref{ov2:lem:box}, Proposition~\ref{ov2:prop:crit}; Landau's theorem \cite{Landau05} first appeared in a paper on an assertion of Chebyshev about the primes $4k+3$ and $4k+1$. The upshot, which we call positivity: if $R_d^{(k)}(x)\le x^{\beta-1}$ for all large $x$ and $Z_d$ has no real zero in $(\beta,1)$, then $m(\rho)=m_d(\rho)$ for every $\rho$ with $\Re\rho>\beta$; and the same with $-R_d^{(k)}$ in place of $R_d^{(k)}$ when $Z$, in place of $Z_d$, has no real zero in $(\beta,1)$ (Proposition~\ref{mq:prop:means}(3)).
+\item \emph{The first rung and the Cauchy component:} Lemma~\ref{qt:lem:chat}, Theorem~\ref{qt:thm:edge}, Theorem~\ref{qt:thm:cauchy} and Theorem~\ref{qt:thm:shadowpd}: the first rung $g_1/F_0$ of the Thorin ladder is a probability law defined by the primes without hypothesis, and the Riemann hypothesis holds exactly when it has a Cauchy component of scale one half.
+\item \emph{Heat trace criteria:} Theorem~\ref{ps:thm:free}: the heat trace is completely monotone on $(0,1.70]$ and has the first $1.52\cdot10^{25}$ derivatives of the right sign, whatever the zeros above height $3\cdot10^{12}$ are \cite{PT21}; so no such order can detect an off line zero above that height.
+\item \emph{Entropy:} Remark~\ref{thc:rem:entropy}: for a positive definite Hermitian $G$ of order $N$, $J(G)=\sum_i\log G_{ii}-\log\det G\ge0$, the total correlation of a centred circular Gaussian vector, by the subadditivity of entropy \cite{CoverThomas06}.
+\end{itemize}
+
+\subsection{The hypothesis (E) and the entropy form}\label{sp:sec:hyp}
+
+The proof written in \cite{Liu26c} asserts the one sided bound for every $R_d$ and every $\beta>\frac12$. Less is required. Put $\theta_\Theta=3(1-\Theta)/(2-\Theta)$, so that $\theta_{1/2}=1$.
+
+\smallskip\noindent\emph{Hypothesis $(\mathrm E_\Theta)$}, for $\frac12\le\Theta<1$. There is a set $\mathcal D$ of primes in the class, with at least $X^{\theta_\Theta-o(1)}$ elements up to $X$, such that for every $d\in\mathcal D$ and every $\epsilon>0$ there are $x_0$ and a set $\mathcal X\subset[x_0,\infty)$ meeting every interval $[y,y+y^{\Theta}]$, $y\ge x_0$, with
+\begin{equation}\label{sp:eq:E}
+R_d^{(k)}(x)\ \le\ x^{\Theta-1+\epsilon}\qquad\text{for some integer }k=k(d,\epsilon)\ge0\text{ and every }x\in\mathcal X .
+\end{equation}
+We write (E) for $(\mathrm E_{1/2})$: a bound $x^{-1/2+\epsilon}$ from above, for some Ces\`aro mean of $R_d$, for $x$ with gaps $\sqrt x$, and for a set of primes $d$ that is not thin. This is all the new arithmetic. In \cite{Liu26c} the inequality comes from a matrix.
+
+\begin{theorem}[Entropy form of the inequality]\label{sp:thm:C}
+Fix $d$ and $x$. Let $G$ be a positive definite Hermitian matrix of order $N$ and let $A$, $\mu>0$ and $\tau\ge0$ be real numbers with
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(E1)] \emph{marginals:} $\dfrac1N\sum_{i}\log G_{ii}\le A-\mu\,R_d(x)+\tau$;
+\item[(E2)] \emph{floor:} $\dfrac1N\log\det G\ge A-\tau$.
+\end{itemize}
+Then $\mu\,R_d(x)\le2\tau-J(G)/N$. So if also (E3) $2\tau\le\mu\,x^{\Theta-1+\epsilon}$, then \eqref{sp:eq:E} holds at $x$ with $k=0$. Conversely, if $2R_d(x)\le x^{\Theta-1+\epsilon}$ then (E1) to (E3) hold with $N=1$.
+\end{theorem}
+
+\begin{proof}
+By Remark~\ref{thc:rem:entropy}, (E2) and (E1),
+\[
+A-\tau\ \le\ \frac1N\log\det G\ =\ \frac1N\sum_i\log G_{ii}-\frac{J}{N}\ \le\ A-\mu\,R_d(x)+\tau-\frac{J}{N}.
+\]
+For the converse take $G=(e^A)$, $\mu=1$ and $\tau=\max(R_d(x),0)$.
+\end{proof}
+
+The converse is a warning: that some matrix satisfies (E1) to (E3) says no more than \eqref{sp:eq:E}, up to the factor $2$, which $\epsilon$ absorbs. The matrix is how \eqref{sp:eq:E} is claimed to be proved in \cite{Liu26c}, not what is assumed. The equivalent and averaged forms of (E) are in Section~\ref{fe:sec:fe}, and the passage to (E) for compact data, with the effective existence of the data, is in Section~\ref{ie:sec:matrix} and the subsections after it.
+
+\subsection{The choice of twist}\label{sp:sec:twist}
+
+\begin{theorem}[The twist, modulus $8$]\label{sp:thm:B}
+Let $q=8$, $\frac12<\beta<1$ and $H>0$. The number of primes $d\le X$ in the class for which $Z_d$ has a zero in the rectangle $\Re s\ge\beta$, $|\Im s|\le H$ is $O_{\beta,H,\epsilon}(X^{\theta+\epsilon})$ for every $\epsilon>0$, where $\theta=3(1-\beta)/(2-\beta)<1$.
+\end{theorem}
+
+\begin{proof}
+The four characters modulo $8$ are real. For a prime $d\equiv7\bmod8$ the characters $\chi\psi_d$ are, up to an Euler factor at $2$ that vanishes only on $\Re s=0$, the real primitive characters of discriminants $-d$, $4d$, $-8d$ and $8d$, and different primes give different discriminants. By the density theorem of Heath-Brown \cite[Theorem~3]{HeathBrown95}, $\sum_\chi N(\beta,H,\chi)\ll(QH)^\epsilon Q^{3(1-\beta)/(2-\beta)}H^{(3-2\beta)/(2-\beta)}$, summed over real primitive characters of conductor at most $Q$, where $N$ counts zeros in the rectangle. Take $Q=8X$.
+\end{proof}
+
+\begin{theorem}[Main theorem]\label{sp:thm:main}
+Let $q=8$ and assume $(\mathrm E_\Theta)$. Then $\zeta(s)$ and the three $L$ functions of the nonprincipal characters modulo $8$ have no zeros in $\Re s>\Theta$. In particular (E) implies the Riemann hypothesis.
+\end{theorem}
+
+\begin{proof}
+Let $Z(\rho)=0$ with $\Re\rho>\Theta$, so $m(\rho)\ge1$. Choose $\beta$ with $\Theta<\beta<\Re\rho$ and $H>|\Im\rho|$. By Theorem~\ref{sp:thm:B} the primes $d\le X$ in the class whose $Z_d$ has a zero in the rectangle number $O(X^{\theta+\epsilon})$ with $\theta<\theta_\Theta$, while $\mathcal D$ has at least $X^{\theta_\Theta-o(1)}$ elements up to $X$. So there is $d\in\mathcal D$ such that $Z_d$ has no real zero in $(\beta,1)$ and $m_d(\rho)=0$. Choose $\epsilon<\beta-\Theta$. By \eqref{sp:eq:E} and Remark~\ref{mq:rem:sparse} (a real $y\ge x_0$ has a point $x\in\mathcal X$ with $y\le x\le y+y^\Theta$), $R_d^{(k)}(y)\le(1+C)\,y^{\Theta-1+\epsilon}\le y^{\beta-1}$ for large $y$. By positivity (Section~\ref{sp:sec:known}), $m(\rho)=m_d(\rho)=0$, a contradiction. For $\Theta=\frac12$, zeros with $\Re\rho<\frac12$ are excluded by the functional equation. Finally the principal character contributes $\zeta(s)(1-2^{-s})$ to $Z$, and the Euler factor vanishes only on $\Re s=0$.
+\end{proof}
+
+Theorem~\ref{sp:thm:main} is Proposition~\ref{mq:prop:family}(2) for $q=8$ with the weakenings of Proposition~\ref{mq:prop:means}(3) and Remark~\ref{mq:rem:sparse}(a),(c); Corollary~\ref{sp:cor:liuform} uses Remark~\ref{mq:rem:sparse}(b) instead.
+
+So for the modulus $8$ the choice of twist is a classical theorem. Many twists are needed: for one $d$, positivity says only that $Z$ and $Z_d$ have the same zeros to the right of $\beta$. Theorem~\ref{sp:thm:B} is for real characters; for a general modulus, at $\Theta=\frac12$, only a saving is needed, and that is elementary.
+
+\begin{proposition}[The twist, any modulus]\label{sp:prop:anyq}
+Let $8\mid q$ and let the class of $d$ be reduced modulo $q$ and $7$ modulo $8$. For $\frac12<\beta<1$ and $H>0$, the primes $d\le X$ in the class for which $Z_d$ has a zero with $\Re s\ge\beta$, $|\Im s|\le H$ number $O_{q,\beta,H}(X^{1-(\beta-\frac12)/32})$.
+\end{proposition}
+
+This is the count proved in the course of the proof of Proposition 46.2 of \cite{Liu26c}, which is written for every $8\mid q$ and every reduced class $7\bmod8$; the proposition itself states only that a good $d$ exists. It follows from Lemma~\ref{ov2:lem:box} with $\eta=(\beta-\frac12)/16$, since then $9\eta<\beta-\frac12$ and $\eta/2=(\beta-\frac12)/32$. The proof is a theta integral of $L(s,\chi\psi_d)$ against a mollifier built from $\mu\chi\psi_d$, the three lines theorem, and a mean square over $d$ by the P\'olya and Vinogradov inequality. No earlier density theorem is used. The edition proves the existence statement, a prime $d$ in the class for which $Z_d$ has no zero with $\Re s\ge\beta$, $|\Im s|\le H$, as \texttt{exists\_\allowbreak{}entireL\_\allowbreak{}quadTwist\_\allowbreak{}ne\_\allowbreak{}zero} \cite{Ser26}, formally verified and not refereed; its statement is printed in our check (Section~\ref{ie:sec:formal}).
+
+\begin{corollary}[The modulus of Liu]\label{sp:cor:liuform}
+Let $q=18480$ and $\frac12\le\Theta<1$, and suppose that $(\mathrm E_\Theta)$ holds with $\mathcal D$ the set of all primes $d\equiv9239\bmod q$. Then $Z$, and in particular $\zeta$, has no zero in $\Re s>\Theta$; for $\Theta=\frac12$ this is the Riemann hypothesis.
+\end{corollary}
+
+\begin{proof}
+As for Theorem~\ref{sp:thm:main}, with Proposition~\ref{sp:prop:anyq} in place of Theorem~\ref{sp:thm:B}: the class contains $X^{1-o(1)}$ primes up to $X$, more than the $O(X^{1-(\beta-\frac12)/32})$ exceptions, for every $\Theta$. The principal character contributes $\zeta(s)\prod_{p\mid q}(1-p^{-s})$, whose Euler factors vanish only on $\Re s=0$.
+\end{proof}
+
+\begin{remark}[Lean check at the modulus $18480$]\label{sp:rem:lean}
+We compiled the Sernau edition \cite{Ser26} at commit 72fead1 (Lean v4.35.0, Mathlib 56a00585) together with a file of 83 lines that proves four statements: (a) hypothesis (E) at the modulus $18480$ for every prime $d\equiv9239\bmod18480$ (theorem \texttt{ShortPaper.hypE}, from the edition's \texttt{eventually\_primeRemainder\_le\_rpow}); (b) the conclusion of Corollary~\ref{sp:cor:liuform} for $q=18480$, that no $L(s,\psi)$ modulo $18480$ vanishes for $\Re s>\frac12$ (theorem \texttt{ShortPaper.criterion\_applied}, from the edition's criterion \texttt{LFunction\_ne\_zero\_of\_primeRemainder\_le} applied to (a)); (c) the Riemann hypothesis (theorem \texttt{ShortPaper.rh\_of\_criterion}), derived from (b) alone with Mathlib only (the $L$ function of the principal character modulo $18480$ is $\zeta$ times a finite Euler product, and the functional equation reflects the zeros), without the edition's \texttt{riemannHypothesis}; and (d) that theorem of the edition. The checked chain is thus (E) at the modulus $18480$ implies no zero of any $L(s,\psi)$ modulo $18480$ with $\Re s>\frac12$, which implies the Riemann hypothesis: (E) holds and implies RH, in Lean, for the edition's statements at that commit. All four depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A second file of 66 lines proves the criterion at the modulus $18480$ and the Riemann hypothesis with (E) at that modulus as a hypothesis, importing only the edition's criterion module (17 modules, 6904 lines of the edition, Mathlib excluded); both theorems depend on the same three axioms. Not formalised are the prose proofs of this chapter, and the identification of our $R_{d,q}$ with the edition's \texttt{New.primeRemainder} is a human reading of its printed definition, term by term.  The edition is formally verified and not refereed. The comparison of the two statements, and of the edition's integer form with the constant $64\varphi(q)+3$, is in Section~\ref{ie:sec:formal}.
+\end{remark}
+
+\begin{remark}[The untwisted version]\label{sp:rem:untwisted}
+In the classical case the hypothesis reads $R(x)\le x^{\Theta-1+\epsilon}$ on a set meeting every $[y,y+y^\Theta]$. The same argument, with positivity in the classical case, then shows that $\zeta$ has no zeros in $\Re s>\Theta$, and neither Theorem~\ref{sp:thm:B} nor the set $\mathcal D$ is used. At $\Theta=\frac12$ this hypothesis is equivalent to the Riemann hypothesis, by Theorem~\ref{qt:thm:sharp}. So the untwisted version works but assumes what is to be proved, and has no known source: the matrices of \cite{Liu26c} see the primes only through $1-\psi_d(n)$.
+\end{remark}
+
+\begin{proposition}[The twisted slack: $2\sin^2$ plus $2\cos^2$]\label{sp:prop:twslack}
+Assume that all zeros of $Z$ and $Z_d$ in the critical strip lie on the line, and let $W_0$ and $W_d$ be the sums of $1/(\rho(1-\rho))$ over the zeros of $Z$ and of $Z_d$ in the critical strip, with multiplicity. Then
+\begin{multline*}
+W_0+W_d-\varphi\sqrt x\,R_d(x)=\sum_{Z(\frac12+i\gamma)=0}\frac{2\sin^2(\gamma h/2)}{\frac14+\gamma^2}\\
++\sum_{Z_d(\frac12+i\gamma)=0}\frac{2\cos^2(\gamma h/2)}{\frac14+\gamma^2}+O\bigl((1+h)e^{-h/2}\bigr).
+\end{multline*}
+\end{proposition}
+
+\begin{proof}
+As in Theorem~\ref{qt:thm:sharp} and Proposition~\ref{mq:prop:family}(3), with sums over $\gamma$ of both signs and with multiplicity, the explicit formulas for $L$ functions and the residues of Proposition~\ref{ov2:prop:res}, $\varphi\sqrt x\,R_d(x)=\sum_{Z}\frac{\cos\gamma h}{\frac14+\gamma^2}-\sum_{Z_d}\frac{\cos\gamma h}{\frac14+\gamma^2}+O((1+h)e^{-h/2})$, the error collecting the trivial zeros, the zeros of the Euler factors on $\Re s=0$ and the point $s=0$. Now $1-\cos\theta=2\sin^2\frac\theta2$ and $1+\cos\theta=2\cos^2\frac\theta2$.
+\end{proof}
+
+So under the hypothesis of Proposition~\ref{sp:prop:twslack}, \eqref{sp:eq:E} holds with $k=0$: the slack is a $2\sin^2$ transport of the zeros to be placed plus a $2\cos^2$ transport of the zeros of the twist, both nonnegative. For $q=18480$ and $d=9239$ the error term is exactly $(h+D_0)e^{-h/2}$, with $D_0=-35049.4738$ and $W_0+W_d=75011.76$ (Propositions~\ref{ie:prop:exact} and~\ref{ie:prop:allx}), and the bound $R_d(x)\le0.25093/\sqrt x$ holds for $2\le x\le10^{12}$, by a computation from the primes in ball arithmetic with no zero used (Theorem~\ref{ie:thm:direct}, computer assisted).
+
+% New subsection of ch/nc_v3_short.tex (III.34): insert after the paragraph that follows Proposition sp:prop:twslack, immediately before \subsection{The proof of (E): an outline} (sp:sec:outline). It replaces nothing.
+\subsection{Windows and every Ces\`aro mean}\label{sp:sec:windows}
+
+Positivity (Section~\ref{sp:sec:known}) needs neither all large $x$, nor an integer order, nor the absence of real zeros of $Z_d$. Let $k\ge0$ be real, $V_k$ as there ($V_0=1$), $A_k(s)=\E V_k^{s-1}=\Gamma(k+1)\Gamma(s)/\Gamma(s+k)$, $H_k=-A_k'(1)=\E(-\log V_k)$, $D(s)=\sum_n\lambda_d(n)n^{-s}$, $F(u)=\sum_n\lambda_d(n)(u/n-1)_+$, so $R_d(x)=F(x)/x-(\log x)/\varphi-c_d$ for $x>0$, and $n(\rho)=m(\rho)-m_d(\rho)$, $c_\rho=n(\rho)/(\varphi\rho(1-\rho))$.
+
+\begin{lemma}[Explicit Lipschitz bound]\label{sp:lem:lip}
+For $0<y\le x$ and real $k\ge0$, $-\frac1\varphi\log\frac xy\le R_d^{(k)}(x)-R_d^{(k)}(y)\le\big(2.07766-\frac1\varphi\big)\log\frac xy$.
+\end{lemma}
+
+\begin{proof}
+$R_d$ is continuous, and off the prime powers $tR_d'(t)=\mathcal E(t)/t$ with $\mathcal E(t)=\sum_{n\le t}\lambda_d(n)-t/\varphi$, also for $t<1$. Since $0\le\lambda_d\le2\Lambda$ and $\psi(t)<1.03883\,t$ for $t>0$ \cite[Theorem~12]{RS62}, $-1/\varphi\le\mathcal E(t)/t<2.07766-1/\varphi$; integrate against $dt/t$ over $[y,x]$. For $k>0$ apply this at $yV_k\le xV_k$ and take expectations.
+\end{proof}
+
+So the constant of Remark~\ref{mq:rem:sparse} may be taken to be $2.08$.
+
+\begin{lemma}[Explicit formula for the means]\label{sp:lem:meanexp}
+$A_k$ is holomorphic and zero free on $\Re s>0$, positive on $(0,\infty)$, $A_k(1)=1$, and for $x\ge1$
+\[
+xR_d^{(k)}(x)=\sum_{0<\Re\rho<1}A_k(\rho)c_\rho x^\rho+E_k(\log x),\qquad|E_k(t)|\le K(1+t)^2\quad(t\ge0),
+\]
+over distinct points, with $\sum_\rho|A_k(\rho)c_\rho|<\infty$ and $K=K(q,d,k)$. The same holds in the classical case ($\lambda_d=\Lambda$, $\varphi=1$, $Z=(s-1)\zeta$, $Z_d=1$).
+\end{lemma}
+
+\begin{proof}
+$A_k$ is Euler's beta integral. Taking expectations in $xvR_d(xv)=F(xv)-xv(\log(xv)/\varphi+c_d)$,
+\begin{equation}\label{sp:eq:meanramp}
+xR_d^{(k)}(x)=\E\big[V_k^{-1}F(xV_k)\big]-g_k(x),\qquad g_k(x)=x\Big(\frac{\log x-H_k}{\varphi}+c_d\Big)\quad(x>0),
+\end{equation}
+and by Fubini on $\Re s=2$ the expectation is $\frac1{2\pi i}\int_{(2)}D(s)A_k(s)x^s\frac{ds}{s(s-1)}$. Now $\varphi D=\sum_\chi\frac{L'}L(s,\chi\psi_d)-\sum_\chi\frac{L'}L(s,\chi)$ has simple poles only; in $-\frac12\le\Re s\le2$ they are $s=1$, the strip points with $n(\rho)\ne0$ (residue $-n(\rho)/\varphi$), $s=0$, and the zeros of finitely many Euler factors, on finitely many lattices $\frac{2\pi i}{m\log p}\mathbb Z$. The only pole of $A_k$ there is $s=0$ (for $k>0$), and $A_k(s)=\frac{s+k}sA_k(s+1)$ gives $|A_k(s)|\le(1+k/|s|)A_k(\frac12)$. Shift the line to $\Re s=-\frac12$ along heights avoiding the zeros and the lattices \cite[Ch.~16, 19]{Davenport}; the integral there is $O(x^{-1/2})$ by the functional equation. At $s=1$, $\frac{D(s)}{s(s-1)}=\frac1{\varphi(s-1)^2}+\frac{c_d}{s-1}+O(1)$ (Proposition~\ref{ov2:prop:res}) and $(A_kx^s)'(1)=x(\log x-H_k)$, so the residue is $g_k(x)$. At $\rho$ it is $A_k(\rho)c_\rho x^\rho$. At $0$ the pole has order at most $3$, giving a polynomial of degree at most $2$ in $\log x$; the other residues on $\Re s=0$ are at most $(1+k/|t|)A_k(\frac12)|\operatorname{Res}_{it}D|\,t^{-2}$, a summable family. Finally $|A_k(\rho)|\le(1+k)A_k(\frac12)$ and $|c_\rho|\le|n(\rho)|/(\varphi\gamma^2)$ for $|\gamma|\ge1$, with $O(\log T)$ zeros of ordinate in $[T,T+1]$.
+\end{proof}
+
+\begin{theorem}[Theorem A for Ces\`aro means, on windows]\label{sp:thm:Awin}
+Let $0<\beta<1$, $c>1$, $C>0$, a real $k\ge0$ and $Y_j\to\infty$. Suppose \textup{(a)} $R_d^{(k)}(x)\le Cx^{\beta-1}$ for $x\in[Y_j,Y_j^c]$ and all $j$, and \textup{(b)} $m_d(\sigma)\le m(\sigma)$ for real $\sigma\in(\beta,1)$. Then $m(\rho)=m_d(\rho)$ for $\Re\rho>\beta$, and $|R_d(x)|\le C'x^{\beta-1}$ for $x\ge1$, with $C'=C'(q,d,\beta)$. The same holds with $R_d^{(k)}\ge-Cx^{\beta-1}$ in \textup{(a)} and $m(\sigma)\le m_d(\sigma)$ in \textup{(b)}. In the classical case \textup{(b)} is void.
+\end{theorem}
+
+\begin{proof}
+Put $b_\rho=A_k(\rho)c_\rho$. Since $A_k(\rho)\ne0$, $b_\rho\ne0$ exactly when $n(\rho)\ne0$; $b_{\bar\rho}=\overline{b_\rho}$, finitely many such points are real, and by \textup{(b)} and $A_k>0$, $b_r\ge0$ at real $r>\beta$. The proof of Theorem~\ref{mq:thm:windowcombo} applies to $e^tR_d^{(k)}(e^t)$ with $a=\beta$, coefficients $b_\rho$, Lemma~\ref{sp:lem:meanexp} for the expansion and $E_k$ for $E_R$, as $(1+t)^2e^{-\beta t}\to0$: the real terms with $b_r\ge0$ only lower the sum $S$ of the nonreal terms, so $S(t)\le K'e^{\beta t}$ on the windows; Lemma~\ref{mq:lem:kernel} at the point $\rho_*$ of largest real part at its ordinate contradicts this if $\Re\rho_*>\beta$; and a largest real $r>\beta$ with $b_r>0$ gives $e^{(1-\beta)t}R_d^{(k)}(e^t)\to\infty$ along the windows. So $n(\rho)=0$ for $\Re\rho>\beta$, and Lemma~\ref{sp:lem:meanexp} with $k=0$ gives $|xR_d(x)|\le\sum_\rho|c_\rho|x^\beta+K(1+\log x)^2$. For the lower sign apply this to $-R_d^{(k)}$; classically $n=m\ge0$.
+\end{proof}
+
+\begin{lemma}[Chord inequality for every order]\label{sp:lem:chordk}
+For real $k\ge0$, $0<x_1<y<x_2$ and $a=(x_2-y)/(x_2-x_1)$,
+\[
+yR_d^{(k)}(y)\le ax_1R_d^{(k)}(x_1)+(1-a)x_2R_d^{(k)}(x_2)+\frac{(x_2-x_1)^2}{8\varphi x_1}.
+\]
+\end{lemma}
+
+\begin{proof}
+As $\lambda_d\ge0$, $F$ is convex, hence so is $x\mapsto\E[V_k^{-1}F(xV_k)]$, which is finite, being at most $F(x)$ since $F(u)/u$ increases. By \eqref{sp:eq:meanramp}, $xR_d^{(k)}(x)+g_k(x)$ is convex, and $g_k''(x)=1/(\varphi x)\le1/(\varphi x_1)$ on $[x_1,x_2]$, so the chord of $g_k$ exceeds $g_k$ at $y$ by at most $(y-x_1)(x_2-y)/(2\varphi x_1)\le(x_2-x_1)^2/(8\varphi x_1)$.
+\end{proof}
+
+\begin{corollary}[Case (W) for every order]\label{sp:cor:W}
+Let $\frac12\le\Theta<\Theta+\epsilon<1$, $\alpha=\frac{1+\Theta}2$, $k\ge0$ real, $\delta>0$, $Y_j\to\infty$, and let $R_d^{(k)}(x)\le x^{\Theta-1+\epsilon}$ on a set $\mathcal X$ meeting $[y,y+y^\alpha]$ for every $y\in[Y_j,Y_j^{1+\delta}]$ and every $j$. Then for large $j$, $R_d^{(k)}(y)\le2y^{\Theta-1+\epsilon}$ on $[2Y_j,(2Y_j)^{1+\delta/2}]$. So if $m_d\le m$ on $(\beta,1)$ for some $\beta>\Theta+\epsilon$, then $m=m_d$ on $\Re s>\beta$.
+\end{corollary}
+
+\begin{proof}
+For large $j$ and $2Y_j\le y\le Y_j^{1+\delta}/2$, both $z=y-y^\alpha\ge Y_j$ and $y$ lie in $[Y_j,Y_j^{1+\delta}]$, so $\mathcal X$ meets $[z,z+z^\alpha]\subset[y-y^\alpha,y]$ at some $x_-$ and $[y,y+y^\alpha]$ at some $x_+$. If neither is $y$, Lemma~\ref{sp:lem:chordk} divided by $y$, the concavity of $u\mapsto u^{\Theta+\epsilon}$, $(x_+-x_-)^2\le4y^{1+\Theta}$ and $x_-\ge y-y^\alpha$ give
+\[
+R_d^{(k)}(y)\le y^{\Theta-1+\epsilon}+\frac{y^{\Theta-1}}{2\varphi(1-y^{\alpha-1})}\le2y^{\Theta-1+\epsilon}
+\]
+for large $y$, and $(2Y_j)^{1+\delta/2}\le Y_j^{1+\delta}/2$ once $Y_j^{\delta/2}\ge2^{2+\delta/2}$. The last assertion is Theorem~\ref{sp:thm:Awin} with $c=1+\frac\delta2$, $C=2$.
+\end{proof}
+
+\begin{corollary}[All or nothing]\label{sp:cor:dicho}
+Suppose $Z$ and $Z_d$ have no real zero in $(0,1)$. For every $\epsilon,\delta>0$ and all sufficiently large $Y$, the window $[Y,Y^{1+\delta}]$ contains a point with $R_d(x)>x^{-1/2-\epsilon}$ and a point with $R_d(x)<-x^{-1/2-\epsilon}$. Hence a uniform upper bound of smaller power on such windows is impossible, and the number of sign changes up to $X$, divided by $\log\log X$, tends to infinity. Either $R_d(x)\le x^{-1/2+\epsilon}$ for every $\epsilon>0$ and all sufficiently large $x$ (the fixed-$d$ bound), or there is a $\tfrac12<\beta<1$ such that for every $\delta>0$ all sufficiently late windows $[Y,Y^{1+\delta}]$ contain points with $R_d(x)>x^{\beta-1}$ and with $R_d(x)<-x^{\beta-1}$. For $q=8$, $d=7$ the hypothesis holds, since $\zeta(\sigma)<0$ on $(0,1)$, the omitted Euler factors are nonzero there, and for the other seven primitive factors, of conductors $4,8,8,7,28,56,56$, Platt's finite-height GRH theorem puts every real strip zero at $\tfrac12$, where his central nonvanishing theorem excludes it \cite{Platt16}.
+\end{corollary}
+
+\begin{proof}
+Count strip zeros with $|\Im\rho|\le T$, with multiplicity and both signs of the ordinate. Twisting a primitive character of conductor $f\mid q$ by $\psi_d$ gives conductor $fd$, since $(q,d)=1$. The zero-counting formula for a primitive factor has main term $(T/\pi)\log(fT/(2\pi e))$ and error $O_f(\log(2T))$ \cite{Davenport}. Thus $Z_d$ has $(\varphi T/\pi)\log d+O_{q,d}(\log(2T))$ more strip zeros than $Z$. Some point has $n(\rho)\ne0$, and reflection $\rho\mapsto1-\bar\rho$ gives one with $\Re\rho\ge\tfrac12$. Choose $0<\epsilon'<\min(\epsilon,\tfrac12)$ and apply Theorem~\ref{sp:thm:Awin} with $k=0$, $C=1$ and $\beta=\tfrac12-\epsilon'$. The real-zero hypothesis supplies condition (b) for both signs. If $R_d(x)\le x^{\beta-1}$ throughout infinitely many such windows with $Y\to\infty$, the upper-sign theorem forces $n(\rho)=0$ throughout $\Re\rho>\beta$. The lower-sign theorem gives the same contradiction for $R_d(x)\ge-x^{\beta-1}$. The two strict inequalities with $\epsilon'$ imply those with $\epsilon$. Implication (ii) to (i) of Proposition~\ref{ie:prop:says} holds for every pair here, since Lemma~\ref{sp:lem:meanexp} with $k=0$ gives $R_d(x)=O_{q,d}(x^{-1/2})$ if all off-line multiplicities match. Thus failure of the fixed-$d$ bound and reflection give an unmatched zero with $\Re\rho>\tfrac12$. Choose $\tfrac12<\beta<\Re\rho$ and apply the same argument for each sign. Finally take $Y_{j+1}=Y_j^{1+\delta}$ with $Y_0$ large. The continuous $R_d$ has isolated zeros, since between prime powers it has the form $A-B/x-(\log x)/\varphi$. The two strict signs therefore give a sign change in each window's interior. There are $\log\log X/\log(1+\delta)+O_{\delta,Y_0}(1)$ whole windows up to $X$, and $\delta>0$ can be arbitrarily small.
+\end{proof}
+
+So positivity holds for every real $k\ge0$ with the bound on windows only. The proofs of Theorem~\ref{sp:thm:main} and Corollary~\ref{sp:cor:liuform}, with Corollary~\ref{sp:cor:W} in place of Remark~\ref{mq:rem:sparse} and positivity, give their conclusions under case (W) of $(\mathrm E_\Theta)$: for every $d\in\mathcal D$ and $\epsilon>0$ there are a real $k\ge0$, $\delta>0$, $Y_j\to\infty$ and a set $\mathcal X$ on which $R_d^{(k)}(x)\le x^{\Theta-1+\epsilon}$, meeting $[y,y+y^{(1+\Theta)/2}]$ for every $y\in[Y_j,Y_j^{1+\delta}]$.
+
+\begin{remark}[Platt's theorem and the constants]\label{sp:rem:platt}
+For $q=8$, $d=7$ the hypothesis of Corollary~\ref{sp:cor:dicho} rests on two theorems of Platt \cite{Platt16}, proved by interval arithmetic: the generalised Riemann hypothesis holds for every primitive character of modulus at most $400{,}000$ up to height about $10^8/k$ for conductor $k$, and no Dirichlet $L$ function of modulus at most $2{,}000{,}000$ vanishes at its central point. The conductors here divide $56$, and zeros in $(0,\frac12)$ are excluded by the functional equation. On the scale $x^{-1/2}$ there are explicit constants. If \textup{(E)} holds at $d$, then $\varphi\sqrt x\,R_d(x)=G(\log x)+o(1)$ with $G(h)=\sum_{\gamma>0}2a_\gamma\cos\gamma h$, $a_\gamma=(m-m_d)(\tfrac12+i\gamma)/(\tfrac14+\gamma^2)$ for the multiplicities at $\tfrac12+i\gamma$, and the mean of $G$ against the weights $1\pm\cos\gamma_0h$ gives $\limsup\varphi\sqrt x\,R_d\ge\sup_\gamma a_\gamma$ and $\liminf\varphi\sqrt x\,R_d\le-\sup_\gamma(-a_\gamma)$. For $q=8$, $d=7$ the lowest unshared zeros, $3.5762$ of $Z$ (conductor $8$, odd) and $1.7017$ of $Z_d$ (conductor $56$, even), give $\limsup4\sqrt x\,R_d\ge0.0767$ and $\liminf4\sqrt x\,R_d\le-0.3179$. The two constants are computed, and conditional on \textup{(E)} at $d=7$.
+\end{remark}
+
+\begin{remark}[Heat flow and Thorin's class]\label{sp:rem:heat}
+Theorem~\ref{sp:thm:Awin} also follows by averaging $e^tR_d^{(k)}(e^t)$ at $t=h+\sqrt{\kappa h}\,N$, $N$ standard normal, $\kappa>0$ small: in $x$ this multiplies by a lognormal variable, a generalised gamma convolution \cite{Thorin}, and moves the exponent $\rho$ to $\rho+\frac\kappa2\rho^2$, injective on the strip, so finitely many exceptional points dominate. For integer $k$ the law of $-\log V_k$ is a generalised gamma convolution with Thorin measure $\sum_{j=1}^k\delta_j$, as $A_k(1+w)=\prod_{j=1}^kj/(j+w)$. For other $k$ it is not: with $\Psi=\Gamma'/\Gamma$, $\Psi(1+k+w)-\Psi(1+w)=-\frac d{dw}\log A_k(1+w)$, which would be a Stieltjes function, has a pole of residue $-1$ at $w=-1-k$.
+\end{remark}
+
+\begin{lemma}[Heat flow expansion]\label{sp:lem:heat}
+Let $k\ge0$, $0<\kappa<\frac18$, $h\ge1$, $x=e^h$, $s_0=\sqrt{\kappa h}$ and $T$ a standard Gaussian. Then
+\[
+\E\bigl[e^{h+s_0T}R_d^{(k)}(e^{h+s_0T})\bigr]=\sum_\rho c_\rho\,A_k(\rho)\,e^{\lambda_\rho h}+O\bigl((1+h)^2\bigr),\qquad\lambda_\rho=\rho+\tfrac\kappa2\rho^2,
+\]
+the sum over the exceptional $\rho$, those with $n(\rho)\ne0$, with $0<\re\rho<1$, absolutely convergent, with the constant depending on $q,d,k,\kappa$ only. Proved.
+\end{lemma}
+
+\begin{proof}
+Put $x'=xe^{s_0T}$ and let $V=V_k$ be independent of $T$. Since $\E[V^{-1}(x'V)^s]=A_k(s)x^se^{s_0^2s^2/2}$ for $\re s>0$, the Perron representation of $F$ and Fubini on $\re s=2$, as in the proof of Lemma~\ref{sp:lem:meanexp}, give
+\[
+\E[x'R_d^{(k)}(x')]=\frac1{2\pi i}\int_{(2)}\frac{D(s)A_k(s)x^se^{s_0^2s^2/2}}{s(s-1)}\,ds-\E\Bigl[\frac{x'(\log x'-H_k)}\varphi+c_dx'\Bigr].
+\]
+The line is moved to $\re s=-\frac12$ along heights $T_n\in[n,n+1]$ with $|\frac{L'}L(\sigma\pm iT_n)|\ll\log^2n$ for every primitive factor and at distance at least $c>0$ from the zeros of the Euler factors on $\re s=0$ \cite[Chapters~12, 16, 19]{Davenport}; on the horizontal segments $|e^{s_0^2s^2/2}|\le e^{s_0^2(4-T_n^2)/2}\to0$. On the new line $D(s)\ll\log(2+|t|)$ by the functional equation, so the integral is $O(x^{-1/2}e^{s_0^2/8})=O(e^{h(\kappa/8-1/2)})$. The residues are as in Lemma~\ref{sp:lem:meanexp}: at a strip point $\rho$ with $n(\rho)\ne0$ it is $c_\rho A_k(\rho)e^{\lambda_\rho h}$, absolutely summable because $|e^{\lambda_\rho h}|\le e^{h(1+\kappa/2)}e^{-\kappa h\gamma^2/2}$ and there are $O(\log t)$ zeros in $[t,t+1]$; at $s=1$ it is exactly the subtracted expectation, because $\E x'=H(1)$ and $\E[x'\log x']=H(1)(h+s_0^2)$ for $H(s)=A_k(s)x^se^{s_0^2s^2/2}/s$; and on $\re s=0$ the pole at $0$ has order at most $3$ with residue a polynomial of degree at most $2$ in $h$ and $s_0^2=\kappa h$, while the simple poles $s=it$, $|t|\ge c$, have residues $O(|t|^{-2}e^{-s_0^2t^2/2})$, summable. Together $O((1+h)^2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sp:thm:Awin} by heat flow]
+Take $c=1+\delta$ and the upper sign. \emph{Finitely many dominant zeros.} Suppose $\rho_0$ is exceptional with $\re\rho_0>\beta$, and put $E_\beta=\beta+\kappa\beta^2/2$. Choose $\kappa$ so small that $\re\lambda_{\rho_0}>E_\beta$ and $1+\kappa<\epsilon^2/(4\kappa(1+\delta)^2)$ with $\epsilon=\delta/4$, and outside the countable set where two exceptional points that are not conjugate have equal $\lambda$. Since $\re\lambda_\rho=\beta_\rho+\frac\kappa2(\beta_\rho^2-\gamma_\rho^2)\to-\infty$ with the height, $\lambda^\ast=\max\re\lambda_\rho$ is attained on a finite set $\mathcal M$, and $\lambda^\ast>E_\beta$, so every $\rho\in\mathcal M$ has $\re\rho>\beta$. \emph{The windows.} For $H=\log Y_j$ and $h\in[(1+\epsilon)H,(1+\delta-\epsilon)H]$, (a) bounds the part of the expectation with $h+s_0T\in[H,(1+\delta)H]$ by $Ce^{E_\beta h}$, and since $|uR_d^{(k)}(u)|\le C'(1+|\log u|)\max(u,1)$ the rest is at most $C''(1+h)e^{h(1+\kappa-\epsilon^2/(4\kappa(1+\delta)^2))}=o(1)$. By Lemma~\ref{sp:lem:heat}, after multiplication by $e^{-\lambda^\ast h}$,
+\[
+P(h)=\sum_{\rho\in\mathcal M}c_\rho A_k(\rho)e^{i\,\im\lambda_\rho\,h}\le o(1)
+\]
+on intervals of length $(\delta-2\epsilon)\log Y_j\to\infty$, since the other exceptional points contribute $\sum_{\rho\notin\mathcal M}c_\rho A_k(\rho)e^{(\lambda_\rho-\lambda^\ast)h}\to0$ and $\lambda^\ast>0$. \emph{Almost periodicity and positivity.} $P$ is a real trigonometric polynomial with distinct frequencies; its almost periods are relatively dense, so $P\le0$ everywhere. Its mean is the sum of $c_\rho A_k(\rho)$ over the real $\rho\in\mathcal M$, which lie in $(\beta,1)$, where (b) gives $m(\rho)-m_d(\rho)\ge0$, $\rho(1-\rho)>0$ and $A_k(\rho)>0$, so the mean is at least $0$. Hence $P\equiv0$ and every $c_\rho$, $\rho\in\mathcal M$, vanishes, a contradiction. For the bound from below the same steps give $P\ge-o(1)$, so $P\ge0$, and the reversed (b) makes the mean at most $0$. The conclusion $|R_d|\le C'x^{\beta-1}$ is then as in the proof of Theorem~\ref{sp:thm:Awin}.
+\end{proof}
+
+\subsection{The proof of (E): an outline}\label{sp:sec:outline}
+
+We outline the proof of (E) in \cite{Liu26c} as we read it, in four steps; the proof is formally verified in the edition \cite{Ser26} and not refereed, and Section~\ref{ie:sec:outline} follows the edition's statements. The plan is to squeeze $\log\det G$ between an upper bound that knows the primes and a lower bound that knows the integers, as in Theorem~\ref{sp:thm:C}.
+
+\emph{Step 1, the matrix.} $G$ is the Gram matrix of a tuple of vectors obtained from integral forms by a chain of theta lifts for unitary groups over $\mathbb Q(\sqrt{-d})$, and $A$ is an explicit gain of the chain.
+
+\emph{Step 2, the marginals (E1): the primes enter.} Proposition 5.1 of \cite{Liu26c} bounds the squared norm of each lifted integral generator, for every translate and every conjugate, by the exponential of $A$ minus $m$ times the combination of Ces\`aro sums of Step 4, up to an error. So that combination is the defect of the log variance of a lifted vector from its main value. The factor $1-\psi_d$ belongs to the field $\mathbb Q(\sqrt{-d})$, which is why the twist cannot be removed.
+
+\emph{Step 3, the floor (E2): the integers enter.} By the product formula, a nonzero algebraic number that is small at every archimedean place is large at some finite place. Applied to the Gram determinant, whose finite size is controlled by the index and by a ratio of determinants of an untwisted and a twisted chain, this gives the floor; the ratio is where $A$ appears a second time.
+
+\emph{Step 4, the sizes (E3): where one half comes from.} Proposition 5.1 of \cite{Liu26c} asserts (E1) for every lifted vector and every conjugate, and Proposition 5.2 asserts (E2) in the form: if all conjugate determinants are at most $e^c$, then $c$ is at least the floor. Here $\mu=m\,a\,v$, where $m$ is the chain length, the least power of $2$ at least $\sqrt x$, the source of the exponent one half, and $\tau/\mu\ll x^{-1/2+6\epsilon}$. What the matrices bound is not $R_d(x)$ itself but the combination $R_{d,q}(x)-R_{d,q}(x_1)+(u/v)R_{d,1}(x_1)$ at a second, much larger scale $x_1$, with $\log x_1\ge x^{\epsilon/12}$, and the modulus $1$; the prime number theorem, with an error $(\log x_1)^{-B}\le x^{-2}$, removes the terms at $x_1$. This reduction is Proposition 47.1 of \cite{Liu26c}; its form here is Lemma~\ref{ov2:lem:step} (the reduction step) with Proposition~\ref{ov2:prop:bound} (the final bound), where $u$, $v$ and $a$ are defined. The source claims the bound for all large $x$ and every $d$ in the class; (E) asks for less: few $x$, few $d$, a mean, and no matrix, and the total correlation $J$ is left over as a gain.
+
+Table~\ref{sp:tab:status} gives the state of the whole argument. A loss in the chain length would give only a zero free strip. The proof is asymptotic: every admissible datum needs $\log x\ge10^{14}q>1.8\cdot10^{18}$, and the choice of scales of the edition needs $\log x>1.1\cdot10^{19}$ for every $\epsilon<\frac1{100}$; these are necessary conditions, and the proof gives no explicit threshold (Section~\ref{ie:sec:numerics}).
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}p{1.45in}p{1.75in}p{1.75in}@{}}
+Step & Tool & Status\\\hline
+Vectors and Gram matrix $G$ & theta lifts over $\mathbb Q(\sqrt{-d})$ & \cite{Liu26c}, not checked\\
+(E1) diagonal of $G$ & norms of lifted generators, Props.~22.1 and 5.1 & \cite{Liu26c}, not checked\\
+(E2) determinant of $G$ & product formula and index, Prop.~5.2 & \cite{Liu26c}, not checked\\
+(E3) sizes & chain of length $\sqrt x$ & \cite{Liu26c}, not checked\\
+(E1) to (E3) give \eqref{sp:eq:E} & Theorem~\ref{sp:thm:C}; scale $x_1$, prime number theorem & Theorem~\ref{sp:thm:C}; rest Prop.~47.1 of \cite{Liu26c}, Proposition~\ref{ov2:prop:bound}\\
+\eqref{sp:eq:E} gives shared zeros & Landau's theorem, positivity with $Z_d$ real zero free & Theorem~\ref{ov2:thm:landau}, Proposition~\ref{mq:prop:means}(3), Remark~\ref{mq:rem:sparse}\\
+Choice of twist, $q=8$ & density theorem \cite{HeathBrown95}, Theorem~\ref{sp:thm:B}; at $\Theta=\frac12$ also Proposition~\ref{sp:prop:anyq} & classical\\
+Choice of twist, $q=18480$ & averaging, Proposition~\ref{sp:prop:anyq} & Lemma~\ref{ov2:lem:box}; also the proof of Prop.~46.2 of \cite{Liu26c}\\
+No zeros off the line & Theorem~\ref{sp:thm:main} ($q=8$), Corollary~\ref{sp:cor:liuform} ($q=18480$) & proved here, assuming (E)
+\end{tabular}
+\caption{The argument for the Riemann hypothesis from (E), step by step.}\label{sp:tab:status}
+\end{table}
+
+\subsection{No shortcut}\label{sp:sec:noshort}
+
+Any proof of (E) is a proof of the Riemann hypothesis. What is known without \cite{Liu26c} is the zero free half plane $\Re s>\frac78$ for $\zeta$ and every Dirichlet $L$ function \cite{OAI26a}, which by the explicit formula gives $R_d(x)=O(x^{-1/8})$, and so $(\mathrm E_\Theta)$ for every $\Theta>\frac78$, with $k=0$, all large $x$ and every $d$. And the modulus matters: in \cite{Liu26c} it is $18480$, built into the construction, so the version with a claimed source is Corollary~\ref{sp:cor:liuform} and not Theorem~\ref{sp:thm:main} for $q=8$.
+
+\subsection{The ladder and the heat trace, without hypothesis}\label{sp:sec:ladder}
+
+Between the centre of the strip, where the Thorin measure lives, and the half plane $\Re s>1$, where the L\'evy measure of $\log\zeta$ is nonnegative, there is a ladder of levels. Its first rung is built from the primes alone, and is a probability law with a Cauchy component of scale one half exactly when the Riemann hypothesis holds (Lemma~\ref{qt:lem:chat}, Theorems~\ref{qt:thm:edge} and~\ref{qt:thm:cauchy}). At the points $\log j$, $j\le J$, the matrix $[K(\log(j/k))]_{j,k\le J}$ of Theorem~\ref{qt:thm:edge} is built from the primes up to $J$ and is positive semidefinite without hypothesis. The Riemann hypothesis holds exactly when $[f(\log(j/k))]_{j,k\le J}$ is positive semidefinite for every $J$. Under the hypothesis the quadratic form is a sum of squares with positive weights over the zeros. Conversely, the principal minors of order two give $|f(\log r)|\le f(0)$ for every positive rational $r$, so $f$ is bounded on the whole line by continuity, and a zero $\rho$ with $\Re\rho>\frac12$ would give the Laplace transform of the bounded function $f$ a pole at $p=\rho-\frac12$ in the half plane $\Re p>0$ (Lemma~\ref{qt:lem:chat}), which is impossible. Below level one the rungs can be negative only inside discs round the segments joining the zeros to their mirror images, and every rung is positive up to the verified height (Theorem~\ref{qt:thm:shadowpd}); the heat trace has the right signs to order $1.52\cdot10^{25}$ (Theorem~\ref{ps:thm:free}). Both are restatements of the Riemann hypothesis, which (E) implies, and neither proves it.
+
+\subsection{How little arithmetic}\label{sp:sec:little}
+
+The deduction has one assumption, the inequality \eqref{sp:eq:E}: from one side, in mean, for sparse $x$ and few twists. Some such input cannot be avoided. Positivity uses only that the weights are nonnegative with the right density, and for Beurling's generalised primes that is compatible with zeros arbitrarily close to the line $\Re s=1$ \cite{DMV06}. Nor is the functional equation enough without the Euler product: the Dirichlet series of Davenport and Heilbronn has one and has zeros off the line \cite{DH36}.

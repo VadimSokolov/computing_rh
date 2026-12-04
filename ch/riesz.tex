@@ -226,48 +226,6 @@ g(w)=\int_{(1,\infty)}y^{-w}\,dD(y)=-\frac{\zeta'}\zeta(w)-\frac1{w-1}.
 The right side, call it $\widetilde F_\theta(w)$, is meromorphic in the plane with a discrete set $\mathcal P$ of poles. On the connected open set $\Omega=\{\re w>\alpha'\}\setminus\mathcal P$ both $\widetilde F_\theta$ and $F_\theta$ are analytic, and they agree on $\re w>1$, so $\widetilde F_\theta=F_\theta$ on $\Omega$ by the identity theorem. The function $g$ is analytic at $1$, and in $\re w>0$ its only poles are the zeros of $\zeta$, each simple with residue minus its multiplicity. Since $\theta\notin\mathcal E$, $g(w\pm i\theta)$ is analytic at $\rho_0$, so $\widetilde F_\theta$ has a pole at $\rho_0$ with residue $-m\ne0$, and $|F_\theta(w)|\to\infty$ as $w\to\rho_0$ in $\Omega$. This contradicts the continuity of $F_\theta$ at $\rho_0$, where $\re\rho_0>\alpha'$. Hence no zero has real part greater than $\alpha$, which is (2).
 \end{proof}
 
-\subsection{The coefficients as killing probabilities}\label{ri:sec:kill}
-
-For a positive random variable $X$ and an independent exponential variable $E_\lambda$ of rate $\lambda$, $\E e^{-\lambda X}=P(X<E_\lambda)$, the probability that $X$ occurs before a killing at rate $\lambda$. So by Propositions~\ref{ri:prop:coef} and \ref{ri:prop:ggccoef} every Riesz coefficient is a killing probability, in two ways and with no hypothesis:
-\begin{equation}\label{ri:eq:kill}
-\frac1{\zeta(2k)}=\kappa_k\,P\big(T_1<E_{(2k-1)^2}\big)=\frac{\kappa_k}{2\xi(\frac12)}\,P\big(T<E_{(2k-\frac12)^2}\big).
-\end{equation}
-By Theorem~\ref{bp:thm:sub}, $T_1\stackrel d=\widetilde T+H_{\widetilde T/\sqrt2}$, and by the paragraph after it $T_1$ is the first time the local time at zero of a sticky Brownian motion exceeds an independent level distributed as $\widetilde T$. So $c_k=1/(\kappa_k\zeta(2k))$ is the probability that this hitting happens before an independent killing at rate $(2k-1)^2$.
-
-The factorisation \eqref{ri:eq:factor} reads the same way. Since $\E e^{-\lambda H_a}=e^{-a\sqrt{2\lambda}}$, the stable factor is
-\[
-e^{-b_1(2k-1)}=P\big(H_{b_1/\sqrt2}<E_{(2k-1)^2}\big),
-\]
-the probability that Brownian motion reaches the level $b_1/\sqrt2=0.016331$ before it is killed. So $S\stackrel d=H_{b_1/\sqrt2}$ and $T_1\stackrel d=H_{b_1/\sqrt2}+T_1^\circ$ with $T_1^\circ$ an independent GGC. Thus $c_k=P(H_{b_1/\sqrt2}<E_{(2k-1)^2})\,P(T_1^\circ<E'_{(2k-1)^2})$ with independent exponential clocks of the same rate. If the exact Brownian boundary $b$ of $T_1$ is bounded at infinity, as Section~\ref{bp:sec:rs1} observes but does not prove, Lemma~\ref{bp:lem:wald} and the tail of $T_1$ make the level $b_1/\sqrt2=\sum_\rho\rho^{-1}/\sqrt2$ its Wald defect $\E\,b(T_1)$.
-
-Under RH with simple zeros, the centre clock is a GGC with unit atoms at the distinct points $\gamma^2$ (Proposition~\ref{prop:rigid}), hence, by Kent's theorem and Krein's inverse spectral theory (Section~\ref{sec:ch18:kent}), the hitting time of a level by the diffusion of a Krein string with Dirichlet spectrum $\{\gamma^2\}$ (Table~\ref{bh:tab:dict}). The second form of \eqref{ri:eq:kill} then says that $1/\zeta(2k)$ is proportional to the probability that this Riemann string diffusion reaches its level before it is killed at rate $(2k-\frac12)^2$. At the basepoint one, Corollary~\ref{bp:cor:kent} gives the first form the same reading under the same hypotheses.
-
-The Riesz function becomes an alternating sum of killing probabilities,
-\[
-R(x)=-\sum_{k\ge1}\frac{(-x)^k}{(k-1)!}\,\kappa_k\,P\big(T_1<E_{(2k-1)^2}\big),
-\]
-and the criterion asks that these alternating sums grow no faster than $x^{1/4+\delta}$. The killing rates $(2k-\alpha)^2$ that the criterion needs, with $k$ in the strip $\frac14<\re k<\frac12$, are complex, and at a complex rate the Laplace transform is no longer a probability; this is the hitting time form of the obstruction of Section~\ref{ri:sec:help}.
-
-A simulation checks these identities with $10^6$ draws of $T_1=\widetilde T+H_{\widetilde T/\sqrt2}$ generated under RH as in Section~\ref{bp:sec:density}. In Table~\ref{ri:tab:kill} the killing probabilities match $c_k$, and the Brownian hitting probabilities match $e^{-b_1(2k-1)}$, within two standard errors. With the averaged killing probabilities for $k\le30$ from a second run of $10^6$ draws, the alternating sum gives $R(0.5)=0.125242$, $R(1)=0.043990$, $R(2)=-0.267895$ and $R(3)=-0.526639$, against the exact $0.125220$, $0.043982$, $-0.267793$ and $-0.526356$.
-
-\begin{table}[htbp]
-\centering\footnotesize
-\begin{tabular}{@{}cccccc@{}}
-\toprule
-$k$ & $P(T_1<E)$, drawn & $\E e^{-(2k-1)^2T_1}$ & $c_k=\frac1{\kappa_k\zeta(2k)}$ & $P(H_{b_1/\sqrt2}<E)$ & $e^{-b_1(2k-1)}$\\
-\midrule
-1 & $0.95481\pm0.00021$ & $0.954928\pm0.000112$ & 0.954930 & $0.97699\pm0.00015$ & 0.97717\\
-2 & $0.75965\pm0.00043$ & $0.759835\pm0.000161$ & 0.759909 & $0.93352\pm0.00025$ & 0.93306\\
-3 & $0.50738\pm0.00050$ & $0.507865\pm0.000156$ & 0.507962 & $0.89098\pm0.00031$ & 0.89094\\
-4 & $0.28834\pm0.00045$ & $0.288646\pm0.000122$ & 0.288731 & $0.85059\pm0.00036$ & 0.85072\\
-5 & $0.14179\pm0.00035$ & $0.141473\pm0.000080$ & 0.141535 & $0.81195\pm0.00039$ & 0.81232\\
-6 & $0.06045\pm0.00024$ & $0.060638\pm0.000045$ & 0.060679 & $0.77555\pm0.00042$ & 0.77565\\
-\bottomrule
-\end{tabular}
-\caption{Riesz coefficients as killing probabilities of the basepoint one clock, and the stable factor as a Brownian hitting probability; $E$ is an independent exponential clock of rate $(2k-1)^2$, and the errors are one standard error of $10^6$ draws.}
-\label{ri:tab:kill}
-\end{table}
-
 \subsection{Half Cauchy variables, the sech clock and a duality}\label{ri:sec:cauchy}
 
 Bourgade, Fujita and Yor \cite{boBFY} derived Euler's formulae for $\zeta(2n)$ from products of Cauchy variables, which gives a representation of $\zeta(2n)$ dual to that of $1/\zeta(2n)$. Let $C$ and $C'$ be independent standard Cauchy variables, so that $|C|$ and $|C'|$ are half Cauchy. By Section~\ref{bh:sec:dict}, $\E|C|^s=\sec(\pi s/2)$ for $|\re s|<1$, so $\sec^2(\pi s/2)=\E|CC'|^s$ is the moment generating function of $\log|CC'|$ on $|s|<1$. Differentiating the series $\tan z=\sum_{n\ge1}2^{2n}(2^{2n}-1)|B_{2n}|z^{2n-1}/(2n)!$ and inserting Euler's formula $\zeta(2n)=(2\pi)^{2n}|B_{2n}|/(2(2n)!)$ gives
@@ -287,15 +245,15 @@ We call $\tau$ the sech clock. By the product $\cosh\sqrt{2\lambda}=\prod_{k\ge1
 \begin{equation}\label{ri:eq:duality}
 \frac{\E\big[(\log|CC'|)^{2k-2}\big]}{(2k-2)!}\;\E\,e^{-(2k-1)^2T_1}=\frac{8(2k-1)(1-2^{-2k})}{\pi^2\kappa_k},
 \end{equation}
-in which a moment of Brownian motion stopped at a sum of two independent sech clocks, times a killing probability of the basepoint one clock, is an elementary constant.
+in which a moment of Brownian motion stopped at a sum of two independent sech clocks, times a value of the Laplace transform of $T_1$, is an elementary constant.
 
-The moment formula \eqref{ri:eq:zeta2n}, checked exactly through the Taylor coefficients of $\sec^2$, reproduces $\zeta(2)$, $\zeta(4)$, $\zeta(6)$ and $\zeta(8)$ to ten digits. With the killing probabilities of the second run of Section~\ref{ri:sec:kill}, the products in \eqref{ri:eq:duality} are $0.95508$, $1.87524$, $2.06191$ and $1.63889$ for $k=1,\dots,4$, against $0.95493$, $1.87500$, $2.06167$ and $1.63851$.
+The moment formula \eqref{ri:eq:zeta2n}, checked exactly through the Taylor coefficients of $\sec^2$, reproduces $\zeta(2)$, $\zeta(4)$, $\zeta(6)$ and $\zeta(8)$ to ten digits.
 
 The duality is structural rather than quantitative: $\zeta(2k)$ as a moment lives at the integers, while Riesz's criterion needs $1/\zeta(2s)$ inside the strip. The half Cauchy law also enters the book through Bosch's theorem \cite{boBosch} (Section~\ref{ch:boschA}), whose dictionary, Table~\ref{bh:tab:dict}, pairs the odd integers $2k-1$ with the ordinates $\gamma$.
 
 \subsection{Why the representation cannot supply the growth bound}\label{ri:sec:help}
 
-The representations of Sections~\ref{ri:sec:thorin} to \ref{ri:sec:cauchy} are exact, and all except the Kent string readings of Section~\ref{ri:sec:kill} hold with no hypothesis. They do not supply the bound $R(x)=O(x^{1/4+\delta})$, for four reasons.
+The representations of Sections~\ref{ri:sec:thorin} to \ref{ri:sec:cauchy} are exact, and hold with no hypothesis. They do not supply the bound $R(x)=O(x^{1/4+\delta})$, for four reasons.
 \begin{enumerate}
 \item The integer values carry almost no information. The growth of $R$ is fixed by the Mellin transform $\Gamma(1-s)/\zeta(2s)$, that is, by the analytic interpolation of $k\mapsto1/\zeta(2k)$ to complex $k$ with $\frac14<\re k<\frac12$. At the integers $1/\zeta(2k)=1-4^{-k}+O(9^{-k})$, and these values, which Proposition~\ref{ri:prop:coef} represents, determine the interpolation only through its analytic continuation.
 \item The representation interpolates only on one side of the line $\re2k=\alpha$, and as an expectation only on a cone. For complex $k$ the expectation $\E e^{-(2k-\alpha)^2T_\alpha}$ is finite exactly when $\re(2k-\alpha)^2\ge0$, because $T_\alpha$ has a tail of order $t^{-1/2}$ (Theorem~\ref{bp:thm:alpha}) and no exponential moments; there it equals $\varphi_\alpha((2k-\alpha)^2)=\xi(\alpha)/\xi(\alpha+\sqrt{(2k-\alpha)^2})$, and the principal square root equals $2k-\alpha$ only when $\re(2k-\alpha)>0$. So the representation through $T_\alpha$ returns $\xi(\alpha)/\xi(2k)$ as an expectation on the cone $|\im2k|\le\re2k-\alpha$, and on the rest of the half plane $\re2k>\alpha$ only through the analytic continuation of $\varphi_\alpha$, which is analytic there exactly when no zero lies to the right of $\alpha$. It is a GGC representation with no hypothesis only for $\alpha\ge1$, that is, on the half plane $\re2k>1$ of absolute convergence, where the criterion carries no information. To reach $\frac12<\re2k<1$ one needs a basepoint $\alpha<1$, and $T_\alpha$ is a GGC there exactly when $\zeta$ has no zeros in $\re s>\alpha$.
