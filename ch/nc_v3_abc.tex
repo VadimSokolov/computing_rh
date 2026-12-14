@@ -9,12 +9,7 @@ The error budget of the main inequality, with the rounding to the main inequalit
 
 Theorem B, in the form of Theorem~\ref{ov3:thm:B}, finds $\Xi\subset G$ with $|\Xi|\mathsf u\le5d\log(1+2b^2)$ whose translates $gP(S)$ span at least $(1-4/b^2)d$ dimensions. Its last step is the greedy Lemma~\ref{ov3:lem:greedy}, which gives $|\Xi|\mathsf u\le\frac52d(1+\log\frac{b^2}2)\approx5d\log b$, half of the edition's $5d\log(1+2b^2)\approx10d\log b$; the gain of Theorem~\ref{abc:thm:cover} is a factor $2.5$ against the greedy bound and five against the stated one.
 
-The question is whether the logarithm belongs to the problem. Take $V=\mathbb C^d$ with the cyclic group $\mathbb Z/d$ acting by shifts, $d=240$, and an image of dimension $\mathsf u=12$, so $d/\mathsf u=20$. Two images are compared: a generic one (a Haar random complex subspace), and the block spanned by the first twelve coordinates. The second moment $\sum_g\|P^*gP\|_{HS}^2$ is exactly $144=|G|\mathsf u^2/d$ for the block, and exactly $37440/241=155.35$ for a Haar subspace (the mean over 1000 draws is $155.38$, standard deviation $1.07$). Computation on Hopper gives the following.
-\begin{itemize}
-\item Greedy choice (each step takes the shift adding most new dimensions) spans with $20$ translates for the generic image in every run. For the block, with random tie breaking among maximal shifts, it needs $27$ to $29$; it needs $20$ only with a favourable tie break (disjoint blocks, shifts by multiples of $\mathsf u$), which follows from Proposition~\ref{abc:prop:second} and was not computed.
-\item Random choice for the generic image needs $20$ without replacement and $20.9$ on average with replacement. For the block it needs about $100$ with replacement (mean $99.8$, median $95$) and about $80$ without (mean $81.0$, median $79$), in agreement with the exact discrete arc covering distribution. The number $20H_{20}=71.95$ is not the mean in either model.
-\item The outline's guarantee, with $\theta=2\mathsf u/(5d)=0.02$, needs $342$ translates for a missing proportion $10^{-3}$; the guarantee of Theorem~\ref{abc:thm:cover} below, with $\theta=\mathsf u/d=0.05$ and no slack, needs $135$.
-\end{itemize}
+The question is whether the logarithm belongs to the problem. Take $V=\mathbb C^d$ with the cyclic group $\mathbb Z/d$ acting by shifts, $d=240$, and an image of dimension $\mathsf u=12$, so $d/\mathsf u=20$. Two images are compared: a generic one (a Haar random complex subspace), and the block spanned by the first twelve coordinates. The second moment $\sum_g\|P^*gP\|_{HS}^2$ is exactly $144=|G|\mathsf u^2/d$ for the block, and exactly $37440/241=155.35$ for a Haar subspace (the mean over 1000 draws is $155.38$, standard deviation $1.07$).
 
 \begin{proposition}\label{abc:prop:second}
 In the cyclic model with $\mathsf u\mid d$ the coordinate block has exactly isotropic second moment, $\sum_g\|P^*gP\|_{HS}^2=\mathsf u^2=|G|\mathsf u^2/d$, and a suitable greedy choice spans $V$ with $d/\mathsf u$ translates. Uniformly random choice needs as many translates as random arcs of length $\mathsf u$ need to cover a circle of circumference $d$, which with replacement is at least $(d/\mathsf u)H_{d/\mathsf u}\ge(d/\mathsf u)\log(d/\mathsf u)$ on average. So second moment information alone cannot separate an image that needs $d/\mathsf u$ translates from one that, chosen blindly, needs at least $(d/\mathsf u)\log(d/\mathsf u)$.
@@ -41,7 +36,7 @@ Assume $\|A\|_{HS}^2\le(1+\omega)\bar{\mathsf u}^2d$ with $\omega=9b^{-4}$, $b\g
 First $\|A-\bar{\mathsf u} I\|_{HS}^2=\|A\|_{HS}^2-2\bar{\mathsf u}\operatorname{tr}A+\bar{\mathsf u}^2d\le\omega\bar{\mathsf u}^2d$. For the projection $\Pi_W=\mathrm{pr}_{W^\perp}$ of rank $\mathfrak m_W$, Cauchy and Schwarz give $\sum_g\|\Pi_WgP\|_{HS}^2=\operatorname{tr}(\Pi_WA)\ge\bar{\mathsf u} \mathfrak m_W-\|\Pi_W\|_{HS}\|A-\bar{\mathsf u} I\|_{HS}\ge\bar{\mathsf u} \mathfrak m_W(1-\sqrt{\omega d/\mathfrak m_W})$. The greedy $g$ has $\|\Pi_WgP\|_{HS}^2$ at least $1/|G|$ times this, and the new dimensions number $\operatorname{rank}(\Pi_WgP)\ge\|\Pi_WgP\|_{HS}^2/\|\Pi_WgP\|_{op}^2\ge\|\Pi_WgP\|_{HS}^2/(1+\eta)$, which is the first claim since $\bar{\mathsf u}/|G|=\mathsf u/d$. While $\mathfrak m_W\ge2d/b^2$, $\sqrt{\omega d/\mathfrak m_W}\le3/(\sqrt2\,b)$, so each step multiplies $\mathfrak m_W$ by at most $1-\mathsf u(1-3/(\sqrt2b))/((1+\eta)d)$, and $\log(b^2/2)$ divided by that proportion bounds the number of steps (with $\theta$ this proportion, the number of steps is at most $1+\log(b^2/2)/(-\log(1-\theta))\le\log(b^2/2)/\theta$, since $1/\theta+1/\log(1-\theta)\ge\frac12$ for $0<\theta<1$ and $\log(b^2/2)\ge2$). Finally $(1-3/(\sqrt2b))^{-1}\le1+2.2/b$ for real $b\ge59.315$, so for every integer $b\ge60$ (and it fails at $b=59$; confirmed by computation).
 \end{proof}
 
-Theorem~\ref{abc:thm:cover} gives about $2(1+\eta)d\log b$ against the outline's $10d\log b$. If the translates are near isometries in operator norm, which is not known for the Poincar\'e translates of the proof (it is the one hypothesis beyond the outline), then $2\Delta/d\approx8(1+\eta)\mathcal E$, and with Proposition~\ref{abc:prop:sharp} the right side is about $(4+8(1+\eta))fa(\log b)^4$, that is $12$ units if $\eta$ is near $0$, in place of $87$. The block image has $\omega=0$ and $\eta=0$, and the guarantee is the $135$ above, against $342$ for the outline's argument. The generic Haar subspace has $\omega\approx0.08$ at $d=240$ (from $155.35/144-1$), far above $9b^{-4}$, so the theorem says nothing for it once the missing proportion falls to $\omega$; it is a finite size example, not a counterexample.
+Theorem~\ref{abc:thm:cover} gives about $2(1+\eta)d\log b$ against the outline's $10d\log b$. If the translates are near isometries in operator norm, which is not known for the Poincar\'e translates of the proof (it is the one hypothesis beyond the outline), then $2\Delta/d\approx8(1+\eta)\mathcal E$, and with Proposition~\ref{abc:prop:sharp} the right side is about $(4+8(1+\eta))fa(\log b)^4$, that is $12$ units if $\eta$ is near $0$, in place of $87$. The block image has $\omega=0$ and $\eta=0$. The generic Haar subspace has $\omega\approx0.08$ at $d=240$ (from $155.35/144-1$), far above $9b^{-4}$, so the theorem says nothing for it once the missing proportion falls to $\omega$; it is a finite size example, not a counterexample.
 
 \subsection{Removing the logarithm with a fourth moment}
 
@@ -62,62 +57,8 @@ Assume the second moment bound of Theorem~\ref{abc:thm:cover} with $b\ge70$, and
 For positive semidefinite $M$, $\operatorname{rank}M\ge(\operatorname{tr}M)^2/\operatorname{tr}(M^2)$ (Cauchy and Schwarz on the eigenvalues), and $\operatorname{rank}(\Pi_WgP)=\operatorname{rank}M_g$. For positive numbers, and over the $g$ with $M_g\ne0$ (where $\operatorname{tr}M_g^2>0$), $\max_ga_g/b_g\ge\sum a_g/\sum b_g$, and $\sum_g(\operatorname{tr}M_g)^2\ge(\sum_g\operatorname{tr}M_g)^2/|G|$. With $\sum_g\operatorname{tr}M_g=\operatorname{tr}(\Pi_WA)\ge\bar{\mathsf u} \mathfrak m(1-\varsigma)$, $\varsigma=\sqrt{\omega d/\mathfrak m}$, the chosen $g$ adds at least $\mathsf u(1-\varsigma)^2\mathfrak m/(\mathfrak m+\beta_4 \mathsf u)$ new dimensions. For $\mathfrak m\ge \mathfrak m_0$, $\varsigma\le \varsigma_0=\sqrt{\omega b^2/4}=1.5/b$. The decrement $\mathfrak h(\mathfrak m)=\mathsf u(1-\varsigma_0)^2\mathfrak m/(\mathfrak m+\beta_4 \mathsf u)$ increases with $\mathfrak m$, so each step before $\mathfrak m_0$ satisfies $1\le\int_{\mathfrak m_{k+1}}^{\mathfrak m_k}d\mathfrak m/\mathfrak h(\mathfrak m)$, and the number of steps is at most $1+\int_{\mathfrak m_0}^{d}d\mathfrak m/\mathfrak h(\mathfrak m)=1+(d-\mathfrak m_0+\beta_4 \mathsf u\log(d/\mathfrak m_0))/(\mathsf u(1-\varsigma_0)^2)$. Multiply by $\mathsf u$ and use $(1-1.5/b)^{-2}\le1+3.1/b$, which holds for every integer $b\ge70$ and fails at $69$ (real threshold $69.50$; confirmed by computation).
 \end{proof}
 
-So under fourth moment flatness the covering costs $d$ plus an additive $\beta_4 \mathsf u\log b$, not $d$ times $\log b$; then $|\Xi|\mathsf u\approx d$ and the right side is about $4fa(\log b)^4$, the value of an ideal covering. Along fourth moment greedy runs in the cyclic model ($\mathsf u=12$), the largest $\omega_4$ seen was as follows (generic: 8 seeds at $d=240$, 3 at $d=480$).
-\begin{center}
-\small
-\begin{tabular}{lrrr}
-\toprule
-image & $\mathfrak m/d\ge\frac12$ & $\mathfrak m/d\ge\frac14$ & $\mathfrak m/d\ge\frac1{10}$\\
-\midrule
-generic, $d=240$ & 0.021 & 0.101 & 0.376\\
-generic, $d=480$ & 0.000 & 0.017 & 0.149\\
-block, $d=480$ & 1 & 3 & 9\\
-\bottomrule
-\end{tabular}
-\end{center}
-For the generic image the greedy rule adds exactly $12$ dimensions at every step ($160$ of $160$ steps at $d=240$, $120$ of $120$ at $d=480$). The quantity $\beta_4=\omega_4\mathfrak m/\mathsf u$ is not constant: binned over steps at $d=240$ it is about $0.79$ for $\mathfrak m/d$ between $0.04$ and $0.10$, $0.68$, $0.57$ for $0.10$ to $0.15$ and $0.15$ to $0.20$, falling to $0.44$ at $0.2$ to $0.3$ and to nearly $0$ beyond $\mathfrak m/d=0.5$. So a range of $\beta_4$ between $0.5$ and $0.75$ holds only for $\mathfrak m/d$ between $0.10$ and $0.20$, and a single constant in the theorem is a hypothesis, not an observation. For the block, $\omega_4=d/\mathfrak m-1$ exactly, since $M_g$ has eigenvalues $0$ and $1$, so the theorem says nothing there; the fourth moment condition is sufficient, not necessary. Whether it holds for the Poincar\'e translates is a computation of the same kind as the second moment, unfolding the Poincar\'e series twice. Restricted invertibility for blocks (if the translates are isotropic on average, then for every $W$ of codimension at least $\mathsf u$ some translate meets $W^\perp$ in nearly full rank) would also give $|\Xi|\mathsf u\le(1+o(1))d$; this is an expectation, not proved here, and we leave it open.
+So under fourth moment flatness the covering costs $d$ plus an additive $\beta_4 \mathsf u\log b$, not $d$ times $\log b$; then $|\Xi|\mathsf u\approx d$ and the right side is about $4fa(\log b)^4$, the value of an ideal covering.
 
-\subsection{A finite model of the Poincar\'e translates}
-
-The open question for Theorem B is the geometry of the translates $gP(S)$ beyond their second moment. In the outline the group $G=\prod\mathrm{GL}_r(\mathbb F_{p_i})$ acts on the target forms through the level, the Poincar\'e series is a Bessel period weighted by a generic additive character, and every good family contains a primitive label above each $p_i$. This suggests that the local component of a Poincar\'e series is a Whittaker vector. This is our reading of the construction, not a statement of the outline or of the edition.
-
-\begin{definition}[Hypothesis (W)]\label{abc:hyp:W}
-The target space is $V=\bigoplus_\rho\rho\otimes M_\rho$ over the good irreducibles $\rho$ of $G$, and $P\varphi=\sum_\rho w_\rho\otimes L_\rho\varphi$, where $w_\rho\in\rho$ is a Whittaker vector and $L_\rho:S\to M_\rho$ is linear.
-\end{definition}
-
-\begin{proposition}[Kirillov basis]\label{abc:prop:kirillov}
-Let $\rho$ be an irreducible generic representation of $\mathrm{GL}_2(\mathbb F_q)$ with Whittaker vector $w_\rho$. The torus translates $\rho(\mathrm{diag}(a,1))w_\rho$, $a\in\mathbb F_q^\times$, span a space of dimension at most $q-1$, and they form a basis of $\rho$ exactly when $\rho$ is cuspidal.
-\end{proposition}
-
-\begin{proof}
-There are $q-1$ translates, so the span has dimension at most $q-1$. The cuspidal $\rho$ has dimension $q-1$ and in the Kirillov model it is the space of all functions on $\mathbb F_q^\times$, with $\rho(\mathrm{diag}(a,1))f(x)=f(ax)$ and $w_\rho$ the delta function at $1$. The translates are then the delta functions at the points of $\mathbb F_q^\times$, a basis. The other generic irreducibles have dimension $q$ or $q+1$, larger than $q-1$.
-\end{proof}
-
-So a torus fills a cuspidal component and nothing larger, which may be one role of the outline's primitive labels. The covering of Theorem B uses all of $G$, and the experiment below shows that the full group fills every generic component.
-
-Take the Gelfand and Graev module $\mathrm{Ind}_U^G\psi$ of $\mathrm{GL}_2(\mathbb F_q)$ ($U$ the unipotent subgroup), $q=5$ and $7$: each generic irreducible once, with the delta function at the coset $U$ as Whittaker vector. Decomposed exactly, it has ten of dimension $4$, four of $5$, six of $6$ for $q=5$, and twenty one of $6$, six of $7$, fifteen of $8$ for $q=7$. The torus translates had rank $q-1$ in every irreducible (all $20$ for $q=5$, all $42$ for $q=7$), equal to the dimension only for the cuspidal ones. Then $V=\bigoplus_\rho\rho\otimes\mathbb C^\nu$ was built over a family, with $P$ as in Hypothesis~\ref{abc:hyp:W}, $\dim S=\mathsf u$ and random $L_\rho$, and covered by translates greedily (each step the one adding most dimensions) and randomly.
-
-\begin{center}
-\small
-\begin{tabular}{lrrrrr}
-\toprule
-family & $q$ & $\nu,\mathsf u$ & $d/\mathsf u$ & greedy & random, mean (range)\\
-\midrule
-all generic & 5 & 3, 6 & 48 & 48 & 62.4 (53 to 73)\\
-all generic & 5 & 2, 8 & 24 & 24 & 26.7 (24 to 30)\\
-cuspidal & 5 & 3, 6 & 20 & 20 & 21.8 (20 to 24)\\
-cuspidal & 5 & 2, 8 & 10 & 10 & 10.5 (10 to 13)\\
-all generic & 7 & 3, 6 & 144 & 144 & 187.2 (177 to 205)\\
-all generic & 7 & 2, 8 & 72 & 72 & 79.9 (74 to 83)\\
-cuspidal & 7 & 3, 6 & 63 & 63 & 69.0 (64 to 73)\\
-cuspidal & 7 & 2, 8 & 31.5 & 32 & 33.1 (32 to 35)\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-In all eight rows greedy uses $\lceil d/\mathsf u\rceil$ translates, every step adding the full $\mathsf u$ new dimensions except the last of the final row. Random translates need on average between $3$ and $30$ percent more (the most for the all generic rows with $\nu=3$), single runs up to $52$ percent, and never a logarithmic factor; the overhead is smaller for the cuspidal families.
-
-This holds only for generic $L_\rho$ with $\dim P(S)=\mathsf u$. For $q=5$ and $L_\rho$ of rank one the translates span only $96$ of $288$ dimensions for $(\nu,\mathsf u)=(3,6)$; for $L_\rho=[I\;0]$ in every component they fill $V$, but $P(S)$ has dimension $\nu<\mathsf u$ and greedy adds only $\nu$ per step, $96$ steps instead of $48$. So the greedy count $\lceil d/\mathsf u\rceil$ needs that the translates fill $V$ and that $\dim P(S)=\mathsf u$. Under Hypothesis~\ref{abc:hyp:W} with generic $L_\rho$, and in every case computed, the logarithm of Theorem B is an artefact of the second moment argument. If the behaviour persists for the groups of the proof, one may expect $|\Xi|\mathsf u=(1+o(1))d$, and then the right side of the main inequality is about $4fa(\log b)^4$ as above. Two things separate the model from the proof: the true $G$ is a product of groups $\mathrm{GL}_r(\mathbb F_p)$ with large $r$, not one $\mathrm{GL}_2(\mathbb F_q)$, and Hypothesis~\ref{abc:hyp:W} is not proved. For $r\ge3$ the torus translates of a Whittaker vector span at most $(p-1)^{r-1}$ dimensions, fewer than the dimension of a cuspidal representation, so the analogue of Proposition~\ref{abc:prop:kirillov} must use the mirabolic subgroup; whether greedy covering stays exact there is open.
 
 \section{Theorem A: what can be sharpened}\label{abc:sec:A}
 
@@ -145,45 +86,8 @@ where $h(j,x)=\log j!+j-j\log x-\kappa_{\rm sl}j-2\log R+2\log4$ and $W_x(j)=\su
 Write $\lfloor j/p\rfloor=j/p-\{j/p\}$, so the logarithm of the divisor is $j(\frac12\log x+C_3+E_3(x))-W_x(j)$. Subtract twice it from $\log(a_j^2/j!)$, given by Remark~\ref{mql:rem:toy}, and collect terms.
 \end{proof}
 
-So $h=j\log\frac jx-\kappa_{\rm sl}j+O(\log j)$ and the length is the main term less the gain $2jE_3(x)$ (positive when the inert primes up to $x$ exceed their smooth count) plus the rounding $2W_x(j)<2\theta_3(x)$. The identity was checked exactly: the residual of the table is $2\log|1+\varepsilon_j|$, below $10^{-70}$ for $j\ge201$. It is algebraic in $C_3$, so it does not test the value of $C_3$.
+So $h=j\log\frac jx-\kappa_{\rm sl}j+O(\log j)$ and the length is the main term less the gain $2jE_3(x)$ (positive when the inert primes up to $x$ exceed their smooth count) plus the rounding $2W_x(j)<2\theta_3(x)$.
 
-\begin{center}
-\small
-\begin{tabular}{rrrrrr}
-\toprule
-$j$ & $x$ & $\mathcal L$ & $h(j,x)$ & $-2jE_3(x)$ & $2W_x(j)$\\
-\midrule
-101 & 101 & $-73.22$ & $-106.47$ & $1.36$ & $31.89$\\
-1001 & 31 & 2164.30 & 2381.76 & $-228.22$ & 10.76\\
-2001 & 2001 & $-1416.39$ & $-2197.44$ & $-11.67$ & 792.72\\
-2001 & 44 & 5352.64 & 5440.81 & $-105.51$ & 17.35\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-The cutoff matters: at $x=j=2001$ the rounding is about $40$ percent of $j$ and swamps the gain, at $x=44$ it is $17.4$ against $105.5$. The actual divisibility exceeds the guaranteed one, by $215.31$ in the sum $2\sum(v_p(a_j)-\lfloor j/p\rfloor)\log p$ at $j=2001$, and that excess stays inside $B_x(j)$.
-
-The identity also shows why Theorem C is needed. Since $|B_x(j)|\ge1$, one gets $E_3(x)\le(h(j,x)+2W_x(j)+\log j!)/(2j)$, which in the rows of the full computation lies between $1.45$ and $4.67$ against true values between $-0.007$ and $0.114$: the cofactor of $B_x(j)$ contains the split primes and the primes above $x$, of size about $j\log j$, which the integrality of one number cannot see. This is a model of Theorem A, not Theorem A: the real theorem needs the same three ingredients, divisibility at the inert primes, an exact size and the period, uniformly in many variables and through a chain of theta lifts.
-
-The correspondence between the edition's proof of Theorem A and this one variable model, in the notation of this chapter ($j$, $\varepsilon_j$, $d$, $\mathsf u$), is as follows. These are correspondences and not identities, and each model entry holds under the hypotheses of the cited result.
-
-\begin{center}
-\small
-\begin{tabular}{@{}p{2.0in}p{2.0in}@{}}
-\toprule
-Edition & Model in the book\\
-\midrule
-ring stable under $d/dz$ & the derivation on the lemniscate ring of Remark~\ref{mql:rem:dp}\\
-Frobenius cost at a prime & $D^p\equiv h_{\mathfrak p}D$, zero at supersingular primes (Remark~\ref{mql:rem:dp})\\
-ramps $(u/p^e-w)_+$, $e$ odd & rate $p/(p^2-1)$ (Theorem~\ref{mql:thm:div})\\
-gain and main term & $-2jE_3(x)$ and $h(j,x)$ (Theorem~\ref{abc:thm:lem})\\
-losses with $\sum c_p\log p\le\mathcal E$ & rounding $2W_x(j)<2\theta_3(x)$\\
-exact size, period normalisation & $|a_j|=4\,j!\,R^{-j-1}(1+\varepsilon_j)$ for $j\equiv1\pmod4$, $j\ge5$\\
-scalar dividing out the divisibility & $B_x(j)$, a product over $p\le x$, $p\equiv3\pmod4$ only\\
-Theorem B, energy estimates & Gelfand and Graev model: the basis statement of Proposition~\ref{abc:prop:kirillov}; greedy covering used $\lceil d/\mathsf u\rceil$ translates in every case computed, under Hypothesis~\ref{abc:hyp:W} and for generic maps\\
-\bottomrule
-\end{tabular}
-\end{center}
 
 \section{The scales and the Behrend ratio}\label{abc:sec:scales}
 
@@ -206,9 +110,6 @@ The image of $w$ in $(\mathbb Z/2^s)^\times$ has order $2^{s-v}$. Among the $M^\
 
 Since $s\log2=11L+O(1)$, the bound is $\log(\mathsf N/|B|)\le\varkappa\log(2J_0)+22L/\varkappa+O(\log L)$, smallest at $\varkappa\approx\sqrt{22L/\log(2J_0)}$, where it equals $(2\sqrt{22}+o(1))\sqrt{L\log L}$ with $2\sqrt{22}=9.38$ to two places. This proves the cardinality and spacing bounds only. The exposition \cite{Jin26} also requires $\mathsf N\le|B|\log b$, which this construction does not give; the edition uses it only in its last division, so one carries the ratio instead.
 
-\begin{remark}[A conditional bound, not a theorem]\label{abc:rem:scales}
-Take polylogarithmic scales, $\log x_1=L^3$ and $\log b=L^{18}$. For fixed $q_0$ and $d_K$ they satisfy the size relations the edition uses once $L$ is large; the thresholds computed are $10^6L\le L^3$ from $L=10^3$, $(10^6L)^2\le L^3$ from $L=10^{12}$, and $1800\log L\le L$ from $L=17595.7$. Suppose the edition's Theorems A, B and C hold at these scales (the edition proves them at its own scales), that the comparison datum exists for them, with the prime number inputs at the second scale and for the marked primes, and that the drop estimate of Section~\ref{exc:sec:sharp} holds. Then the one sided bound of Step 2 in Section~\ref{ov1:sec:ledger} would read $R^\natural\le(C+o(1))\,\varphi(q_0)\frac{\mathsf N}{|B|}\frac{(\log b)^4}{m}+O(x^{-2})$ for $x\ge x_0(q_0,d_K)$, hence $x^{-1/2}\exp\big((9.38+o(1))\sqrt{L\log L}\big)$ for the ratio of Proposition~\ref{abc:prop:B}, and any fixed coefficient above $9.38$ for large $x$. The range $\log x\ge10^8$ does not follow: one hypothesis already needs $L\ge10^{12}$, and the threshold depends on $q_0$ and $d_K$. The exponent of the ratio bound with $72\log L$ added is $11.53$, $11.11$, $10.84$, $10.49$, $10.28$ times $\sqrt{L\log L}$ at $L=10^8,10^{10},10^{12},10^{16},10^{20}$ (recomputed), values of an expression and not a range of validity. The constant is $C=12$ if the index bound is $\Delta\le|\Xi|\mathsf u\,fa(\log b)^3$ with the sharper covering of Proposition~\ref{exc:prop:cover}, and $C=20$ with the factor $2$ printed in Section~\ref{abc:sec:budget}; these assume the exposition's drop estimate, and the drop of the outline's Theorem B gives $14$ and $24$ instead \cite{Rub26b,Jin26}; the readable edition states the index with the factor $2$ (\texttt{indexLe\_normalizedPoincare}, from $D_X\le2\dim S^{\rm ram}$, Theorem~\ref{ov3:thm:ourA2}) and the compact edition without it \cite{Jin26}; both are proved. The constant is absorbed in the $o(1)$ of the exponent either way. The coefficient $12$ sometimes quoted in the exponent is a permissible majorant of $9.38$ and is unrelated to the constant $C$. This is derived here from the exposition's inequalities, not formally verified; the existence of the comparison datum with a free ratio $\mathsf N/|B|$ and the automorphic estimates for it remain inputs.
-\end{remark}
 
 \section{Why Theorem C stays}\label{abc:sec:Cstays}
 

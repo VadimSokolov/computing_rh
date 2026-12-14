@@ -7,12 +7,11 @@ In 1969 S. A. Stepanov gave an elementary proof, by polynomials alone, that for 
 \begin{theorem}[Stepanov and Bombieri]\label{st:thm:bombieri}
 Let $C$ be a smooth projective geometrically integral curve of genus $g$ over $\mathbb F_q$ with $q=p^{2a}$ and $q>(g+1)^4$, and let $N=\#C(\mathbb F_q)$. Then $N\le q+1+(2g+1)\sqrt q$.
 \end{theorem}
-\begin{proof}[Sketch]
-Put $q_0=\sqrt q$. If $N=0$ there is nothing to prove, so fix a rational point $P$ and let $R_m$ be the space of functions defined over $\mathbb F_q$ with a pole of order at most $m$ at $P$ and no other pole. By Riemann and Roch $m+1-g\le\dim R_m\le m+1$, with $\dim R_m=m+1-g$ for $m>2g-2$. Take a basis $b_1,\dots,b_r$ of $R_m$ with distinct pole orders $d_i$ and the functions $f=\sum_ia_i^{\,q_0}b_i^{\,q}$ with $a_i\in R_l$. The $q_0$th powers of the elements of $R_l$ form a space of dimension $\dim R_l$, since Frobenius acts bijectively on the constants. If $lq_0<q$ the nonzero summands have pole orders in the disjoint intervals $qd_i+[0,lq_0]$, so $f=0$ forces every $a_i=0$. The map $f\mapsto\sum_ia_i^{\,q_0}b_i$ lands in $R_{lq_0+m}$, which has dimension $lq_0+m+1-g$ since $lq_0+m>2g-2$, so it has a nonzero kernel element when $\dim R_l\dim R_m>\dim R_{lq_0+m}$. At a rational point $Q\ne P$ one has $b_i(Q)^q=b_i(Q)$, hence $f(Q)=0$, and $f$ is a $q_0$th power, so it vanishes to order at least $q_0$. Counting zeros against poles gives $(N-1)q_0\le lq_0+mq$, that is $N\le1+l+m\sqrt q$. With $m=\sqrt q+2g$ and $l=\lfloor g\sqrt q/(g+1)\rfloor+g+1$ the lower bound for the dimension excess is $(g+1)(l-g)-gq_0>0$, and the floors give $l<q_0$ when $q_0>(g+1)^2$, which is the hypothesis $q>(g+1)^4$ and also gives $lq_0<q$. Then $1+l+mq_0<1+q+(2g+1)\sqrt q$, which even gives the strict inequality.
-\end{proof}
-The proof has four moves. (S1) A fixed point identity: rational points are where $b^q=b$. (S2) Cheap multiplicity: a $q_0$th power has all its zeros of order at least $q_0$ at no cost in dimension. (S3) Existence by counting, in the spirit of Siegel's lemma: a dimension count produces an auxiliary function without constructing it. (S4) A zero budget: zeros times multiplicity is at most the pole order. The outcome has slack, $2g+1$ where the truth is $2g$.
+Bombieri's proof~\cite{BombieriStepanov} has four moves. (S1) A fixed point identity: rational points are where $b^q=b$. (S2) Cheap multiplicity: a $q_0$th power has all its zeros of order at least $q_0$ at no cost in dimension. (S3) Existence by counting, in the spirit of Siegel's lemma: a dimension count produces an auxiliary function without constructing it. (S4) A zero budget: zeros times multiplicity is at most the pole order. The outcome has slack, $2g+1$ where the truth is $2g$.
 
 Over the integers the target is the one sided Riesz mean bound of Proposition~\ref{qt:prop:riesz}, and that is the one sided version of the Thorin positivity of the book. A dated note of Alp\"oge on the proof of RH by Alp\"oge and Claude, Lean verified and not refereed \cite{Alp26,LeanFRO26}, describes the argument as a descendant of Stepanov's and reduces to a power bound for the Riesz mean $\mathcal G$ of Section~\ref{st:sec:riesz}. Nothing in this chapter depends on that proof, and nothing here checks it.
+
+The preprint \cite{OAI26erh}, dated 11 December 2026 and not refereed, takes the same model over $\mathbb Z$. In its introduction (Section~1.2 and Table~1.1 there) the fixed point identity (S1) becomes Fermat's congruence $a^p\equiv a\bmod p$, the auxiliary object is a Vandermonde determinant, the product formula takes the place of the zero budget (S4), and one determinant gives Mertens's bound. The cheap multiplicity (S2) does not transfer: raising the determinant to the $m$th power multiplies its size and its degree by $m$ alike. The preprint obtains multiplicity at an auxiliary prime $q$ instead, with $m$ a power of $q$ of order $X^{1/2-\delta}$, read through base $q$ digits, and replaces the determinant by tensors. Nothing in this chapter uses it.
 
 \section{The Riesz mean and its \texorpdfstring{$2\sin^2$}{2 sin2} form}\label{st:sec:riesz}
 The object is the function $\mathcal G$ of Section~\ref{qt:sec:equiv}, with $F_0=2+\gamma-\log4\pi=0.0461914\ldots$ and $\mathrm{tr}$ the contribution of the trivial zeros. Proposition~\ref{qt:prop:riesz} gives the exactness of Landau's reduction: for $\tfrac12\le\theta<1$ the bounds $\mathcal G(x)\le Kx^\theta$ and $\mathcal G(x)\ge-Kx^\theta$ are each equivalent to the zero free half plane $\Re s>\theta$, and the exponent of either is $\Theta=\sup\Re\rho$ with an explicit constant. Landau's theorem is classical (Landau 1905), and it is also why a power bound with slack, $\mathcal G(x)\le x^{1/2+\delta}$ for every $\delta>0$, is equivalent to RH. Theorem~\ref{qt:thm:sharp} gives the sharp constant $F_0$ and the positive definite form.
@@ -30,13 +29,13 @@ This is the slack $S(u)$ of Theorem~\ref{qt:thm:sharp}(3) and $R$ is the functio
 \begin{theorem}[Positivity form]\label{st:thm:phi}
 RH holds if and only if $\Phi(u)\ge0$ for all $u\ge0$, if and only if for every $\delta>0$ there is $K_\delta$ with $\Phi(u)\ge-K_\delta e^{\delta u}$. Under RH the even extension of $\Phi$ is negative definite, so that $e^{-t\Phi(|u|)}$ is the characteristic function of a compound Poisson law $P_t$ for every $t>0$.
 \end{theorem}
-The equivalences are Theorem~\ref{qt:thm:sharp}(1) and Proposition~\ref{qt:prop:riesz} (the exponent $\delta$ is the slack). The sentence new here is the last, for this particular Riesz weight $m_\gamma/(\tfrac14+\gamma^2)$. Analogous screw function and compound Poisson criteria with the weights $m_\gamma/\gamma^2$ are earlier (Suzuki; Nakamura and Suzuki), so priority is claimed only for this weight: \eqref{st:eq:phisin} is a L\'evy and Khintchine exponent with finite L\'evy measure $\nu=\sum_{\gamma>0}\tfrac12m_\gamma w_\gamma(\delta_\gamma+\delta_{-\gamma})$ of total mass $F_0$, so $R=\hat\nu$ and $P_t=e^{-tF_0}\sum_{n\ge0}t^n\nu^{*n}/n!$.
+The equivalences are Theorem~\ref{qt:thm:sharp}(1) and Proposition~\ref{qt:prop:riesz} (the exponent $\delta$ is the slack). The sentence new here is the last, for this particular Riesz weight $m_\gamma/(\tfrac14+\gamma^2)$. Analogous screw function and compound Poisson criteria with the weights $m_\gamma/\gamma^2$ are earlier (Suzuki; Nakamura and Suzuki). For this weight \eqref{st:eq:phisin} is a L\'evy and Khintchine exponent with finite L\'evy measure $\nu=\sum_{\gamma>0}\tfrac12m_\gamma w_\gamma(\delta_\gamma+\delta_{-\gamma})$ of total mass $F_0$, so $R=\hat\nu$ and $P_t=e^{-tF_0}\sum_{n\ge0}t^n\nu^{*n}/n!$.
 
 The $2\sin^2$ lemma is equation~\eqref{eq:sin2} of Chapter~2, with the kernel $\tau_x(z)=x(\pi\sqrt z)^{-1}\sin^2(x\sqrt z/2)$, and the central Thorin measure is $U=\sum_{\gamma>0}m_\gamma\delta_{\gamma^2}$. At an atom $z=\gamma^2$ the kernel is $\tau_u(z)=\frac u{\pi\gamma}\sin^2(\gamma u/2)$. Therefore, under RH and for $u>0$,
 \begin{equation}\label{st:eq:thorinform}
 \Phi(u)=\frac{16\pi}u\int_0^\infty\frac{\sqrt z}{1+4z}\;\tau_u(z)\,U(dz),
 \end{equation}
-because the atom at $\gamma^2$ gives $\frac{16\pi}u\cdot\frac\gamma{1+4\gamma^2}\cdot\frac u{\pi\gamma}\sin^2(\gamma u/2)=16\sin^2(\gamma u/2)/(1+4\gamma^2)=w_\gamma\,2\sin^2(\gamma u/2)$ per copy, with $w_\gamma=8/(1+4\gamma^2)$. The normalised Riesz error is a $2\sin^2$ transform of the central Thorin measure against a fixed positive weight, with $u=\log x$. Table~\ref{st:tab:forms} lists the one sided statements, strongest first.
+because the atom at $\gamma^2$ gives $\frac{16\pi}u\cdot\frac\gamma{1+4\gamma^2}\cdot\frac u{\pi\gamma}\sin^2(\gamma u/2)=16\sin^2(\gamma u/2)/(1+4\gamma^2)=w_\gamma\,2\sin^2(\gamma u/2)$ per copy, with $w_\gamma=8/(1+4\gamma^2)$. Table~\ref{st:tab:forms} lists the one sided statements, strongest first.
 \begin{table}[h]\centering\small
 \begin{tabular}{ll}
 \toprule
@@ -58,7 +57,7 @@ The slack principle is that Stepanov proves positivity with slack and an upgrade
 RH holds if and only if $\Phi(2u)\le4\,\Phi(u)$ for all $u\ge0$. Under RH, $\sqrt\Phi$ is also subadditive.
 \end{theorem}
 \begin{proof}
-Under RH use \eqref{st:eq:phisin} and $1-\cos2a=2(1-\cos a)(1+\cos a)\le4(1-\cos a)$. Subadditivity of $\sqrt\Phi$ follows from $|\sin(a+b)|\le|\sin a|+|\sin b|$ and Minkowski's inequality. Conversely, let $B=\max\big(0,\max_{[1,2]}\Phi\big)$. Writing $u=2^kv$ with $1\le v<2$ and $k\ge0$, doubling gives $\Phi(u)\le4^kB\le Bu^2$ for $u\ge1$, an upper bound for $\Phi$ that gives $\mathcal G(x)\ge-K\sqrt x\log^2x$ for $x\ge1$. This is a one sided lower bound at every exponent $\theta>\tfrac12$, and Proposition~\ref{qt:prop:riesz}(3) gives RH.
+Under RH use \eqref{st:eq:phisin} and $1-\cos2a=2(1-\cos a)(1+\cos a)\le4(1-\cos a)$. Subadditivity of $\sqrt\Phi$ follows from $|\sin(a+b)|\le|\sin a|+|\sin b|$ and Minkowski's inequality. Conversely, let $B=\max\big(0,\max_{[1,2]}\Phi\big)$. Writing $u=2^kv$ with $1\le v<2$ and $k\ge0$, doubling gives $\Phi(u)\le4^kB\le Bu^2$ for $u\ge1$, which gives $\mathcal G(x)\ge-K\sqrt x\log^2x$ for $x\ge1$, a lower bound at every exponent $\theta>\tfrac12$, and Proposition~\ref{qt:prop:riesz}(3) gives RH.
 \end{proof}
 In terms of the primes, with $\widetilde G=\mathcal G-\log2\pi+\mathrm{tr}$, the criterion reads, for $x\ge1$, $\widetilde G(x^2)\ge4\sqrt x\,\widetilde G(x)-3F_0x$. It involves no zeros. The function field version is $L_{2n}\le4L_n$ for $L_n$ the left side of \eqref{st:eq:ffsin} below.
 
@@ -68,35 +67,7 @@ Write $N_n=q^n+1-\sum_{i=1}^{2g}\alpha_i^n$ and $\alpha_i=\sqrt q\,e^{\pm i\thet
 q^{-n/2}\big(N_n-q^n-1\big)+2g&=\sum_{j=1}^g 4\sin^2(n\theta_j/2)\;\ge 0, \label{st:eq:ffsin}\\
 2g-q^{-n/2}\big(N_n-q^n-1\big)&=\sum_{j=1}^g 4\cos^2(n\theta_j/2)\;\ge 0. \label{st:eq:ffcos}
 \end{align}
-Weil's lower bound is the $2\sin^2$ positivity \eqref{st:eq:ffsin}, and the upper bound is its $2\cos^2$ companion \eqref{st:eq:ffcos}. Theorem~\ref{st:thm:bombieri} bounds the count expression on the left of \eqref{st:eq:ffcos} by $-1$ from below, under its square field and size hypotheses, whereas once Weil's theorem has been used to choose real angles the squares are already nonnegative. The zeros of the zeta function of the curve sit at $\tfrac12+i(\pm\theta_j+2\pi k)/\log q$, and \eqref{st:eq:ffsin} is the $2\sin^2$ transform of the Frobenius angles at $u=n\log q$.\begin{table}[h]\centering\small
-\begin{tabular}{rrrrr}
-\toprule
-$p$ & $n$ & $N_n$ & $4\sin^2(n\theta/2)$ & $4\cos^2(n\theta/2)$\\
-\midrule
-101 & 1 & 105 & 2.2985 & 1.7015\\
-101 & 2 & 10395 & 3.9109 & 0.0891\\
-101 & 4 & 104043555 & 0.3485 & 3.6515\\
-1009 & 1 & 1068 & 3.8259 & 0.1741\\
-1009 & 2 & 1016736 & 0.6660 & 3.3340\\
-1009 & 4 & 1036489147008 & 2.2205 & 1.7795\\
-\bottomrule
-\end{tabular}
-\caption{The Weil bounds as $2\sin^2$ and $2\cos^2$ positivity for $y^2=x^3+x+1$ over $\mathbb F_{101}$ and $y^2=x^3+2x+3$ over $\mathbb F_{1009}$. Both columns are nonnegative and sum to four.}\label{st:tab:curves}
-\end{table}
-
-Table~\ref{st:tab:genus2} does the same in genus two, the hyperelliptic case Stepanov treated. We count points over $\mathbb F_p$ and $\mathbb F_{p^2}$, form $L(T)=1+a_1T+a_2T^2+pa_1T^3+p^2T^4$ with $a_1=N_1-p-1$ and $a_2=(N_2-p^2-1+a_1^2)/2$, and recover the angles from its reciprocal roots, the roots of $X^4L(1/X)$. All three quintics are squarefree over the stated field (discriminants prime to $p$), all reciprocal roots have modulus $\sqrt p$, and $q=p^2>(g+1)^4=81$, so Theorem~\ref{st:thm:bombieri} applies to $N_2$.
-\begin{table}[h]\centering\small
-\begin{tabular}{lrrrrrr}
-\toprule
-curve & $N_1$ & $N_2$ & $\theta_1$ & $\theta_2$ & Weil & Stepanov\\
-\midrule
-$x^5+x+1$, $p=11$ & 8 & 134 & 0.6028 & 1.7934 & 166 & 177\\
-$x^5+x+2$, $p=13$ & 18 & 178 & 1.2546 & 2.6173 & 222 & 235\\
-$x^5+3x+1$, $p=17$ & 19 & 345 & 1.3258 & 1.9431 & 358 & 375\\
-\bottomrule
-\end{tabular}
-\caption{Genus two test bed for $y^2=f(x)$ over $\mathbb F_p$. The last two columns are the upper bounds for $N_2$ from Weil ($q+1+4\sqrt q$) and from Theorem~\ref{st:thm:bombieri} ($q+1+5\sqrt q$).}\label{st:tab:genus2}
-\end{table}
+Weil's lower bound is the $2\sin^2$ positivity \eqref{st:eq:ffsin}, and the upper bound is its $2\cos^2$ companion \eqref{st:eq:ffcos}. Theorem~\ref{st:thm:bombieri} bounds the count expression on the left of \eqref{st:eq:ffcos} by $-1$ from below, under its square field and size hypotheses, whereas once Weil's theorem has been used to choose real angles the squares are already nonnegative. The zeros of the zeta function of the curve sit at $\tfrac12+i(\pm\theta_j+2\pi k)/\log q$, and \eqref{st:eq:ffsin} is the $2\sin^2$ transform of the Frobenius angles at $u=n\log q$.
 
 \subsection{What does not transfer}
 Moves (S1) and (S2) have no counterpart over the integers: there is no Frobenius whose fixed points are the primes, and no operation that raises multiplicity for free by taking $p$th powers. The dated Alp\"oge note lists iterated theta lifts, periods, an Iwasawa tower, a relative trace formula and a weakened Vandiver conjecture as the source of multiplicity, and the Thorin programme has nothing to say about whether that chain works. On our side the closest counterpart of (S2) is infinite divisibility, and an analogue of (S4) is the return budget of Corollary~\ref{st:cor:budget}. We have no counterpart of (S3) that produces positivity (Open Problem~\ref{st:op:aux}).
@@ -166,7 +137,7 @@ Under RH the sequence $k\mapsto R(ku)$ is positive definite on the integers for 
 \begin{proof}
 The first part is Herglotz's theorem applied to $R=\hat\nu$. For the second, let $\beta=\Theta-\tfrac12>0$. Then $e^{-\beta ku}R(ku)=a(k)+o(1)$ as $k\to\infty$ by dominated convergence, where $a(k)=\sum_{\Re\kappa=\beta}b_\rho e^{i\gamma ku}$, $b_\rho=m_\rho/(\rho(1-\rho))$, is an absolutely convergent trigonometric series over the distinct extremal zeros, multiplicities being incorporated just once. Fix any $u>0$. For each finite list of extremal ordinates the multiples $k(\gamma u\bmod2\pi)$ return arbitrarily close to zero at arbitrarily large $k$ (Dirichlet, or Kronecker and Weyl on the closure of the cyclic subgroup of the torus, with coincident frequencies causing no obstruction), and a diagonal choice with the absolutely summable tail gives $k_j\to\infty$ with $a(k_j)\to a(0)=\sum_{\Re\kappa=\beta}b_\rho$. Every coefficient has $\Re b_\rho>0$, since $\Re\rho(1-\rho)=\Re\rho\,(1-\Re\rho)+(\Im\rho)^2>0$, and conjugate zeros pair, so $a(0)>0$. Hence $R(k_ju)\ge\tfrac12a(0)e^{\beta k_ju}\to\infty$, so $|R(ku)|$ is unbounded for every $u>0$, including $u=\log2$, while a positive definite sequence satisfies $|R(ku)|\le R(0)=F_0$. By Herglotz, a sequence that is not positive definite violates a Toeplitz quadratic form, and the even part of $|q(e^{ia})|^2$, for the polynomial $q$ of that form, is a nonnegative cosine polynomial against which $A_p(u)$ is negative.
 \end{proof}
-The hypothesis is not mild: it concerns the hypothetical off line zeros, cannot be checked, and fails whenever the real parts of the zeros increase towards their supremum without reaching it. It is removed for one specified base by smoothing the continuous zero sum before sampling, in Theorem~\ref{st:thm:base} below, which solves Open Problem~\ref{st:op:attain}. Without attainment a weaker conclusion still holds. If RH fails then $|R(v)|$ is unbounded along arbitrarily large $v$, since a bounded $R$ gives $\Phi\ge-K$, which is RH by Table~\ref{st:tab:forms}. For any open interval $I\subset(0,\infty)$ and any $M$, a large $v$ with $|R(v)|>M$ has $v/k\in I$ for some integer $k$, because the possible $k$ form an interval of length growing linearly in $v$. So each set $\bigcup_{k\ge1}\{u>0:|R(ku)|>M\}$ is open and dense, and intersecting over positive integers $M$ shows that $R(ku)$ is unbounded for a dense $G_\delta$ set of towers.
+The hypothesis is not mild: it concerns the hypothetical off line zeros, cannot be checked, and fails whenever the real parts of the zeros increase towards their supremum without reaching it. It is removed for one specified base by smoothing the continuous zero sum before sampling, in Theorem~\ref{st:thm:base} below.
 % TODO bib: the Diamond, Montgomery and Vorhauer claim is uncited, as in ch/nc_v3_qrht2.tex.
 
 \subsection{A computable tower base}
@@ -210,7 +181,7 @@ For every real cosine polynomial $p(a)=p_0+2\sum_{\ell=1}^dp_\ell\cos\ell a$ wit
 For $B>0$ choose $q<B$ so close to $B$ that $dq>(d-1)B$. On the progressions $k\in d\mathbb N$ the top term $2p_dR(dnu_\star)$ takes either sign with modulus at least $2|p_d|e^{dqnu_\star}$, and all lower terms together are $O_p(e^{(d-1)Bnu_\star})$. Let $q\uparrow B$, and use $|R|\le Ce^{Bt}$ for the upper bound. For $B=0$ boundedness gives the limit, and for $p\ge0$ RH gives $A_p\ge0$.
 \end{proof}
 \begin{remark}\label{st:rem:category}
-The theorem needs no attainment and no zero free half plane. Replacing the single enumeration by the intersection over all $(e,d,r)$ of the open dense sets $\bigcup_{j\ge r}\bigcup_{k\in d\mathbb N}J^e_j/k$ gives a dense $G_\delta$ set of bases, defined by integer programs and rational intervals only, on which the theorem holds. This set of bases has Lebesgue measure zero: it contains the rule $J_j=(2^j+\tfrac12,2^j+\tfrac12+2^{-j-2})$, whose hits in a compact base interval have measure $O(2^{-j})$, and Borel and Cantelli apply. A base such as $x=2$, or almost every base, without attainment is not settled here (Open Problem~\ref{st:op:attain}).
+The theorem needs no attainment and no zero free half plane. Replacing the single enumeration by the intersection over all $(e,d,r)$ of the open dense sets $\bigcup_{j\ge r}\bigcup_{k\in d\mathbb N}J^e_j/k$ gives a dense $G_\delta$ set of bases, defined by integer programs and rational intervals only, on which the theorem holds. This set of bases has Lebesgue measure zero: it contains the rule $J_j=(2^j+\tfrac12,2^j+\tfrac12+2^{-j-2})$, whose hits in a compact base interval have measure $O(2^{-j})$, and Borel and Cantelli apply. A base such as $x=2$, or almost every base, without attainment is not settled here.
 \end{remark}
 
 \subsection{The Laplace mean and the return budget}
@@ -223,7 +194,7 @@ Assume RH. For every $t>0$,
 and the first inequality is an equality for some $t>0$ if and only if the positive ordinates are linearly independent over the rationals, and then for all $t>0$.
 \end{theorem}
 \begin{proof}
-The mean of $f_t=\hat P_t$ is the atom of $P_t$ at zero: average $e^{iuy}$ over $[0,U]$ and apply dominated convergence to $P_t(dy)$, so no mean square version of Wiener's theorem is needed. By Kronecker and Weyl the mean is the integral of $\prod_\gamma e^{-ta_\gamma(1-\cos\theta_\gamma)}$, $a_\gamma=m_\gamma w_\gamma$, over the closed subgroup $A$ of the torus generated by the flow. The integrand has Fourier coefficients, indexed by finitely supported integer vectors $(k_\gamma)$ and summing to one, $\prod_\gamma e^{-ta_\gamma}I_{k_\gamma}(ta_\gamma)>0$, and the integral over $A$ is the sum of the coefficients of the characters trivial on $A$, those with $\sum k_\gamma\gamma=0$. The term $k=0$ is $L(t)$ and every other term is strictly positive. The last inequality is $I_0\ge1$.
+The mean of $f_t=\hat P_t$ is the atom of $P_t$ at zero: average $e^{iuy}$ over $[0,U]$ and apply dominated convergence to $P_t(dy)$. By Kronecker and Weyl the mean is the integral of $\prod_\gamma e^{-ta_\gamma(1-\cos\theta_\gamma)}$, $a_\gamma=m_\gamma w_\gamma$, over the closed subgroup $A$ of the torus generated by the flow. The integrand has Fourier coefficients, indexed by finitely supported integer vectors $(k_\gamma)$ and summing to one, $\prod_\gamma e^{-ta_\gamma}I_{k_\gamma}(ta_\gamma)>0$, and the integral over $A$ is the sum of the coefficients of the characters trivial on $A$, those with $\sum k_\gamma\gamma=0$. The term $k=0$ is $L(t)$ and every other term is strictly positive. The last inequality is $I_0\ge1$.
 \end{proof}
 Under RH and linear independence, $L(t)$ is the Laplace transform of the limiting distribution of $\Phi$ in the sense of Rubinstein and Sarnak (Chebyshev's bias, Experiment. Math. 3 (1994), pages 173 to 197). The theorem turns the free power $t$ into a detector: any excess of the mean of $e^{-t\Phi}$ over $L(t)$ is the mass of nontrivial additive relations among the ordinates.
 \begin{corollary}[Return budget]\label{st:cor:budget}
@@ -232,21 +203,6 @@ Under RH the upper Ces\`aro density, over $[0,U]$ as $U\to\infty$, of $\{u:\Phi(
 \begin{proof}
 Chernoff: $\mathbf 1_{\{\Phi\le\varepsilon\}}\le e^{t\varepsilon}e^{-t\Phi}$, then take means.
 \end{proof}
-Deep returns, where the one sided bound is tight, are rare at a rate fixed by the zeros through $L$. With the window $1\le u\le16.1$, the first 300 zeros, and the tail correction $e^{-tF_0}\prod_{\gamma\in J}I_0(tm_\gamma w_\gamma)$, which approximates $L(t)$ from below, the independence model estimates the bound as $0.100$ for $\varepsilon=0.03$ and $0.389$ for $\varepsilon=0.035$. These are model estimates and not upper bounds, since replacing $P_t(\{0\})$ by $L(t)$ needs rational independence and the tail is only approximated. They compare with the finite window observed densities $0.017$ and $0.109$ from the primes up to $10^7$.
-
-\subsection{Free probability}
-The convolution powers $\mu^{\boxplus t}$ exist for every $t\ge1$ and every $\mu$ \cite{NS06}, so upward powers are free in the literal sense. Under RH the free compound Poisson law with L\'evy measure $\nu$, the measure of Theorem~\ref{st:thm:phi}, has Voiculescu transform $\varphi(z)=\sum_{\gamma>0}m_\gamma w_\gamma\gamma^2z/(z^2-\gamma^2)$.
-\begin{proposition}\label{st:prop:free}
-Under RH, for $\mathrm{Im}\,z>0$,
-\[
-\varphi(z)=\frac{z}{z^2+\tfrac14}\Big(iz\,\frac{\xi'}{\xi}\big(\tfrac12+iz\big)-\frac{F_0}4\Big).
-\]
-Unconditionally the right side is analytic in the upper half plane if and only if RH holds, and then it maps the upper half plane to the closed lower half plane, so it is the Voiculescu transform of a freely infinitely divisible law.
-\end{proposition}
-\begin{proof}
-Use $\sum_{\gamma>0}m_\gamma/(\gamma^2+s^2)=(2s)^{-1}(\xi'/\xi)(\tfrac12+s)$ at $s=iz$ and at $s=\tfrac12$, where it equals $F_0/2$, and partial fractions in $\gamma^2$. The apparent pole at $z=i/2$ is removable because $(\xi'/\xi)(0)=-F_0/2$. Poles of the right side in the upper half plane are zeros of $\xi$ with real part below one half, and the symmetry of the functional equation supplies one whenever RH fails. For the free L\'evy and Khintchine conclusion note also that $\varphi(iy)/(iy)\to0$ as $y\to\infty$, by domination by $\sum_\gamma a_\gamma$ with $a_\gamma=m_\gamma w_\gamma$.
-\end{proof}
-This is the positivity of $\Re(\xi'/\xi)$ to the right of the critical line (Lagarias 1999 \cite{Lagarias}, who gave the logarithmic derivative positivity criterion) in free language, so it is a restatement and not a new criterion.
 
 \section{What positivity can be shown}\label{st:sec:shown}
 Full positivity $\Phi\ge0$ is RH, and we cannot prove it. Write $b_\rho=1/(\rho(1-\rho))=1/(\tfrac14-\kappa^2)$ for $\rho=\tfrac12+\kappa$, so that $\Phi(u)=\sum_\rho b_\rho(1-e^{\kappa u})$.
@@ -256,7 +212,6 @@ For $s>\tfrac12$ the Laplace transform $\hat\Phi(s)=\int_0^\infty\Phi(u)e^{-su}d
 \begin{equation}\label{st:eq:phihat}
 \hat\Phi(s)=\frac{F_0}s-H(\sigma)+\frac{\log2\pi}{\sigma}-\sum_{k\ge1}\frac1{2k(2k+1)(2k+\sigma)} .
 \end{equation}
-Every term is evaluated at real $\sigma=s+\tfrac12>1$, where the Euler product converges.
 \begin{theorem}[Abel positivity]\label{st:thm:abel}
 Unconditionally, $\hat\Phi(s)>0$ for every real $s>\tfrac12$.
 \end{theorem}
@@ -265,7 +220,7 @@ From $\Phi(u)=\sum_\rho b_\rho(1-e^{\kappa u})$, pairing $\kappa$ with $-\kappa$
 \[
 \hat\Phi(s)=\frac2s\sum_{\{\kappa,-\kappa\}}b_\rho\,d_\rho,\qquad d_\rho=\frac{-\kappa^2}{s^2-\kappa^2}.
 \]
-Write $\kappa=\beta+i\gamma$ with $|\beta|<\tfrac12$. Then $\tfrac14-\kappa^2$ has real part at least $\gamma^2$ and imaginary part of size at most $|\gamma|$, so $|\arg b_\rho|\le\arctan(1/|\gamma|)$. The numerator of $d_\rho$ is $\gamma^2-\beta^2-2i\beta\gamma$ and the denominator is the same number plus $s^2>0$, so $\arg d_\rho$ lies between $0$ and the argument of the numerator, which is at most $\arctan(|\gamma|/(\gamma^2-\tfrac14))$ in size, and it has the sign opposite to $\arg b_\rho$. Hence $|\arg(b_\rho d_\rho)|<\pi/2$ for every zero, since $|\gamma|>14$, so each term has positive real part. The zero $\bar\rho$ gives the conjugate term, and after completing this pairing each pair contributes a positive real number, so the sum is real and positive.
+Write $\kappa=\beta+i\gamma$ with $|\beta|<\tfrac12$. Then $\tfrac14-\kappa^2$ has real part at least $\gamma^2$ and imaginary part of size at most $|\gamma|$, so $|\arg b_\rho|\le\arctan(1/|\gamma|)$. The numerator of $d_\rho$ is $\gamma^2-\beta^2-2i\beta\gamma$ and the denominator is the same number plus $s^2>0$, so $\arg d_\rho$ lies between $0$ and the argument of the numerator, which is at most $\arctan(|\gamma|/(\gamma^2-\tfrac14))$ in size, and it has the sign opposite to $\arg b_\rho$. Hence $|\arg(b_\rho d_\rho)|<\pi/2$ for every zero, since $|\gamma|>14$, so each term has positive real part. The zero $\bar\rho$ gives the conjugate term, so the sum is real and positive.
 \end{proof}
 \subsection{Complete monotonicity is RH}
 \begin{theorem}\label{st:thm:cm}
@@ -281,7 +236,7 @@ Fix one real $s>\tfrac12$ and let $\Delta$ be the forward difference of step one
 \begin{proof}
 Substituting $t=e^{-u}$ gives $\hat\Phi(s+m)=\int_0^1t^m\,\nu_s(dt)$ with $\nu_s(dt)=t^{s-1}\Phi(-\log t)\,dt$. This is a finite signed measure, because $|\Phi(u)|\le C(1+e^{u/2})$ and $s>\tfrac12$ bound the density by $C(t^{s-1}+t^{s-3/2})$, which is integrable at $0$. Then $(-1)^n\Delta^n\hat\Phi(s+m)=\sum_j(-1)^j\binom nj\hat\Phi(s+m+j)=\int_0^1t^m(1-t)^n\,\nu_s(dt)$. Under RH $\Phi\ge0$, so $\nu_s$ is positive and all these numbers are nonnegative, which also gives the moment form. Conversely, if the differences are nonnegative then, by Bernstein polynomials, $\int f\,d\nu_s\ge0$ for every continuous $f\ge0$ on $[0,1]$, so $\nu_s$ is a positive measure and its continuous density gives $\Phi\ge0$, hence RH by Theorem~\ref{st:thm:phi}. If the numbers are the moments of a positive measure $\mu$, then $\mu$ and $\nu_s$ are finite measures with the same moments, polynomials being dense in $C[0,1]$, so $\mu=\nu_s$ is positive and the same conclusion holds.
 \end{proof}
-This is one lattice of points in place of all the derivatives of Theorem~\ref{st:thm:cm}. By contrast the small shift differences are unconditionally positive. Put $a=m+1$ and $D_{m,n}(1)=(-1)^n\Delta^n\hat\Phi(1+m)$. Then $D_{m,n}(1)=B\sum_\rho\Re\big[b_\rho(1-P(\kappa_\rho))\big]$ with $B=\int_0^1t^m(1-t)^ndt$ and $P(\kappa)=\prod_{j=0}^n(a+j)/(a+j-\kappa)$. For $a\le41$ and $a+n\le H_0^2$ each factor has modulus at most one at a zero above $H_0$, so these zeros contribute at most $2\varepsilon_{H_0}$ in modulus, with $\varepsilon_{H_0}$ the tail constant of Proposition~\ref{st:prop:window}, while $|P(i\gamma)|\le a/\sqrt{a^2+\gamma^2}<\tfrac{19}{20}$ for $\gamma\ge14$ and the verified zeros carry weight at least $F_0-\varepsilon_{H_0}$. Hence $D_{m,n}(1)\ge B\big((F_0-\varepsilon_{H_0})/20-2\varepsilon_{H_0}\big)>0$, from the verification of Platt and Trudgian and the tail constant alone. These differences are coarse averages that cannot resolve any zero, so their positivity says nothing about RH.
+This is one lattice of points in place of all the derivatives of Theorem~\ref{st:thm:cm}.
 \subsection{Positivity at finite resolution, unconditionally}
 The higher conditions of Theorem~\ref{st:thm:cm} are averages of $\Phi$ against Gamma densities:
 \[
@@ -406,7 +361,7 @@ with $D=8.38\times10^{-18}$. The kernel does not depend on $u$. It hides every z
 
 \emph{Step (c): the march.} The first 300 zeros are enclosed rigorously, each to more than thirty digits, by a proven sign change of the Hardy function, in disjoint balls, with $\sum_Jw_\gamma\gamma\le3.1308$. The list need not be complete, since any finite set of genuine zeros below $H_0$ may serve as $J$. On an interval $[a,b]$ with midpoint $m$, $\Phi_J(u)\ge\Phi_J(m)-\tfrac12(b-a)\sum_Jw_\gamma\gamma$, and $C(u)$ is at most its value with the increasing terms taken at $b$ and the trace term at $a$. An adaptive march accepts an interval when the resulting lower bound for $\Phi$ is a strictly positive ball in 220 bit arithmetic, with the cost of step (a) from $u\ge1$ on and the unsmoothed cost below, and a radius allowance of $10^{-12}$ that covers the rounding of the floating point end points. The march covers $[0.05,104.86604]$ in 4350 intervals. At that end point $C=0.0324$ equals $\Phi_J$, so the window is limited by a dip of $\Phi_J$ and not by the method. With 2000 zeros it reaches $104.89457$. Together with the small $u$ argument this proves the theorem.
 \end{proof}
-Since $e^{104.86604}>3.4893\times10^{45}$, the statement for $\mathcal G$ is the stated range. The unsmoothed bound of Proposition~\ref{st:prop:window} alone stops at $u=46.24$, where the tail and not the number of zeros is the limit. Smoothing replaces its height term $2\log H_0$ by $4\log H_0$. Theorem~\ref{st:thm:cert} passes the window $67.1$ of Theorem~\ref{st:thm:density} without its assumed majorant.
+Since $e^{104.86604}>3.4893\times10^{45}$, the statement for $\mathcal G$ is the stated range. The unsmoothed bound of Proposition~\ref{st:prop:window} alone stops at $u=46.24$, where the tail and not the number of zeros is the limit. Smoothing replaces its height term $2\log H_0$ by $4\log H_0$.
 \begin{remark}[Kernels, ceiling and zero free regions]\label{st:rem:window}
 The cosine kernel is the variance minimising nonnegative kernel whose transform vanishes beyond $H_0$: by Akhiezer's factorisation $\psi=|g|^2$ with $g$ of exponential type $\tfrac12$, and the Dirichlet inequality for $\hat g$ on an interval of length one gives variance at least $\pi^2/H_0^2$ after centring, with equality for $\hat g=\cos\pi\tau$. A truncated Gaussian kernel, with its width chosen to balance the convexity slack against the zeros above $H_0$, gives $101.28458$ with the same 300 zeros, so the cosine kernel gains $3.58$ in $u$. With the cosine kernel the method cannot certify beyond $2\log(2F_0H_0^2/4.9348)=106.96$, because $\Phi_J$ is at most $2F_0$ while the convexity cost is at least $4.9348\,e^{u/2}/H_0^2$, by $\mathrm E[Ve^V]\ge\tfrac12e^{-2a}\mathrm{Var}\,V$.
 
@@ -414,13 +369,6 @@ The window is not a zero free region. By Proposition~\ref{st:prop:sharp}(b) one 
 
 \subsection{A control with a planted zero}
 To test Theorem~\ref{st:thm:disc} we add to the first $300$ zeros one quadruple off the line at the Davenport and Heilbronn zero $\rho_0=0.808517+85.699348\,i$ \cite{DH36,BSO07}, which lies in $\Delta(s)$ exactly when $s>s^*=|\kappa_0|^2/(2\beta_0)=11902.9$. With $k$ sampled up to $3\times10^8$, $\min_kA(k,s)$ is positive at $s\le0.99\,s^*$ and negative at $s\ge1.01\,s^*$, so the transition is at $s^*$ to within the one per cent step of the scan, as the theorem says (computed).
-
-\subsection{The inverted ladder}
-Under $z=1/\kappa=1/(\rho-\tfrac12)$ the disc $\Delta(s)$ becomes the half plane $\Re z>1/(2s)$. So the disc ladder is a ladder of half planes for the zeros $z_\rho=1/\kappa_\rho$, with level $\lambda=1/(2s)$:
-\[
-\text{zero free }\Delta(s)\iff\Re z_\rho\le\lambda\ \text{for all }\rho,\qquad \lambda=\frac1{2s}.
-\]
-This has the same shape as the Thorin ladder of this book, where a nonnegative Thorin measure at level $\alpha$ corresponds to the half plane $\Re\rho>\alpha$ being free of zeros, but in the inverted variable. On the Thorin ladder the trivial level is $\alpha=1$ and the target is $\tfrac12$. On the inverted ladder the trivial level is $\lambda=\sup_\rho\beta/|\kappa|^2\le1/(2\gamma_1^2)=2.5\times10^{-3}$, the target is $\lambda=0$, and verification gives $\lambda\le1/(2H_0^2)=5.6\times10^{-26}$ (the book's $\tfrac78$ theorem gives $\sup\Re(1/\kappa)\le(3/8)/H_0^2$ for off line zeros, and zero on the line). These small numbers do not measure a fraction of the proof of RH.
 
 \subsection{A Thorin measure in angle and a discrete \texorpdfstring{$2\sin^2$}{2 sin2} lemma}
 Fix a rate $s>0$ and let $c_\rho=(s+\kappa)/(s-\kappa)$ be the Cayley transform of $\kappa=\rho-\tfrac12$. Then $|c_\rho|\le1$ exactly when $\Re\rho\le\tfrac12$, and a zero on the line has $c_\rho=e^{2i\phi_\gamma}$ with $\phi_\gamma=\arctan(\gamma/s)$. Define, unconditionally,
@@ -515,90 +463,8 @@ where $A_J$ is the Gamma average of $\Phi_J$.
 \begin{proof}
 The first bound is Proposition~\ref{st:prop:window} with $|e^{\kappa u}|\le e^{\theta u}$. For the second, a zero off the line has $|s/(s-\kappa)|^{-2}=1-x$ with $x=(2\beta s-\beta^2-\gamma^2)/s^2\le(2\theta s-H_0^2)/s^2$ and $x\le1/s$. If $x\le0$ the factor is at most one. Otherwise $-\tfrac12(k+1)\log(1-x)\le\tfrac12(k+1)x/(1-1/s)$.
 \end{proof}
-Given a proved bound $\Phi_J\ge m>0$ on $[a,b]$ and $V\sim\mathrm{Gamma}(k+1,s)$ in the rate convention, $A_J\ge m\Pr(a\le V\le b)$, or one evaluates the finite sum $A_J$ directly, and this lower bound is to be compared with the entire error of the second bound. At perfect resolution one requires $\Phi_J(u)>\varepsilon_{H_0}(1+e^{\theta u})$, and a uniform $m$ suffices on the interval of its validity when $u<\theta^{-1}\log(m/\varepsilon_{H_0}-1)$. The contour $u(\theta-H_0^2/2s)=L$ below, with $L=\log(\min\Phi_J/\varepsilon_{H_0})$, is therefore approximate. With the first 300 zeros the grid minimum $0.0167$ of $\Phi_J$ found above gives $L=22.46$ on that range.\begin{itemize}
-\item Height. For $s\le H_0^2/(2\theta)$ no zero can lie in $\Delta(s)$, and Theorem~\ref{st:thm:disc}(b) gives positivity at every centre $u$ allowed there. This is Corollary~\ref{st:cor:principle}, improved by the factor $1/(2\theta)$. Here $A_J\ge\min\Phi_J$ holds only approximately, since the Gamma kernel has full support.
-\item Level. At perfect resolution, $s=\infty$, positivity holds for $0<u\le L/\theta$, that is for $x\le\exp(L/(\Theta-\tfrac12))$.
-\item Both. In between, the boundary is the approximate contour $u(\theta-H_0^2/2s)=L$.
-\end{itemize}
-Table~\ref{st:tab:region} gives the pointwise window computed for several levels.
-\begin{table}[h]\centering\small
-\begin{tabular}{lrrr}
-\toprule
-level $\Theta$ & window $u^*$ & $\log_{10}x^*$ & discs cleared to $s/H_0^2$\\
-\midrule
-$1$ (unconditional) & 46.2 & 20.1 & 1\\
-$1$, zero density & 67.1 & 29.1 & 1\\
-$7/8$ & 61.3 & 26.6 & 1.33\\
-$3/4$ & 92.4 & 40.1 & 2\\
-$0.6$ & 229.8 & 99.8 & 5\\
-$0.55$ & 455.2 & 197.7 & 10\\
-$0.51$ & 2267.9 & 985.0 & 50\\
-\bottomrule
-\end{tabular}
-\caption{The window $0<u\le u^*$ on which $\Phi>0$ is proved, given a zero free half plane $\Re s>\Theta$ and verification to $H_0=3\times10^{12}$. All entries are by the unsmoothed method of this section, in floating point with a Lipschitz margin, except the first row, which is the ball arithmetic bound of Proposition~\ref{st:prop:window}. Every row with $\Theta\ge0.73$ is superseded by the smoothed window of Theorem~\ref{st:thm:cert}. The row $7/8$ uses the zero free half plane $\Re s>\tfrac78$ that this volume takes from \cite{OAI26a}.}\label{st:tab:region}
-\end{table}
-The smoothed window of Theorem~\ref{st:thm:cert} hides the zeros above $H_0$ and the level enters only through a logarithm, so a half plane helps only where it beats the smoothed window on its own, that is where $23/(\Theta-\tfrac12)>100$, about $\Theta<0.73$. Smoothed windows for the levels below $0.73$ have not been computed.
-% TODO recompute on Hopper: smoothed windows with the cosine kernel for the levels 0.7, 0.6, 0.55 and 0.51, and the gap table.
-Each rung $\alpha$ of the Thorin ladder proves, by the unsmoothed method, the pointwise sharp one sided bound for $0<u$ up to about $22.5/(\alpha-\tfrac12)$, that is for $x$ up to about $\exp(22.5/(\alpha-\tfrac12))$. Positivity at a given $x=e^u$ needs only the rung
-\[
-\alpha(u)=\tfrac12+\frac{L}{u},
-\]
-so the ladder approaches positivity continuously, and the level needed tends to $\tfrac12$ only as $u\to\infty$.
-\subsection{Zero density extends the unconditional window}
-The bound $|e^{\kappa u}|\le e^{u/2}$ in Proposition~\ref{st:prop:window} treats every possible zero above $H_0$ as if it sat at the edge of the strip. Zero density estimates say that zeros far from the line are rare, and they can be used in place of a zero free region. Let $N(\sigma,T)$ count zeros with $\Re\rho>\sigma$ and $0<\gamma\le T$, and put
-\[
-M(\sigma)=\sum_{\gamma>H_0,\ \Re\rho>\sigma}\gamma^{-2}\ =\ 2\int_{H_0}^\infty N(\sigma,T)\,T^{-3}\,dT ,
-\]
-which is an equality by partial summation, because $N(\sigma,H_0)=0$ with the strict convention for $\sigma$ and $N(\sigma,T)T^{-2}\to0$.
-\begin{theorem}[Window with zero density]\label{st:thm:density}
-Unconditionally, for every $u\ge0$ and every finite submultiset $J$ of positive ordinates below $H_0$ as in Proposition~\ref{st:prop:window},
-\[
-\Phi(u)\ \ge\ \Phi_J(u)-\tfrac32\varepsilon_{H_0}-2\Big[M(\tfrac12)+u\int_{1/2}^1e^{(\sigma-\frac12)u}M(\sigma)\,d\sigma\Big].
-\]
-\end{theorem}
-\begin{proof}
-The terms $|b_\rho|\cdot1$ sum to at most $\varepsilon_{H_0}$, and the terms $|b_\rho|e^{\beta u}$ with $\beta<0$ to at most $\varepsilon_{H_0}/2$. For $\beta>0$ the two signs of $\gamma$ give $2\sum\gamma^{-2}e^{(\Re\rho-\frac12)u}$, and summation by parts in $\sigma=\Re\rho$ gives the bracket.
-\end{proof}
-We use $M(\sigma)\le\varepsilon_{H_0}/4$ for all $\sigma$ (at positive height one member of each off line quartet lies to the right of $\tfrac12$), and we explore the effect of an assumed uniform majorant, for $\sigma\ge0.6$, in the form of the abstract of the preprint of Chourasiya, $N(\sigma,T)\le0.78\,T^{4\sigma(1-\sigma)}(\log T)^{5-2\sigma}$ for $T\ge3\times10^{12}$, weakened to the power $(\log T)^4$. The proof in that preprint does not give this uniform constant over the whole range $0.834\le\sigma<1$. Its coefficient $K(\sigma,T_0)$ depends on $\sigma$, and its proof divides by $1-2^{-4\sigma(1-\sigma)}$, which tends to zero as $\sigma\uparrow1$. At $\sigma=1$ one has $M(1)=0$ exactly, and $6.3\times10^{-20}$ is the output of the extrapolated majorant, against the trivial $7.4\times10^{-13}$. With the majorant assumed, the density bound is the smaller of the two for $\sigma\ge0.834$. With the first 300 zeros and a local Lipschitz margin the right side stays positive up to
-\[
-u^*=67.1,\qquad x^*=e^{u^*}\approx1.4\times10^{29},
-\]
-against $u^*=46.24$ and $x^*\approx10^{20}$ without zero density in the unsmoothed method. Both numbers are superseded by the certified smoothed window of Theorem~\ref{st:thm:cert}. So under the assumed majorant the sharp bound $\mathcal G(x)<\log2\pi+F_0\sqrt x$ would hold for $1<x\le10^{29}$. The number $67.1$, the density column of Table~\ref{st:tab:gap} and its $0.834$ crossover are therefore floating point consequences of an assumption and not theorems.
-% TODO bib: Chourasiya preprint (zero density, Carlson type, explicit constants); not in ch/bib.tex.
-
-Near the line the explicit estimates used here do not beat the trivial count at this height: that range, $\sigma$ between $0.5$ and $0.83$, is where a Stepanov style input, or a rung of the Thorin ladder, would act.
-
-\subsection{The gap near the line}
-In the model of Theorem~\ref{st:thm:density} the window is limited by possible zeros with $\tfrac12<\Re\rho<0.834$ above $H_0$.
-
-\emph{Density near the line does not act at this height.} The natural tool is Selberg's estimate $N(\sigma,T)\ll T^{1-\frac14(\sigma-\frac12)}\log T$. Its explicit form (Simoni\v{c}) has leading constant $10395.21/(2^{1-\frac14(\sigma-\frac12)}-1)$ for $\sigma\le0.831$ (from the corollary to his Theorem 1, with $\log(T/2)$ and its own height condition). At $\sigma=0.831$ this beats the trivial count only for $T$ beyond about $10^{59}$ to $10^{66}$, depending on how the comparison is made (an order of magnitude assessment), and at smaller $\sigma$ only later. At $H_0=3\times10^{12}$ it gives nothing. The asymptotic estimates in the literature without explicit constants cannot enter a numerical window, whereas published Ingham type estimates with explicit constants have not been tried here.
-% TODO bib: Selberg (1946) and Simonic (J. Math. Anal. Appl. 2020) for the explicit Selberg type estimate. TODO verify: Ingham type explicit estimates with exponent 8(1-sigma)/3 (Ramare 2016, Kadiri, Lumley and Ng 2018) were not tried and could undercut the Carlson type estimate on (2/3, 0.834).
-
-\emph{Density does not close the gap in this model.} Suppose a bound of density type, $M(\sigma)\le\tfrac14\varepsilon_{H_0}H_0^{-A(\sigma-\frac12)}$, which is what $N(\sigma,T)\ll T^{1-A(\sigma-\frac12)}\log T$ gives; the density hypothesis is $A=2$. In Theorem~\ref{st:thm:density} the tail is then governed by $\sup_{\sigma\le\Theta}(\sigma-\tfrac12)(u-A\log H_0)$, and the window is
-\begin{equation}\label{st:eq:window}
-u^*\approx A\log H_0+\frac{L}{\Theta-\tfrac12},\qquad L\approx22.5,\quad\log H_0=28.7 .
-\end{equation}
-Density enters additively and only through $\log H_0$, and the level through $1/(\Theta-\tfrac12)$. With $\Theta=1$ even the density hypothesis gives $u^*\approx102$, that is $x^*\approx10^{44}$. So in the unsmoothed majorant every such density model gives a window of size $O(\log H_0)$, and pointwise positivity at $x$ beyond a fixed power of $H_0$ requires a zero free strip.
-
-\emph{Which rung first helps, in this model.} Table~\ref{st:tab:gap} recomputes the window, by the unsmoothed method, when the integral in Theorem~\ref{st:thm:density} stops at a rung $\alpha$, the density column assuming the uniform majorant above.
-\begin{table}[h]\centering\small
-\begin{tabular}{lrr}
-\toprule
-rung $\alpha$ & window $u^*$, level only & with assumed density majorant\\
-\midrule
-$1$ & 46.2 & 67.1\\
-$7/8$ & 61.3 & 67.5\\
-$0.85$ & 65.79 & 67.5\\
-$0.834$ & 67.5 & 71.1\\
-$0.80$ & 76.8 & 78.6\\
-$0.75$ & 92.4 & 92.9\\
-\bottomrule
-\end{tabular}
-\caption{The window with a zero free half plane $\Re s>\alpha$, without and with the assumed density majorant, both by the unsmoothed method in floating point. The rung $0.834$ is where two model tail bounds cross in $\sigma$, and the density column changes from $67.1$ to $67.5$ at $7/8$. Once density is used, rungs at or above $0.85$ add less than half a unit.}\label{st:tab:gap}
-\end{table}
-In this model the half plane at $7/8$ enlarges the pointwise window only from $67.1$ to $67.5$, because the assumed density estimate already disposes of zeros that far from the line. The crossover at $0.834$ cannot be an exact first rung for increasing a pointwise window. Below it the gain is rapid, and each further step obeys \eqref{st:eq:window}. So the descent of this book matters for positivity once it passes below about $0.83$, and what it must supply there is a level. With the smoothed window of Theorem~\ref{st:thm:cert} the crossover moves to about $0.73$.
-
-\emph{What a Stepanov style bound would have to say here.} By \eqref{st:eq:window}, positivity up to $x=e^u$ follows from a zero free strip of width $L/(u-A\log H_0)$ above the line. Conversely the slack principle says that positivity up to subexponential error for all $u$ gives RH. Between these, a bound $\Phi(u)\ge-Ke^{\theta u}$ for one $\theta<0.23$, for all $u$, is the weakest statement of this kind that enlarges the certified pointwise window of Theorem~\ref{st:thm:cert} ($\theta<0.334$ for the unsmoothed window). In terms of $\mathcal G$ it is $\mathcal G(x)\le Kx^{0.73}$ ($x^{0.834}$ unsmoothed). In the model, the exponent $0.73$ is where a level begins to enlarge the smoothed window, as a crossover and not a threshold; any exponent below $\tfrac78$ would already be a new zero free half plane.
+With the first $300$ zeros, $\min\Phi_J=0.0167$ on the sampled range, and the first bound gives $\Phi>0$ for $0<u\lesssim22.5/(\Theta-\tfrac12)$ (floating point); for $\Theta\ge0.73$ this is superseded by the certified window of Theorem~\ref{st:thm:cert}.
+Explicit zero density estimates do not act near the line at the height $H_0$, and in the unsmoothed majorant every density model gives a window of size $O(\log H_0)$; the smoothed window of Theorem~\ref{st:thm:cert} supersedes these model calculations, and in it a zero free half plane $\Re s>\alpha$ enlarges the window only for $\alpha$ below about $0.73$. A bound $\Phi(u)\ge-Ke^{\theta u}$ for all $u$ with one $\theta<0.23$, that is $\mathcal G(x)\le Kx^{0.73}$, is therefore the weakest statement of this kind that would enlarge the certified window, and any exponent below $\tfrac78$ would already be a new zero free half plane.
 
 \subsection{How sharp the argument is}
 The tail bound allows every zero above $H_0$ to lie off the line at the largest permitted distance $\theta$, with phases aligned. That is $\varepsilon_{H_0}\approx\log H_0/(\pi H_0)$ of mass. A single simple quadruple just above $H_0$ has total counting weight $4/H_0^2$, and the leading adverse coefficient of its two growing members is $2|b|\approx2/H_0^2$.
@@ -614,14 +480,7 @@ Let every zero have $\beta\le\theta$ with $\theta>0$, and let $m>0$ be a proved 
 (a) is Theorem~\ref{st:thm:region}. (b) For a quadruple at $\beta>0$ and $\gamma>H_0$ put $y=e^{\beta u}$ and $b=1/(\tfrac14-(\beta+i\gamma)^2)$. Its contribution is at least $4\Re b-2|b|(y+y^{-1})\ge-2|b|y\ge-2H_0^{-2}e^{\theta u}$, since $2\cos(\arg b)>1\ge y^{-1}$, and summing over $k$ quadruples gives $\Phi(u)\ge m-2kH_0^{-2}e^{\theta u}>0$. The absolute value estimate would instead require $e^{\theta u}<mH_0^2/(2k)-3$. (c) In each complete period of $e^{i\gamma u}$ choose the phase with $\Re(be^{i\gamma u})=|b|$. Since the on line contribution is at most $2F_0$, one obtains $\Phi(u)\le2F_0+6|b|-2|b|y$ with $y=e^{\theta u}$. Now $|b|^{-1}\le\gamma^2+\tfrac12$ and $F_0(\gamma^2-\tfrac12)>3$ for $\gamma\ge14$, so $y>2F_0\gamma^2$ suffices.
 \end{proof}
 In (c) the interval must lie beyond this threshold, further off line quartets can interfere, and a quartet at the verification height contradicts the verification of Platt and Trudgian. Realisability as the zeros of an Euler product with positive prime weights has not been proved, so the argument gives no impossibility result for all methods that use the primes.
-For $\theta=\tfrac12$ the thresholds of (a) and (b) are $u\approx45$ and $u\approx105$, that is $x\approx10^{20}$ and $x\approx10^{46}$, and that of (c) is about $110$ at the strip edge. So the unsmoothed argument is loose by a factor of about $2.3$ in $u$ against the least that zeros could do, and the whole of that factor is the count of possible zeros off the line just above $H_0$. Without smoothing, closing it needs a statement with explicit constants that few zeros in a short range above $H_0$ are off the line, that is density at $\sigma$ close to $\tfrac12$, where the explicit estimates used here do not act at this height. There is one classical estimate of this kind that acts at any height, and we tested it. Littlewood's lemma on the rectangle $[\tfrac12,2]\times[H_0,T]$, with Jensen's inequality and the mean square of $\zeta$ on the critical line, gives
-\[
-2\pi\big(\sigma-\tfrac12\big)N(\sigma;H_0,T)\ \le\ \frac{T-H_0}2\,\log\overline{\mathcal M}(T)+O(\log T),
-\]
-\[
-\overline{\mathcal M}(T)=\frac1{T-H_0}\int_{H_0}^T|\zeta(\tfrac12+it)|^2dt ,
-\]
-where $N(\sigma;H_0,T)$ counts zeros with real part above $\sigma$ and height in $(H_0,T]$, taking limiting heights $T$ away from ordinates of zeros. This replaces $\log T$ in the trivial count by $\log\log T/(\sigma-\tfrac12)$, a factor $0.12/(\sigma-\tfrac12)$ at this height. It was expected to move the window from $u^*=67.1$ to about $67.5$ in Theorem~\ref{st:thm:density}, but the recomputation did not reproduce this gain, and the $O$ terms are not explicit, so this is an indication and not a theorem. An improvement would need a density bound with a power saving in $T$ near $\sigma=\tfrac12$ and explicit constants effective from $T=10^{12}$. Smoothing closes the factor with no statement about zeros near $H_0$: Theorem~\ref{st:thm:cert} reaches $u=104.86604$, close to the threshold $105.3$ of (b) for one quadruple.
+For $\theta=\tfrac12$ the thresholds of (a) and (b) are $u\approx45$ and $u\approx105$, that is $x\approx10^{20}$ and $x\approx10^{46}$, and that of (c) is about $110$ at the strip edge. So the unsmoothed argument is loose by a factor of about $2.3$ in $u$ against the least that zeros could do, and the whole of that factor is the count of possible zeros off the line just above $H_0$. Without smoothing, closing it needs a statement with explicit constants that few zeros in a short range above $H_0$ are off the line, that is density at $\sigma$ close to $\tfrac12$, where the explicit estimates used here do not act at this height. Smoothing closes the factor with no statement about zeros near $H_0$: Theorem~\ref{st:thm:cert} reaches $u=104.86604$, close to the threshold $105.3$ of (b) for one quadruple.
 
 \subsection{The wall, stated exactly}
 Every lower bound for $\Phi$ in this section has the form
@@ -644,8 +503,7 @@ Abel means, every rate (Thm.\ \ref{st:thm:abel}) & proved, unconditional\\
 $A(k,s)>0$ for all integers $k\ge0$ and $\tfrac12<s\le H_0^2$ (Cor.\ \ref{st:cor:principle}) & proved from verification; sharp as a disc criterion\\
 $\Psi_s(m)$ for $m\le6\times10^{12}$ (Prop.\ \ref{st:prop:lirange}) & proved from verification, given the positive margin proviso (sum over $J$ above $1.101\times10^{-11}$)\\
 $\Phi(u)>0$ for $x\le3.4893\times10^{45}$ (Thm.\ \ref{st:thm:cert}) & proved, unconditional; ball arithmetic certificate\\
-$\Phi(u)>0$ for $x\le10^{29}$ (Thm.\ \ref{st:thm:density}) & model calculation assuming a uniform density majorant, not a theorem\\
-$\Phi(u)>0$ for $x\le\exp(L/(\alpha-\frac12))$ (Thm.\ \ref{st:thm:region}) & conditional on a rung $\alpha$; floating point estimate of the unsmoothed method\\
+$\Phi(u)>0$ for $x\le\exp(22.5/(\alpha-\frac12))$ (Thm.\ \ref{st:thm:region}) & conditional on a rung $\alpha$; floating point estimate of the unsmoothed method\\
 $\Phi\ge-Ke^{0.23u}$ for all $u$ & open; in the model, the first target that enlarges the certified window\\
 $\Phi\ge0$ for all $u$; all $D_n$, $A_p$, $\Psi_s$, $\alpha_n(s)$ criteria & equivalent to RH\\
 \bottomrule
@@ -690,8 +548,6 @@ The hypothesis of a single quadruple is what a full treatment must remove. Sever
 \subsection{Where the difficulty sits}
 Averages at every exponential rate are positive unconditionally. Local averages at every $u$ are positive down to the width $\sqrt u/H_0$, and this is sharp as a disc criterion at fixed rate. Pointwise values are positive up to $u=104.86604$ unconditionally (Theorem~\ref{st:thm:cert}), through an average of standard deviation $\pi/H_0$ converted back by the convexity of the prime sum. What remains is positivity at large $u$ at resolution finer than $\sqrt u/H_0$, equivalently the discs $\Delta(s)$ with $s>H_0^2$ (with $s>\tfrac43H_0^2$ using the book's $\tfrac78$ theorem), which is the high order end of Theorem~\ref{st:thm:cm} and the high multiplicity end of Theorem~\ref{st:thm:hier}. This is the same place where Stepanov needs multiplicity of order $\sqrt q$, and where the chain described in the dated Alp\"oge note has length about $\sqrt X$.
 
-The primes up to $10^7$ give $0\le\Phi\le0.0689<2F_0$ on $0\le u\le16.118$, agreeing with the zero sum over $8000$ zeros to $0.0004$, and $D_n\ge0$, $E_n\ge0$ on $u\le16.1/n$ for $n\le4$, with means close to $\binom{2n}{n}F_0$ (computed). These tests confirm the formulas and are not evidence beyond what is already known.
-
 \section{Is there a path to RH?}\label{st:sec:path}
 This chapter does not shorten the path, and its position is that of Section~\ref{qt:sec:path}. The programme aims at exact positivity of a $2\sin^2$ transform at each level, and a power bound with slack on the Riesz mean is the same statement, by Landau's theorem and Proposition~\ref{qt:prop:riesz}. What Stepanov contributes to our side is the doubling criterion, the multiplicity hierarchy with its family and a function field test bed. What he does not contribute is a mechanism, because Frobenius and free multiplicity are missing over the integers. The book has the zero free half plane $\Re s>\alpha$ for every $\alpha>\tfrac78$ \cite{OAI26a}, and the Thorin rung at level $\alpha$ is tied to that half plane. The deconvolution of the book would descend one rung at a time, but only from a level where positivity is already known, and no rung below $\tfrac78$ is proved. Nothing in this chapter improves the half plane, gives a proportion of zeros on the line, or enlarges a zero free region.
 % TODO: if 47/48 is to be mentioned, cite Kin26 and say it is an unrefereed preprint; omitted here.
@@ -701,7 +557,7 @@ The chapter gives a map, and on the map every route still needs one idea that is
 \item The level route: a bound $\mathcal G(x)\le Kx^{\alpha}$ with $\alpha<\tfrac78$, which would be a new zero free half plane, then descent of the Thorin ladder, each step of which needs its own proof.
 \item The Li ladder at one rate: all Verblunsky coefficients inside $(-1,1)$, Theorem~\ref{st:thm:verb}.
 \end{enumerate}
-Raising the verification height and improving zero density estimates both enter only through $\log H_0$ in the unsmoothed majorant, by \eqref{st:eq:window}, and through $4\log H_0$ in the smoothed window of Theorem~\ref{st:thm:cert}. Reformulation alone does nothing, since every criterion here is equivalent to the others.
+Raising the verification height and improving zero density estimates both enter only through $\log H_0$ in the unsmoothed majorant and through $4\log H_0$ in the smoothed window of Theorem~\ref{st:thm:cert}. Reformulation alone does nothing, since every criterion here is equivalent to the others.
 
 \subsection{Route 1: discs}
 A zero $\tfrac12+\beta+i\gamma$ lies in $\Delta(s)$ exactly when $\beta^2+\gamma^2<2\beta s$. So
@@ -739,40 +595,8 @@ For $0<\theta<\tfrac12$ the following are equivalent.
 \begin{proof}
 (i), (ii) and (iii) are Landau's theorem in the form of Proposition~\ref{qt:prop:riesz}. For (iv), the unconditional formula of Theorem~\ref{st:thm:hier} gives $|D_n(u)|\le Ce^{n\theta u}$ under (i). Conversely the Laplace transform of $D_n(u)+K_ne^{n\theta u}$ is analytic at real $s>n\theta$, so by Landau it is analytic in $\Re s>n\theta$; a zero with $\beta>\theta$ gives a pole at $n\kappa$ that must be cancelled by a zero with larger $\beta$, and the chain cannot continue, because each step multiplies $\beta$ by at least $n/(n-1)$ and so leaves the strip after finitely many steps. If $n=1$ there is no lower dilation to cancel the pole, which is then immediate. For (v), under (i) one has $|s/(s-\kappa)|\le s/(s-\theta)$, the bound at fixed $s$ uses $\sum|b_\rho|<\infty$, and the extra factor from $k+1$ is absorbed in $K_s$. Conversely, adding a geometric series analytic for $|t-s|<s-\theta$ and applying Pringsheim's theorem, $\hat\Phi$ is regular on this disc, and these discs exhaust $\Re\kappa>\theta$: for such a point it suffices to take $2s(\Re\kappa-\theta)>|\kappa|^2-\theta^2$. Zeros on the level are permitted in (i) to (v). The equivalence of (i) and (vi) is the level $\alpha$ dictionary, Theorem~\ref{iw:thm:dictionary} with Corollary~\ref{iw:cor:qrh}, for the genuine representation of (vi): read only as a sign condition on the boundary density $\pi^{-1}\Re(\xi'/\xi)(\alpha+iy)$, (vi) would not follow from the cited dictionary, since interior poles obstruct the Stieltjes representation and zeros on the level give boundary atoms; the forms with $\psi$ and with the M\"obius function are Proposition~\ref{iw:prop:mobius}.
 \end{proof}
-\emph{In the variables of this book.} Write $\mathcal D_\alpha$ for the even boundary measure on $\mathbb R$ with density $\pi^{-1}\Re(\xi'/\xi)(\alpha+iy)$, plus atoms for zeros on the level, whose restriction to $y>0$ is the push forward of the Thorin measure $U_\alpha$ under $t\mapsto\sqrt t$. By the Cauchy semigroup, Theorem~\ref{iw:thm:semigroup}, $\mathcal D_{\alpha+h}=P_h*\mathcal D_\alpha$ under $\mathrm{QRH}(\alpha)$, that is when there are no zeros to the right of the level $\alpha$, boundary atoms being allowed. The book has the zero free half plane $\Re s>\tfrac78$ \cite{OAI26a}; to invoke a version that needs a strictly clear starting line, start slightly to the right of $\tfrac78$. From there a possible research target would be reached by a Cauchy deconvolution of width
-\[
-h=\tfrac78-0.834=0.041 ,
-\]
-and the existence of a nonnegative deconvolution giving the known upper level is the substantive requirement for a descent, each further step needing its own proof. The result would be the half plane $\Re s>0.834$ ($0.73$ with the smoothed window of Theorem~\ref{st:thm:cert}); no rung below $\tfrac78$ is proved.
 
-Two facts from elsewhere in the book bear on that first step. Proposition~\ref{qrh:prop:balance} shows that the step of the published outline analysed there cannot give a half plane to the left of $\tfrac67=0.857$. The model crossover $0.834$ lies below that floor. The limitation to $\tfrac67$ pertains to the specified step and estimates of the analysed outline, so the method behind the level $\tfrac78$, pushed to its limit as analysed there, does not reach that crossover. And Proposition~\ref{bo:prop:stepbelow} gives a finite range below a zero free level from the verified zeros; the present chapter is the same mechanism on the prime side, with the range made explicit.
-
-\begin{theorem}[Certified windows at each level]\label{st:thm:certlevel}
-Suppose $\zeta$ has no zeros with $\Re s>\alpha$. Then $\Phi(u)>0$ for $0<u\le u^*(\alpha)$, with
-\begin{center}\footnotesize\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lrrrrrr}
-\toprule
-$\alpha$ & $1$ & $\frac78$ & $0.85$ & $0.834$ & $\frac45$ & $\frac34$\\
-\midrule
-$u^*(\alpha)$ & 46.2 & 61.3 & 65.7 & 67.5 & 76.8 & 92.4\\
-$\log_{10}x^*$ & 20.1 & 26.6 & 28.5 & 29.3 & 33.4 & 40.1\\
-\bottomrule
-\end{tabular}
-\end{center}
-In particular, by the theorem of \cite{OAI26a}, $\mathcal G(x)<\log2\pi-\mathrm{tr}(x)+F_0\sqrt x$ for $1<x\le4\times10^{26}$. The windows are those of the unsmoothed method, rounded inward, and the entries for $\log_{10}x^*$ are descriptive approximations and not guaranteed lower endpoints.
-\end{theorem}
-\begin{proof}
-The certificate of Theorem~\ref{st:thm:cert} with the tail $\varepsilon_{H_0}(1+e^{(\alpha-\frac12)u})$ of Theorem~\ref{st:thm:region}, run in ball arithmetic for each $\alpha$. The march uses a rounded midpoint, so a proof quality statement needs exact endpoints or a Lipschitz radius enlarged to cover the floating point midpoint and both endpoints. The endpoint for $\alpha=0.85$ is $65.79466$ to nearest, so $65.8$ is not certified and $65.7$ is the entry used.
-\end{proof}
-These are the windows of Tables~\ref{st:tab:region} and~\ref{st:tab:gap}, rounded inward. Note the comparison with Theorem~\ref{st:thm:density}: the level $\tfrac78$ alone gives $10^{26.6}$, and the assumed density majorant alone gives $10^{29}$, so in this model the density input is worth more than the level, and the two add only $0.4$ to $u^*$ (Table~\ref{st:tab:gap}). In the model the level begins to dominate near $0.834$. Theorem~\ref{st:thm:cert} supersedes every column with $\alpha\ge0.73$, and the corollary for $\mathcal G$ above is now weaker than the unconditional range $x\le3.4893\times10^{45}$.
-% TODO recompute on Hopper: smoothed windows for the levels below 0.73.
-
-With $\theta=0.334$ Theorem~\ref{st:thm:levels} is the list of forms of the exponent $0.834$.
-First, the classical zero free region of part (b) above replaces the edge $\beta<\tfrac12$ by $\beta\le\tfrac12-1/(R_0\log\gamma)$. In Proposition~\ref{st:prop:window} this multiplies the tail by about $e^{-u/(R_0\log H_0)}\approx e^{-u/160}$ near $H_0$, which lengthens the window by less than one unit. The saving $1/(R_0\log|\gamma|)$ decreases with height, so it cannot be extracted uniformly from every term with $\gamma>H_0$.
-
-Second, by Table~\ref{st:tab:gap} and \eqref{st:eq:window}, a rung $\alpha<0.834$ proves, in these models, the sharp one sided bound for $x$ up to about $\exp(22.5/(\alpha-\tfrac12))$. The discs clear to $H_0^2/(2\alpha-1)$ at least, and the Cayley tail exponent of Proposition~\ref{st:prop:lirange} with a level $\theta$ is bounded by $2ms\theta/((s-\theta)^2+H_0^2)$.
-
-Third, forms (iv) and (v) show where a Stepanov style argument would enter. In (iv) with $n$ large the bound allowed is $e^{n\theta u}$, while the quantity bounded is a sum of $2n$th powers that vanish to order $2n$ at the returns. Both are statements with room for a method, not weaker targets, since the slacked forms are equivalent to the exact ones. The book already proves (iv) and (v) for $\theta=\tfrac38<\tfrac12$, from the zero free half plane $\Re s>\tfrac78$. An independent prime side proof at $\theta<\tfrac38$ would improve the book's zero free half plane. We have not found one, and that is the missing idea.
+Forms (iv) and (v) of Theorem~\ref{st:thm:levels} show where a Stepanov style argument would enter. In (iv) with $n$ large the bound allowed is $e^{n\theta u}$, while the quantity bounded is a sum of $2n$th powers that vanish to order $2n$ at the returns. Both are statements with room for a method, not weaker targets, since the slacked forms are equivalent to the exact ones. The book already proves (iv) and (v) for $\theta=\tfrac38<\tfrac12$, from the zero free half plane $\Re s>\tfrac78$. An independent prime side proof at $\theta<\tfrac38$ would improve the book's zero free half plane. We have not found one, and that is the missing idea.
 
 \subsection{Route 3}
 Route 3 is clean and computable, but positivity of $\mathcal E_n(s)$ has no slack form that we could find, so it offers no easier foothold than RH. A slack theorem for the prediction errors is open in the formulation proposed here (Open Problem~\ref{st:op:inv}).
@@ -780,18 +604,12 @@ Route 3 is clean and computable, but positivity of $\mathcal E_n(s)$ has no slac
 \subsection{Overlap with other chapters}
 Several results here have counterparts elsewhere in the book, found by different routes, and they should be read together. The Li type sequence $\Psi_s(m)$ and its range are a prime side companion to Li's coefficients at level $\alpha$, Theorem~\ref{iw:thm:li}, and, as unweighted antecedents, to the generalised Li coefficients of \cite{Sekatskii14} and the theorem of \cite{BL99}; the Toeplitz half is the Carath\'eodory and Toeplitz criterion of Section~\ref{cd:sec:pick}. The function field test bed, with its Toeplitz condition, is the case of curves at every level, Theorem~\ref{iw:thm:curves}, where the same equivalence with Toeplitz positivity is proved in general.
 
-\subsection{Assessment}
-Of the routes listed here the only analytic one is the second, with target $\mathcal G(x)\le Kx^{\alpha}$, $\alpha<\tfrac78$, in any of the forms of Theorem~\ref{st:thm:levels}; within the model of this chapter $0.834$ ($0.73$ with smoothing) is a crossover and not a threshold. The chapter supplies no implication from one improved half plane to the next, and a particular level is a research target and not a proved first step towards RH.
-
 \section{Open problems}\label{st:sec:open}
 \begin{problem}\label{st:op:aux}
 Find an auxiliary object in the sense of (S3) for $\Phi$: a function built by a counting argument whose forced vanishing at the near returns, that is at the $u$ for which every chosen finite frequency satisfies $\gamma u$ within a stated tolerance of $2\pi\mathbb Z$, gives $\Phi\ge-K_\delta e^{\delta u}$ for every $\delta>0$ and for all sufficiently large $u$, including those outside the near returns.
 \end{problem}
 \begin{problem}\label{st:op:double}
 Prove, for every $\delta>0$, the doubling inequality $\Phi(2u)\le4\Phi(u)+K_\delta e^{\delta u}$ for all large $u$ directly from the primes. This is sufficient for RH: in the notation of Theorem~\ref{st:thm:hier}, $D_2=2(4\Phi(u)-\Phi(2u))$, so the estimate is a subexponential lower bound for $D_2$ at every exponent, and Theorem~\ref{st:thm:levels}(iv) applies for each positive $\theta<\tfrac12$, bounded intervals being absorbed into the constant, after which $\theta\downarrow0$.
-\end{problem}
-\begin{problem}\label{st:op:attain}
-Solved. Theorem~\ref{st:thm:base} proves the converse of Theorem~\ref{st:thm:tower} without assuming that $\Theta$ is attained, for one computable tower specified without the zeta function, and Theorem~\ref{st:thm:tower} gives every tower when $\Theta$ is attained. What remains open is a familiar base such as $x=2$, or almost every base, when $\Theta$ is not attained (Remark~\ref{st:rem:category}).
 \end{problem}
 \begin{problem}\label{st:op:disc}
 Prove, for every $s>\tfrac12$ and every $\delta>0$, that $A(k,s)\ge-K_{s,\delta}(1+\delta)^k$ for all $k$, simultaneously at all rates or along any unbounded sequence of rates, by a method that does not locate zeros. The constants depend on both $s$ and $\delta$ and there is no numerical uniformity in them; the issue is the range of $s$. For a single $s$ below $H_0^2$ this follows from verification to height $\sqrt s$ (Proposition~\ref{st:prop:discask}), and with the book's inputs all orders are already positive for $\tfrac12<s\le\tfrac43H_0^2$, so the content is in the uniformity.
@@ -821,6 +639,4 @@ Find the asymptotics of $\alpha_n(s)$ and the decay rate of $\mathcal E_n(s)$ un
 \begin{problem}\label{st:op:pintz}
 Make the converse explicit for the Riesz mean: show that $\Phi(u)\ge0$ for $0\le u\le U$ excludes zeros with $\beta_0\ge c\log\gamma_0/U$ in a specified range of $U$, $\gamma_0$ and $\beta_0$ with explicit constants, separating exact thresholds from the leading scale $4\log\gamma_0$, by the power sum method of Tur\'an and Pintz. Positivity on $[0,U]$ alone does not fix the signs of $A(k,s)=\sum_\rho b_\rho[1-(s/(s-\kappa))^{k+1}]$, whose integrals also see $u>U$, so an argument with $A$ needs a tail estimate or a compactly supported replacement. The classical oscillation theorems for the remainder in the prime number theorem (Pintz) are antecedents, and a transfer argument is needed before a converse for a Riesz window is asserted from them. Proposition~\ref{st:prop:isolated} does this for an isolated zero, and the isolated quartet and several quartet problems have different interference terms. The result is informative only for windows longer than about $4\log\gamma_0$.
 \end{problem}
-\begin{problem}\label{st:op:dens}
-Carry Theorem~\ref{st:thm:density} over to the Gamma averages $A(k,s)$ and to $\Psi_s(m)$, with a stated target margin and stated integer ranges, and redo it with screened, source justified majorants in each range of $\sigma$, in interval arithmetic, the proved $\tfrac78$ cutoff being included in the baseline. Then combine it with the level $\tfrac78$ of \cite{OAI26a} or a lower rung of the Thorin ladder: the integral in $\sigma$ stops at the rung.\end{problem}
 % TODO bib: Stepanov 1969 (Izv. Akad. Nauk SSSR Ser. Mat. 33 (1969) 1171--1181, volume and pages to be checked), Schmidt (Lecture Notes in Mathematics 536, Springer, 1976; key SchmidtLNM536 used above), Landau 1905 (Uber einen Satz von Tschebyschef, Math. Ann. 61), Rubinstein and Sarnak (Chebyshev's bias, Experiment. Math. 3 (1994)), de la Vallee Poussin, Diamond Montgomery Vorhauer. Cited here by name only, no bib key: Stepanov, Landau, Rubinstein and Sarnak, de la Vallee Poussin.

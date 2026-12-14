@@ -277,6 +277,37 @@ The product and the cumulants follow from independence. Under RH, $\log\E e^{zS}
 
 The zeros of $\E e^{zS}$ are the points $n(\rho-\frac12)$, so the theorem is Newman's criterion (Theorem~\ref{fm:thm:hadamard}) with the harmonic scaling: it is equivalent to RH and gives no new route. Any direct proof that $S$ is a uniform sum would have to produce the sizes $\pi/\gamma$, which are the zeros.
 
+Harmonic weights as in Theorem~\ref{fm:thm:harmonic}, put on fair signs, give spin sums close to the P\'olya law in coarse features. For $\theta\ge0$ and independent fair signs $\varepsilon_k$ let
+\[
+X_\theta=\frac12\sum_{k\ge1}\frac{\varepsilon_k}{k+\theta},\qquad\E e^{zX_\theta}=\prod_{k\ge1}\cosh\frac z{2(k+\theta)}.
+\]
+By (iii) below $X_\theta$ has doubly exponential tails, so $H_t(z)=\E e^{tX_\theta^2}\cos(zX_\theta)$ is entire for real $t$, and by Newman's theorem \cite{Newman1976} it has only real zeros exactly for $t\ge\Lambda_\theta$, for a constant $\Lambda_\theta\in[-\infty,\infty)$ (Section~\ref{sec:ch21:flow}); a rescaling of $X_\theta$ multiplies $\Lambda_\theta$ by a positive factor.
+
+\begin{proposition}[harmonic spin sums]\label{pos:prop:harmonic}
+Let $m_\theta$ be the logarithmic derivative of $\E e^{zX_\theta}$ and $N_\theta(T)$ the number of zeros of $\E e^{itX_\theta}$ in $0<t\le T$, with multiplicity.
+(i) $\re m_\theta(h+ir)\ge m_\theta(h)$ for $h>0$ and real $r$.
+(ii) The positive zeros are the numbers $\pi(k+\theta)d$, $k\ge1$, $d$ odd. For $\theta=0$ the zero $\pi n$ has multiplicity the number of odd divisors of $n$; for irrational $\theta$ every zero is simple.
+(iii) $N_\theta(T)=\frac T{2\pi}(\log T+c(\theta))+O_\theta(\sqrt T)$ with $c(\theta)=\gamma_E-1+\log\frac2\pi-\psi(1+\theta)$, and $\log\E e^{tX_\theta}=\frac t2\log t+O_\theta(t)$ as $t\to\infty$.
+(iv) $\Lambda_\theta\le0$, with equality for $\theta=0$ and every rational $\theta$.
+Status: proved.
+\end{proposition}
+
+\begin{proof}
+(i) Remark~\ref{df3:rem:esscher}(b) with $\lambda_k=0$, $c_k=1/(2(k+\theta))$. (ii) The factor $\cos\frac t{2(k+\theta)}$ has the simple zeros $\pm\pi(k+\theta)d$, $d$ odd, and $(k+\theta)d=(k'+\theta)d'$ with $(k,d)\ne(k',d')$ forces $\theta\in\mathbb Q$. (iii) With $x=T/\pi$ and $u=\sqrt x$, $N_\theta(T)$ counts the pairs with $(k+\theta)d\le x$, each with $d\le u$ or $k+\theta\le u$. The hyperbola method with $\sum_{d\le u,\,d\text{ odd}}\frac1d=\frac12(\log u+\gamma_E+\log2)+O(\frac1u)$ and $\sum_{k+\theta\le u}\frac1{k+\theta}=\log u-\psi(1+\theta)+O_\theta(\frac1u)$ gives $N_\theta=\frac x2(\log x+\gamma_E+\log2-1-\psi(1+\theta))+O_\theta(u)$. The growth follows from $\log\cosh y=y+O(1)$ for $y\ge\frac12$ and $0\le\log\cosh y\le\frac{y^2}2$. (iv) $H_0$ has only real zeros. Write $\theta=p/q$ in lowest terms and choose $k\ne k'$ with $a=qk+p$ and $b=qk'+p$ odd; then $(k+\theta)b=(k'+\theta)a$, so $z_0=\pi ab/q$ is a zero of $H_0$ of multiplicity $\mu\ge2$. For $s>0$, $H_{-s}(z)=\E H_0(z+\sqrt{2s}\,G)$ with $G$ standard normal, and by dominated convergence $s^{-\mu/2}H_{-s}(z_0+\sqrt s\,w)\to\frac{H_0^{(\mu)}(z_0)}{\mu!}\E(w+\sqrt2G)^\mu$ locally uniformly as $s\downarrow0$. The limit is a nonzero multiple of $\mathrm{He}_\mu(iw/\sqrt2)$, whose zeros are imaginary and not all $0$, so by Hurwitz's theorem $H_{-s}$ has a nonreal zero for small $s>0$.
+\end{proof}
+
+\begin{remark}\label{pos:rem:harmonic}
+$c(\theta)$ equals the constant $-1-\log2\pi$ of the Riemann and von Mangoldt formula when $\psi(1+\theta)=\gamma_E+2\log2$, at $\theta^*=6.618\ldots$. So $X_{\theta^*}$ shares with the P\'olya law the Lee Yang property, the growth $\frac t2\log t$ and two terms of the zero count, $X_\theta$ for rational $\theta$ shares $\Lambda=0$, and every $X_\theta$ satisfies at every field the inequality of Remark~\ref{df3:rem:esscher}, which for the P\'olya law is equivalent to RH. Its zeros, however, contain arithmetic progressions, which Proposition~\ref{fm:prop:indecomp} excludes for the P\'olya law. Whether $\Lambda_\theta=0$ for irrational $\theta$ is not settled here.
+\end{remark}
+
+\begin{remark}[the inequality on the Lee Yang circle]\label{pos:rem:circle}
+If $U$ takes values in $\{-n,-n+2,\dots,n\}$ with $\E e^{wU}=c\,e^{-nw}\prod_{k\le n}(e^{2w}-e^{i\beta_k})$, $\beta_k$ real, then
+\[
+\re m(h+ir)=\sum_{k\le n}P_q(\beta_k-2r),\qquad P_q(\phi)=\frac{1-q^2}{1-2q\cos\phi+q^2},\quad q=e^{-2h},
+\]
+so the inequality of Remark~\ref{df3:rem:esscher} says that for every $q<1$ the Poisson sum of the Lee Yang zeros, rotated by $2r$, is least at $r=0$. The Lee Yang property and the GHS inequality $m''(h)<0$ do not give it: the even law on $\{\pm1,\pm3,\dots,\pm9\}$ with weights proportional to $1$, $5.0418$, $9.6065$, $7.3424$, $0.2874$ from $\pm9$ inwards has both, but $\re m(h+ir)-m(h)<-0.5$ at $h=0.145$, $r=2.418$ (computed, not proved). Computations on small systems suggest, and we conjecture, that every finite Ising ferromagnet satisfies the inequality for its total magnetisation. The inequality passes to limits in law of even laws with only imaginary zeros and bounded variance, by Newman's bound $|\E e^{zX}|\le e^{|z|^2\E X^2/2}$ \cite{Newman74} and Hurwitz's theorem.
+\end{remark}
+
 \begin{proposition}\label{fm:prop:mobius}
 Let $Y$ be symmetric with finite variance, $S_Y=\sum_{n\ge1}Y_n/n$ for independent copies $Y_n$, and let $S^{(k)}$ be independent copies of $S_Y$, independent of $Y$. With $S_\pm=\sum_{\mu(k)=\pm1}S^{(k)}/k$,
 \[

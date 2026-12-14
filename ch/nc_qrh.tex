@@ -13,13 +13,9 @@ The repository \url{https://github.com/openai/math} contains, as family 003 of a
 \item \cite{OAI26a}, dated 30 September 2026, 199 pages: every finite order Hecke $L$ function over $\mathbb Q(\sqrt{-3})$ and every Dirichlet $L$ function is zero free in $\re s>\frac78$, the principal pole at $s=1$ allowed (Theorem~1.1 there, the theorem used in this book). The proof has two parts: Part~I proves the half plane $\re s>\frac{11}{12}$ (Theorem~3.1 there), and Part~II starts from it and reaches $\frac78$.
 \item \cite{OAI26b}, dated 5 October 2026, 49 pages: a separate proof of the half plane $\re s>\frac{11}{12}$ for the same families (Theorem~1.1 there). The README states that this write up was edited by people for readability.
 \item \cite{NCOAI26c}, dated 1 October 2026: there is an absolute constant $c>0$ with $(1-\beta)\log q\ge c$ for every real zero $\beta$ of every primitive nonprincipal real Dirichlet $L$ function of conductor $q\ge3$. This uniform exclusion of Landau Siegel zeros also follows from either half plane.
+\item \cite{OAI26erh}, dated 11 December 2026, 145 pages: the extended Riemann hypothesis for the Dedekind zeta function of every number field (Theorem~1.1 there), hence the Riemann hypothesis, and for Dirichlet $L$ functions the half plane of \cite{OAI26a} carried to $\re s>\frac12$ (Corollary~1.2 and Section~1.1 there). The preprint is not refereed. The repository's Lean catalogue names it as the paper accompanying a formalisation of these statements; we have not built that formalisation. Its model is Stepanov's method in Bombieri's form (Chapter~\ref{st:ch:stepanov}), and its analytic first step characterises a zero off the line by a persistent excess of primes in one Frobenius class (Theorem~3.1 there).
 \end{enumerate}
-Baiying Liu \cite{Liu26a} (arXiv:2610.12234, submitted 8 October 2026, second version 12 October) keeps the construction of \cite{OAI26a} and varies three of its parameters. According to the abstract and to the summary of the paper that we obtained, he gets successively the rational bound $B_r=\frac{34999}{40000}=0.874975$, the algebraic bound $B_{\mathrm{alg}}=(1507-2\sqrt{921})/1653=0.874957069799\ldots$, and the limiting bound
-\begin{equation}\label{qrh:eq:Bnew}
-\begin{gathered}B_{\mathrm{new}}=\frac{18\xi_{\mathrm{new}}+7}{18\xi_{\mathrm{new}}+9}=0.874957019420098946\ldots,\\ 1188\xi^3-2160\xi^2+171\xi+190=0,\end{gathered}
-\end{equation}
-with $\xi_{\mathrm{new}}=0.388583354266035\ldots$ the root in $(0.38858,0.38859)$, and he proves that $B_{\mathrm{new}}$ is optimal within the system of exponent comparisons he specifies. We checked only the arithmetic: the cubic changes sign on that interval, its root agrees with the trigonometric closed form given by Liu to fifteen digits, \eqref{qrh:eq:Bnew} gives the printed value, and $B_{\mathrm{alg}}-B_{\mathrm{new}}=5.04\times10^{-8}$ (computed). Later preprints lower the constant further (Section~\ref{tx3:sec:signal}). None differs from $\frac78$ in any way that matters to the Thorin programme, and we write $\frac78$ for all of them.
-% UNCHECKED: the body of arXiv:2610.12234 was read only through a summarising fetch (the arXiv host was not reachable directly from this session). The constants and the formula (qrh:eq:Bnew) are as reported there and were checked arithmetically by code/nc_qrh_numbers.py; the proofs were not read.
+Baiying Liu \cite{Liu26a} (arXiv:2610.12234) keeps the construction of \cite{OAI26a}, varies three of its parameters and reports the limiting bound $B_{\mathrm{new}}=0.874957019420\ldots$, a root of a cubic, optimal within the system of exponent comparisons he specifies; we checked only the arithmetic, not the proofs. Later preprints lower the constant further \cite{Liu26b,XuSang26}. None differs from $\frac78$ in any way that matters to the Thorin programme, and we write $\frac78$ for all of them.
 
 \subsection{Status}
 
@@ -31,6 +27,7 @@ source & half plane & formalised & status\\
 \cite{OAI26a} & $\frac78$ & Lean, by the authors: $\zeta$, all Dirichlet $L$, Hecke $L$ over $\mathbb Q(\sqrt{-3})$ & proved; published 6 October 2026, not yet in a refereed journal\\
 \cite{OAI26b} & $\frac{11}{12}$ & not listed in the Lean catalogue & announced, human edited, not refereed\\
 \cite{Liu26a} & $0.874957\ldots$ & Lean files in the author's repository (known to us only from a summary, not built by us) & arXiv preprint, not refereed\\
+\cite{OAI26erh} & $\frac12$ (ERH) & Lean, according to the repository's catalogue; not built by us & preprint dated 11 December 2026, not refereed\\
 \cite{XuSang26}, \cite{Liu26b} & $0.8748867$, $0.87489$ & not checked & arXiv preprints, not refereed\\
 \bottomrule
 \end{tabular}
@@ -76,23 +73,6 @@ Step~1. For a finite order Hecke character $\nu$ of $F$ and a smooth cutoff $W$,
 \end{equation}
 square root cancellation on average over $u$ \cite[(2.3) and Proposition~3.1]{OAI26b}. Since $\chi_n(p^6)=1$ when $p\nmid n$, the rows $u=p^6$ with $N p\approx Y=H^{1/6}$ all equal $A_1(D)$ up to $O(D/Y)$, and there are about $Y/\log Y$ of them.
 
-Step~3, Poisson summation. The square in \eqref{qrh:eq:ms} is expanded and Poisson summation is applied in the row variable $u$. The Fourier transforms of the sextic characters are sextic Gauss sums, and an identity going back to Hasse and Heath-Brown, $\mu(n)\gamma_{-1}(n)=\chi_n(-1)G(n)^{-1}\overline{\alpha(n)}\gamma_2(n)$ with $\alpha(n)=n/|n|$ and $G(n)$ a fixed ray class factor, absorbs the M\"obius function into normalised cubic Gauss sums $\gamma_2(n)$. The dual problem is a mean square over a new row variable $h$ of sums $B_h(X)=\sum\overline{\alpha(n)}\gamma_2(n)\xi(n)\chi_n(h)U(Nn/X)$, required to be $\ll D^{2+\varepsilon}$.
-
-Step~4, the cubic theta function. Patterson's formula identifies $\gamma_2(n)$, up to explicit factors, with the Fourier coefficients of Kubota's cubic theta function on hyperbolic three space \cite{NCKubota69,NCPatterson77}, in the normalisation of Dunn and Radziwi\l\l\ \cite{NCDunnRadziwill24}. Completing the sum by the indices $nb^3$ makes the transformation law of the theta function applicable. The transformed sums are twisted by $\chi_h^3$, which is quadratic, and the quadratic large sieve over number fields of Goldmakher and Louvel \cite{NCGoldmakherLouvel13} then bounds their mean square by $(HX)^\varepsilon(H+H^2/X)$, without the extra term $(ML)^{2/3}$ of the general large sieve for characters of higher order.
-
-Step~5, removing the cube factors. The completed sum is undone by M\"obius inversion in $b$. Small cube divisors are handled by Cauchy and Schwarz; large ones by two further Poisson summations, which produce a mean square of the same type with both scales divided by $Nb^3$ and their ratio unchanged. The resulting recursion contracts the row range by a fixed power of $D$ at each step and terminates after $O_\vartheta(1)$ steps.
-
-% UNCHECKED: Steps 3 to 5 are stated as in the outline of OAI26b, Section 2 (the identity of Step 3 and the sum B_h, with the conjugate of alpha(n), were compared with the Introduction of the local text of OAI26b, which gives them in that form); their proofs (Sections 4 to 7 and Appendices A, B there) were not read. The account of Liu's chain is from a summarising fetch of arXiv:2610.12234.
-
-\subsection{The passage to $\frac78$}
-
-Part~II of \cite{OAI26a} keeps the completed cubic theta sum and modifies it by subtracting selected prime factors, which cancel an unwanted Euler factor, with unequal averaging scales. The principal signal then has $C(s)=s-\frac{11}{16}$. A zero detector produces, for each surviving row, a large inverse polynomial $\sum\mu(\mathfrak a)\psi(\mathfrak a)W(N\mathfrak a/D)$ and a large plain polynomial with the same character and height, and two separate inductions, a second moment for inverse polynomials with prime factors and a mean square for products of plain polynomials, bound the number of such rows \cite[overview, pp.~5 to~7]{OAI26a}. In Liu's parametrisation, with $b=l_y-l_x$ the difference of the two length exponents and $\ell$ the total exponent of the selected primes, $l_x=\frac12(1-b-\ell)$, $l_y=\frac12(1+b-\ell)$, and matching the direct and principal exponents gives, as reported in a summary of \cite{Liu26a} that we have not checked against the paper, the boundary
-\begin{equation}\label{qrh:eq:Bl}
-B(\ell)=\frac{11}{12}-\frac\ell4,
-\end{equation}
-so that $\ell=\frac16$ gives $\frac78$; the moment estimates limit how large $\ell$ may be, and the moment parameter $\kappa$ must satisfy $B\le\frac12(1+\kappa)$.
-% UNCHECKED: Sections 5, 6 and 8 to 20 of OAI26a were not read; (qrh:eq:Bl) and the constraints on b, ell, kappa are as reported from arXiv:2610.12234 by the summarising fetch. The identity C(7/8) = 3/16 and B(1/6) = 7/8 were checked in exact arithmetic.
-
 \subsection{What the bookkeeping allows}
 
 The exponent of Step~2 is a balance of two terms.
@@ -109,7 +89,7 @@ For every $h>0$, $e(h)\ge\frac67$, with equality only at $h=\frac67$; $e(1)=\fra
 For the $J\asymp Y/\log Y$ primes with $Y/2<Np\le Y$ outside $S$, $|A_1(D)-A_{p^6}(D)|\ll D/Y$, so $|A_1(D)|^2\le\frac2J\sum_p|A_{p^6}(D)|^2+O(D^2/Y^2)$, and the rows $p^6$ are distinct and of norm at most $H$; the mean square gives the first term with an extra $\log Y\ll D^\varepsilon$. With $H=D^h$ the two terms are $D^{1+5h/6+\varepsilon}$ and $D^{2-h/3}$, whose square roots have the exponents in $e(h)$. The first exponent increases and the second decreases in $h$; they are equal when $\frac{7h}{12}=\frac12$, that is $h=\frac67$, where both equal $\frac67$. The values at $h=1$ and $h=\frac{11}{10}$ are exact arithmetic.
 \end{proof}
 
-The argument of \cite{OAI26b} needs $h=1+\vartheta>1$, which is where the large sieve and the recursion are proved, and lets $\vartheta\downarrow0$; this is the exponent $\frac{11}{12}$. Bounding the difference of the rows by the same recursion instead removes this floor for every $h>0$; the constraint that remains is the range $h>1$ in which \eqref{qrh:eq:ms} is proved. The sixth powers come from the sextic twist, and a twist of order $k$ with rows $p^k$ would give $e(h)=\max(\frac12+\frac{(k-1)h}{2k},1-\frac hk)$, equal to $\frac{2k-1}{2k}$ at $h=1$ (proved the same way). Liu's formula \eqref{qrh:eq:Bl} says the same of Part~II: since $l_x\ge0$ and $l_y\ge0$ force $\ell\le1$, it gives $B(\ell)\ge\frac23$ on its face (arithmetic on the formula as reported, not a theorem about the method). The exponents these mechanisms produce are fixed numbers bounded away from $\frac12$, which is why the specialists quoted in \cite{NCQuanta26} expect the method to stop short of the line.
+The argument of \cite{OAI26b} needs $h=1+\vartheta>1$, which is the range in which it is proved, and lets $\vartheta\downarrow0$; this is the exponent $\frac{11}{12}$. Bounding the difference of the rows by the same recursion instead removes this floor for every $h>0$; the constraint that remains is the range $h>1$ in which \eqref{qrh:eq:ms} is proved. The sixth powers come from the sextic twist, and a twist of order $k$ with rows $p^k$ would give $e(h)=\max(\frac12+\frac{(k-1)h}{2k},1-\frac hk)$, equal to $\frac{2k-1}{2k}$ at $h=1$ (proved the same way). The exponents these mechanisms produce are fixed numbers bounded away from $\frac12$, which is why the specialists quoted in \cite{NCQuanta26} expect the method to stop short of the line.
 
 \section{What a half plane gives in the Thorin programme}\label{qrh:sec:thorin}
 
@@ -132,20 +112,7 @@ By the theorem of \cite{OAI26a}, $(\mathrm Q_{7/8})$ holds, so (i) to (iv) are t
 (i) is Theorem~\ref{thm:poisson} with Theorem~\ref{cx:thm:positivity}; the widths are $\theta'-\beta$ with $1-\theta\le\beta\le\theta$ by the functional equation (Proposition~\ref{prop:struct}). (ii) for $\theta'\le1$ is the implication (i)$\Rightarrow$(ii) of Theorem~\ref{cx:thm:lbl} applied with any level in $(\theta,\theta')$, which gives $\ge$, and Theorem~\ref{pol:thm:qrhpair} with $\alpha_0=\theta$, which gives the strict inequality; for $\theta'\ge1$ it is Proposition~\ref{bp:prop:valpha}, with no hypothesis. The splitting is proved as in Proposition~\ref{bp:prop:valpha}: the first two steps of its proof go through for $\theta<\theta'<1$, where every zero has $0<\theta'-\beta<\theta'$, and for $\theta=\frac78$ the smallest margins are $0.0137$ and $0.0157$ in ball arithmetic. It uses $\frac1\pi\int_0^\infty\log(1+u/v^2)\,dv=\sqrt u$. (iii) is Corollary~\ref{cx:cor:levelmass} with $N(\theta',T)=0$. (iv) is Proposition~\ref{bp:prop:below} with $\Theta\le\theta$. The converse is Theorem~\ref{cx:thm:positivity}, (i)$\Rightarrow$(ii), and Theorem~\ref{cx:thm:lbl}, (ii)$\Rightarrow$(i), with (ii) at $\theta'=1$ supplied by Proposition~\ref{bp:prop:valpha}.
 \end{proof}
 
-The constants of the book for $\theta=\frac78$ are in Section~\ref{pol:sec:qrh}. For the claimed constants the computed values at the boundary are
-\begin{center}\scriptsize\setlength{\tabcolsep}{2pt}
-\begin{tabular}{lccccc}
-\toprule
-$\theta$ & $1$ & $\frac{11}{12}$ & $\frac78$ & $B_{\mathrm{alg}}$ & $B_{\mathrm{new}}$\\
-\midrule
-$b_\theta=(\xi'/\xi)(\theta)$ & $0.02309570897$ & $0.01924878657$ & $0.01732482643$ & $0.01732284397$ & $0.01732284164$\\
-$u_\theta(0)=b_\theta/\pi$ & $0.007351592492$ & $0.006127079062$ & $0.005514663528$ & $0.005514032492$ & $0.005514031751$\\
-$b_\theta/(\theta-\frac12)$ & $0.046191418$ & $0.046197088$ & $0.046199537$ & $0.04619954$ & $0.04619954$\\
-$2(\theta-\frac12)^2$ & $0.5$ & $0.34722222$ & $0.28125$ & $0.28118561$ & $0.28118553$\\
-\bottomrule
-\end{tabular}
-\end{center}
-(computed with mpmath at forty digits; the value at $\frac78$ agrees with Theorem~\ref{cx:thm:globalmin}(ii) and at $1$ with the closed form $1+\frac{\gamma_E}2-\frac12\log4\pi$). The ratio $b_\theta/(\theta-\frac12)$ increases to $V_\xi=0.04620998623$ as $\theta\downarrow\frac12$ (Theorem~\ref{thm:dbeta:minall}(i)); the last row is, under $(\mathrm Q_\theta)$ for $\theta<1$, the bound $\Lambda\le2(\theta-\frac12)^2$ for the de Bruijn Newman constant from de Bruijn's theorem, weaker than $\Lambda\le0.2$ \cite{PT21} for every claimed $\theta$.
+The constants of the book for $\theta=\frac78$ are in Section~\ref{pol:sec:qrh}; there $b_{7/8}=(\xi'/\xi)(\frac78)=0.01732482643$ (computed, in agreement with Theorem~\ref{cx:thm:globalmin}(ii)). Under $(\mathrm Q_\theta)$ de Bruijn's theorem gives only $\Lambda\le2(\theta-\frac12)^2$ for the de Bruijn Newman constant, which is $\frac9{32}$ at $\theta=\frac78$ and weaker than $\Lambda\le0.2$ \cite{PT21}.
 
 \begin{remark}[the compensated density near the critical line, after Polson]\label{qrh:rem:pairs}
 Let $\frac12<\alpha\le1$, $a=\alpha-\frac12$, $C_c(x)=c/(\pi(c^2+x^2))$ and $D_c(\tau;\gamma)=C_c(\tau-\gamma)+C_c(\tau+\gamma)-2C_c(\gamma)$, the contribution of a zero pair $\beta\pm i\gamma$ with $c=\alpha-\beta$ to $u_\alpha(\tau)-u_\alpha(0)$. Then

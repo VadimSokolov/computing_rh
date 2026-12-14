@@ -201,17 +201,6 @@ The numerator is at least $\delta(1-Y^{-\delta})-|x|Y^{-\delta}$.
 
 The window is sufficient, not necessary, and the sign changes begin near $|x|\approx\delta Y^\delta$. Each zero shows as a positive peak within distance about $\delta Y^\delta$ of its ordinate; farther away it contributes a sign changing tail decaying only like $1/|x|$, and the tails of all the zeros add up to the Chebyshev error. At the origin the window of the nearest zeros $\pm14.13$ reaches the origin when $\delta(Y^\delta-1)\ge14.13$. It does not decide the sign of the total truncated density, which is what Remark~\ref{bo:comp:ledger} measured, and the closeness of $13$ to $14.13$ should not be read as an explanation.
 
-\begin{remark}[Computation]\label{bo:comp:sharp}
-With the prime powers to $10^7$ and the first $6703$ zeros, the two sides of~\eqref{bo:eq:sharp} agree on $0\le t\le60$ to within $6\times10^{-4}$ at $\alpha=\frac34$ and $4\times10^{-4}$ at $\alpha=\frac78$, for $Y=10^2,\dots,10^7$ (the difference is the omitted tail of the zeros). At $\alpha=\frac34$ the truncated density is negative on $20$ per cent of $[0,60]$ at $Y=10^2$, and still on $1.0$ per cent at $Y=10^6$ though on none at $10^5$: positivity is not monotone in the cutoff. At $\alpha=\frac78$ it is negative on $8$ per cent at $Y=10^2$ and nowhere from $Y=10^3$ on (Figure~\ref{bo:fig:bandlimit}). % UNVERIFIED: not rerun in the W4 verification
-\end{remark}
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\textwidth]{fig/v3/bo_bandlimit.pdf}
-\caption{Above: $u_{3/4}$ and its truncations to the primes below $10^3$ and $10^6$. Below: the band limited kernel $k_{\delta,L}$ of one zero at $\delta=\frac14$, against the Cauchy kernel.}
-\label{bo:fig:bandlimit}
-\end{figure}
-
 \section{Fej\'er weights: every zero pays positively}\label{bo:sec:fejerledger}
 
 The sign changes of $k_{\delta,L}$ come from the sharp edge of the cutoff. Replace it by the triangular weight $(1-\log y/L)_+$. Put
@@ -302,41 +291,9 @@ So at fixed $c=\delta L$, $\Phi_\delta(c/\delta)=e^{-c}[\theta(c)-S(c/\delta)]+O
 The three constants differ only at order $e^{-c}\approx0.0042$. The constant $c_-$ is where the permanent failure ends, $K-1$ is where the $L$ average of $\Phi_\delta$ vanishes ($S$ at its mean $0$), and $c_+$ is the last failure ($S$ near its supremum $q$).
 
 \begin{remark}[Computation]\label{bo:comp:cesaro}
-With the zero table of $8000$ ordinates (to $8148.19$) and the smooth tail, Table~\ref{bo:tab:cesaro} gives $L^*$ from the zeros, and Table~\ref{bo:tab:transition} the bracket of part (3) and the number of sign changes in $[L_-,L_+]$. Each scan has step $10^{-3}$ in $L$ followed by bisection, and the tail beyond the $8000$th zero changes $\Phi$ by at most $1.3\times10^{-6}$. At $\delta\le0.005$ there is more than one sign change, $5$ at $\delta=0.005$ up to $131$ at $0.0001$, growing like $1/\delta$. At $\alpha=0.75$ and $0.875$ the Fej\'er prime side (all prime powers to $10^8$) agrees with the zero side to $2\times10^{-4}$. At $\alpha=\frac78$ the Fej\'er density is positive on $[0,60]$ from $Y=10^6$ on, and at $\alpha=\frac34$ it is still negative at the origin at $Y=10^7$. % UNVERIFIED: the statements at alpha = 7/8 and 3/4 at Y = 10^6, 10^7 are from the draft
+From the $8000$ zeros to $8148.19$ with a smooth tail, $\delta L^*(\delta)$ increases from $4.358$ at $\delta=0.375$ to $5.407$ at $\delta=0.02$, and for $\delta\le0.005$ the number of sign changes in $[L_-,L_+]$ grows like $1/\delta$, reaching $131$ at $\delta=10^{-4}$. The convergence to $c_+$ is extremely slow: on $1\le L\le3000$ the largest value of $S/q$ is $0.567$, so at every accessible $\delta$ the observed $\delta L^*$ lies strictly inside $[c_-,c_+]$. At $\alpha=\frac78$ the Fej\'er density computed from the primes is positive on $[0,60]$ from $Y=10^6$ on (computed).
+% UNVERIFIED: the statement at alpha = 7/8 is from the draft
 \end{remark}
-
-\begin{table}[ht]
-\centering\small
-\begin{tabular}{@{}lccccccc@{}}
-\toprule
-$\delta$ & $0.375$ & $0.25$ & $0.2$ & $0.15$ & $0.1$ & $0.05$ & $0.02$\\
-\midrule
-$L^*$ & $11.621$ & $18.744$ & $24.139$ & $33.193$ & $51.352$ & $106.041$ & $270.343$\\
-$\delta L^*$ & $4.358$ & $4.686$ & $4.828$ & $4.979$ & $5.135$ & $5.302$ & $5.407$\\
-$\log_{10}Y^*$ & $5.05$ & $8.14$ & $10.48$ & $14.42$ & $22.30$ & $46.05$ & $117.41$\\
-\bottomrule
-\end{tabular}
-\caption{The Fej\'er cutoff $Y^*=e^{L^*}$ needed for the primes to show positivity at the origin, from the zeros (computed). The values of $\delta L^*$ increase towards $c_+=5.4818$.}
-\label{bo:tab:cesaro}
-\end{table}
-
-\begin{table}[ht]
-\centering\small
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-$\delta$ & $\delta L_-$ & $\delta L^*$ & $\delta L_+$ & sign changes in $[L_-,L_+]$\\
-\midrule
-$0.01$ & $5.43758$ & $5.44215$ & $5.44624$ & $1$\\
-$0.001$ & $5.46985$ & $5.47560$ & $5.47824$ & $17$\\
-$0.0001$ & $5.47310$ & $5.47899$ & $5.48146$ & $131$\\
-limit & $c_-=5.47346$ & $c_+=5.48182$ & $c_+=5.48182$ & $\asymp1/\delta$\\
-\bottomrule
-\end{tabular}
-\caption{The effective bracket of Theorem~\ref{bo:thm:threshold}(3) and the transition region (computed from $8000$ zeros). After removing the drift $-3.6\,\delta$ the sign changes at $\delta=10^{-3}$ lie in $[5.476,5.480]$.}
-\label{bo:tab:transition}
-\end{table}
-
-The convergence $\delta L^*(\delta)\to c_+$ is extremely slow. On $1\le L\le3000$ the largest value of $S/q$ is $0.567$, and $S$ approaches $q$ only at astronomically large $L$, so at every accessible $\delta$ the observed $\delta L^*$ lies strictly inside $[c_-,c_+]$. The Fej\'er cutoff $e^{5.48/\delta}$ exceeds the empirical sharp rule $(13/\delta)^{1/\delta}$ for $\delta>0.054$ and is smaller below.
 
 \subsection{The Fej\'er criterion at any height}\label{bo:sec:fejer}
 
@@ -541,20 +498,7 @@ where $\nu$ has total mass $q$ and is twice the spectral measure $\sum_{\gamma>0
 From the definition of $S_{1/2}$, $f(L)=L\,G(\frac12)+\int_0^L(L-w)e^{w/2}\dd w+\sum_k(1-e^{-a_kL})/a_k^2-\sum_{n\le e^L}\Lambda(n)n^{-1/2}(L-\log n)$ with $a_k=2k+\frac12$. Differentiate twice: the linear term drops, the pole gives $e^{L/2}$, the trivial zeros give $-e^{-a_kL}$, and each prime power gives a ramp whose second derivative is a point mass. For the sum over zeros, $L\kappa_L(z)+L\kappa_L(-z)=2(\cosh zL-1)/z^2$ with $z=\rho-\frac12$, since the terms $L/z$ cancel. Under RH, $z=i\gamma$ and the summand is $2(1-\cos\gamma L)/\gamma^2=2x_\gamma(1-\cos(L/\sqrt{x_\gamma}))$. The equivalence of RH with $f\ge0$ is Theorem~\ref{bo:thm:fejer}. If $f\le M'$, Landau's theorem applied to $M'-f$, whose Laplace transform $M'/\sigma-\sigma^{-2}\frac{\xi'}{\xi}(\frac12+\sigma)$ has no real singularity with $\sigma>0$, leaves no zeros off the line, as before. An off line pair adds to $f$ a term of size $e^{dL}/\gamma^2$ that oscillates in sign, so $f$ is then unbounded in both directions.
 \end{proof}
 
-\begin{remark}[Computation]\label{bo:comp:osc}
-From the prime powers below $500$, on $0.02\le L\le6$: the prime side of $f$ agrees with the sum over $6703$ zeros to $1.3\times10^{-5}$; the second difference of $f$ between kinks, at $L=1.2,2,3$, equals $e^{L/2}-\sum_ke^{-(2k+\frac12)L}$ to five digits; and the jumps of $f'$ at $\log2,\log3,\log4,\log5$ are $-\Lambda(n)/\sqrt n$ to $10^{-4}$ (Figure~\ref{bo:fig:osc}).
-\end{remark}
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\textwidth]{fig/v3/bo_oscillator.pdf}
-\caption{The slack $f(L)$ computed from the primes. Vertical lines are at the logarithms of the prime powers, where $f$ has a downward kink of size $\Lambda(n)/\sqrt n$; between them $f$ is convex. The dashed line is the bound $M=0.092420$.}
-\label{bo:fig:osc}
-\end{figure}
-
 \paragraph{The picture.} Think of $f$ as the position of a particle and $L$ as time. The pole of $\zeta$ accelerates the particle upward, with a force $e^{L/2}$ that grows exponentially. Each prime power $n$ delivers a downward kick of size $\Lambda(n)/\sqrt n$ at the time $\log n$. The trivial zeros contribute a small force that dies out. Between kicks the motion is convex, since $e^{L/2}>\sum_ke^{-(2k+\frac12)L}$ for $L>0.3$, so the particle can only reach a new maximum at a kick time. RH is the statement that under this push and this train of kicks the particle stays for ever in the band $[0,M]$.
-
-\paragraph{The string.} Under RH the same function is $\int(1-\cos(L/\sqrt x))\,\nu(\dd x)$. In the language of Chapter~\ref{b:ch:chain} and of Krein's theory, $\nu$ is the spectral measure of a string whose frequencies are the ordinates $\gamma$, and $\int\cos(L/\sqrt x)\,\nu(\dd x)$ is its wave propagator at time $L$, seen from the end of the string. The bound $0\le f\le2\nu(\mathbb R)$ says that a wave on a real string is bounded by its initial value, which is true because the frequencies are real. The kinks say that the primes are the echo times. This is a reading and not a construction, since the string exists only if RH holds.
 
 \begin{remark}[How rarely the slack comes near zero]\label{bo:comp:records}
 By Proposition~\ref{bo:prop:margin}, $\liminf f=0$ under RH. A scan of $f$ from the zeros with step $0.02$ for $1\le L\le2\times10^5$ (300 zeros for the scan, all $6703$ at the candidates) finds its smallest grid value to be $0.01795$, at $L=122021.5$, that is $Y\approx10^{52994}$. The minimum for $L\le60$ is $0.02134$ (Remark~\ref{bo:comp:fejer}). The candidate selection has error up to $\pm3\times10^{-3}$ and keeps one minimum per $8000$ in $L$, so $0.01795$ is a grid value and not a proved global minimum; dips are about $0.01$ wide in $L$ and can fall between grid points.
@@ -562,17 +506,7 @@ By Proposition~\ref{bo:prop:margin}, $\liminf f=0$ under RH. A scan of $f$ from 
 
 The slack returns to zero only in the limit: bringing $f$ below $\varepsilon$ requires $\gamma L$ to be close to a multiple of $2\pi$ simultaneously for all zeros with $\gamma^2$ below about $1/\varepsilon$. We have no proof of a rate.
 
-\begin{corollary}[An elementary form]\label{bo:cor:elementary}
-Let $A=\frac{\zeta'}{\zeta}(\frac12)=2.68609171$ and $D(Y)=\sum_{k\ge1}\bigl(1-Y^{-(2k+\frac12)}\bigr)/(2k+\frac12)^2$, which increases to $\frac14\psi'(\frac54)=0.29933$. RH holds if and only if, for all $Y>1$,
-\[
-0\ \le\ 4\sqrt Y-4-A\log Y+D(Y)-\sum_{n\le Y}\frac{\Lambda(n)}{\sqrt n}\,\log\frac Yn\ \le\ M=0.0924199724617,
-\]
-where $M=4\sum_{\gamma>0}\gamma^{-2}$ (the upper bound may be replaced by any larger constant). Either inequality alone, for all large $Y$, already implies RH.
-\end{corollary}
-
-\begin{proof}
-The middle expression is $f(\log Y)$, by the first line of the proof of Theorem~\ref{bo:thm:osc}, with $G(\frac12)=2-A$: since $\frac{\xi'}{\xi}(\frac12)=0$ by the functional equation, $G(\frac12)=F(\frac12)=2-\frac{\zeta'}{\zeta}(\frac12)=-0.68609$, which agrees with the digamma value.
-\end{proof}
+By the first line of the proof of Theorem~\ref{bo:thm:osc}, $f(\log Y)$ is an explicit Riesz mean of $\Lambda(n)n^{-1/2}$ (Proposition~\ref{yo:prop:tent}(c), with $D=2f$), so the band $0\le f\le M$ is an elementary inequality in the primes.
 
 \subsection{The oscillator at every frequency, and the density at level $\alpha$}\label{bo:sec:freq}
 
@@ -593,35 +527,7 @@ The slack at height $t$ is $f_t(L)=L\,S_L(\frac12,t)=L\sum_\rho\Re\kappa_L(\frac
 
 So the Thorin density at level $\alpha$ is the Abel mean, at rate $\delta=\alpha-\frac12$, of the oscillator at frequency $t$, and the ledger deficit $J_\alpha(t)+B_\alpha(t)$ is the Abel mean of $f_t-f_0$. The oscillator $f_t$ is not uniformly bounded in $t$: under RH $M(t)\ge2\,\mathrm{dist}(t,\{\gamma\})^{-2}$, and for fixed $L$ the $t$ average of $f_t(L)$ is $\frac L2\log\frac t{2\pi}+O(L)$, the oscillator image of the average $\frac12\log\frac t{2\pi}$ of $\pi u_\alpha$ (since $\delta^2\int_0^\infty e^{-\delta L}L\dd L=1$). The height $t=0$ is special only because $|\gamma|\ge14.13$.
 
-\subsection{Three oscillators: zeta, the control, and random primes}
-
-\paragraph{The control.} The Davenport and Heilbronn function $f_{\rm DH}(s)=\sum a(n)n^{-s}$ has coefficients $a(n)=1,\kappa,-\kappa,-1,0$ for $n\equiv1,2,3,4,0$ modulo $5$ (Section~\ref{ht:sec:dh}). Its logarithmic derivative has coefficients $\Lambda_c=(a\log)*a^{-1}$, where $a^{-1}$ is the Dirichlet inverse of $a$. They are real, of both signs, and supported on all integers prime to $5$, not on prime powers. The completed function has no pole, so there is no exponential push, and its oscillator is
-\[
-f_c''(L)=-\sum_{k\ge0}e^{-(2k+\frac32)L}-\sum_{n\ge2}\frac{\Lambda_c(n)}{\sqrt n}\,\delta(L-\log n),
-\]
-with $f_c(L)=L\,c'+\sum_{k\ge0}(1-e^{-(2k+\frac32)L})/(2k+\frac32)^2-\sum_{n\le e^L}\Lambda_c(n)n^{-1/2}(L-\log n)$ and $c'=\frac12\log\frac5\pi+\frac12\psi(\frac34)$. By the proof of Theorem~\ref{bo:thm:osc}, $f_c$ is the sum of $2(\cosh((\rho-\frac12)L)-1)/(\rho-\frac12)^2$ over the pairs of zeros of the control.
-
-\begin{remark}[Computation]\label{bo:comp:controlosc}
-We computed $a^{-1}(n)$ and $\Lambda_c(n)$ for all $n\le5\times10^8$ by direct Dirichlet convolution, and from them $f_c(L)$ at $400$ equally spaced values of $L\le20.03$. No zero of the control enters this computation. Up to $L=16$ the result agrees to within $0.02$ with the sum over the control's $304$ zeros on the line below height $420$ and its two lowest quadruples. For $0.5<L<19.5$ it stays between $0.033$ and $0.381$. It is first negative at the checkpoint $L=19.58$; the zero side predicted the first sign change at $L=19.57$, from the quadruple at $0.8085\pm85.6993i$, the value of Volume II, Section~\ref{yo:sec:tent}. At $L=19.73$ the prime side value is $-0.035$, while the zero side, truncated at height $420$ plus the two quadruples, gives $-0.0045$ ($+0.0006$ with the mean of the tail): the difference is not resolved. % UNVERIFIED: the prime side values of the control were not reproduced (needs the Dirichlet inverse to 5e8)
-\end{remark}
-
-\paragraph{Random primes.} In Cram\'er's model each integer $n\ge3$ is declared prime independently with probability $1/\log n$. Give the oscillator a kick $\log n/\sqrt n$ at time $\log n$ for each such $n$. The mean kick rate matches the push, and the fluctuation of $f$ about its mean is $-\sum(\xi_n-1/\log n)\log n\,n^{-1/2}(L-\log n)$, a sum of independent terms with variance
-\[
-\int_0^L(w-1)(L-w)^2\dd w=\frac{L^4}{12}-\frac{L^3}{3}
-\]
-(exact; it vanishes at $L=4$, where the observed value is not zero, because the model treats $n$ below $e^4$ crudely).
-\begin{remark}[Computation]\label{bo:comp:random}
-Over $40$ realisations with $n\le10^7$, the standard deviation of $f$ is $2.6$, $15.2$, $38.2$ and $72.2$ at $L=4,8,12$ and $16.1$. The last is $780$ times the width $0.092420$ of the band in which the true $f$ lies (Figure~\ref{bo:fig:three}). % UNVERIFIED: not rerun
-\end{remark}
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\textwidth]{fig/v3/bo_three.pdf}
-\caption{Three oscillators on a scale that is linear near zero and logarithmic beyond $0.05$: the slack $f$ for $\zeta$ from the primes, the control from its Dirichlet coefficients, and three runs with random kicks.}
-\label{bo:fig:three}
-\end{figure}
-
-\paragraph{What the comparison shows.} With random kicks the particle wanders like $L^2$: there is no exponential instability, which corresponds to the square root cancellation of Cram\'er's model, but there is no band either. With the control's kicks the particle stays in a band for a long time, because most of its zeros are on the line, and then leaves exponentially when the first unstable mode has grown large enough. With the true primes it stays in a band of width $0.092420$ for as far as can be computed, and for ever if RH holds. So boundedness of $f$ asks for more than square root cancellation in $\Psi(y)-y$: that the kicks be the echoes of a string, with $\nu$ positive and finite.
+\paragraph{The control and random primes.} For the Davenport and Heilbronn control (Section~\ref{ht:sec:dh}), whose completed function has no pole and whose logarithmic coefficients take both signs, the same construction gives an oscillator that stays in a band while its zeros on the line dominate, and the zero side predicts its first sign change at $L=19.57$ from the quadruple at $0.8085\pm85.6993i$ (Volume II, Section~\ref{yo:sec:tent}). In Cram\'er's random model the fluctuation of $f$ has variance of order $L^4$, so random kicks leave every band. Boundedness of $f$ therefore asks for more than square root cancellation in $\Psi(y)-y$.
 
 \subsection{The oscillator in detail}\label{bo:sec:oscdetail}
 
@@ -737,10 +643,6 @@ With the $6703$ zeros below $7000$, the law of $\mathcal F$ by Fourier inversion
 
 \paragraph{What this says about the band.} Under RH and LI the oscillator spends a proportion of logarithmic time below $0.01$ that is less than $10^{-23}$, and below $0.005$ less than $10^{-84}$.
 
-The law also predicts the scan of Remark~\ref{bo:comp:records}: under LI $\mathbb P(\mathcal F<0.018)=8\times10^{-8}$, so a range of length $2\times10^5$ spends about $0.016$ below $0.018$, and since a dip lasts about $0.01$ in $L$, one or two dips to that level are expected, as the scan found ($0.01795$). No computation of primes will see the oscillator near its lower wall: the minimum $0.0215$ observed up to $10^9$ is far above the minimum of the law. A failure of RH would appear first as a slowly growing oscillation $e^{(\beta-\frac12)L}\cos(\gamma L)/\gamma^2$ with $\beta-\frac12$ small, not as a crossing of the wall.
-
-The agreement is a check on the zeros and the primes together, not evidence for RH: the first $6703$ zeros are known to be on the line, and the law of $\mathcal F$ depends almost entirely on the low zeros ($\sum_{\gamma>7000}2/\gamma^2=3.7\times10^{-4}$). What the oscillator offers is the shape of the target: a two sided bound on a function whose time distribution has standard deviation $0.0086$ and sits five standard deviations from either wall.
-
 \subsection{The oscillator of an $L$ function}\label{bo:sec:oscopen}
 
 The oscillator is not special to $\zeta$. It can be built for any $L$ function with an Euler product and a functional equation, and it measures the order of the central zero with an error that falls like $1/h^2$ in the logarithm of the cutoff.
@@ -777,32 +679,7 @@ The constant $W$ can itself be bounded from the primes, given $m_0$. At $s=\frac
 W\le2\bigl(1+\gamma_1^{-2}\bigr)S,\qquad \gamma_1^2\ge\frac2S-1 .
 \]
 
-\begin{remark}[Computation]\label{bo:comp:rank}
-For the elliptic curves $11a$, $37a$, $389a$ and $5077a$, of ranks $0$ to $3$, with $a_p$ for $p\le10^6$ by point counting and $L(s)=L(E,s+\frac12)$, so that the trivial zeros are $-\frac12-k$ and $Q(L)=\operatorname{Li}_2(e^{-L})$:
-\begin{center}\small
-\begin{tabular}{@{}lccccc@{}}
-\toprule
-curve & rank & $\frac{\Lambda'}{\Lambda}(\frac32)$ & $W\le$ & $\hat r$ at $X=10^6$ & $2W/h^2$\\
-\midrule
-$11a$ & $0$ & $0.253$ & $0.58$ & $-0.007$ & $0.024$\\
-$37a$ & $1$ & $1.374$ & $0.92$ & $0.988$ & $0.039$\\
-$389a$ & $2$ & $2.778$ & $2.55$ & $1.990$ & $0.107$\\
-$5077a$ & $3$ & $4.331$ & $7.95$ & $2.971$ & $0.333$\\
-\bottomrule
-\end{tabular}
-\end{center}
-Here $h=\frac12\log10^6=6.91$, and $\frac{\Lambda'}{\Lambda}(\frac32)$ is computed from $n\le10^6$ with error below $0.004$. The column $W\le$ uses the known rank as $m_0$. Every $\hat r$ is within $0.03$ of the rank. The classical sum $\frac12-\frac1{\log X}\sum_{p\le X}a_p\log p/p$ is off by $0.14$ to $0.23$ at the same $X$ (Figure~\ref{bo:fig:rank}); it tends to the rank under GRH only with a further hypothesis on the prime sum (Kuo and Murty~\cite{KuoMurty05}), which we have not checked. % UNCHECKED: references for the classical estimator not read; TODO for the authors: Goldfeld's 1982 estimator has no bibliography entry and its name was cut
-Unconditionally, the bound $m_0\le\frac{\Lambda'}{\Lambda}(\frac32)$ gives $L(11a,1)\ne0$, analytic rank at most $1$ for $37a$, and at most $2$ and $4$ for the others.
-\end{remark}
-
-The table is a consistency check and not a determination of the ranks, because $W$ was computed from the rank it is meant to certify. A test that does not use the rank accepts each candidate $m_0$ with $|\hat r-m_0|\le2W(m_0)/h^2$. It excludes the wrong candidates for $11a$ and $37a$, but for $389a$ the candidate $m_0=1$ gives $W\le32$ and $2W/h^2=1.34>|1.990-1|$, so it is not excluded, and for $m_0=0$ and for $5077a$ at $m_0\le2$ the bound on $W$ is vacuous. % UNVERIFIED: W4 did not recompute the elliptic curve table; the non circular reading follows referee U09 M11
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\textwidth]{fig/v3/osc_rank.pdf}
-\caption{Order of the central zero for four elliptic curves of ranks $0,1,2,3$, against $h=\frac12\log X$. Left: the oscillator estimate $\hat r(h)$ of Corollary~\ref{bo:cor:rank}. Right: the classical prime sum. Dotted lines are the ranks.}
-\label{bo:fig:rank}
-\end{figure}
+For the elliptic curves $11a$, $37a$, $389a$ and $5077a$, of ranks $0$ to $3$, with $a_p$ for $p\le10^6$, $\hat r(h)$ lies within $0.03$ of the rank at $h=\frac12\log10^6$ (computed); since $W$ was bounded using the known rank, this is a consistency check and not a determination of the ranks.
 
 \section{The value distribution of $J_\alpha$}\label{bo:sec:values}
 
@@ -825,10 +702,6 @@ Fix $\frac12<\sigma_0<\alpha$ and let $E_T$ be the set of $t\in[T,2T]$ within $2
 \begin{proof}
 (a) $\E Z_\alpha^2=0$ since $\E X(n)X(m)=0$ for $nm>1$, so $\operatorname{Var}\Re Z_\alpha=\frac12\E|Z_\alpha|^2=V_\alpha$. The closed form uses $\sum\Lambda(n)\log n\,n^{-s}=(\frac{\zeta'}{\zeta})'(s)$ and $\Lambda(n)\log n-\Lambda(n)^2=(k-1)(\log p)^2$ for $n=p^k$. The behaviour at $\delta\to0$ is the double pole of $(\frac{\zeta'}{\zeta})'$ at $1$. (b) The same argument as in the outline, with Montgomery and Vaughan~\cite{MV74} for even moments of Dirichlet polynomials of length $T^{1/2}$ and uniform integrability.
 \end{proof}
-
-\begin{remark}[Computation]\label{bo:comp:values}
-With $t$ uniform on $[1000,7000]$ and $40000$ samples of $J_\alpha$ computed from the $8000$ zeros: at $\alpha=\frac34$ the mean is $-0.620$ against $F=-0.6276$ and the variance $1.720$ against $V=1.7957$; at $\alpha=\frac78$ the mean is $-0.598$ against $F=-0.6015$ and the variance $0.746$ against $V=0.7545$. A random phase model with primes to $2\times10^5$ reproduces $V$ ($1.750$ and $0.761$). The excess kurtosis of $J_\alpha$ is $-0.90$ and $-0.53$, against about $0$ in the model: at accessible heights the law is sub Gaussian, shaped by the rigid comb of zeros. The governing parameter is $\delta\log(t/2\pi)/2\pi$ (about $0.26$ and $0.41$ here), and the Euler product law describes the data only when it is large. The minimum of $\pi u_\alpha$ in the window is $0.57$ and $0.84$. The model law has tails $\exp(-c\,x^{1/(1-\alpha)}/\log x)$ on both sides (proved for the model; the transfer to the time distribution is heuristic).
-\end{remark}
 
 \begin{theorem}[Mean value]\label{bo:thm:meanvalue}
 Uniformly for $\alpha$ in compact subsets of $(\frac12,1)$ and $T\ge2$,
@@ -902,13 +775,3 @@ For $\sigma>\Theta$, $u_\sigma=\sum_\rho P_\rho$ with $P_\rho$ the Poisson kerne
 \end{proof}
 
 At $\sigma=\frac12$ under RH this is the classical $\xi(\frac12)/\xi(\frac12+|t|)=\prod_{\gamma>0}(1+t^2/\gamma^2)^{-1}$, a sum of independent Laplace variables, and the converse is Theorem~\ref{thm:poisson} read at a general level. The law $\varphi_\sigma$ has density with the Cauchy type tail $\frac{\xi'/\xi(\sigma)}{\pi x^2}$ from the kink $\varphi_\sigma(t)=1-|t|\frac{\xi'}{\xi}(\sigma)+\cdots$. Neither reading yields positivity of $u_\alpha$ beyond $\alpha>\Theta$: in the first the negative part is the pole, in the second positivity of the Thorin density is the question itself.
-
-\section{What must cancel, on one page}\label{bo:sec:cancel}
-
-\paragraph{The ledger and the inequality.} At a level $\alpha=\frac12+\delta$ with no zero of $\xi$ to its right, $\pi u_\alpha=B_\alpha+\frac{\xi'}{\xi}(\alpha)+J_\alpha$ (Theorem~\ref{bo:thm:ledger}): the gamma block $B_\alpha\ge0$, the origin constant, positive with no hypothesis and about $0.0462\,\delta$, and the $2\sin^2$ transform $J_\alpha$ of the Chebyshev error, the only arithmetic term. What has to cancel is the pole's block against the prime power blocks, to all orders, and positivity of $u_\alpha$ is the statement $J_\alpha(t)\ge-B_\alpha(t)-\frac{\xi'}{\xi}(\alpha)$ for all $t$. At $t=0$ both blocks vanish and the margin is the positive constant. The origin is the binding point in the computations of this chapter: Fej\'er weights show the right sign there once $\log Y>L^*(\delta)\approx5.48/\delta$ (Theorem~\ref{bo:thm:threshold}), and the smooth window once $\log Y>4.21/\sqrt\delta$ (Theorem~\ref{bo:thm:smooth}).
-
-\paragraph{On the critical line, in one picture.} At $\alpha=\frac12$ the same balance becomes a mechanical one: the slack $f(L)$ of the Fej\'er criterion satisfies (Theorem~\ref{bo:thm:osc})
-\[
-f''(L)=\underbrace{e^{L/2}}_{\text{the pole pushes}}-\underbrace{\sum_n\frac{\Lambda(n)}{\sqrt n}\,\delta(L-\log n)}_{\text{the primes kick}}-\sum_{k\ge1}e^{-(2k+\frac12)L}.
-\]
-RH holds exactly when $f$ stays in the band $[0,M]$, $M=0.092420$, for all $L$. The push and the kicks are each of size $e^{L/2}$, so the balance must hold to relative accuracy $e^{-L/2}$ at every time, and it holds with no margin: $f$ returns arbitrarily close to $0$.

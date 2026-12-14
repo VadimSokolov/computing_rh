@@ -215,15 +215,7 @@ the Riemann Siegel theta function, exactly. The zeta term therefore carries $1+S
 
 \subsection{Above the strip}\label{bo:sec:above}
 
-For $\alpha>1$ the split \eqref{eq:split} of Section~\ref{sec:ch6:split} and Proposition~\ref{tx:prop:alpha0} give the following statements; the letter enters in the following form. For $\alpha>1$, $\zeta(\alpha+z)/\zeta(\alpha)=\E e^{-z\log N}$, where $N$ has the zeta distribution $\Pr(N=n)=n^{-\alpha}/\zeta(\alpha)$. This law is infinitely divisible, with L\'evy measure $\sum_n\Lambda(n)(n^\alpha\log n)^{-1}\delta_{\log n}$. Centring it and applying Theorem~\ref{bo:thm:gen} gives the arithmetic Thorin density
-\[
-\frac1\pi\sum_{n\ge2}\Lambda(n)n^{-\alpha}\big(1-\cos(t\log n)\big)-\frac{\mu_\alpha}{\pi},\qquad \mu_\alpha=-\frac{\zeta'}{\zeta}(\alpha).
-\]
-Since $\mu_\alpha=\sum\Lambda(n)n^{-\alpha}$, this equals $\pi^{-1}A_\alpha(t)$. The positive sum is the Thorin density of the centred variable and $-\mu_\alpha/\pi$ is its drift. The factor $1/(\alpha-1+\sqrt s)$ is a GGC transform with density $\pi^{-1}(\alpha-1)/\{(\alpha-1)^2+t^2\}$ (the identity for $\log(1+\sqrt u/a)$ in the proof of Proposition~\ref{tx:prop:alpha0}). So for $\alpha>1$ each factor is of Bondesson type, apart from one total drift, the exponential factor $e^{\kappa_\alpha\sqrt s}$ with
-\begin{multline*}
-\kappa_\alpha=\tfrac12\big(\log\pi-\psi(a)\big)-\frac{\zeta'}{\zeta}(\alpha),\\ \text{positive for }1<\alpha<\alpha_0=5.4962\ldots\ \text{(Proposition~\ref{tx:prop:alpha0})}.
-\end{multline*}
-For $1<\alpha<\alpha_0$ the drift $\kappa_\alpha>0$ is not a GGC factor and the pole has to pay for it. For $\alpha\ge\alpha_0$, $\kappa_\alpha\le0$, the factor $e^{-|\kappa_\alpha|\sqrt s}$ is itself a GGC factor, and Proposition~\ref{tx:prop:alpha0} gives the Thorin property from the sine squared lemma alone. At $t=0$ only the pole pays: $\frac1{\alpha-1}-\kappa_\alpha=\xi'(\alpha)/\xi(\alpha)>0$.
+For $\alpha>1$ the arithmetic part is the Thorin density of a centred zeta distribution, by Theorem~\ref{bo:thm:gen} applied to its L\'evy measure $\sum_n\Lambda(n)(n^\alpha\log n)^{-1}\delta_{\log n}$, and the factor $1/(\alpha-1+\sqrt s)$ is a GGC transform. Proposition~\ref{tx:prop:alpha0} gives the Thorin property from the sine squared lemma alone for $\alpha\ge\alpha_0=5.4962\ldots$; for $1<\alpha<\alpha_0$ a positive total drift remains and the pole has to pay for it.
 
 Below $\alpha=1$ this mechanism breaks for three reasons. The drift $-\zeta'/\zeta(\alpha)\sim1/(\alpha-1)$ blows up. Truncated Euler products are infinitely divisible at every $\alpha>0$, but their drift $\mu_P(\alpha)=\sum_{p\le P}\log p\,p^{-\alpha}/(1-p^{-\alpha})$ grows like $P^{1-\alpha}$. At $P=10^6$ it equals $13.2$ at $\alpha=1$ and $626$ at $\alpha=0.6$ (computed; Figure~\ref{bo:fig:drift}), while the archimedean density grows only like $\frac{1}{2\pi}\log t$. Finally, $\xi(\frac12+z)/\xi(\frac12)=\E e^{zX}$ with $X$ drawn from the Riemann density. Because $\Xi$ has real zeros, $\E e^{i\theta X}=\Xi(\theta)/\Xi(0)$ vanishes on the real line, while the characteristic function of an infinitely divisible law has no real zeros. So $X$ is not infinitely divisible, and Theorem~\ref{bo:thm:gen} does not apply.
 
@@ -245,48 +237,8 @@ Throughout this section $\alpha=\frac34$ and $\delta=\frac14$. All numbers are c
 \label{bo:fig:decomp}
 \end{figure}
 
-\subsection{Resolution scales}
-
-The Fourier transform of $P_\delta$ is $e^{-\delta|\omega|}$. Resolving features of size $g$ requires frequencies up to about $\pi/g$, so deconvolution amplifies noise by about $e^{\pi\delta/g}$. At the mean spacing $g=2\pi/\log(T/2\pi)$ this is
-\[
-e^{\pi\delta/g}=\Big(\frac{T}{2\pi}\Big)^{\delta/2},
-\]
-which is only polynomial in $T$. Peaks remain separate while the mean spacing exceeds $2\delta$, that is, up to $T=2\pi e^{\pi/\delta}$ (Table~\ref{bo:tab:res}). For $\delta=\frac14$, peaks separate up to $T\approx1.8\times10^6$. Close pairs are the hard cases: a gap $g$ costs $e^{\pi\delta/g}$, so a Lehmer pair with $g=0.04$ needs about nine digits at level $\frac34$.
-
-\begin{table}[ht]
-\centering
-\begin{tabular}{lcccccc}
-\toprule
-$T$ & $10^2$ & $10^3$ & $10^4$ & $10^6$ & $10^9$ & $10^{12}$\\
-\midrule
-mean spacing & 2.27 & 1.24 & 0.85 & 0.52 & 0.33 & 0.24\\
-$(T/2\pi)^{1/8}$ & 1.41 & 1.88 & 2.51 & 4.47 & 10.6 & 25.1\\
-$(T/2\pi)^{3/16}$ & 1.68 & 2.59 & 3.98 & 9.45 & 34.5 & 126\\
-\bottomrule
-\end{tabular}
-\caption{Mean zero spacing and noise amplification at the mean spacing, for the levels $\frac34$ ($\delta=\frac14$, middle row) and $\frac78$ ($\delta=\frac38$, bottom row).}
-\label{bo:tab:res}
-\end{table}
-
-\subsection{Deconvolution to the critical line}
-
-Two deconvolution experiments, computed in floating point and not certified, recover the zeros from the data at level $\frac34$: positivity constrained EM finds all 29 zeros below $100$ with location errors at most $0.0021$, and Tikhonov filtering of the arithmetic remainder, with the archimedean part added back exactly, improves the counting function error by a factor of 9 to 62 on exact data but only 1.4 to 4.9 on the data of Section~\ref{bo:sec:speed}.
-
-\subsection{Does the closed form speed up the descent?}\label{bo:sec:speed}
-
-The archimedean part is known exactly at every level and moves between levels by the Poisson semigroup (Proposition~\ref{bo:prop:harm}). Does this make the deconvolution faster, and not only more accurate? We tested four ways of using it, on the descent from $\frac34$ to $\frac12$ on $[0,130]$ with step $0.05$, with the density built from the zeros below height $7000$ and a smooth tail (computed).
-
-% UNVERIFIED: EM and Tikhonov deconvolution not recomputed (W4 NOT DONE).
-\begin{enumerate}
-\item EM started from the archimedean density at level $\frac12$, which is $\theta'(t)/\pi+2/\{\pi(1+4t^2)\}$, in place of a flat start. The largest location error and the misfit are the same as from the flat start, to the digits printed: $0.0026$ and $0.237$ after $25$ iterations, $0.0021$ and $0.022$ after $3000$. All $29$ zeros are found after $25$ iterations either way.
-\item EM with the data corrected for everything above the window, which the harmonic structure gives in closed form. The location errors are unchanged and the misfit is slightly worse.
-\item Conjugate gradient iterations on the normal equations, for the raw density and for the arithmetic remainder. The count error at midpoints stalls at $0.08$ for the raw density (after $17$ iterations) and $0.10$ for the remainder.
-\item One linear solve by FFT with Tikhonov filtering. It takes $0.9$ milliseconds. With the archimedean part removed first, the count error at midpoints is $0.008$, against $0.011$ to $0.039$ for the raw density, and the zeros are located to $0.0003$ at $\lambda=10^{-3}$ in both cases. EM takes $0.1$ seconds for $25$ iterations and $11.5$ seconds for $3000$, with count error $0.094$ throughout.
-\end{enumerate}
-
-The closed form does not reduce the number of iterations of any iterative scheme we tried. EM finds the zeros in about $25$ iterations whatever the start, and the later sharpening of the atoms is governed by the kernel, not the trend. The amplification $e^{\pi\delta/g}$ of Table~\ref{bo:tab:res} belongs to the Poisson kernel, and the gamma factor does not change it.
-
-What the closed form changes is which method can be used. The raw density grows like $\frac1{2\pi}\log t$ and does not extend periodically, so a Fourier method applied to it carries an error from the trend and the edge. With the archimedean part subtracted the remainder has mean zero and a single linear solve is accurate: it is a hundred times faster than the $25$ iterations of EM that find the zeros, locates them more precisely, and gives the counting function ten times more accurately. The letter turns the descent into a problem that one filter solves. EM remains the tool when positivity itself is the question, as in the test with a planted pair, because the linear solve does not know that the answer should be a positive measure.
+\subsection{Deconvolution to the critical line}\label{bo:sec:speed}
+Deconvolution by $P_\delta$ amplifies noise at the mean spacing $g=2\pi/\log(T/2\pi)$ by about $e^{\pi\delta/g}=(T/2\pi)^{\delta/2}$, only a power of $T$. At level $\frac34$, positivity constrained EM recovers all $29$ zeros below $100$ with location errors at most $0.0021$, and starting it from the closed form of the archimedean part does not reduce its iterations. What the closed form changes is the method: with the archimedean part subtracted the remainder has mean zero, and one Tikhonov filtered linear solve improves the counting function by a factor of $9$ to $62$ on exact data and $1.4$ to $4.9$ on data built from the zeros below $7000$ with a smooth tail (computed in floating point, not certified).
 % UNVERIFIED: EM and Tikhonov deconvolution not recomputed (W4 NOT DONE).
 
 \section{The level seven eighths}
@@ -317,56 +269,5 @@ If RH holds, take $V=U_{1/2}$ and use Corollary~\ref{bo:cor:level}(4). Conversel
 By \cite{OAI26a} and Theorem~\ref{bo:thm:level}, $U_{7/8}=\pi^{-1}\sum_\rho(\frac78-\beta)/\{(\frac78-\beta)^2+(t-\gamma)^2\}$. This is a mixture of Cauchy kernels whose widths $\frac78-\beta$ lie between $0$ and $\frac34$. RH says every width equals $\frac38$. An off line pair $\frac12\pm\varepsilon+i\gamma$ contributes widths $\frac38-\varepsilon$ and $\frac38+\varepsilon$. The wider one deconvolves to a Cauchy kernel of width $\varepsilon$ at level $\frac12$. The narrower one cannot be deconvolved by $P_{3/8}$, and a positivity constrained fit leaves a residual misfit there.
 
 
-\subsection{Numerics at seven eighths}
-
-At this level the peaks have height between $0.857$ and $0.975$, against $1/(\pi\delta)=0.849$. All 29 zeros below $100$ are still visible separately, and the archimedean part dominates more visibly (Figure~\ref{bo:fig:u78}). EM descent from $\frac78$ to $\frac12$ with 4000 iterations recovers all 29 zeros. The largest location error is $0.0019$, the masses lie between $0.962$ and $0.993$, and the largest relative misfit is $1.4$ percent (computed). Tikhonov descent gives the counting function errors in Table~\ref{bo:tab:tik78}. Here detrending improves accuracy by a factor of 23 to 104 on exact data. Peaks at $\frac78$ separate up to $T=2\pi e^{8\pi/3}\approx2.7\times10^4$ (Table~\ref{bo:tab:res}).
-% UNVERIFIED: EM and Tikhonov deconvolution not recomputed (W4 NOT DONE).
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\textwidth]{fig/v3/bo_u78_decomp.pdf}
-\caption{$U_{7/8}$, its archimedean part and its arithmetic remainder.}
-\label{bo:fig:u78}
-\end{figure}
-
-\begin{table}[ht]
-\centering
-\begin{tabular}{lccc}
-\toprule
-& $\lambda=10^{-3}$ & $\lambda=10^{-4}$ & $\lambda=10^{-5}$\\
-\midrule
-raw $U_{7/8}$ & 0.0303 & 0.0555 & 0.0580\\
-detrended & 0.0013 & 0.00073 & 0.00056\\
-\bottomrule
-\end{tabular}
-\caption{Largest counting function error at midpoints, after Tikhonov deconvolution from level $\frac78$ (computed, exact data).}
-\label{bo:tab:tik78}
-\end{table}
-% UNVERIFIED: EM and Tikhonov deconvolution not recomputed (W4 NOT DONE).
-
-\subsection{A planted off line pair}
-
-To test Proposition~\ref{bo:prop:descent} in practice, we built $U_{7/8}$ from the Poisson sum over the first 400 zeros. We then moved the tenth zero, $\gamma_{10}=49.774$, to the pair $\frac12\pm\varepsilon+i\gamma_{10}$ and ran EM with the RH width $\frac38$. Table~\ref{bo:tab:pair} reports the largest relative misfit within $3$ of $\gamma_{10}$ and elsewhere below $100$. The misfit floor, set by the grid and the iteration count, is $1.43$ percent. The pair stands out at $\varepsilon=0.05$ (misfit $2.6$ percent) and clearly at $\varepsilon=0.1$ ($6.9$ percent), where the EM estimate splits the atom into two lumps (Figure~\ref{bo:fig:pair}). The experiment is not a detection threshold: the detection size depends on the grid, the iteration count and the tail treatment, and is limited by the amplification $e^{\pi\delta/g}$. A planted pair EM test at level $0.6$ is in Section~\ref{cx:sec:irls}.
-% UNVERIFIED: EM and Tikhonov deconvolution not recomputed (W4 NOT DONE).
-
-\begin{table}[ht]
-\centering
-\begin{tabular}{lccccc}
-\toprule
-$\varepsilon$ & 0 & 0.02 & 0.05 & 0.1 & 0.2\\
-\midrule
-misfit near $\gamma_{10}$ (\%) & 1.45 & 1.62 & 2.62 & 6.89 & 26.2\\
-misfit elsewhere (\%) & 1.43 & 1.43 & 1.43 & 1.46 & 1.74\\
-\bottomrule
-\end{tabular}
-\caption{EM descent from $\frac78$ with a planted off line pair at height $\gamma_{10}$ (computed).}
-\label{bo:tab:pair}
-\end{table}
-% UNVERIFIED: EM and Tikhonov deconvolution not recomputed (W4 NOT DONE).
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\textwidth]{fig/v3/bo_u78_pair.pdf}
-\caption{EM estimate of the measure at level $\frac12$ near $\gamma_{10}$, with all zeros on the line and with a pair at $\beta=\frac12\pm0.1$.}
-\label{bo:fig:pair}
-\end{figure}
+\paragraph{Numerics.} EM descent from $\frac78$ to $\frac12$ recovers all $29$ zeros below $100$, and an off line pair $\frac12\pm\varepsilon+i\gamma_{10}$ planted at $\gamma_{10}=49.774$ raises the local misfit from $1.45$ to $6.9$ per cent at $\varepsilon=0.1$ (computed in floating point, not certified). This is not a detection threshold, which depends on the grid, the iteration count and the amplification $e^{\pi\delta/g}$. A planted pair test at level $0.6$ is in Section~\ref{cx:sec:irls}.
+% UNVERIFIED: not recomputed (W4 NOT DONE).

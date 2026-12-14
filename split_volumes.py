@@ -161,6 +161,7 @@ VOLUMES = {
             (r"The quasi Riemann hypothesis and the Thorin programme", r"The quasi Riemann hypothesis", ["nc_qrh", "polya9", "nc_qrh2"], None),
             (r"The Thorin ladder and the quasi Riemann floor", r"The ladder and the floor", ["nc_v3_qrht", "nc_v3_qrht2", "nc_v3_saw", "nc_v3_qrht3"], None),
             (r"Thorin positivity on every level outside a set of density zero", r"Positivity outside density zero", ["nc_v3_density"], None),
+            (r"The Thorin measure as a de Finetti mixing measure", r"Thorin measure and de Finetti", ["nc_v3_dfin"], None),
             (r"What the Euler product and the functional equation force", r"What the Euler product and the functional equation force", ["nc_rigid"], None),
             ("PART", r"Thorin: levels, the floor and the twist"),
             (r"Bondesson's letter, the gamma block and the levels three quarters and seven eighths", r"Bondesson's letter", ["nc_v3_bond1"], None),

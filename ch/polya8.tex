@@ -94,3 +94,69 @@ For $\re w\ge\alpha$ both $\alpha+w$ and $\alpha-w$, reflected by the functional
 Numerically, at $\alpha=0.55$ the clock reaches $U_{0.55}(300)=137.921$; $\re\xi(0.55+it)$ has $138=\lfloor137.921+\frac12\rfloor$ zeros on $(0,300]$ and $\im\xi(0.55+it)$ has $137=\lfloor137.921\rfloor$, and the argument principle counts $138.000$ zeros of $A_{0.55}$ and $137.0$ zeros of $B_{0.55}$ in the box, so the balance is exact there with no off axis zeros.
 
 The odd part family also bears on Problem~\ref{pol:op:deriv}: since $B_{\frac12+a}(w)/a\to-i\,\xi'(\frac12+w)$ locally uniformly as $a\downarrow0$, the derivative $\xi'$ is the endpoint of the odd part family, just as $\xi$ is the endpoint of the even part family. Under RH every $B_\alpha$ has only imaginary zeros, and Hurwitz's theorem then gives the Riemann Hypothesis for $\xi'$. Theorem~\ref{pol:thm:accounting} cannot be pushed to $a\to0$ directly, because the known bounds for $N(\alpha,T)$ grow to a positive proportion of all zeros as $\alpha\downarrow\frac12$, and Hurwitz's theorem needs every zero of $B_\alpha$ on the axis, not almost every one; this is why the Riemann Hypothesis for $\xi'$ remains open.
+
+\section{Determinants at integer points}\label{det:sec:main}
+
+A nonzero integer has absolute value at least $1$. Bombieri and Pila \cite{BombieriPila89} count integer points on an arc by setting this against an analytic upper bound for a determinant built from the points; Bloom and Lichtman \cite{BloomLichtman23} give an account. The smallest case shows the mechanism, and for completely monotone functions the analytic half acquires a sign.
+
+\begin{proposition}\label{det:prop:three}
+Let $f$ be twice continuously differentiable on an interval $I$ of length $L$, and let $x_1<x_2<x_3$ lie in $I$. For some $\xi\in I$,
+\[
+\det\begin{pmatrix}1&x_1&f(x_1)\\1&x_2&f(x_2)\\1&x_3&f(x_3)\end{pmatrix}=(x_2-x_1)(x_3-x_1)(x_3-x_2)\,\frac{f''(\xi)}2 .
+\]
+If $L^3\sup_I|f''|<8$, any three integer points on the graph of $f$ over $I$ lie on a line, and if moreover $f''>0$ on $I$ there are at most two. If $f$ is twice continuously differentiable on $[0,N]$ with $0<f''\le K$ there, the graph of $f$ over $[0,N]$ contains at most $NK^{1/3}+2$ integer points.
+\end{proposition}
+
+\begin{proof}
+The determinant depends on $f$ only through $f(x_1),f(x_2),f(x_3)$, so $f$ may be replaced by the quadratic interpolating it there, whose leading coefficient is the divided difference $f[x_1,x_2,x_3]=f''(\xi)/2$ for some $\xi\in(x_1,x_3)$. Subtracting its affine part from the third column leaves $f[x_1,x_2,x_3]$ times the Vandermonde determinant of $x_1,x_2,x_3$. Since $(x_2-x_1)(x_3-x_2)\le(x_3-x_1)^2/4$, the absolute value is at most $L^3\sup_I|f''|/8<1$; at integer points the determinant is an integer, so it is $0$, and a strictly convex graph meets a line at most twice. For the count, let $m=\lfloor\frac12NK^{1/3}\rfloor+1$ and split $[0,N]$ into $m$ closed intervals of length $N/m<2K^{-1/3}$. On each, $(N/m)^3K<8$, so each contains at most two of the points, and $2m\le NK^{1/3}+2$.
+\end{proof}
+
+For $f''$ of order $1/N$ on $[0,N]$ the bound is of order $N^{2/3}$, the exponent of Jarn\'ik, who showed that it cannot be lowered for strictly convex arcs \cite{Jarnik26}. Bombieri and Pila replace the line by a curve of degree $D$ and the determinant by minors of the matrix of monomials of degree at most $D$ at the points. For $F\in\mathbb R[x,y]$ irreducible of degree $d\ge2$ they obtain at most $c(d,\epsilon)N^{1/d+\epsilon}$ points of $\{1,\dots,N\}^2$ on $F=0$ \cite{BombieriPila89,BloomLichtman23}. The step from small minors to a curve is linear algebra, and the Cauchy Binet formula puts it in one identity.
+
+\begin{proposition}\label{det:prop:cb}
+Let $m_1,\dots,m_k$ be distinct monomials in $x,y$, let $P_1,\dots,P_n\in\mathbb Z^2$ with $n\ge k$, and let $A=(m_a(P_i))$ and $M=A^{\mathsf T}A$. Then $\det M=\sum_{|S|=k}(\det A_S)^2$, summed over the $k$ element sets $S$ of rows. It is a nonnegative integer, and it vanishes if and only if there is a real $c\ne0$ with $\sum_ac_am_a(P_i)=0$ for every $i$, that is, if and only if the points lie on a curve $\sum_ac_am_a=0$. In particular, if $|\det A_S|<1$ for every $S$, the points lie on such a curve.
+\end{proposition}
+
+\begin{proof}
+The first statement is the Cauchy Binet formula, and each $\det A_S$ is an integer. Since $c^{\mathsf T}Mc=|Ac|^2$, $Mc=0$ if and only if $Ac=0$, so $\det M=0$ if and only if $Ac=0$ for some $c\ne0$. Distinct monomials are linearly independent, so $\sum_ac_am_a$ is then a nonzero polynomial.
+\end{proof}
+
+With $S$ drawn uniformly, $\det M=\binom nk\,\mathbf E\bigl[(\det A_S)^2\bigr]$; the method needs the bound for every draw, since a mean below $1$ gives only $\det M<\binom nk$.
+
+\begin{theorem}\label{det:thm:sign}
+Let $f$ be completely monotone on $(0,\infty)$, so that $f(x)=\int_{[0,\infty)}e^{-tx}\mu(dt)$ for a positive measure $\mu$ (Bernstein's theorem \cite{Widder41}).
+\begin{enumerate}
+\item For $x>0$ the matrix $\bigl((-1)^{i+j}f^{(i+j)}(x)\bigr)_{i,j=0}^{n}$ is positive semidefinite, and positive definite unless $\mu$ is carried by at most $n$ points.
+\item For $0<x_1<\dots<x_n$, $\det\bigl((-1)^jf^{(j)}(x_i)\bigr)_{1\le i\le n,\,0\le j<n}$ is $(-1)^{n(n-1)/2}$ times a nonnegative number, which is positive unless $\mu$ is carried by fewer than $n$ points.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $x>0$, $(-1)^jf^{(j)}(x)=\int t^je^{-tx}\mu(dt)$, which is finite. (1) The quadratic form is $\int(\sum_ic_it^i)^2e^{-tx}\mu(dt)\ge0$, and it vanishes for some $c\ne0$ only if $\mu$ is carried by the at most $n$ zeros of $\sum_ic_it^i$. (2) By Andr\'eief's identity, which applies because every term of the expanded integrand is integrable, the determinant is
+\[
+\frac1{n!}\int\prod_{k<l}(t_l-t_k)\,\det\bigl(e^{-t_kx_i}\bigr)\,\mu(dt_1)\cdots\mu(dt_n).
+\]
+The integrand is symmetric in the $t_k$ and vanishes on the diagonals. On $t_1<\dots<t_n$ the product is positive, and $\det(e^{-t_kx_i})$ has sign $(-1)^{n(n-1)/2}$: reversing the order of the $n$ rows multiplies it by $(-1)^{n(n-1)/2}$ and turns it into $\det(e^{t_ky_i})$ with $y_i=-x_{n+1-i}$ increasing, which is positive because the kernel $e^{ty}$ is strictly totally positive \cite{Karlin68}. So the determinant is $(-1)^{n(n-1)/2}$ times a nonnegative number. If $\mu$ is not carried by fewer than $n$ points, its support contains $n$ distinct points; disjoint neighbourhoods of them have positive measure, the integrand has no zero on their product, and the number is positive.
+\end{proof}
+
+For a finite exponential sum $f=\sum_k\eta_ke^{-\gamma_kx}$ with every $\eta_k>0$, the determinant of the matrix in (1) is the Hankel determinant $\det[f^{(i+j)}(x)]_{i,j\le n}$, and every term of its Cauchy Binet expansion in Proposition~\ref{pol:prop:hankel} is positive; there the $\eta_k$ are residues of alternating sign, which is where the sign $(-1)^{n(n-1)/2}$ of that proposition comes from. Part (2) is the sign step in the proof of Theorem~\ref{p:thm:farpfk} of Volume~II with the sum replaced by an integral.
+
+For a set $\mathcal M$ of $k$ distinct monomials $x^ay^b$ in a fixed order and points $x_1<\dots<x_k$, let $\Delta_{\mathcal M}(f;x)=\det\bigl(x_i^af(x_i)^b\bigr)$, the minor of Bombieri and Pila at the points $(x_i,f(x_i))$. It vanishes exactly when some combination of the functions $x^af(x)^b$, with coefficients not all zero, vanishes at $x_1,\dots,x_k$. If it has no zero on the ordered $k$ tuples of an interval, it has one sign there, since these form a convex set.
+
+\begin{proposition}\label{det:prop:cheb}
+\begin{enumerate}
+\item If $f$ is completely monotone on $(0,\infty)$ and not constant, $\mathcal M=\{1,x,\dots,x^m,y\}$ in this order and $0<x_1<\dots<x_{m+2}$, then $\Delta_{\mathcal M}(f;x)=\prod_{i<j}(x_j-x_i)\,f^{(m+1)}(\xi)/(m+1)!$ for some $\xi\in(x_1,x_{m+2})$, and its sign is $(-1)^{m+1}$.
+\item If $f(x)=Ce^{-cx}$ with $C,c>0$ and, for every $b$, the exponents $a$ with $x^ay^b\in\mathcal M$ are $0,1,\dots,m_b-1$, then $\Delta_{\mathcal M}(f;x)$ has no zero for $x_1<\dots<x_k$ in $\mathbb R$.
+\item If $f(x)=Cx^{-s}$ with $C,s>0$ and the numbers $a-sb$, for $x^ay^b\in\mathcal M$, are distinct, then $\Delta_{\mathcal M}(f;x)$ has no zero for $x_1<\dots<x_k$ in $(0,\infty)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) As in the proof of Proposition~\ref{det:prop:three}, the minor is the Vandermonde product times the divided difference $f[x_1,\dots,x_{m+2}]=f^{(m+1)}(\xi)/(m+1)!$; with $\mu$ as in Theorem~\ref{det:thm:sign}, $(-1)^{m+1}f^{(m+1)}(\xi)=\int t^{m+1}e^{-t\xi}\mu(dt)>0$, because $\mu$ is not carried by $\{0\}$. Parts (2) and (3) rest on a lemma in P\'olya and Szeg\H o \cite{PolyaSzego76}: for distinct reals $\lambda_1,\dots,\lambda_r$ and nonzero real polynomials $p_1,\dots,p_r$, the function $g=\sum_jp_je^{\lambda_jx}$ has at most $\sum_j(\deg p_j+1)-1$ real zeros. This is clear for $r=1$. For $r>1$ the derivative of order $\deg p_1+1$ of $e^{-\lambda_1x}g$ is $\sum_{j\ge2}q_je^{(\lambda_j-\lambda_1)x}$ with $\deg q_j=\deg p_j$, and by Rolle's theorem it has at least $Z-\deg p_1-1$ zeros if $g$ has $Z$; induction on $r$ gives the bound. In (2) a combination of the $x^af(x)^b$ with coefficients not all zero is $\sum_bC^bp_b(x)e^{-cbx}$ with $\deg p_b<m_b$ and not every $p_b$ zero, so it has at most $\sum_bm_b-1=k-1$ zeros. In (3), with $x=e^u$, it is $\sum c_{ab}C^be^{(a-sb)u}$, with $k$ distinct exponents, so it has at most $k-1$ zeros.
+\end{proof}
+
+The monomials of degree at most $D$ satisfy the hypothesis of (2), with $m_b=D+1-b$ and $k=\frac12(D+1)(D+2)$, so every curve of degree at most $D$ meets the graph of $Ce^{-cx}$ in at most $\frac12D(D+3)$ points. In (3), for $s=p/q$ in lowest terms, $a-sb=a'-sb'$ forces $(a-a',b-b')$ to be an integer multiple of $(p,q)$, so the numbers $a-sb$ with $a+b\le D$ are distinct if and only if $p+q>D$; if $p+q\le D$ the graph lies on $x^py^q=C^q$, and every minor whose monomials include $1$ and $x^py^q$ has two proportional columns and vanishes. The maps $x\mapsto\beta x+\gamma$, $y\mapsto\alpha y+\lambda x+\kappa$ with $\alpha\beta\ne0$ preserve the span of the monomials of degree at most $D$; so if $g(\beta x+\gamma)=\alpha f(x)+\lambda x+\kappa$, the minor of all these monomials for $g$ at the $\beta x_i+\gamma$ is a nonzero constant times that for $f$ at the $x_i$, and its conclusions hold for $Ce^{-cx}+\kappa$ and $C(x+\gamma)^{-s}+\kappa$. Thus for $1+e^{-x}$, whose measure $\mu$ has two atoms, and for $(1+x)^{-\sqrt2}$ this minor has one sign for every $D$, while for $1/x$ and $1/(1+x)$, whose graphs are conics, it vanishes identically once $D\ge2$.
+
+\begin{remark}\label{det:rem:gram}
+The method shows that a determinant is small, and integrality makes it zero; Theorem~\ref{det:thm:sign}(2) shows that a determinant is not zero, by a sign. The minors of Bombieri and Pila are minors of $(x_i^af(x_i)^b)$, not of the derivative matrix, and no sign rule can hold for them for every completely monotone $f$: for $f(x)=N/x$, with $\mu(dt)=N\,dt$ on $[0,\infty)$, the graph lies on $xy=N$, so every minor whose monomials include $1$ and $xy$ has two proportional columns and vanishes; Proposition~\ref{det:prop:cheb} gives monomial sets and arcs on which the sign is fixed. The lower bound of the method is the product formula: the normalised absolute values of a nonzero algebraic number at all places multiply to $1$, and for an algebraic integer every finite factor is at most $1$, so the product over the archimedean places, the absolute value of the norm, is at least $1$. The Gram squeeze (Lemma~\ref{ie:lem:squeeze} of Volume~III) has this shape: for $n$ independent vectors in a hermitian lattice of rank $n$, the arithmetic degree of the lattice and the index of the span of the vectors bound the product of their Gram determinants over the archimedean places from below, and Hadamard's inequality bounds each of them from above. The vectors there span a space of full rank $n$, so the Cauchy Binet formula of Proposition~\ref{det:prop:cb} has a single term; it has more only for $n$ vectors in a space of larger dimension, written in a basis orthonormal for the hermitian form. The finite places carry information through the index and, in the applications, through divisibility at the inert primes, as congruence conditions at a prime do in Heath-Brown's $p$ adic form of the method \cite{HeathBrown02}.
+\end{remark}

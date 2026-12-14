@@ -24,7 +24,15 @@ RH holds if and only if for every $\varepsilon>0$ there is $C$ with $\mathcal G(
 The gap between consecutive fourth powers is $4n^3(1+O(1/n))=4y^{3/4}(1+o(1))$, so the chord term is $2\sqrt y\,(1+o(1))$. Then use Proposition~\ref{qt:prop:riesz}. The converse is the bound under RH.
 \end{proof}
 
-So the one sided bound is needed only at points with gaps $y^{3/4}$, about $Y^{1/4}$ points below $Y$. For a quasi Riemann hypothesis with exponent $\theta$ the sampling set is $n^{2/(1-\theta)}$.
+So the one sided bound is needed only at points with gaps $y^{3/4}$, about $Y^{1/4}$ points below $Y$. For a quasi Riemann hypothesis with exponent $\theta$ the sampling set is $n^{2/(1-\theta)}$. Proposition~\ref{lt:prop:mesh} trades the constant for sparsity: on windows, gaps $y^{1-\kappa}$ with any $\kappa>0$ suffice.
+
+\begin{proposition}[Sparse meshes]\label{lt:prop:mesh}
+Fix $\frac12\le\theta<1$, $\lambda>1$, $0<\kappa<1$ and $C,K>0$ (after the account of Adriazola \cite{Adriazola26}). Suppose that for arbitrarily large $Y$ there are nodes $x_0\le Y<Y^\lambda\le x_\nu$ with $x_0<\dots<x_\nu$, $x_{i+1}-x_i\le Kx_i^{1-\kappa}$ and $\mathcal G(x_i)\le Cx_i^\theta$. Then $\zeta(s)\ne0$ for $\Re s>\theta$. In particular, for every fixed $h\ge2$ the perfect $h$th powers suffice: take as nodes the $h$th powers from the largest one $\le Y$ to the least one $\ge Y^\lambda$, with $\kappa=1/h$ and any $K>h$.
+\end{proposition}
+
+\begin{proof}
+Differentiating $\mathcal G$ gives $y\mathcal G'(y)-\mathcal G(y)=\psi(y)-y$, so for $2\le u\le y$, $\mathcal G(y)=\frac yu\mathcal G(u)+y\int_u^y(\psi(t)-t)t^{-2}\,dt$. Let $\Theta=\sup\Re\rho\ge\frac12$, so that $|\psi(t)-t|\le At^\Theta\log^2(2t)$ for $t\ge2$ by Ingham's Theorem~30 \cite{Ingham32}. If $y\in[Y,Y^\lambda]$ and $u$ is the node preceding $y$, then $y-u\le Ku^{1-\kappa}$, which forces $u\to\infty$ as $Y\to\infty$, so $y/u\le2$ for large $Y$, the multiplier $y/u$ is positive, and the bound at $u$ transfers: $\mathcal G(y)\le2^{1-\theta}Cy^\theta+C_2\,y^{\Theta-\kappa}\log^2(2y)$ with $C_2$ depending on $A,K,\Theta,\kappa$ only. Suppose $\Theta>\theta$ and choose $\max\{\theta,\Theta-\kappa\}<\theta'<\Theta$. Then $\mathcal G(y)\le C_3\,y^{\theta'}$ on every such window, so Theorem~\ref{mq:thm:window} with $\theta'$ and $c=\lambda$ gives $\zeta(s)\ne0$ for $\Re s>\theta'$, contradicting the definition of $\Theta$. For $h$th powers, $(m+1)^h-m^h\le h(m+1)^{h-1}=h\,x^{1-1/h}(1+o(1))$ at $x=m^h$.
+\end{proof}
 
 \section{The multiplicity $q$ hyperbola identity}\label{lt:sec:hyp}
 Let $\Delta(u)=\psi(u)-u$ with $\psi$ Chebyshev's function, $B_1(x)=\{x\}-\tfrac12$, $E(y)=\log\lfloor y\rfloor!-y\log y+y$, $H_q$ the harmonic number, and for an integer $q\ge1$

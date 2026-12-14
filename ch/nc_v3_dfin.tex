@@ -1,0 +1,471 @@
+% Volume III chapter: the Thorin measure as a de Finetti mixing measure. Source: misc/reviews/nick-definetti-thorin-1213 (chapter v2, referee, second reading and decisions, 13 Dec 2026). Section sec:ch12:dfin moved here from ch/ch12.tex with its labels. No tables, figures or computed numbers until recomputed. Version 8 (13 Dec 2026) and the path to RH note merged: df3:sec:tight, df3:sec:complex, df3:rem:esscher.
+\label{ch:v3dfin}%
+
+This chapter puts the Thorin measure of the reciprocal Xi function in the language of exchangeable sequences. It follows a note of Nicholas Polson (December 2026), corrected in refereeing, and keeps only what the book does not already contain. The reading is short. A sequence of nonnegative variables whose joint survival function depends only on the sum is a mixture of independent exponentials, the mixing law is a probability measure, and the question whether the zeros of $\xi$ are the atoms of such a law is the question whether RH holds.
+
+\section{The Thorin criterion}\label{df3:sec:criterion}
+
+Write the nontrivial zeros as $\rho=\frac12+i\gamma$, with $\gamma$ complex and $|\im\gamma|<\frac12$, let $\gamma>0$ mean $\re\gamma>0$, and count with multiplicity, one zero from each pair $\{\rho,1-\rho\}$. Put $a_\gamma=\gamma^2$ and
+\[
+F(s)=\frac{\xi(\frac12)}{\xi(\frac12+\sqrt s)},\qquad W(t)=\sum_{\gamma>0}e^{-ta_\gamma},\qquad \varphi(s)=-\frac{F'(s)}{F(s)}=\frac{\xi'}{\xi}\Bigl(\tfrac12+\sqrt s\Bigr)\frac1{2\sqrt s}.
+\]
+By Hadamard's product $\xi(\frac12+w)=\xi(\frac12)\prod_{\gamma>0}(1+w^2/a_\gamma)$, so that
+\[
+F(s)=\prod_{\gamma>0}\Bigl(1+\frac s{a_\gamma}\Bigr)^{-1},\qquad \varphi(s)=\sum_{\gamma>0}\frac1{s+a_\gamma}=\int_0^\infty e^{-st}W(t)\,dt\quad(\re s>0).
+\]
+The series converge absolutely because $\sum|\gamma|^{-2}<\infty$, and $\re a_\gamma=(\re\gamma)^2-(\im\gamma)^2>0$ for every zero. The function $W$ is real, because the zeros of an off line quadruple give $\gamma$ and $\bar\gamma$ together. Distinct $\gamma$ with $\re\gamma>0$ have distinct $a_\gamma$.
+
+\begin{theorem}[the Thorin criterion]\label{df3:thm:main}
+The following are equivalent.
+\begin{enumerate}
+\item[(i)] The Riemann Hypothesis.
+\item[(ii)] $F$ is the Laplace transform of a generalised gamma convolution.
+\item[(iii)] $\varphi$ is a Stieltjes function: $\varphi(s)=\int_{[0,\infty)}U(da)/(s+a)$ for $\re s>0$, with some measure $U\ge0$.
+\item[(iv)] $W$ is completely monotone on $(0,\infty)$.
+\end{enumerate}
+When they hold, the Thorin measure in (ii) and the measure in (iii) are $U=\sum_{\gamma>0}\delta_{a_\gamma}$.
+\end{theorem}
+
+\begin{proof}
+We prove (i) $\Rightarrow$ (ii) $\Rightarrow$ (iii) $\Rightarrow$ (iv) $\Rightarrow$ (i). Under (i) every $a_\gamma$ is real and positive, and the displays above say that $F$ is the Laplace transform of the generalised gamma convolution with Thorin measure $\sum\delta_{a_\gamma}$. For (ii) $\Rightarrow$ (iii), a generalised gamma convolution has $F(s)=\exp\bigl(-bs-\int\log(1+s/a)\,U(da)\bigr)$ with $b\ge0$ and $U\ge0$ on $(0,\infty)$, and $F(s)>0$ forces $\int U(da)/(1+a)<\infty$; differentiating under the integral, $\varphi(s)=-F'(s)/F(s)=b+\int U(da)/(s+a)$ for $s>0$. As $s\to+\infty$ both $\varphi(s)=\sum_{\gamma>0}(s+a_\gamma)^{-1}$ and the integral tend to $0$ by dominated convergence, so $b=0$. For (iii) $\Rightarrow$ (iv), write $1/(s+a)=\int_0^\infty e^{-st}e^{-at}dt$, so $\varphi$ is the Laplace transform of $K(t)=\int e^{-at}U(da)$; since $\varphi$ is also the Laplace transform of the continuous function $W$, uniqueness gives $W=K$, which is completely monotone. For (iv) $\Rightarrow$ (i), Bernstein's theorem gives $W(t)=\int_{[0,\infty)}e^{-at}\nu(da)$ with $\nu\ge0$. Taking Laplace transforms, $\sum_\gamma1/(s+a_\gamma)=\int\nu(da)/(s+a)$ for $\re s>0$, by Tonelli. The right side is analytic on $\mathbb C\setminus(-\infty,0]$. The left side is meromorphic on $\mathbb C$, with a pole at every $-a_\gamma$ and residue $m\ge1$, the multiplicity, so the poles are at distinct points and cannot cancel. The two sides agree on $\re s>0$ and the domain $\mathbb C\setminus((-\infty,0]\cup\{-a_\gamma\})$ is connected, so they agree there. Hence every $-a_\gamma$ lies in $(-\infty,0]$, that is, $\gamma^2$ is real and nonnegative, so $\gamma$ is real.
+\end{proof}
+
+In (ii) and (iii) the measure is not named; that it must be $\sum_{\gamma>0}\delta_{a_\gamma}$ follows from the uniqueness of the Stieltjes transform once RH holds. Under RH the measure $U$ is the Thorin measure of the book, and $S(x)=W(t_0+x)/W(t_0)$ below is its tilted Laplace transform. For the heat trace $W$ and its place in the hierarchy of positivity, see Section~\ref{ch:heat}.
+
+\section{Three classical de Finetti theorems}\label{df3:sec:dF}
+
+Three classical results translate a positivity statement into exchangeability. They are quoted, not proved.
+
+\begin{theorem}[$\ell_1$, finite and $\ell_2$ forms]\label{df3:thm:dF}
+\begin{enumerate}
+\item[(a)] (Bernstein; the $\ell_1$ de Finetti theorem, Diaconis and Freedman \cite{DF87}.) An infinite sequence of nonnegative variables whose joint survival function depends only on $x_1+\dots+x_n$, for every $n$, is a mixture of independent exponentials. Its marginal survival $S$ is then completely monotone, and every completely monotone $S$ with $S(0)=1$ and $S(x)\to0$ arises this way.
+\item[(b)] (Williamson \cite{Williamson}; McNeil and Ne\v{s}lehov\'a \cite{MN09}.) A function $S$ on $[0,\infty)$ with $S(0)=1$ and $S(x)\to0$ as $x\to\infty$ is $n$ monotone if and only if $S(x)=E(1-x/R)_+^{n-1}$ for a random $R>0$. Equivalently, $S$ is the marginal survival of an $\ell_1$ symmetric vector $X=R\,V$ in $[0,\infty)^n$, with $V$ uniform on the simplex. For smooth $S$, $n$ monotone means $(-1)^jS^{(j)}\ge0$ for $0\le j\le n$, and the law of $R$ is
+\[
+P(R\le r)=1-\sum_{j=0}^{n-1}\frac{(-1)^jr^jS^{(j)}(r)}{j!}.
+\]
+\item[(c)] (Schoenberg \cite{Schoenberg38}; Freedman \cite{Freedman62}; the $\ell_2$ form.) A sequence whose finite marginals are rotatable in every dimension is a scale mixture of independent normal variables.
+\end{enumerate}
+\end{theorem}
+
+The finite form (b) is what turns the criterion into a ladder: positivity of rung $n$ is the existence of a finite exchangeable vector of length $n$. Heath and Sudderth \cite{HS76} prove de Finetti's theorem by an urn, which is the model for Section~\ref{df3:sec:hs}. The distance between the first $k$ coordinates of a finite exchangeable sequence of length $n$ and a mixture of independent laws is of order $k/n$ when the values lie in a finite set and of order $k^2/n$ in general (Diaconis and Freedman \cite{DF80}). % CHECK REF: constants and exact form of the two bounds in DF80, to be checked against the paper
+
+\section{Tilted Thorin measures and the Gamma smoothed mixing measure}\label{sec:ch12:dfin}
+
+This section follows a note of Nicholas Polson (December 2026), corrected in refereeing. It puts the Williamson measures of Section~\ref{sec:ch12:kmono} in the language of exchangeable sequences, which adds three things: the tilt that turns the Thorin measure into a probability, the explicit Hermite form of the rungs, and the fact that one rung implies the lower ones.
+
+Fix $t_0>0$, so that $W(t_0)>0$ by Theorem~\ref{thm:ch12:idsd}, and put
+\[
+S(x)=\frac{W(t_0+x)}{W(t_0)}=\sum_jw_je^{-a_jx},\qquad w_j=\frac{e^{-a_jt_0}}{W(t_0)},
+\]
+with the sum over one zero of each pair, counted with multiplicity, so that $S(0)=1$. Under RH the $w_j$ are positive, and $\sum_jw_j\delta_{a_j}$ is a probability measure on the rates $a_j=\gamma_j^2$: the Thorin measure tilted by $e^{-at_0}$. If $A$ has this law and $E_1,\dots,E_n$ are independent standard exponentials, independent of $A$, then $X_i=E_i/A$ is an exchangeable vector with $P(X_1>x_1,\dots,X_n>x_n)=S(x_1+\dots+x_n)$. Corollary~\ref{cor:ch12:exch} below says that such vectors exist for every $n$ if and only if RH holds. The tilt has a dynamical reading: the heat flow of Lemma~\ref{sp:lem:heat} at width $\sqrt{\kappa\log x}$ multiplies the contribution of a zero $\frac12+i\gamma$ by $e^{-\kappa\gamma^2\log x/2}$, so it evaluates a weighted Laplace transform of the Thorin measure at $t_0=\frac\kappa2\log x$, and the tilt grows with the scale (Remark~\ref{sp:rem:thorinexp}).
+
+The rungs have an explicit form in Hermite polynomials. Let $H_m$ be the Hermite polynomial with $\frac{d^m}{dz^m}e^{-z^2}=(-1)^mH_m(z)e^{-z^2}$, and for $k\ge0$ put
+\[
+g_{t,k}(y)=\Big(-\frac1{4t}\Big)^kH_{2k}\Big(\frac y{2\sqrt t}\Big)\frac{e^{-y^2/4t}}{2\sqrt{\pi t}}.
+\]
+Then with no hypothesis on the zeros,
+\begin{equation}\label{eq:ch12:rungherm}
+c_k(t)=\Big(-\frac14\Big)^ke^{t/4}+\frac1{4\pi}\int_{\R}r^{2k}e^{-r^2t}m(r)\,dr-\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\,g_{t,k}(\log n).
+\end{equation}
+Indeed $r^{2k}e^{-r^2t}=(-\partial_t)^ke^{-r^2t}$, so the explicit formula of Section~\ref{ch:clock} applied to it differentiates \eqref{eq:ch2:Warith} $k$ times. The kernel $g=e^{-y^2/4t}/(2\sqrt{\pi t})$ solves $\partial_tg=\partial_y^2g$, so $(-\partial_t)^kg=(-1)^k\partial_y^{2k}g$, and with $z=y/2\sqrt t$ one has $\partial_y^{2k}e^{-z^2}=(4t)^{-k}H_{2k}(z)e^{-z^2}$. This is \eqref{eq:ch12:ckarith} with $F_k$ written by its Hermite case, as in the proof of Lemma~\ref{lem:ch12:hermite}. So rung $k$ of complete monotonicity is the positivity of a prime sum with Hermite weights, plus two explicit terms.
+
+The rungs are nested in the following sense. If $c_n\ge0$ on $[t_0,\infty)$, then $c_j\ge0$ on $[t_0,\infty)$ for every $j\le n$. Indeed $c_j'=-c_{j+1}$ and $c_j(t)\to0$ as $t\to\infty$, because $\re a_j=\gamma^2-\delta^2>0$ for every zero (the ordinates exceed $14$ and $\delta<\frac12$), so $c_j(t)=\int_t^\infty c_{j+1}(s)\,ds$. Rung $n$ on a half line therefore contains rungs $0$ to $n$ there. Equivalently, if rung $n$ fails somewhere in $[t_0,\infty)$, so does every rung $n'\ge n$.
+
+\begin{proposition}\label{prop:ch12:gammasmooth}
+Let $n\ge1$, and for $r\ge0$ put
+\[
+F_n(r)=1-\sum_{j=0}^{n-1}\frac{r^j\,c_j(t_0+r)}{j!\,W(t_0)}.
+\]
+Then $F_n(0)=0$, $F_n(r)\to1$ as $r\to\infty$ and, with no hypothesis on the zeros,
+\[
+F_n'(r)=\frac{r^{n-1}}{(n-1)!}\,\frac{c_n(t_0+r)}{W(t_0)}.
+\]
+Hence $F_n$ is the distribution function of a probability measure, the finite mixing measure of order $n$, if and only if rung $n$ holds on $[t_0,\infty)$, and then rungs $0$ to $n$ hold there. In general, with $G_n$ a gamma variable of shape $n$ and scale one,
+\[
+F_n(r)=\sum_jw_j\,P\big(G_n\le a_jr\big),
+\]
+a real signed measure. Under RH it is the law of $R_n=G_n/A$, where $A$ is independent of $G_n$ with the tilted law, and $S(x)=E(1-x/R_n)_+^{n-1}$.
+\end{proposition}
+
+\begin{proof}
+The derivative of $\sum_{j<n}r^jc_j(t_0+r)/j!$ telescopes by $c_j'=-c_{j+1}$ to $-r^{n-1}c_n(t_0+r)/(n-1)!$, which is the stated derivative, and $F_n(0)=1-c_0(t_0)/W(t_0)=0$. For the limit, $c_j(t_0+r)\to0$ exponentially. Since $r^jc_j(t_0+r)/(j!\,W(t_0))=\sum_iw_i(a_ir)^je^{-a_ir}/j!$, and $P(G_n\le c)=1-e^{-c}\sum_{j<n}c^j/j!$, the second display follows term by term; the sum is real because the $a_j$ come in conjugate pairs. For $c\ge0$, $E(1-c/G_n)_+^{n-1}=\int_c^\infty(g-c)^{n-1}e^{-g}\,dg/\Gamma(n)=e^{-c}$, and conditioning on $A$ gives $E(1-x/R_n)_+^{n-1}=E\,e^{-Ax}=S(x)$.
+\end{proof}
+
+The unnormalised version at $t_0=0$, in the variable $z=n/r$, is the Williamson measure $U_n$ of Section~\ref{sec:ch12:kmono}. In the rate variable $A_n=n/R_n=A\cdot(n/G_n)$ the finite mixing measure is the tilted Thorin measure with each atom multiplied by an independent copy of $n/G_n$, whose relative width is about $1/\sqrt n$. As $n$ grows the atoms $a_j$ resolve, and an off line zero shows as a failure of positivity, at an order estimated below.
+
+\begin{corollary}\label{cor:ch12:exch}
+Fix $t_0>0$. RH holds if and only if, for every $n\ge1$, the function $(x_1,\dots,x_n)\mapsto S(x_1+\dots+x_n)$ is the joint survival function of a random vector in $[0,\infty)^n$. In that case the vectors extend to the infinite exchangeable sequence $X_i=E_i/A$ above.
+\end{corollary}
+
+\begin{proof}
+Under RH, $S(x)=\sum_jw_je^{-a_jx}=E\,e^{-Ax}$ with $w_j>0$, and $P(X_i>x_i,\ i\le n)=E\,e^{-A\sum x_i}=S(\sum x_i)$ for every $n$. Conversely, the mixed derivative of a joint survival function is a density up to the sign $(-1)^n$, and for the smooth function $S(\sum x_i)$ it equals $(-1)^nS^{(n)}(\sum x_i)$. So the hypothesis for every $n$ gives $(-1)^nS^{(n)}\ge0$ on $(0,\infty)$ for every $n$: $x\mapsto W(t_0+x)$ is completely monotone. By Bernstein's theorem $S(x)=\int_{[0,\infty)}e^{-ax}\nu(da)$ with $\nu\ge0$, and taking Laplace transforms, for $\re s>0$,
+\[
+\sum_j\frac{w_j}{s+a_j}=\int_{[0,\infty)}\frac{\nu(da)}{s+a}.
+\]
+The right side is analytic on $\mathbb C\setminus(-\infty,0]$. The left side is meromorphic with a pole at every $-a_j$, with residue $m\,e^{-a_jt_0}/W(t_0)\ne0$, where $m\ge1$ is the multiplicity (distinct pairs of zeros give distinct $a_j$). So every $-a_j$ lies in $(-\infty,0]$, that is, $a_j=-(\rho_j-\frac12)^2$ is real and nonnegative, so $\rho_j-\frac12$ is purely imaginary, which is RH. The argument uses a single time $t_0$, not complete monotonicity of $W$ on all of $(0,\infty)$.
+\end{proof}
+
+\begin{lemma}[the rung kernel is nonnegative]\label{lem:ch12:rungker}
+For $k\ge0$ and $t>0$ let $g_{t,k}(y)=\frac1{2\pi}\int_{\R}r^{2k}e^{-tr^2}\cos(yr)\,dr$, which is the function of \eqref{eq:ch12:rungherm}. Then for $x>0$
+\[
+J_{k,t}(x):=x\bigl(g_{t,k}(0)-g_{t,k}(x)\bigr)=\frac x{2\pi}\int_{\R}r^{2k}e^{-tr^2}\bigl(1-\cos xr\bigr)\,dr\ \ge\ 0 .
+\]
+\end{lemma}
+
+\begin{proof}
+The kernel $2\sin^2(xr/2)=1-\cos xr$ of the $2\sin^2$ lemma \eqref{eq:sin2} is nonnegative and $h_k(r)=r^{2k}e^{-tr^2}\ge0$, so the integral is nonnegative. Equivalently, $g_{t,k}$ is the Fourier transform of $h_k\ge0$, hence $|g_{t,k}(x)|\le g_{t,k}(0)$.
+\end{proof}
+
+By \eqref{eq:ch12:rungherm}, the compensation built into the $2\sin^2$ lemma turns the signed prime term $-g_{t,k}(\log n)$ into the nonnegative $g_{t,k}(0)-g_{t,k}(\log n)$, for every order $k$ at once.
+
+\begin{proposition}[sampling from the primes at level $\alpha>1$]\label{prop:ch12:primesample}
+Let $\alpha>1$ and replace $\Lambda(n)n^{-1/2}g_{t,k}(\log n)$ in \eqref{eq:ch12:rungherm} by the level $\alpha$ weight $\Lambda(n)n^{-\alpha}\bigl(g_{t,k}(0)-g_{t,k}(\log n)\bigr)$. Every such rung is nonnegative by Lemma~\ref{lem:ch12:rungker}. An infinite exchangeable sequence at level $\alpha$ is then obtained as follows. Choose a prime power $m$ with probability proportional to $\Lambda(m)m^{-\alpha}\bigl(1-e^{-(\log m)^2/4t_0}\bigr)$, draw $r$ with density proportional to $e^{-t_0r^2}\bigl(1-\cos(r\log m)\bigr)$, put $A=r^2$ and $X_i=E_i/A$.
+\end{proposition}
+
+This construction uses only the primes and no zeros, and it does not reach the centre of the critical strip, which is the level $\alpha=\frac12$ of the corollary above. For the descent in the level $\sigma$ the book already has Theorem~\ref{thm:dbeta:minall}, Remark~\ref{yo:rem:laguerre} and Proposition~\ref{bp:prop:valpha}.
+
+The next remark is a heuristic and not a theorem. Let $\rho=\frac12-\delta+i\gamma$ be a zero with $0<\delta<\frac12$ and large $\gamma$ (its partner on the other side of the line is $\frac12+\delta+i\gamma$, and the quadruple is as in Section~\ref{ch:heat}). Its rate is $a=\gamma^2-\delta^2+2i\delta\gamma$, with $\re a\approx\gamma^2$ and $\arg a\approx2\delta/\gamma$. The term $t^na^ne^{-at}$ of $t^nc_n(t)$ peaks in modulus at $t=n/\re a$ and has a relative width about $1/\sqrt n$ in $t$.
+
+\begin{remark}[a heuristic for the order at which an off line zero shows]\label{rem:ch12:detect}
+At $t=n(1+\epsilon)/\gamma^2$ the phase of the term of $\rho$ in $c_n(t)$ is $\theta\approx-2n\delta\epsilon/\gamma$, and its modulus is about $e^{-n\epsilon^2/2}$ times its peak. At $\epsilon=0$ the phase vanishes, so the zero contributes positively at its own peak. The sign of $c_n$ can fail only when $|\theta|$ reaches about $\pi/2$ at an offset $|\epsilon|$ where this term still dominates its neighbours on the line, which is up to about half the relative gap between neighbouring rates, $\epsilon\approx g/\gamma$, with $g\approx2\pi/\log(\gamma/2\pi)$ the mean gap between ordinates. This suggests that the first failing order is of size
+\[
+n^*\approx\frac{\pi\gamma^2}{4\delta g}\approx\frac{\gamma^2\log(\gamma/2\pi)}{8\delta}.
+\]
+\end{remark}
+
+This is an order of magnitude, not a bound: it uses only the zero and its neighbours, and the local gap, rather than the mean gap, governs the constant. The precise statement for a quadruple and its nearest neighbours is Proposition~\ref{xg:prop:local}, whose leading term $\frac\pi4g^2/(\delta\Delta)$ is this estimate with $\Delta$ the local gap and $g$ the height. Section~\ref{df3:sec:detect} proves upper bounds of this order: under local hypotheses at the zero a failing rung exists at every order $n\ge3(T+3)^2/(\delta g)$ (Theorem~\ref{df3:thm:iso}) and, with no hypothesis on the zeros on the line, at every $n\ge K_5T^2/\delta^2$ (Theorem~\ref{df3:thm:boost}).
+
+\subsection{An off line zero in the ladder}\label{df3:sec:detect}
+
+Write $Q(u)=u-1-\log u\ge0$ and $c_n(t)=(-1)^nW^{(n)}(t)=\sum_{\gamma>0}a_\gamma^ne^{-ta_\gamma}$. For $\gamma=x+iy$ with $x>0$, $\re a_\gamma=x^2-y^2$, $\im a_\gamma=2xy$ and $|a_\gamma|-\re a_\gamma=2y^2$. Zeros $\frac12\pm\delta+iT$ with $0<\delta<\frac12$ have $\gamma=T\mp i\delta$; write $\gamma_0=T+i\delta$, so that the pair is $\{\gamma_0,\bar\gamma_0\}$, both with $\re\gamma>0$ and the same multiplicity $m_0$.
+
+\begin{lemma}[modulus and phase of one term]\label{df3:lem:term}
+Let $n\ge1$, $t>0$ and $a_*=n/t$. For $\gamma=x+iy$ with $x>0$ put $u_\gamma=|a_\gamma|/a_*$. Then
+\[
+a_\gamma^ne^{-ta_\gamma}=\Bigl(\frac{a_*}e\Bigr)^n\exp\bigl(-nQ(u_\gamma)+2ty^2\bigr)\,e^{i\theta_\gamma},\qquad\theta_\gamma=n\arg a_\gamma-2txy .
+\]
+For real $\gamma$ the modulus is $(a_*/e)^ne^{-nQ(u_\gamma)}$, largest at $a_\gamma=a_*$.
+\end{lemma}
+
+\begin{proof}
+Since $t|a_\gamma|=nu_\gamma$, $n\log|a_\gamma|-t\re a_\gamma=n\log a_*+n\log u_\gamma-nu_\gamma+t(|a_\gamma|-\re a_\gamma)$, and $|a_\gamma|-\re a_\gamma=2y^2$. The argument is $n\arg a_\gamma-t\im a_\gamma$.
+\end{proof}
+
+So an off line zero is weighted $e^{2ty^2}$ more than a zero on the line with the same $|a_\gamma|$; this is the amplification of Section~\ref{sec:ch12:ray}, here exact.
+
+\begin{lemma}\label{df3:lem:Q}
+\textup{(a)} For real $v$, $\frac{v^2}2e^{-|v|}\le Q(e^v)\le\frac{v^2}2e^{|v|}$, and for $-3\le v\le0$ also $Q(e^v)\ge\frac{v^2}2\bigl(1-\frac{|v|}3\bigr)$.
+
+\textup{(b)} Let $\varphi_0=\arg a_{\gamma_0}=2\arctan(\delta/T)$ and $t=ne^\nu/(T^2+\delta^2)$. Then $\theta_{\gamma_0}=n(\varphi_0-e^\nu\sin\varphi_0)$, with $\sin\varphi_0=2T\delta/(T^2+\delta^2)$, and there is $\nu$ with $|\nu|\le\pi/(n\sin\varphi_0)$ and $\theta_{\gamma_0}\equiv\pi\pmod{2\pi}$.
+\end{lemma}
+
+\begin{proof}
+(a) $Q(e^v)=e^v-1-v=\frac{v^2}2e^\xi$ with $\xi$ between $0$ and $v$; for $-3\le v\le0$ the series $\sum_{k\ge2}v^k/k!$ alternates with decreasing terms. (b) Here $a_*=|a_{\gamma_0}|e^{-\nu}$, so $t\im a_{\gamma_0}=ne^\nu\sin\varphi_0$. The phase decreases strictly in $\nu$ and moves by $2n\sin\varphi_0\sinh\nu_1\ge2\pi$ on $[-\nu_1,\nu_1]$, $\nu_1=\pi/(n\sin\varphi_0)$.
+\end{proof}
+
+\begin{lemma}[zeros near a height]\label{df3:lem:count}
+For $x\ge500$ and $0\le h\le x$, counting with multiplicity,
+\[
+\#\bigl\{\gamma>0:\ \bigl||\gamma|-x\bigr|\le h\bigr\}\le\Bigl(\frac h\pi+c_1\Bigr)\log(x+h+1),\qquad c_1=3.4 .
+\]
+\end{lemma}
+
+\begin{proof}
+Every zero has $\re\gamma>14$ and $|\im\gamma|<\frac12$, so $0\le|\gamma|-\re\gamma<\frac1{112}$, and the zeros counted have $\re\gamma\in[A,B]$ with $A=x-h-0.009$ and $B=x+h$. Let $N(u)$ count the zeros with $0<\im\rho\le u$ and $N_0(u)=\frac u{2\pi}\log\frac u{2\pi e}$, so that $|N(u)-N_0(u)-\frac78|\le e(u)=0.1038\log u+0.2573\log\log u+9.3675$ for $u\ge e$ \cite[Corollary~1.2]{HSW22}. The count is at most $N_0(B)-N_0(A)+2e(B)$: for $A\ge e$ because $e$ increases, and for $A<e$ because $N(A)\ge0$ and $N_0(A)+\frac78<e(B)$. Further $N_0(B)-N_0(A)\le\frac{B-A}{2\pi}\log\frac B{2\pi}\le(\frac h\pi+0.0015)\log(B+1)$, and $2e(u)/\log u$ decreases and is below $3.375$ at $u=500$.
+\end{proof}
+
+\begin{theorem}[an isolated off line zero]\label{df3:thm:iso}
+Let $T\ge10^3$, $0<\delta<\frac12$ and $0<g\le1$, and let $\frac12\pm\delta+iT$ be zeros of multiplicity $m_0$. Assume
+\begin{enumerate}
+\item[(G)] $\bigl||\gamma|-|\gamma_0|\bigr|\ge g$ for every zero $\gamma>0$ other than $\gamma_0,\bar\gamma_0$;
+\item[(R)] $|\im\gamma|\le\delta$ for every zero $\gamma>0$ with $\bigl||\gamma|-|\gamma_0|\bigr|\le2$.
+\end{enumerate}
+Let $L=\log(T+4)$ and $K_4=\max\{3,\ 1.07\,\frac\delta g\log((c_1+0.35)L)\}$, with $c_1$ as in Lemma~\ref{df3:lem:count}. Then for every integer $n\ge K_4(T+3)^2/(\delta g)$ there is $t$ with $\bigl|\log\frac{t(T^2+\delta^2)}n\bigr|\le\frac{0.53}T$ and $c_n(t)<0$.
+\end{theorem}
+
+\begin{proof}
+Write $K=K_4$, $\kappa=2/(T+3)$, $h_\gamma=\bigl||\gamma|-|\gamma_0|\bigr|$ and $v_\gamma=\nu+2\log(|\gamma|/|\gamma_0|)$.
+
+Step 1. Take $\nu$ from Lemma~\ref{df3:lem:Q}(b) and $t=ne^\nu/(T^2+\delta^2)$. Since $1/\sin\varphi_0\le(1+2.5\cdot10^{-7})T/(2\delta)$ and $n\ge K(T+3)^2/(\delta g)$, $|\nu|\le\epsilon\kappa g$ with $\epsilon=0.7854/K\le0.2618$; so $|\nu|\le0.524/T$, which is the stated window. Both members of the pair have $u_\gamma=e^\nu$, $y^2=\delta^2$ and phases $\pm\theta_{\gamma_0}\equiv\pm\pi$, so by Lemma~\ref{df3:lem:term} the pair contributes $-2m_0P$ with $P=(a_*/e)^n\exp(-nQ(e^\nu)+2t\delta^2)>0$. It remains to show that the other zeros contribute less than $2P$ in absolute value.
+
+Step 2. For another zero, the ratio of its modulus to $P$ is $\exp\bigl(n[Q(e^\nu)-Q(e^{v_\gamma})]+2t(y_\gamma^2-\delta^2)\bigr)$, and $nQ(e^\nu)\le0.5006\,n\nu^2$. Zone A, $g\le h_\gamma\le2$: $|v_\gamma|\ge\kappa h_\gamma-|\nu|$ (from $\log(1+z)\ge z/(1+z)$ and $\log\frac1{1-z}\ge z$), $|v_\gamma|\le0.0046$, so $Q(e^{v_\gamma})\ge0.497(\kappa h_\gamma-|\nu|)^2$, and $2t(y_\gamma^2-\delta^2)\le0$ by (R). With $|\nu|\le\epsilon\kappa g\le\epsilon\kappa h_\gamma$ the exponent is at most $n\kappa^2[0.5006\epsilon^2-0.497(1-\epsilon)^2]h_\gamma^2\le-0.2364\,n\kappa^2h_\gamma^2\le-0.94\,Kh_\gamma^2/(\delta g)$. Zone B, $2<h_\gamma\le10$: $2t(y_\gamma^2-\delta^2)\le t/2\le0.5003\,n/T^2$, $|v_\gamma|\le0.021$, $Q(e^{v_\gamma})\ge1.913(h_\gamma-0.27)^2/T^2$ and $0.5006\,n\nu^2\le0.138\,n/T^2$, so the exponent is at most $-n[1.913(h_\gamma-0.27)^2-0.638]/T^2\le-1.27\,nh_\gamma^2/T^2$. Zone C, $10<h_\gamma\le T/2$: above $\gamma_0$, $1.333h_\gamma/T-|\nu|\le|v_\gamma|\le0.812$ and $Q(e^{v})\ge0.2219v^2$; below $\gamma_0$, $-1.39\le v_\gamma\le-(1.999h_\gamma/T-|\nu|)$ and $Q(e^{v})\ge0.268v^2$ by the second bound of Lemma~\ref{df3:lem:Q}(a); either way the exponent is at most $-0.357\,nh_\gamma^2/T^2$. Zone D, $h_\gamma>T/2$: $|v_\gamma|\ge0.8104$ and $Q(e^{v_\gamma})\ge0.438$, with $Q(e^{v})\ge0.438+1.247(v-0.8104)$ for $v>0$; the ratio is at most $e^{-0.437n}$ below $\gamma_0$ and $e^{-0.437n}(1.5T/|\gamma|)^{2.49n}$ above.
+
+Step 3. By (G) no competitor has $h_\gamma<g$, and by Lemma~\ref{df3:lem:count} at most $(h/\pi+c_1)L$ have $h_\gamma\le h\le2$. Partial summation against the decreasing $e^{-Ah^2}$, $A=0.94K/(\delta g)$, with $\int_g^\infty e^{-Ah^2}dh\le e^{-Ag^2}/(2Ag)$ and $2\pi Ag\ge35$, bounds Zone A by $(c_1+0.35)L\,e^{-0.94Kg/\delta}\le1$, by the choice of $K$. Since $n/T^2\ge K/(\delta g)\ge\max\{6,\,1.07\log((c_1+0.35)L)\}$, Zone B is at most $(c_1+3.2)\log(T+15)\exp\bigl(-5.08\max\{6,1.07\log((c_1+0.35)L)\}\bigr)\le10^{-6}$; Zone C, by partial summation as in Zone A, at most $(c_1+3.2)\log(1.5T+2)e^{-35.7n/T^2}\le10^{-6}$; and Zone D at most $6T\log(2T)e^{-2.6T^2}$. So the other zeros contribute at most $(1+10^{-5})P$, and $c_n(t)\le-(2m_0-1-10^{-5})P<0$.
+\end{proof}
+
+\begin{theorem}[detection by the amplification]\label{df3:thm:boost}
+Let $T\ge10^3$, $0<\delta<\frac12$, let $\frac12\pm\delta+iT$ be zeros of multiplicity $m_0$, and let $0\le\delta'<\delta$. Assume
+\begin{enumerate}
+\item[(R$_s$)] $|\im\gamma|\le\delta'$ for every zero $\gamma>0$ other than $\gamma_0,\bar\gamma_0$ with $\bigl||\gamma|-|\gamma_0|\bigr|\le2$.
+\end{enumerate}
+Let $L=\log(T+4)$, $D^2=\delta^2-\delta'^2$ and $K_5=0.51\log((c_1+0.64)L)+0.62$. Then for every integer $n\ge K_5T^2/D^2$ there is $t$ with $\bigl|\log\frac{t(T^2+\delta^2)}n\bigr|\le\frac{0.79}{K_5T}$ and $c_n(t)<0$. No hypothesis is made on the zeros on the line, which may lie arbitrarily close to $\gamma_0$.
+\end{theorem}
+
+\begin{proof}
+Choose $\nu$ and $t$ as in Step 1 of Theorem~\ref{df3:thm:iso}. Now $n\ge K_5T^2/\delta^2$ gives $|\nu|\le(1+3\cdot10^{-7})\pi T/(2n\delta)\le1.5708\,\delta/(K_5T)\le0.79/(K_5T)$, which is the window, and $n\nu^2\le(1+10^{-6})\pi^2T^2/(4n\delta^2)\le2.4675/K_5$. Since $(c_1+0.64)L\ge27.9$, $K_5\ge2.3$, so $|\nu|\le0.00035$ and $2t\ge1.9993\,n/T^2$. The pair contributes $-2m_0P$ as before. For a competitor with $h_\gamma\le2$, Lemma~\ref{df3:lem:term}, $Q\ge0$ and (R$_s$) bound the ratio by $\exp(0.5006\,n\nu^2-2tD^2)\le\exp(1.2352/K_5-1.9993K_5)$. There are at most $(c_1+0.64)L=e^\ell$ of them, $\ell=\log((c_1+0.64)L)$, and $K_5=0.51\ell+0.62$, so their total is at most $\exp(-0.0196\ell-1.2396+1.2352/K_5)\le e^{-0.70}<0.5$. Competitors with $h_\gamma>2$ are bounded as in Zones B to D of Theorem~\ref{df3:thm:iso}, now with $|\nu|\le0.35/T$, exponent at most $-1.4\,nh_\gamma^2/T^2$ in Zone B, and $n/T^2\ge4K_5$; their total is below $10^{-6}$. Hence $c_n(t)\le-(2m_0-0.51)P<0$.
+\end{proof}
+
+Theorem~\ref{df3:thm:boost} costs $1/\delta^2$ instead of $1/(\delta g)$ and needs no gap: an off line pair that is the only one, within height distance $2$, at its distance from the line is seen by every rung $n\ge K_5T^2/\delta^2$, with $K_5\approx0.51\log\log T+1.33$. With $g$ the mean gap $2\pi/\log(T/2\pi)$ and $K_4=3$ (that is, $g/\delta\ge0.357\log((c_1+0.35)L)$), Theorem~\ref{df3:thm:iso} gives a failing rung at every $n\ge\frac3{2\pi}(T+3)^2\log(T/2\pi)/\delta$, about $3.8$ times the order of Remark~\ref{rem:ch12:detect}. The constant $3$ is not optimised, and no lower bound on the first failing order is proved.
+
+\begin{proposition}[failure along rays]\label{df3:prop:rays}
+For $s>0$ put $z_\gamma(s)=a_\gamma e^{-sa_\gamma}$, so that $c_n(ns)=\sum_{\gamma>0}z_\gamma(s)^n$ for every $n\ge0$, and $\Sigma_\gamma(s)=\log\bigl(es|z_\gamma(s)|\bigr)=1+\log(s|a_\gamma|)-s\re a_\gamma$. If RH fails, the set $S_+=\{s>0:\ \Sigma_\gamma(s)>0\text{ for some }\gamma\}$ is open and nonempty, and for every $s\in S_+$ outside a countable set, $c_n(ns)<0$ for infinitely many $n$.
+\end{proposition}
+
+\begin{proof}
+For real $\gamma$, $\Sigma_\gamma(s)=-Q(sa_\gamma)\le0$; for an off line $\gamma_0$, $\Sigma_{\gamma_0}(1/|a_{\gamma_0}|)=1-\cos\varphi_0>0$. On compact subsets of $(0,\infty)$, $\Sigma_\gamma\to-\infty$ uniformly as $|\gamma|\to\infty$, so $\max_\gamma\Sigma_\gamma$ is attained and continuous, and $S_+$ is open. Fix $s\in S_+$; its maximisers are off line. For $\gamma'\notin\{\gamma,\bar\gamma\}$, $\Sigma_\gamma-\Sigma_{\gamma'}$ is $\log|a_\gamma|-\log|a_{\gamma'}|-s(\re a_\gamma-\re a_{\gamma'})$, which vanishes identically only if $a_{\gamma'}\in\{a_\gamma,\bar a_\gamma\}$, that is $\gamma'\in\{\gamma,\bar\gamma\}$; and $\arg z_\gamma(s)=\arg a_\gamma-2sx_\gamma y_\gamma$ has nonzero slope in $s$ for off line $\gamma$. So outside a countable set of $s$ the maximum is attained exactly at one pair $\gamma_1,\bar\gamma_1$, of multiplicity $m_1$, with $\alpha_1=\arg z_{\gamma_1}(s)\notin2\pi\mathbb Z$, and every other zero has $|z_\gamma(s)|\le e^{-\eta}|z_{\gamma_1}(s)|$ for some $\eta>0$. Since $\sum_\gamma|z_\gamma(s)|<\infty$, $c_n(ns)=|z_{\gamma_1}(s)|^n\bigl(2m_1\cos(n\alpha_1)+o(1)\bigr)$. The residues of $n\alpha_1$ modulo $2\pi$ meet $[\frac{2\pi}3,\frac{4\pi}3]$ for infinitely many $n$: by equidistribution if $\alpha_1/2\pi$ is irrational, and if $\alpha_1/2\pi=p/q$ in lowest terms, $q\ge2$, through the residue $2\pi\lfloor q/2\rfloor/q$. For those $n$, $c_n(ns)\le|z_{\gamma_1}(s)|^n(-m_1+o(1))<0$.
+\end{proof}
+
+\begin{proposition}[a two sided consequence of one rung]\label{df3:prop:mellin}
+Let $n\ge1$ and $t_0>0$, suppose $c_n\ge0$ on $[t_0,\infty)$, and let $w_j$ and $a_j$ be as in Proposition~\ref{prop:ch12:gammasmooth}. Then for real $c>-n$ and real $\omega$, with principal powers,
+\[
+\Bigl|\sum_jw_ja_j^{-c-i\omega}\Bigr|\le\frac{\Gamma(n+c)}{|\Gamma(n+c+i\omega)|}\sum_jw_ja_j^{-c}\le\exp\Bigl(\frac{\omega^2}2\Bigl(\frac1{n+c}+\frac1{(n+c)^2}\Bigr)\Bigr)\sum_jw_ja_j^{-c},
+\]
+and the sum on the right is positive.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:ch12:gammasmooth}, $f(r)=r^{n-1}c_n(t_0+r)/((n-1)!\,W(t_0))$ is a probability density on $(0,\infty)$. For $\re a>0$ and $\re z>0$, $\int_0^\infty r^{z-1}e^{-ra}\,dr=\Gamma(z)a^{-z}$, and termwise integration is allowed because $\sum_j|w_j||a_j|^n(\re a_j)^{-n-c}<\infty$; so $\int_0^\infty r^{c+i\omega}f(r)\,dr=\frac{\Gamma(n+c+i\omega)}{\Gamma(n)}\sum_jw_ja_j^{-c-i\omega}$. At $\omega=0$ this shows that $\sum_jw_ja_j^{-c}>0$, and $|\int r^{c+i\omega}f|\le\int r^cf$ gives the first inequality. The second follows from $|\Gamma(x)/\Gamma(x+iy)|^2=\prod_{k\ge0}\bigl(1+y^2/(x+k)^2\bigr)$ for $x>0$ and $\sum_{k\ge0}(x+k)^{-2}\le x^{-2}+x^{-1}$.
+\end{proof}
+
+For an off line atom $|a_j^{-i\omega}|=e^{\omega\arg a_j}$, which is the amplification of Lemma~\ref{df3:lem:term} in another form.
+
+The configurations not covered by Theorems~\ref{df3:thm:iso} and~\ref{df3:thm:boost} are clusters of off line zeros at nearly the same distance from the line within height distance about $\delta$. At a fixed slope $s=t/n$ the rung is the power sum $\sum_\gamma z_\gamma(s)^n$, so these clusters are a one sided power sum problem. The next statement is conditional on such a theorem.
+
+\begin{proposition}[no local hypothesis; conditional]\label{df3:prop:os}
+Assume:
+\begin{enumerate}
+\item[(OS)] there are $W(N,\kappa)$, nondecreasing in $N$, and $B(N,\kappa,m)\in(0,1]$, nonincreasing in $N$, such that for every list $w_1,\dots,w_N$ closed under complex conjugation, with $\max_j|w_j|=1$ and $\kappa\le|\arg w_j|\le\pi$ for all $j$, and every integer $m\ge0$, some integer $\nu\in[m+1,m+W]$ has $\sum_jw_j^\nu\le-B$.
+\end{enumerate}
+Let $T\ge10^3$, $0<\delta<\frac12$, let $\frac12\pm\delta+iT$ be zeros, $L=\log(T+4)$, $\bar m=(c_1+0.32)L$ and $\bar N=(c_1+0.25)L$, and suppose $\delta^2\ge0.27(\bar m+1)/T$. Put $\kappa=0.6\,\delta^2/((\bar m+1)(T+1)^2)$ and $\lambda=0.74\,\delta^2/(T+1)^2$, and let $k_0$ be an integer with $(c_1+1)L\,e^{-k_0\lambda}\le\frac12B(\bar N,\kappa,k_0)$. Then there are $H$ with $|H-|\gamma_0||\le\delta/2$ and an integer $n\in[k_0+1,k_0+W(\bar N,\kappa)]$ with $c_n(n/H^2)<0$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{df3:lem:count} at most $\bar m$ values $|\gamma|$ lie within $1$ of $|\gamma_0|$; they cut $[|\gamma_0|-\frac\delta2,|\gamma_0|+\frac\delta2]$ into at most $\bar m+1$ intervals, and the midpoint $H$ of the longest has $\bigl||\gamma|-H\bigr|\ge D_0=\delta/(2(\bar m+1))$ for every zero with $\bigl||\gamma|-|\gamma_0|\bigr|\le1$. Put $s=1/H^2$, so that $\Sigma_\gamma(s)=2sy_\gamma^2-Q(s|a_\gamma|)$. Then $\sigma^*=\max_\gamma\Sigma_\gamma(s)\ge\Sigma_{\gamma_0}(s)\ge1.498\,\delta^2/H^2$, because $|\log(s|a_{\gamma_0}|)|\le1.0011\,\delta/H$. Let $G=\{\gamma:\Sigma_\gamma(s)\ge\sigma^*/2\}$. Every $\gamma\in G$ has $|y_\gamma|\ge0.612\,\delta$ and $Q(s|a_\gamma|)\le1/(2H^2)$, hence $\bigl||\gamma|-H\bigr|\le0.51$ and $\bigl||\gamma|-|\gamma_0|\bigr|\le0.76$; so $|G|\le\bar N$ and $\bigl||\gamma|-H\bigr|\ge D_0$ on $G$. For $\gamma\in G$, with $\varphi_\gamma=\arg a_\gamma$, $\arg z_\gamma(s)\equiv(\varphi_\gamma-\sin\varphi_\gamma)-(s|a_\gamma|-1)\sin\varphi_\gamma$, where $|s|a_\gamma|-1|\ge1.999D_0/H$, $|\sin\varphi_\gamma|\ge1.222\,\delta/H$ and $|\varphi_\gamma-\sin\varphi_\gamma|\le0.167/H^3$; with the hypothesis on $\delta$ this gives $\kappa\le|\arg z_\gamma(s)|\le\pi$. Let $Z=\max_\gamma|z_\gamma(s)|$ and $w_\gamma=z_\gamma(s)/Z$; the list $(w_\gamma)_{\gamma\in G}$ satisfies the hypotheses of (OS) with $N=|G|$. For $\gamma\notin G$, $|w_\gamma|\le e^{-\sigma^*/2}\le e^{-\lambda}$; at most $(c_1+0.64)L$ of them have $\bigl||\gamma|-H\bigr|\le2$, the others are bounded as in Zone B of Theorem~\ref{df3:thm:iso}, and for $\nu\ge T^2$, $\bigl|\sum_{\gamma\notin G}w_\gamma^\nu\bigr|\le(c_1+1)L\,e^{-\nu\lambda}$. The condition on $k_0$ forces $k_0\lambda\ge\log(2(c_1+1)L)$, hence $k_0\ge T^2$. By (OS) with $m=k_0$ some $\nu\in[k_0+1,k_0+W(\bar N,\kappa)]$ has $\sum_{\gamma\in G}w_\gamma^\nu\le-B(\bar N,\kappa,k_0)$, and then $c_\nu(\nu/H^2)=Z^\nu\sum_\gamma w_\gamma^\nu\le-\frac12Z^\nu B<0$.
+\end{proof}
+
+% CHECK REF: the statement of (OS) and the form of the one sided theorem in Turan84 are quoted from memory, to be checked against the source.
+Hypothesis (OS) is the open input. A one sided theorem of this type is in Tur\'an's monograph \cite{Turan84}; its exact form (window, exponent, and whether it allows moduli below one) has not been checked against the source, and the order $n\le C(T\log T/\delta)^2$ that it would give is not claimed here.
+
+\begin{corollary}[what a finite ladder excludes]\label{df3:cor:region}
+Let $t_0>0$ and $n\ge1$, and suppose $c_n\ge0$ on $[t_0,\infty)$, which by the nesting above is the same as rungs $0$ to $n$ holding there. Let $T\ge10^3$ and $0<\delta<\frac12$.
+\begin{enumerate}
+\item[(a)] If $\frac12\pm\delta+iT$ are zeros satisfying (G) for some $0<g\le1$ and (R), then $n<K_4(T+3)^2/(\delta g)$ or $ne^{-0.53/T}<t_0(T^2+\delta^2)$.
+\item[(b)] If $\frac12\pm\delta+iT$ are zeros satisfying (R$_s$) for some $0\le\delta'<\delta$, then $n<K_5T^2/(\delta^2-\delta'^2)$ or $ne^{-0.79/(K_5T)}<t_0(T^2+\delta^2)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Otherwise Theorem~\ref{df3:thm:iso}, respectively Theorem~\ref{df3:thm:boost}, gives $c_n(t)<0$ at a time $t\ge ne^{-|\nu|}/(T^2+\delta^2)\ge t_0$.
+\end{proof}
+
+Below height $3\cdot10^{12}$ every zero is on the line \cite{PT21}, so as information about $\zeta$ the corollary is empty there; its content is what the ladder certifies by itself, a verification of the line graded by $\delta$ and capped in height by $T^2\le n/t_0$, for zeros that satisfy the local hypotheses.
+
+\subsection{Variation of the finite mixing measures}\label{df3:sec:tight}
+
+This subsection and the next follow a chapter and a note of Nicholas Polson (December 2026), corrected in refereeing. Fix $t_0>0$ and let $w_j$, $a_j$ and $F_n$ be as in Proposition~\ref{prop:ch12:gammasmooth}. Write $\mu_n$ for the real signed measure $dF_n$ on $(0,\infty)$, of total mass one, and $\|\mu_n\|$ for its total variation:
+\[
+\|\mu_n\|=\frac1{(n-1)!\,W(t_0)}\int_0^\infty r^{n-1}\bigl|c_n(t_0+r)\bigr|\,dr ,
+\]
+a weighted $L^1$ norm of the rung $c_n$, which by \eqref{eq:ch12:rungherm} is a prime sum with Hermite weights plus two explicit terms. For $\re a>0$ let $\lambda_{n,a}$ be the complex measure on $(0,\infty)$ with density $a^nr^{n-1}e^{-ar}/(n-1)!$, which for real $a>0$ is the law of $G_n/a$. Since $c_n(t_0+r)/W(t_0)=\sum_jw_ja_j^ne^{-a_jr}$, we have $\mu_n=\sum_jw_j\lambda_{n,a_j}$. Every zero has $|\im\gamma|<\frac12$ and $\re\gamma>14$, so $|\arg a_j|<2\arctan\frac1{28}<0.0715$, and since $\sum_j|w_j|<\infty$ the sum converges in variation by the next lemma.
+
+\begin{lemma}[variation of one atom]\label{df3:lem:var}
+Let $\re a>0$ and $\theta=\arg a$. Then $\|\lambda_{n,a}\|=(\sec\theta)^n$, and for $a=\gamma^2$ with $\gamma=x+iy$, $x>0$, one has $\sec\theta=|a|/\re a=(x^2+y^2)/(x^2-y^2)$. If $\theta\ne0$ and $w\in\mathbb C\setminus\{0\}$, then
+\[
+\frac4\pi|w|(\sec\theta)^n\Bigl(1-(1+4\tan^2\theta)^{-n/2}\Bigr)\le\bigl\|2\re(w\lambda_{n,a})\bigr\|\le\frac4\pi|w|(\sec\theta)^n\Bigl(1+(1+4\tan^2\theta)^{-n/2}\Bigr).
+\]
+Moreover $\int\varphi\,d\lambda_{n,a}=\int_0^1\!\int\varphi(rb)\,\lambda_{n+1,a}(dr)\,nb^{n-1}db$ for every bounded continuous $\varphi$ on $(0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+Put $u=r\re a$. The density of $\lambda_{n,a}$ has modulus $(\sec\theta)^nu^{n-1}e^{-u}/(n-1)!$ in the variable $u$ and argument $n\theta-u\tan\theta$, since $r\im a=u\tan\theta$. This gives $\|\lambda_{n,a}\|=(\sec\theta)^n$ and $\|2\re(w\lambda_{n,a})\|=2|w|(\sec\theta)^nE|\cos(\phi_0-G_n\tan\theta)|$ with $\phi_0=\arg w+n\theta$. Insert $|\cos v|=\frac2\pi+\frac4\pi\sum_{k\ge1}(-1)^{k+1}\cos(2kv)/(4k^2-1)$, and use $|E\,e^{-2ikG_n\tan\theta}|=(1+4k^2\tan^2\theta)^{-n/2}\le(1+4\tan^2\theta)^{-n/2}$ and $\sum_{k\ge1}(4k^2-1)^{-1}=\frac12$. For real $a>0$ the last identity says $G_n\overset d=B_nG_{n+1}$ with $B_n$ of density $nb^{n-1}$ on $(0,1)$, independent of $G_{n+1}$. Both sides are analytic in $a$ on $\re a>0$, since the densities are entire in $a$ and bounded by $|a|^nr^{n-1}e^{-r\re a}/(n-1)!$ and $|a|^{n+1}r^ne^{-r\re a}/n!$, locally uniformly in $a$, so the identity holds there.
+\end{proof}
+
+\begin{lemma}[monotonicity]\label{df3:lem:mono}
+For every $n\ge1$, $1\le\|\mu_n\|\le\|\mu_{n+1}\|$, and $\|\mu_n\|=1$ if and only if $\mu_n\ge0$, that is, if and only if $c_n\ge0$ on $[t_0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+Summing the last identity of Lemma~\ref{df3:lem:var} with the weights $w_j$, which the convergence in variation allows, gives $\mu_n=\mu_{n+1}K_n$, where $K_n(r,\cdot)$ is the law of $rB_n$. A Markov kernel does not increase total variation. Since $\mu_n$ has mass one, $\|\mu_n\|=1+2\mu_n^-(0,\infty)$, and $\mu_n\ge0$ is rung $n$ on $[t_0,\infty)$ by Proposition~\ref{prop:ch12:gammasmooth}.
+\end{proof}
+
+\begin{proposition}[the variation below the verified height]\label{df3:prop:var}
+Let $T_0=3\cdot10^{12}$, and let $\sum_{\mathrm{off}}$ denote a sum over the $j$ with $a_j$ not real, that is, over the zeros off the line, each of which has $\re\gamma_j>T_0$ \cite{PT21}. Then
+\[
+\|\mu_n\|\le1+\sum_{\mathrm{off}}|w_j|\bigl(1+(\sec\theta_j)^n\bigr),\qquad |w_j|=\frac{e^{-t_0\re a_j}}{W(t_0)},\quad\theta_j=\arg a_j,
+\]
+and $\log\sec\theta_j<1/(2T_0^2-\frac12)$ for every off line $j$. If $n\le t_0T_0^2(T_0^2-\frac14)$, then
+\[
+\|\mu_n\|-1\le\frac{2e^{t_0/4}}{W(t_0)}\sum_{\mathrm{off}}e^{-t_0(\re\gamma_j)^2/2}\le\frac{2e^{t_0/4}}{W(t_0)}\sum_{\re\gamma_j>T_0}e^{-t_0(\re\gamma_j)^2/2}.
+\]
+\end{proposition}
+
+\begin{proof}
+The atoms with real $a_j$ form a positive measure of mass $1-\sum_{\mathrm{off}}w_j\le1+\sum_{\mathrm{off}}|w_j|$, and the others have variation at most $\sum_{\mathrm{off}}|w_j|(\sec\theta_j)^n$ by Lemma~\ref{df3:lem:var}. An off line zero has $\gamma_j=T\mp i\delta$ with $T>T_0$ and $\delta^2<\frac14$, so $\log\sec\theta_j=\log\bigl(1+2\delta^2/(T^2-\delta^2)\bigr)\le2\delta^2/(T^2-\delta^2)<1/(2T^2-\frac12)$, and $|w_j|\le e^{t_0/4-t_0T^2}/W(t_0)$. For $T>T_0$ and $n\le t_0T_0^2(T_0^2-\frac14)$, $n/(2T^2-\frac12)\le t_0T^2/2$, so $1+(\sec\theta_j)^n\le2e^{t_0T^2/2}$.
+\end{proof}
+
+In particular a pair of zeros $\frac12\pm\delta+iT$ of multiplicity $m$ adds at most $4m\,e^{-t_0(T^2-\delta^2)}\exp\bigl(2n\delta^2/(T^2-\delta^2)\bigr)/W(t_0)$ to the bound, and up to the order $t_0T_0^4$ the variation exceeds $1$ by an amount that is negligible once $t_0T_0^2$ is large.
+
+\begin{theorem}[tightness in variation]\label{df3:thm:tight}
+Fix $t_0>0$ and put
+\[
+\Theta=\sup_{\gamma>0}\log\frac{|a_\gamma|}{\re a_\gamma}=\sup_{\gamma>0}\log\frac{(\re\gamma)^2+(\im\gamma)^2}{(\re\gamma)^2-(\im\gamma)^2},
+\]
+which for zeros $\frac12\pm\delta+iT$ is $\log\frac{T^2+\delta^2}{T^2-\delta^2}$. Then $\lim_n\frac1n\log\|\mu_n\|=\Theta$, and the following are equivalent.
+\begin{enumerate}
+\item[(i)] The Riemann Hypothesis.
+\item[(ii)] $\mu_n\ge0$ for every $n$.
+\item[(iii)] $\sup_n\|\mu_n\|<\infty$.
+\item[(iv)] $\liminf_n\frac1n\log\|\mu_n\|=0$.
+\end{enumerate}
+Hence either $\|\mu_n\|=1$ for every $n$, or $\|\mu_n\|=e^{n(\Theta+o(1))}\to\infty$ with $0<\Theta<1/(2T_0^2-\frac12)<5.6\cdot10^{-26}$.
+\end{theorem}
+
+\begin{proof}
+Under (i) every $a_j$ and $w_j$ is positive, which is (ii); (ii) gives (iii) by Lemma~\ref{df3:lem:mono}, and (iii) gives (iv) since $\|\mu_n\|\ge1$. The limit formula gives (i) from (iv), since $\Theta=0$ makes every $a_\gamma$ real and positive, hence every $\gamma$ real. The last sentence follows from the limit, Lemma~\ref{df3:lem:mono} and Proposition~\ref{df3:prop:var}.
+
+For the limit, $\|\mu_n\|\le\sum_j|w_j|\,\|\lambda_{n,a_j}\|\le e^{n\Theta}\sum_j|w_j|$ by Lemma~\ref{df3:lem:var}, and $\|\mu_n\|\ge1$; this settles $\Theta=0$. Suppose $\Theta>0$. Since $|\arg a_\gamma|\le2\arctan(1/(2\re\gamma))\to0$, the supremum is attained, at finitely many conjugate pairs, and the supremum $\Theta'$ over the other atoms is less than $\Theta$. Two maximal pairs with the same $\re a$ coincide, since distinct $\gamma$ have distinct $a_\gamma$. Let $\gamma^*,\bar\gamma^*$ be a maximal pair of multiplicity $m$, with $a^*=a_{\gamma^*}$, $\theta^*=\arg a^*$ and weight $w^*$, so that the pair contributes $2\re(mw^*\lambda_{n,a^*})$, and let $I=\{r:|r\re a^*-n|\le n^{2/3}\}$. By the Chernoff bound $P(|G_n-n|>n^{2/3})\le2e^{-n^{1/3}/3}$ for $n\ge8$, so $\lambda_{n,a^*}$ puts variation at most $2(\sec\theta^*)^ne^{-n^{1/3}/3}$ outside $I$, and for large $n$ the measure $\lambda_{n,a}$ of every other maximal atom puts variation at most $2(\sec\theta^*)^ne^{-n^{1/3}/3}$ inside $I$. Hence, by Lemma~\ref{df3:lem:var},
+\[
+\|\mu_n\|\ge\|\mu_n|_I\|\ge e^{n\Theta}\Bigl(\frac4\pi m|w^*|-o(1)\Bigr)-e^{n\Theta'}\sum_j|w_j| ,
+\]
+and $\frac1n\log\|\mu_n\|\to\Theta$.
+\end{proof}
+
+The exponent is the one of Proposition~\ref{df3:prop:rays}: $\Sigma_\gamma(s)=1+\log(s|a_\gamma|)-s\re a_\gamma$ is largest at $s=1/\re a_\gamma$, where it equals $\log(|a_\gamma|/\re a_\gamma)$, so $\Theta=\sup_{s>0}\sup_\gamma\Sigma_\gamma(s)$. The implication (iii) $\Rightarrow$ (i) also has a proof that does not use the exponent. The integral defining $\|\mu_n\|$ is the $L^1$ norm of the Post and Widder operator of order $n$ applied to $S$, and by Widder's theorem \cite{Widder41} its boundedness gives $S(x)=\int e^{-xy}\,d\Phi(y)$ with $\Phi$ of bounded variation; taking Laplace transforms in $x$, the pole argument of Corollary~\ref{cor:ch12:exch} then shows that every $a_j$ is real.
+At a finite order the variation sees no more than the sign does: under hypothesis (R$_s$), Corollary~\ref{df3:cor:region}(b) gives a sign change of $\mu_n$ at every order $n\ge K_5T^2/(\delta^2-\delta'^2)$ with $ne^{-0.79/(K_5T)}\ge t_0(T^2+\delta^2)$, and by Proposition~\ref{df3:prop:var} its size is at most of order $e^{-t_0T^2}e^{2n\delta^2/T^2}$. Conditions (ii) to (iv) are all equivalent to RH; what (iii) offers is that any bound, along any subsequence by Lemma~\ref{df3:lem:mono}, suffices.
+
+\subsection{The heat trace at complex time}\label{df3:sec:complex}
+
+For $\re z>0$ put $W(z)=\sum_{\gamma>0}e^{-za_\gamma}$. With $z=x+iy$ and $\gamma=u+iv$, $\re(za_\gamma)=x(u^2-v^2)-2yuv\ge x(u^2-\frac14)-|y|u$, so the series converges absolutely and locally uniformly, $W$ is analytic on the right half plane, real on $(0,\infty)$, and $W(\bar z)=\overline{W(z)}$ because the $a_\gamma$ come in conjugate pairs. Under RH, $|W(z)|\le W(\re z)$.
+
+\begin{lemma}[a safe sector and a growth bound]\label{df3:lem:safe}
+(a) $|\arg a_\gamma|<2\arctan\frac1{28}<0.0715$ for every $\gamma>0$. (b) For $0<\eta<\frac\pi2-0.0715$, $W$ is bounded on $\{|\arg z|\le\frac\pi2-0.0715-\eta,\ |z|\ge1\}$. (c) For every $t>0$ there is $C_t$ with $|W(z)|\le C_te^{|z|^2/(2t)}$ for $\re z\ge t$.
+\end{lemma}
+
+\begin{proof}
+(a) $|\im\gamma|<\frac12$ and $\re\gamma>14$ give $|\arg\gamma|<\arctan\frac1{28}$, and $\arg a_\gamma=2\arg\gamma$. (b) In the sector $\re(za_\gamma)=|z||a_\gamma|\cos(\arg z+\arg a_\gamma)\ge|z||a_\gamma|\sin\eta$, and $\sum_\gamma e^{-|a_\gamma|\sin\eta}<\infty$. (c) Let $z=x+iy$ with $x\ge t$ and $\gamma=u+iv$. Then $\re a_\gamma\ge u^2-\frac14>0$ and $|\im a_\gamma|=2u|v|\le u$, so $\re(za_\gamma)\ge t\re a_\gamma-|y||\im a_\gamma|\ge t\bigl(u-\frac{|y|}{2t}\bigr)^2-\frac{y^2}{4t}-\frac t4$. There are $O(\log(m+2))$ zeros with $u\in[m,m+1]$, so $|W(z)|\le C_t'\log(2+|y|)\,e^{y^2/(4t)}\le C_te^{|z|^2/(2t)}$.
+\end{proof}
+
+\begin{theorem}[rays towards the imaginary axis]\label{df3:thm:cxrays}
+The following are equivalent: (i) RH; (ii) $|W(z)|\le W(\re z)$ for $\re z>0$; (iii) for every $\varepsilon\in(0,\frac\pi2)$, $W$ is bounded on the ray $\{re^{i(\pi/2-\varepsilon)}:r\ge1\}$. More precisely, if $\theta=|\arg a_\gamma|>0$ for some $\gamma>0$, then $W$ is unbounded on both rays $\{re^{\pm i(\pi/2-\varepsilon)}:r\ge1\}$ for every $\varepsilon\in(0,\theta)$.
+\end{theorem}
+
+By Lemma~\ref{df3:lem:safe}(b), (iii) holds with no hypothesis for $\varepsilon>0.0715$; the content is in the rays within $0.0715$ of the imaginary axis.
+
+\begin{proof}
+(i) gives (ii), and (ii) gives (iii) because $\re z\ge\sin\varepsilon$ on the ray and $W$ is continuous on $(0,\infty)$ with $W(x)\to0$ as $x\to\infty$. Conversely, by conjugate symmetry take $a^*=a_{\gamma^*}$ with $\theta=\arg a^*>0$, let $0<\varepsilon<\theta$ and $\phi=\frac\pi2-\varepsilon$, and suppose $W$ is bounded on $\{re^{i\phi}:r\ge1\}$. For $\gamma=u+iv$,
+\[
+-\re(e^{i\phi}a_\gamma)=\im a_\gamma\cos\varepsilon-\re a_\gamma\sin\varepsilon\le2u|v|-(u^2-v^2)\sin\varepsilon\le\frac{v^2}{\sin\varepsilon}+v^2\sin\varepsilon\le\frac1{4\sin\varepsilon}+\frac14=:c_\varepsilon,
+\]
+and for $u\ge4/\sin\varepsilon$, $\re(e^{i\phi}a_\gamma)\ge u^2\sin\varepsilon-\frac14-u\ge\frac12u^2\sin\varepsilon$. Hence $|W(re^{i\phi})|\ll_\varepsilon1+r^{-1/2}\log(2+1/r)$ for $0<r\le1$, and $L(\lambda)=\int_0^\infty e^{-\lambda r}W(re^{i\phi})\,dr$ is analytic on $\re\lambda>0$. For $\re\lambda>c_\varepsilon$ the series may be integrated term by term, since $\sum_\gamma1/(\re\lambda+\re(e^{i\phi}a_\gamma))<\infty$, and
+\[
+L(\lambda)=\sum_{\gamma>0}\frac1{\lambda+e^{i\phi}a_\gamma}.
+\]
+Since $\sum_\gamma|a_\gamma|^{-1}<\infty$, the right side is meromorphic on $\mathbb C$, with a pole at $-e^{i\phi}a^*$ whose residue is the multiplicity and whose real part is $|a^*|\sin(\theta-\varepsilon)>0$. The two sides agree on the connected set $\{\re\lambda>0\}$ minus the poles, which contradicts the analyticity of $L$ on $\re\lambda>0$. The ray $re^{-i\phi}$ follows by conjugation.
+\end{proof}
+
+\begin{theorem}[exponential type on a vertical line]\label{df3:thm:vertical}
+Fix $t>0$ and $c\ge0$. The following are equivalent: (i) $|W(t+iy)|\le Ce^{c|y|}$ for some $C$ and all real $y$; (ii) $W(t+iy)=O_\varepsilon(e^{(c+\varepsilon)|y|})$ for every $\varepsilon>0$; (iii) every zero $\rho=\beta+i\tau$ satisfies $2|\tau|\,|\beta-\frac12|\le c$. Hence
+\[
+\limsup_{|y|\to\infty}\frac{\log|W(t+iy)|}{|y|}=\sup_{\gamma>0}|\im a_\gamma|=2\sup_\rho|\tau|\,\bigl|\beta-\tfrac12\bigr|\in[0,\infty],
+\]
+independently of $t$, and RH holds if and only if $W$ is bounded on one vertical line, if and only if $|W(t+iy)|=e^{o(|y|)}$.
+\end{theorem}
+
+\begin{proof}
+For $\rho=\frac12+i\gamma$ one has $\re\gamma=\tau$ and $\im\gamma=\frac12-\beta$, so $|\im a_\gamma|=2|\tau||\beta-\frac12|$. If every $|\im a_\gamma|\le c$, then $|e^{-(t+iy)a_\gamma}|=e^{-t\re a_\gamma+y\im a_\gamma}\le e^{c|y|}e^{-t\re a_\gamma}$, and $\sum_\gamma e^{-t\re a_\gamma}<\infty$; this is (i), and (i) gives (ii).
+
+Assume (ii), fix $\varepsilon>0$, and take $a^*$ with $\theta=\arg a^*>0$. For $R\ge\max\{1,t/\sin0.072\}$ let $D=\{z:\ |z|\ge R,\ \re z\ge t,\ \frac\pi2-0.072\le\arg z<\frac\pi2\}$, which lies in an angle of opening $0.072$, and put $f(z)=W(z)e^{i(c+\varepsilon)z}$, so that $|f(z)|=|W(z)|e^{-(c+\varepsilon)\im z}$. Then $f$ is bounded on the vertical side of $D$ by (ii), on the side $\arg z=\frac\pi2-0.072$ by Lemma~\ref{df3:lem:safe}(b) with $\eta=0.0005$, and on the arc $|z|=R$ by continuity, while $|f(z)|\le C_te^{|z|^2/(2t)}$ on $D$ by Lemma~\ref{df3:lem:safe}(c), an order $2<\pi/0.072$. By the Phragm\'en and Lindel\"of principle in an angle, $f$ is bounded on $D$. Let $0<\varepsilon'<\theta$, so that $\varepsilon'<0.072$ by Lemma~\ref{df3:lem:safe}(a), and $\varphi=\frac\pi2-\varepsilon'$. The ray $\arg z=\varphi$ lies in $D$ for large $|z|$, so $|W(re^{i\varphi})|\le C'e^{(c+\varepsilon)r\cos\varepsilon'}$ for large $r$, and as in the proof of Theorem~\ref{df3:thm:cxrays} the function $L(\lambda)=\int_0^\infty e^{-\lambda r}W(re^{i\varphi})\,dr$ is analytic on $\re\lambda>(c+\varepsilon)\cos\varepsilon'$ and has a pole with real part $|a^*|\sin(\theta-\varepsilon')$. Hence $|a^*|\sin(\theta-\varepsilon')\le(c+\varepsilon)\cos\varepsilon'$, and letting $\varepsilon'$ and $\varepsilon$ tend to $0$ gives $\im a^*\le c$. The conjugate $\bar a^*$ has the same $|\im a|$, which proves (iii).
+
+For the formula, let $\tau^*=\sup_\gamma|\im a_\gamma|$. By (iii) $\Rightarrow$ (i) the $\limsup$ is at most $\tau^*$. If it were less than some $c\in[0,\tau^*)$, then (i) would hold with this $c$, $W$ being continuous on the line, and (iii) would give $\tau^*\le c$. If $\tau^*=0$, then RH holds and $y\mapsto W(t+iy)=\sum_\gamma e^{-ta_\gamma}e^{-iya_\gamma}$ is a nonzero absolutely convergent almost periodic function, with mean square $\sum m_\gamma^2e^{-2ta_\gamma}>0$ over the distinct $a_\gamma$, so it does not tend to $0$ and the $\limsup$ is $0$. Boundedness is (i) with $c=0$, and $e^{o(|y|)}$ is (ii) with $c=0$; both give $\tau^*=0$, that is RH.
+\end{proof}
+
+So the zeros can be read off one vertical line: a bound of exponential type $c$ for $y\mapsto W(t+iy)$ is the same as the region $|\beta-\frac12|\le c/(2|\tau|)$ for every zero, and type zero is RH.
+
+\begin{proposition}[order from a zero free region]\label{df3:prop:order}
+Let $t>0$, $0<\eta\le1$ and $C>0$, and suppose that every zero $\rho=\beta+i\tau$ with $\tau>0$ has $|\beta-\frac12|\le C\tau^{-\eta}$. Then $W(t+iy)=O\bigl(e^{K|y|^{2/(1+\eta)}}\bigr)$ with $K=K(t,\eta,C)$, so $y\mapsto W(t+iy)$ has order at most $2/(1+\eta)$.
+\end{proposition}
+
+\begin{proof}
+With $\gamma=\tau-i\delta$, $\delta=\beta-\frac12$, one has $a_\gamma=\tau^2-\delta^2-2i\tau\delta$ and $|e^{-(t+iy)a_\gamma}|=e^{-t(\tau^2-\delta^2)-2y\tau\delta}\le e^{t/4}e^{-t\tau^2+2C|y|\tau^{1-\eta}}$. For $\eta=1$ this is the first part of the proof of Theorem~\ref{df3:thm:vertical} with $c=2C$. For $\eta<1$, Young's inequality with the exponents $2/(1-\eta)$ and $2/(1+\eta)$ gives $2C|y|\tau^{1-\eta}\le\frac t2\tau^2+K|y|^{2/(1+\eta)}$, so $|W(t+iy)|\le e^{t/4+K|y|^{2/(1+\eta)}}\sum_\gamma e^{-t\tau^2/2}$.
+\end{proof}
+
+\begin{remark}[the prime side on a vertical line]\label{df3:rem:primeside}
+The three terms of \eqref{eq:ch2:Warith} are analytic in $t$ on the right half plane, the prime sum converging locally uniformly there because $|e^{-(\log n)^2/4z}|=e^{-(\log n)^2\re z/4|z|^2}$. So for $\re z>0$
+\[
+W(z)=e^{z/4}+\frac1{4\pi}\int_{\R}e^{-r^2z}m(r)\,dr-P(z),\qquad P(z)=\frac1{2\sqrt{\pi z}}\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}e^{-(\log n)^2/4z},
+\]
+with the principal square root. On $\re z=t$ the first two terms are bounded by $e^{t/4}$ and $\frac1{4\pi}\int e^{-r^2t}|m(r)|\,dr$. By Theorem~\ref{df3:thm:vertical}, RH holds if and only if $P(t+iy)=e^{o(|y|)}$ for one $t>0$, and for $c\ge0$ a bound $|P(t+iy)|\ll e^{c|y|}$ holds if and only if $2|\tau||\beta-\frac12|\le c$ for every zero. With $z=t+iy$, $e^{-(\log n)^2/4z}=e^{-t(\log n)^2/4|z|^2}e^{iy(\log n)^2/4|z|^2}$: $P(t+iy)$ is a prime sum with a Gaussian window and a quadratic phase in $\log n$. The moduli of its terms are largest near $\log n=|z|^2/t$, and their sum is $e^{|z|^2/4t}$ up to a power of $|z|$: the bound obtained by taking absolute values has order two in $y$, and evaluating $P(t+iy)$ needs prime powers up to $\exp(Cy^2/t)$. An off line pair at height $T$ and distance $\delta$ from the line dominates $W(t+iy)$ only once $|y|$ is of order $tT/(2\delta)$ or larger, which above the height $3\cdot10^{12}$ of \cite{PT21} is out of reach of computation (heuristic). A proof along this line needs cancellation in a prime sum with a quadratic phase, strong enough to bring the order from two down to type zero. By Proposition~\ref{df3:prop:order} a region $|\beta-\frac12|\le C\tau^{-\eta}$ gives order at most $2/(1+\eta)$; the converse, which would turn a bound of order below two into such a region, is not proved here. These statements reformulate RH and the zero free regions; they do not weaken them.
+\end{remark}
+
+\section{The level $\sigma$ and an off line zero}\label{df3:sec:descent}
+
+For $\sigma>\frac12$ put $b_\sigma=\frac{\xi'}\xi(\sigma)$ and
+\[
+u_\sigma(r)=\frac1\pi\Bigl[\re\frac{\xi'}\xi(\sigma+ir)-\frac{\xi'}\xi(\sigma)\Bigr],\qquad r\in\mathbb R.
+\]
+In the notation of Theorem~\ref{thm:dbeta:minall}, $u_\sigma=(v_\sigma-b_\sigma)/\pi$. Write a zero as $\rho=\frac12+\delta+iT$ with $T>0$ and $\delta$ real, $|\delta|<\frac12$, so that $\gamma=T-i\delta$, and put $h=\sigma-\frac12-\delta$ and $P_h(v)=h/(h^2+v^2)$. Since $\re\frac{\xi'}\xi(s)=\sum_\rho\re\frac1{s-\rho}$,
+\[
+\pi u_\sigma(r)=\sum_\rho\bigl[P_h(r-T)-P_h(T)\bigr],
+\]
+an absolutely convergent sum over all zeros, because $P_h(v)=O(h/v^2)$. The function $u_\sigma$ is even in $r$. Under RH it is the Poisson smoothing of $\sum_\gamma\delta_\gamma$ at width $\sigma-\frac12$, less a constant that tends to $0$ with $\sigma-\frac12$.
+
+\begin{proposition}[an off line zero makes the density negative]\label{df3:prop:negative}
+Let $\rho=\beta+iT$ be a zero with $\beta=\frac12+\delta$, $0<\delta<\frac12$, and let $\frac12<\sigma<\beta$. The pair $\rho$, $1-\bar\rho$ contributes to $\pi u_\sigma(T)$ the amount
+\[
+\frac1{\sigma+\beta-1}-\frac1{\beta-\sigma}=-\frac{2\sigma-1}{(\beta-\sigma)(\sigma+\beta-1)}\ \le\ -\frac{2\sigma-1}{\delta^2}.
+\]
+Hence $u_\sigma(T)<0$ whenever the other terms of $\pi u_\sigma(T)$ are smaller than this in absolute value.
+\end{proposition}
+
+\begin{proof}
+At $r=T$ the two kernels have $v=0$ and give $1/(\sigma-\beta)$ and $1/(\sigma-1+\beta)$. The two numbers $\beta-\sigma$ and $\sigma+\beta-1$ are positive with sum $2\delta$, so their product is at most $\delta^2$ by the arithmetic and geometric mean inequality. The terms $-P_h(T)$ are of order $h/T^2$.
+\end{proof}
+
+The other zeros contribute about $(\sigma-\frac12)\sum_{\gamma'}(T-\gamma')^{-2}$ to $\pi u_\sigma(T)$ at $r=T$, which is of order $(\sigma-\frac12)(\log T)^2$ unless an on line zero lies very close to $T$. This is a heuristic and not a theorem.
+
+\begin{theorem}[descent criterion]\label{df3:thm:descent}
+\begin{enumerate}
+\item[(a)] If $u_\sigma\ge0$ for every $\sigma>\frac12$, then RH holds.
+\item[(b)] (Lagarias \cite{Lagarias}, Garunk\v{s}tis \cite{Garunkstis02}.) Under RH, $u_\sigma\ge0$ for every $\sigma>\frac12$; and unconditionally for every $\sigma>10$, and for every $\sigma>a$ whenever $\zeta$ has no zeros in $\re s>a$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of (a)]
+Suppose $\rho_0=\frac12+\delta+iT$ is a zero with $\delta>0$ (a zero with $\delta<0$ is replaced by $1-\bar\rho_0$) and multiplicity $m$. Near $\rho_0$, $\re\frac{\xi'}\xi(s)=m\re\frac1{s-\rho_0}+\re H(s)$ with $H$ analytic. At $s=\sigma+iT$ this is $-m/(\beta_0-\sigma)+O(1)$ for $\sigma<\beta_0=\frac12+\delta$, which tends to $-\infty$ as $\sigma\uparrow\beta_0$, while $\frac{\xi'}\xi(\sigma)$ stays bounded since $\xi$ has no real zero. So $u_\sigma(T)<0$ for $\sigma$ close to $\beta_0$, and $\frac12<\sigma<\beta_0$.
+\end{proof}
+
+Part (a) is the same two line argument as the one in Section~\ref{yo:sec:path}, and part (b) is the statement that the book records after Theorem~\ref{thm:dbeta:minall}, whose part (vi) gives the strict form and the case of the two $L$ functions; see also Remark~\ref{yo:rem:laguerre}. % CHECK REF: Lagarias 1999 for every sigma > 1/2 under RH, as the book cites it (basepoint), to be checked against the paper before release
+
+The proof of (a) also gives a finite form: if $u_\sigma\ge0$ for every $\sigma\in(\sigma_0,1)$, with $\sigma_0\ge\frac12$, then $\zeta$ has no zero with real part above $\sigma_0$, since every zero has real part below $1$.
+
+\begin{remark}[the descent as monotonicity of a characteristic function]\label{df3:rem:esscher}
+Let $V_\alpha$ be the Esscher tilt of the P\'olya variable at the basepoint $\alpha$ (Section~\ref{bp:sec:mellin}), so that $E\,e^{irV_\alpha}=\xi(\alpha+ir)/\xi(\alpha)$. Then $\pi u_\alpha(r)=\partial_\alpha\log|E\,e^{irV_\alpha}|$, so the statement that $u_\alpha\ge0$ for every $\alpha>\frac12$ says that the modulus of the characteristic function of $V_\alpha$ is nondecreasing in $\alpha$ at every $r$; by Theorem~\ref{df3:thm:descent} it is equivalent to RH, and Theorem~\ref{thm:dbeta:minall}(vi) gives the strict form for $\frac12<\alpha<1$. Write $m=M'/M$ for the logarithmic derivative of the moment generating function $M$ of an even law $U$ with entire $M$.
+(a) If $\re m(h+ir)\ge m(h)$ for all $h>0$ and real $r$, then every zero of $E\,e^{izU}$ is real: a nonreal zero gives a zero $h_0+ir_0$ of $M$ with $h_0>0$, after reflection, and $\re m(h+ir_0)\to-\infty$ as $h\uparrow h_0$, while $m$ is bounded on $[0,h_0]$ because $M>0$ on the real axis. For the P\'olya law this is the proof of (a).
+(b) The inequality holds, with equality, for a centred Gaussian, and for the law $T_\lambda$ on $\{-1,0,1\}$ with weights proportional to $(1,\lambda,1)$ exactly when $0\le\lambda\le2$. Here $M(w)=(2\cosh w+\lambda)/(2+\lambda)$. For $\lambda\le2$ write $\lambda=-2\cos\theta$ with $\frac\pi2\le\theta\le\pi$; then $2\cosh w+\lambda=4\sinh\frac{w+i\theta}2\sinh\frac{w-i\theta}2$, so $\re m(h+ir)=\frac12[g(r+\theta)+g(r-\theta)]$ and $m(h)=g(\theta)$, where $g(\alpha)=G(\cos\alpha)$ and $G(c)=\sinh h/(\cosh h-c)$. Since $G$ is convex and increasing on $[-1,1]$ and $\cos\theta\le0$, Jensen's inequality gives $\re m(h+ir)\ge G(\cos r\cos\theta)\ge G(\cos\theta)=m(h)$. For $\lambda>2$ the zeros of $M$ are not imaginary and (a) applies. As $m$ is additive over independent summands and the inequality passes to limits of the partial sums, it holds for every $U=bZ+\sum_kc_kU_k$ with $Z$ standard normal, independent $U_k$ of law $T_{\lambda_k}$, $0\le\lambda_k\le2$, and $\sum_kc_k^2<\infty$; the case $\lambda_k=0$ is a fair sign. The P\'olya law is not of this form: a factor with $c_k>0$ has a characteristic function that vanishes on an infinite arithmetic progression, which Proposition~\ref{fm:prop:indecomp} excludes.
+(c) Real zeros alone do not give the inequality. The Maxwell law of Remark~\ref{fm:rem:blind}, with density $u^2e^{-u^2/2}/\sqrt{2\pi}$, has $M(w)=(1+w^2)e^{w^2/2}$ and $m(w)=w+2w/(1+w^2)$; its characteristic function $(1-z^2)e^{-z^2/2}$ vanishes only at $\pm1$, yet $\re m(h+ir)-m(h)\to-2h/(1+h^2)<0$ as $r\to\infty$.
+(d) For small $r$, $\re m(h+ir)-m(h)=-\frac{r^2}2m''(h)+O(r^4)$, so for the P\'olya law the inequality near $r=0$ reduces to $(\log\xi)'''(\alpha)\le0$, the single spin inequality of Griffiths, Hurst and Sherman, which Newman proved for every $\alpha\ge\frac12$ \cite{Newman91} (Section~\ref{fm:sec:polyanec}).
+(e) Let $U'$ be an independent copy of $U$, tilt both by $e^{hu}$, and put $V=U+U'$, $W=U-U'$. The product tilt is $e^{hV}$ and $|M(h+ir)/M(h)|^2=E_h\cos rW$, so differentiation in $h$ gives
+\[
+2\Bigl|\frac{M(h+ir)}{M(h)}\Bigr|^2\bigl(\re m(h+ir)-m(h)\bigr)=\mathrm{Cov}_h(\cos rW,V).
+\]
+So the inequality is a correlation inequality for the duplicated variables $(V,W)$ with which Ellis, Monroe and Newman prove the GHS inequality \cite{EMN76}.
+\end{remark}
+
+\section{A Heath and Sudderth outline}\label{df3:sec:hs}
+
+Heath and Sudderth \cite{HS76} prove de Finetti's theorem with an urn. The steps below are an outline of how this could be run at a level $\sigma$, with $S_N$ built from the function $W_\sigma(t)$ of the level (the heat trace of $\xi$ at level $\sigma$, for $\sigma=\frac12$ the trace $W$ above) and $F^\sigma_N$ the finite mixing measure of Proposition~\ref{prop:ch12:gammasmooth} for it. It is an outline and not a proof of RH.
+
+\begin{enumerate}
+\item[Step 1.] The urn at size $N$. Let $S_N$ have the distribution $F^\sigma_N$ and, given $S_N=s$, let $(X_1,\dots,X_N)$ be uniform on $\{x\ge0:\sum x_i=s\}$. The marginal survival given $S_N$ is $(1-x/S_N)_+^{N-1}$, the Williamson kernel, so the variable $R$ of Theorem~\ref{df3:thm:dF}(b) is the sum itself.
+\item[Step 2.] Consistency. $S_N\overset d=S_{N+1}B_N$ with $B_N\sim\mathrm{Beta}(N,1)$ independent. This follows from the formulas, and positivity propagates downward: if $F^\sigma_{N+1}$ is a probability then so is $F^\sigma_N$.
+\item[Step 3.] The tail. Under RH, $N/S_N$ converges almost surely to the tail variable $A$, and given $A$ the $X_i$ are independent exponentials of rate $A$.
+\item[Step 4.] Large $\sigma$. For $\zeta$ at $\alpha>1$ the $2\sin^2$ lemma gives $u_\alpha\ge0$ and the construction of Proposition~\ref{prop:ch12:primesample}. For $\xi$ at $\sigma\ge1$ the inequality $u_\sigma\ge0$ is Garunk\v{s}tis's theorem of Theorem~\ref{df3:thm:descent}(b) and Proposition~\ref{bp:prop:valpha}.
+\item[Step 5.] Descent. Show that $u_\sigma\ge0$ persists as $\sigma$ decreases from $1$ to $\frac12$. If it holds for every $\sigma>\frac12$ then RH holds, by Theorem~\ref{df3:thm:descent}(a).
+\item[Step 6.] The limit. Assuming RH, exchangeable laws are closed under weak limits and $u_\sigma\to\sum_\gamma\delta_\gamma$ as $\sigma\downarrow\frac12$, so the limit sequence at the centre is exchangeable with mixing measure the Thorin measure, as in Theorem~\ref{df3:thm:main}.
+\end{enumerate}
+
+A proof of RH in the style of Heath and Sudderth would need a real urn at the centre, a finite population with positive weights whose sum law is $F^{1/2}_N$ for each $N$. The primes give one for $\sigma>1$. At the centre the compensator $\sum\Lambda(m)m^{-1/2}$ diverges and is replaced by the pole and gamma terms, and the urn acquires negative weights, which is the signed L\'evy measure of Nakamura \cite{Nakamura15}. Finding a positive urn at the centre that does not list the zeros is the missing step. Section~\ref{df3:sec:tight} replaces positivity of every $F^{1/2}_N$ by the weaker looking condition $\sup_N\|\mu_N\|<\infty$, but by Theorem~\ref{df3:thm:tight} the two conditions are equivalent, and both are RH.
+
+\section{What is proved, what is heuristic}\label{df3:sec:summary}
+
+Proved: the criterion of Theorem~\ref{df3:thm:main}, with its full cycle of implications; the Hermite form of the rungs, the nesting of the rungs on a half line, the finite mixing measure of Proposition~\ref{prop:ch12:gammasmooth} and the form of Corollary~\ref{cor:ch12:exch} at a fixed $t_0$; the nonnegative rung kernel of Lemma~\ref{lem:ch12:rungker} and the construction from the primes at level $\alpha>1$; the exact modulus and phase of one term (Lemma~\ref{df3:lem:term}), the upper bounds for the first failing order of Theorems~\ref{df3:thm:iso} and~\ref{df3:thm:boost} under local hypotheses at the zero, the failure along rays (Proposition~\ref{df3:prop:rays}), the two sided inequality of Proposition~\ref{df3:prop:mellin} and the region of Corollary~\ref{df3:cor:region}; the variation of one atom, the monotone variation of the finite mixing measures and its bound below the verified height, and the exact exponent with the bounded variation criterion (Lemmas~\ref{df3:lem:var} and~\ref{df3:lem:mono}, Proposition~\ref{df3:prop:var}, Theorem~\ref{df3:thm:tight}); the theorems on the heat trace at complex time (Theorems~\ref{df3:thm:cxrays} and~\ref{df3:thm:vertical}) and the order bound of Proposition~\ref{df3:prop:order}; and part (a) of Theorem~\ref{df3:thm:descent} with its finite form. Conditional: a failing rung of order at most $k_0+W$ with no local hypothesis (Proposition~\ref{df3:prop:os}), on the one sided power sum statement (OS). Heuristic: the constant $\frac\pi4$ of Remark~\ref{rem:ch12:detect}, the sharpness of the upper bounds (no lower bound on the first failing order is proved), and the size of the remaining zeros at an off line ordinate, and the height $tT/(2\delta)$ at which an off line zero dominates the heat trace on a vertical line (Remark~\ref{df3:rem:primeside}). Equivalent to RH: the positivity of every finite mixing measure at a fixed $t_0$ (Corollary~\ref{cor:ch12:exch}), the items (ii) to (iv) of the criterion, boundedness in variation of the finite mixing measures at a fixed $t_0$, boundedness of $W$ on the rays near the imaginary axis or on one vertical line, the bound $P(t+iy)=e^{o(|y|)}$ for the prime sum at complex time, and the statement that $u_\sigma\ge0$ for every $\sigma>\frac12$, in the form that part (a) gives RH from it and Lagarias's theorem gives it from RH.

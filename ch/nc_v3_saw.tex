@@ -30,7 +30,19 @@ For $n$ uniform on $[1,x]$, $\{x/n\}\le t$ with $\lfloor x/n\rfloor=m$ means $x/
 \[
 F(t)=\sum_{m\ge1}\Bigl(\frac1m-\frac1{m+t}\Bigr)=\psi_\Gamma(1+t)+\gamma,\qquad F'(t)=\sum_{m\ge1}\frac1{(m+t)^2},\qquad0\le t<1,
 \]
-with mean $1-\gamma$ and not $\tfrac12$ (proved). With weights $\Lambda(n)$ the same holds by the prime number theorem (the mean is due to de la Vall\'ee Poussin). The error in the whole law, as the count $J_t$ with weights $\Lambda(n)/x$ (not $\Lambda(n)/\psi(x)$), has an explicit formula, with weights at the zeros given by the Hurwitz zeta function $\zeta(s,a)=\sum_{k\ge0}(k+a)^{-s}$.
+with mean $1-\gamma$ and not $\tfrac12$ (proved). With weights $\Lambda(n)$, and with other weights, the same holds by Proposition~\ref{sw:prop:urnlaw}, which rests on the prime number theorem (the mean $1-\gamma$ for the unweighted primes is due to de la Vall\'ee Poussin \cite{dlVP98}; the law is the same computation). The error in the whole law, as the count $J_t$ with weights $\Lambda(n)/x$ (not $\Lambda(n)/\psi(x)$), has an explicit formula, with weights at the zeros given by the Hurwitz zeta function $\zeta(s,a)=\sum_{k\ge0}(k+a)^{-s}$.
+
+\begin{proposition}[The sawtooth over a weighted urn]\label{sw:prop:urnlaw}
+Let $w\ge0$ on the positive integers with $W(u)=\sum_{n\le u}w(n)$ regularly varying of index $1$ (for instance $W(u)\sim cu$ with $c>0$). Put
+\[
+L_y=\frac1{W(y)}\sum_{n\le y}w(n)\,\delta_{\{y/n\}},\qquad G(t)=\psi_\Gamma(1+t)+\gamma=\sum_{k\ge1}\Bigl(\frac1k-\frac1{k+t}\Bigr)\quad(0\le t\le1).
+\]
+Then $\sup_{0\le t\le1}|L_y([0,t])-G(t)|\to0$ as $y\to\infty$, and the mean of $L_y$ tends to $1-\gamma$. This applies to $w=\Lambda$; to $w=\Lambda(1-\chi_K)$ for an imaginary quadratic field $K$; to $w=\Lambda\,\mathbb 1\{n\equiv a\bmod q\}$ with $\gcd(a,q)=1$; to $w=\mathbb 1\{n\equiv1\bmod q\}\Lambda(1-\psi_d)$ when $\psi_d\chi$ is nonprincipal for every character $\chi\bmod q$; and to $w=\mathbb 1_{\text{prime}}$.
+\end{proposition}
+
+\begin{proof}
+By regular variation $W(by)-W(ay)=(b-a)W(y)+o(W(y))$ for fixed $0\le a<b\le1$, so $\sum_{n\le y}w(n)F(n/y)=W(y)\int_0^1F+o(W(y))$ for every step function $F$ on $[0,1]$, and, by sandwiching (here $w\ge0$ is used), for every Riemann integrable $F$. The function $F_t(v)=\mathbb 1\{\{1/v\}\le t\}$, $F_t(0)=0$, is bounded with countably many discontinuities, so it is Riemann integrable, and $\int_0^1F_t=\sum_{k\ge1}(\frac1k-\frac1{k+t})=G(t)$. This gives $L_y([0,t])\to G(t)$ for each $t$; since $G$ is continuous and nondecreasing the convergence is uniform. The mean is $\int_0^1(1-L_y([0,t]))\,dt\to1-\int_0^1G=1-\gamma$. The hypotheses on the listed weights are the prime number theorem, its versions for $\chi_K$, for progressions and for $\psi_d\chi$, and $\pi(u)\sim u/\log u$.
+\end{proof}
 
 \begin{theorem}[The law of the sawtooth over the primes]\label{sw:thm:hurwitz}
 For $0<t\le1$ let $J_t(x)=\sum_{n\le x,\ \{x/n\}\le t}\Lambda(n)$. For $\Re s>1$,
@@ -49,6 +61,61 @@ The indicator of $\{y\}\le t$ has Mellin transform $s^{-1}\sum_{m\ge1}(m^{-s}-(m
 \end{proof}
 
 At $t=1$, $\zeta(\rho,2)=-1$ and this is the classical explicit formula for $\psi(x)-x$. Since $\int_1^2\zeta(s,a)\,da=1/(s-1)$ by telescoping, $\int_0^1I_t(\rho)\,dt=-1/(\rho(\rho-1))$, and $\int_0^1J_t\,dt=H$. The weights $\zeta(\rho,1+t)/\rho$ have modulus at least $|\rho|^{-1}$ at $t=1$ and $t=\frac12$ (where $\zeta(\rho,\frac32)=-2^\rho$), so are not absolutely summable, whereas $1/(\rho(\rho-1))$ is; this is why the first moment obeys a clean bound and the distribution function need not. At $\log x=11$, $\sigma=0.02$, $t=0.5$, the windowed discrepancy is $-0.280947$ from the primes and $-0.280940$ from $300$ zeros (computed, to the quadrature accuracy $10^{-4}$).
+
+Proposition~\ref{sw:prop:urnlaw} gives the limit; the next statement concerns the rate. Let $L_y=\psi(y)^{-1}\sum_{n\le y}\Lambda(n)\delta_{\{y/n\}}$, $m(y)$ its mean and $D(y)=\sup_{0\le t\le1}|L_y([0,t])-G(t)|$, with $G$ as in Proposition~\ref{sw:prop:urnlaw}. The mean is already controlled by Proposition~\ref{sw:prop:floor}, since $\psi(y)\,m(y)=\sum_{n\le y}\Lambda(n)\{y/n\}$ is the sawtooth sum behind $H$; so for $0<\eta\le\frac12$, $|m(y)-(1-\gamma)|\ll_\epsilon y^{-\eta+\epsilon}$ for every $\epsilon>0$ if and only if $\zeta(s)\ne0$ for $\Re s>1-\eta$ (the sentence after Proposition~\ref{sw:prop:floor}, with the Mellin value of Remark~\ref{sw:rem:mellin}). The distribution function is not needed for this, and it is the following that it adds.
+
+\begin{proposition}[Rates for the sawtooth law over the primes]\label{sw:prop:rates}
+With the notation above and $0<\eta\le\frac12$:
+\begin{enumerate}
+\item $|m(y)-(1-\gamma)|\le D(y)$. Hence $D(y)\ll_\epsilon y^{-\eta+\epsilon}$ for every $\epsilon>0$ implies $\zeta(s)\ne0$ for $\Re s>1-\eta$.
+\item If $\zeta(s)\ne0$ for $\Re s>1-\eta$, then $D(y)\ll_\epsilon y^{-\eta/(1+\eta)+\epsilon}$. In particular, under RH, $D(y)\ll_\epsilon y^{-1/3+\epsilon}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $m(y)-(1-\gamma)=-\int_0^1(L_y([0,t])-G(t))\,dt$, and the half plane follows from the equivalence for the mean quoted above. (2) $\psi(y)L_y([0,t))=\sum_{k\ge1}(\psi(y/k)-\psi(y/(k+t)))$. Split at $k=K$: the terms $k\le K$ equal $y\sum_{k\le K}(\frac1k-\frac1{k+t})+O(y^{1-\eta+\epsilon}K^\eta)$, and the terms $k>K$, like $y\sum_{k>K}(\frac1k-\frac1{k+t})$, are $O(y/K)$ (the intervals $(y/(k+t),y/k]$ are disjoint and lie in $(0,y/K]$). Take $K=y^{\eta/(1+\eta)}$, use $\psi(y)=y+O(y^{1-\eta+\epsilon})$, and pass from $[0,t)$ to $[0,t]$ by continuity of $G$.
+\end{proof}
+
+It is not known whether RH gives $D(y)\ll y^{-1/2+\epsilon}$: the explicit formula carries the weights $\zeta(\rho,1+t)/\rho$, which are not absolutely summable, as noted above.
+
+\begin{remark}[Twisted weights]\label{sw:rem:twistrate}
+For the weights $\Lambda(1-\chi_K)$ the transform in Theorem~\ref{sw:thm:hurwitz} has $-\zeta'/\zeta$ replaced by $-\zeta'/\zeta+L'/L(\cdot,\chi_K)$. A rate in the mean, or in $D(y)$, then shows only that $\zeta(s)/L(s,\chi_K)$ has neither zeros nor poles in $\Re s>1-\eta$ (the zeros of $\zeta$ and of $L(\cdot,\chi_K)$ there have equal multiplicities), except that a rate in the mean does not exclude a zero of $L(\cdot,\chi_K)$ alone at which $\zeta(\rho)=\gamma+1/(\rho-1)$, by Proposition~\ref{sw:prop:smooth}, not that either function is free of zeros. The equivalence with a zero free half plane holds for the untwisted weight $\Lambda$ only.
+\end{remark}
+
+Smoothing on the logarithmic scale with a variance proportional to $\log X$, the device of Lemma~3.5 of \cite{OAI26erh}, turns the mean of Proposition~\ref{sw:prop:urnlaw} into an explicit formula with a power saving remainder. Let $K$ be an imaginary quadratic field, $\Lambda_K=\Lambda(1-\chi_K)$, $\psi_K(y)=\sum_{n\le y}\Lambda_K(n)$, $\Phi_K(s)=-\frac{\zeta'}{\zeta}(s)+\frac{L'}{L}(s,\chi_K)=\sum_n\Lambda_K(n)n^{-s}$, and
+\[
+E_K(y)=\sum_{n\le y}\Lambda_K(n)\Bigl(\Bigl\{\frac yn\Bigr\}-(1-\gamma)\Bigr),\qquad B(s)=\frac\gamma s-\frac1s\Bigl(\zeta(s)-\frac1{s-1}\Bigr).
+\]
+Then $E_K(y)/\psi_K(y)$ is the mean of the measure $L_y$ of Proposition~\ref{sw:prop:urnlaw} for $w=\Lambda_K$, minus $1-\gamma$. Since $\{x\}-(1-\gamma)=\gamma-(1-\{x\})$, Remark~\ref{sw:rem:mellin} gives $\int_1^\infty E_K(y)y^{-s-1}\,dy=\Phi_K(s)B(s)$ for $\Re s>1$. The function $B$ vanishes at $s=1$ and has a single pole, at $s=0$, with residue $\gamma-\frac12$.
+
+\begin{proposition}[The sawtooth mean under Gaussian smoothing]\label{sw:prop:smooth}
+For $X>1$, $T=\log X$ and $0<\kappa<\frac45$ put
+\[
+\widetilde E_\kappa(X)=\int_{-\infty}^{\infty}\frac{E_K(Xe^v)}{Xe^v}\,\frac{e^{-v^2/(2\kappa T)}}{\sqrt{2\pi\kappa T}}\,dv .
+\]
+For a nontrivial zero $\rho=\beta+i\tau$ of $\zeta(s)L(s,\chi_K)$, with multiplicities $m_\zeta(\rho)$ and $m_L(\rho)$ as a zero of $\zeta$ and of $L(\cdot,\chi_K)$, put
+\[
+a_\rho=\bigl(m_L(\rho)-m_\zeta(\rho)\bigr)B(\rho),\qquad\lambda_\rho=(\rho-1)+\tfrac\kappa2(\rho-1)^2,\qquad\Re\lambda_\rho=\beta-1+\tfrac\kappa2\bigl((1-\beta)^2-\tau^2\bigr).
+\]
+\begin{enumerate}
+\item[(i)] $\widetilde E_\kappa(X)=\sum_\rho a_\rho X^{\lambda_\rho}+\bigl(\gamma-\tfrac12\bigr)\Phi_K(0)\,X^{-1+\kappa/2}+O_{\kappa,K}\bigl(X^{-3/2+9\kappa/8}\bigr)$, the sum over distinct zeros converging absolutely.
+\item[(ii)] If $\zeta$ and $L(\cdot,\chi_K)$ satisfy the Riemann hypothesis, then $\widetilde E_\kappa(X)\ll_{\kappa,K}X^{-\frac12-\frac\kappa2(\tau_1^2-\frac14)}+X^{-1+\kappa/2}$, where $\tau_1$ is the least $|\tau|$ over the zeros with $a_\rho\ne0$.
+\item[(iii)] If a zero $\rho^*=\beta^*+i\tau^*$ with $a_{\rho^*}\ne0$ has $\beta^*>\frac12$ and $\kappa\bigl((\tau^*)^2-(1-\beta^*)^2\bigr)<2\beta^*-1$, then $\limsup_{X\to\infty}X^{1/2}|\widetilde E_\kappa(X)|=\infty$.
+\end{enumerate}
+At a zero of $\zeta$ that is not a zero of $L(\cdot,\chi_K)$, $a_\rho=-m_\zeta(\rho)\frac{\gamma\rho+1-\gamma}{\rho(\rho-1)}\ne0$; at a zero of $L(\cdot,\chi_K)$ that is not a zero of $\zeta$, $a_\rho=0$ exactly when $\zeta(\rho)=\gamma+\frac1{\rho-1}$.
+\end{proposition}
+
+\begin{proof}
+(i) Inverting against the Gaussian as in the proof of Theorem~\ref{sw:thm:hurwitz} gives $\widetilde E_\kappa(X)=\frac1{2\pi i}\int_{(2)}\Phi_K(s)B(s)X^{s-1}e^{\kappa T(s-1)^2/2}\,ds$, and at $s=\sigma+it$ the factor $X^{s-1}e^{\kappa T(s-1)^2/2}$ has modulus $X^{\sigma-1+\kappa((\sigma-1)^2-t^2)/2}$. Since $\Phi_K$ and $B$ grow at most polynomially in $|t|$ on $-\frac12\le\sigma\le2$, along horizontal segments at heights kept away from the ordinates of the zeros \cite{Davenport}, the line of integration moves to $\Re s=-\frac12$. In $-\frac12<\Re s<2$ the integrand is regular at $s=1$, where the simple pole of $\Phi_K$ meets $B(1)=0$. At a nontrivial zero $\Phi_K$ has a simple pole with residue $m_L(\rho)-m_\zeta(\rho)$, which gives $a_\rho X^{\lambda_\rho}$. At $s=0$ the function $\Phi_K$ is regular, because $\zeta(0)=-\frac12$, $L(0,\chi_K)\ne0$, and the trivial zeros of $\zeta$ and of $L(\cdot,\chi_K)$ lie at the negative even and the negative odd integers; the residue is $(\gamma-\frac12)\Phi_K(0)X^{-1+\kappa/2}$. On $\Re s=-\frac12$ the integrand is at most $X^{-3/2+9\kappa/8}e^{-\kappa Tt^2/2}$ times a polynomial in $|t|$. The contour stops there, since the Gaussian factor grows to the left.
+
+(ii) Under the hypothesis $|X^{\lambda_\rho}|=X^{-1/2+\kappa/8}e^{-\kappa T\tau^2/2}$, so the sum in (i) is $X^{-\frac12-\frac\kappa2(\tau_1^2-\frac14)}$ times at most $\sum_\rho|a_\rho|e^{-\kappa(\tau^2-\tau_1^2)/2}<\infty$ for $X\ge e$; and $\kappa<\frac45$ makes the remainder in (i) $O(X^{-1+\kappa/2})$.
+
+(iii) The condition on $\kappa$ says $\Re\lambda_{\rho^*}>-\frac12$. Since $\Re\lambda_\rho\le\beta-1-\kappa\tau^2/4$ when $\tau^2\ge2$, the maximum $f$ of $\Re\lambda_\rho$ over the zeros with $a_\rho\ne0$ is attained at finitely many zeros, with a gap $\epsilon>0$ to the others, and $f\ge\Re\lambda_{\rho^*}>-\frac12$. As $\lambda_\rho-\lambda_{\rho'}=(\rho-\rho')\bigl(1+\frac\kappa2(\rho+\rho'-2)\bigr)$ and $\Re(\rho+\rho'-2)>-2>-2/\kappa$, the $\lambda_\rho$ are distinct. So the zeros attaining $f$ contribute $X^fP(T)$, where $P(T)=\sum a_\rho e^{iT\operatorname{Im}\lambda_\rho}$ has distinct frequencies and nonzero coefficients, hence mean square $\sum|a_\rho|^2>0$ and $\limsup_{T\to\infty}|P(T)|>0$. The other zeros contribute $O(X^{f-\epsilon})$, and the remaining terms of (i) are $O(X^{-1+\kappa/2})$ with $-1+\frac\kappa2<-\frac12<f$.
+\end{proof}
+
+\begin{remark}[Smoothing and the Riemann hypothesis]\label{sw:rem:smoothrh}
+The proof applies to the weight $\Lambda$, with $\Phi_K$ replaced by $-\zeta'/\zeta$, so $\Phi_K(0)$ by $-\log2\pi$, $a_\rho=-m(\rho)B(\rho)\ne0$ at every zero, and $\tau_1=14.1347\ldots$. Hence the Riemann hypothesis gives $\widetilde E_\kappa(X)=O(X^{-1/2})$ for every $0<\kappa<\frac45$; conversely, if $\widetilde E_\kappa(X)=O(X^{-1/2})$ for arbitrarily small $\kappa>0$ then the Riemann hypothesis holds, since an off line zero has a reflection $\rho^*$ with $\beta^*>\frac12$, to which part (iii) applies for every small $\kappa$. For the smoothed mean this reaches the exponent $\frac12$ of the equivalence before Proposition~\ref{sw:prop:rates} with no $\epsilon$. At one fixed $\kappa$ the argument says nothing about zeros with $(\tau^*)^2>(2\beta^*-1)/\kappa+(1-\beta^*)^2$, which are damped below $X^{-1/2}$. Under the Riemann hypothesis and $\kappa(\tau_1^2+\frac34)>1$, that is $\kappa>0.00499$, the term at $s=0$ dominates: $\widetilde E_\kappa(X)\sim-(\gamma-\frac12)\log(2\pi)\,X^{-1+\kappa/2}$, so the zero terms are seen only for $\kappa$ below that value. For $\Lambda_K$ no equivalence follows, because the zeros with $a_\rho=0$ are not detected (Remark~\ref{sw:rem:twistrate}).
+\end{remark}
 
 \subsection{Primes against integers}
 
@@ -107,25 +174,5 @@ Parseval's identity for the absolutely convergent almost periodic series $f$. Co
 \end{proof}
 
 Under RH the root mean square is at least $0.0086$, with equality if all zeros are simple (computed), so $F_0$ is at most $5.4$ root mean squares; from primes over $2\le\log x\le16.1$ the mean square is $7.32\times10^{-5}$ (computed).
-
-\begin{remark}[Cancellation across shells]\label{sw:rem:shells}
-Group the terms of $H$ by $m=\lfloor x/n\rfloor$. The shell $x/(m+1)<n\le x/m$ contributes $h_m(x)=(m+1)[\psi(x/m)-\psi(x/(m+1))]-x[\Pi(x/m)-\Pi(x/(m+1))]$, $\Pi(y)=\sum_{n\le y}\Lambda(n)/n$, with expected value $x(1/m-\log(1+1/m))$ (summing to $\gamma x$). The table gives $h_m(x)$ minus its expected value (computed); the last column is the sum over the nonempty shells $m\le x$, which is $H(x)-\gamma x+\frac12+O(1/x)$, since the expected values of the empty shells $m>x$ add up to $\frac12+O(1/x)$.
-\begin{center}
-\small
-\begin{tabular}{rcccccc}
-\toprule
-$x$ & $\sqrt x$ & $m=1$ & $m=2$ & $m=3$ & $m=4$ & all shells\\
-\midrule
-$10^6+\frac12$ & 1000 & $-434.1$ & $103.6$ & $185.7$ & $100.4$ & $-9.6$\\
-$10^7-\frac12$ & 3162 & $-1528.4$ & $1040.3$ & $583.9$ & $-520.1$ & $-26.4$\\
-\bottomrule
-\end{tabular}
-\end{center}
-Each of the first four shells deviates by a sizeable fraction of $\sqrt x$ and the total is about fifty times smaller: the sharp constant is a cancellation between shells.
-\end{remark}
-
-\begin{remark}[Ramanujan's factorial]\label{sw:rem:ram}
-Ramanujan's approximation $\log n!\approx n\log n-n+\tfrac16\log(8n^3+4n^2+n+\tfrac1{30})+\tfrac12\log\pi$ has error close to $-11/(11520\,n^4)$ ($-9.5\times10^{-16}$ at $n=1000$, computed). So the difficulty of $H=\log\lfloor x\rfloor!-S$ is all in $S$. Finite combinations of dilated log factorials, Chebyshev's and Ramanujan's among them, have no pole at the zeros (Section~\ref{ct:sec:mobius}, Proposition~\ref{lg:prop:blind}).
-\end{remark}
 
 Open: prove $H(x)\ge\gamma x-x^\theta$ for some $\theta<\frac78$; by Proposition~\ref{qt:prop:riesz} this would give a zero free half plane beyond the $\frac78$ theorem.

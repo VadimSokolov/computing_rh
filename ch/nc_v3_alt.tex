@@ -83,32 +83,7 @@ First, what disappears from the proof. Completion is absorbed, since the $d-n\le
 
 Second, what is not claimed. Input Q implies Theorem~\ref{thc:thm:C} (under (U)), but the converse fails, in three ways. (a) Theorem~\ref{thc:thm:C} bounds the Gram determinant at every conjugate separately (Definition~\ref{thc:def:indexcov}), while Input Q bounds the sum over $\sigma$, which is stronger when $e_F>1$, and no hypothesis of Theorem C supplies it. (b) Proposition~\ref{alt:prop:converse} is a statement over $\mathbb Z$ and gives $R'=e_F(N-n)$ independent vectors, not $N-n$ vectors with a sum over conjugates. (c) To apply Theorem C to the saturation $P$ one needs a basis of $P$ with controlled index, and none is supplied. So this route is not equivalent to Theorem C as the book states it. An equivalence would need, in addition, an averaged lower bound for $\operatorname{lv}(P)$ over the conjugates, an $\mathcal O_F$ form of Minkowski's second theorem with its constants (which involve the discriminant), and a basis of $P$ of controlled index. What Proposition~\ref{alt:prop:converse} gives is that, for the saturated lattice and in $\mathbb Z$ form, the bound of Lemma~\ref{alt:lem:quot} loses at most $R'\log(1+R'/4)$. We do not claim a new proof of Theorem C.
 
-\subsection{The lemniscate models}
-
-We test the mechanism on the models of Section~\ref{otc:sec:modular} ($F=\mathbb Q$, $a_n=\mathrm{sl}^{(n)}(0)$, vectors $g_i(z)=\sum_ja_{e_j+4i}z^{e_j}$ with $e_j=1+4j$, weights $e_j!$, $\Lambda=\mathbb Z^N$, so that $\operatorname{lv}(\Lambda)=\sum_j\log e_j!$), with $d$ rows and $N$ columns. The saturation $P$ of the row lattice is computed exactly from the Smith form: $\operatorname{lv}(P)=\log H-2\log g$, where $g$ is the gcd of the maximal minors, which by the Smith form (Cauchy and Binet for the minors of a product, and saturation) is the index of the rows in their saturation.
-
-\begin{center}
-\small
-\begin{tabular}{lrrr}
-\toprule
-model ($d\times N$) & $6\times9$ & $8\times11$ & $5\times10$\\
-\midrule
-$\log H$ & 1121.31 & 2001.64 & 1136.06\\
-$\operatorname{lv}(P)=\log H-2\log g$ & 669.70 & 1046.16 & 859.88\\
-$\operatorname{lv}(\Lambda)$ & 333.34 & 546.71 & 432.67\\
-\midrule
-coordinate complement & 315.75 & 529.12 & 359.03\\
-projected coordinates & 597.31 & 968.86 & 596.93\\
-reduced complement & 669.70 & 1046.16 & 859.66\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-The three bounds are Lemma~\ref{alt:lem:quot} with three choices of $u_j$. The coordinate complement takes for $u_j$ the coordinate vectors $\mathbf e_j$ of the best $N-d$ coordinates and uses $|\pi\mathbf e_j|\le|\mathbf e_j|$; it gives $\operatorname{lv}(P)\ge\sum_{j\in S}\log e_j!$ over the remaining coordinates $S$. Projected coordinates take, among the coordinate vectors, a set of $N-d$ with independent projections found by a greedy choice on $|\pi\mathbf e_j|^2$, with their true projected lengths (the first $N-d$ coordinates give no gain over the coordinate complement). The reduced complement takes a basis of $\pi\Lambda$ reduced by the algorithm of Lenstra, Lenstra and Lov\'asz in exact arithmetic. Its Hadamard defect is $0.00$, $0.00$ and $0.22$ nats, so it recovers $\operatorname{lv}(P)$ exactly in two models and to within a quarter of a nat in the third. The quotient has negative log volume, $\operatorname{lv}(\pi\Lambda)=-336.36$, $-499.45$ and $-427.21$: $P$ is much sparser than $\Lambda$ because the vectors $g_i$ are long, and the useful complement vectors are not the coordinate vectors but their projections, which are short because they are nearly in $P$.
-
-\subsection{Top minor, swap lemma and hybrid identity}
-
-By the Cauchy and Binet formula $H=\det(MWM^T)=\sum_{|S|=d}\det(M_S)^2\prod_{j\in S}w_j$, a sum of positive terms. In the three models the largest term is the top block $S$ of the last $d$ coordinates, and the second largest is $22.83$, $22.72$ and $28.86$ nats below it (computed from all $84$, $165$ and $252$ terms). Integrality gives the Liouville bound $\log|\tau|\ge$ (guaranteed divisibility of $\tau$) for the top minor $\tau=\det M_S$. At the inert primes (those $p\equiv3\pmod 4$) the top minor carries at least $52.9$, $46.4$ and $51.6$ percent of $\log|\tau|$ (trial division to $2\cdot10^6$; in the last two models cofactors of $7.4$ and $12.3$ percent of $\log|\tau|$ remain unfactored), and the Liouville bound with the factorial weights recovers $66.2$, $60.6$ and $66.9$ percent of $\log H$. The cofactor of the top minor, which is not made of inert primes, is about half its size and no divisibility argument reaches it. The outside bound has no such loss: the complement accounts for the cofactor.
+\subsection{The swap lemma}
 
 \begin{lemma}[Swap lemma]\label{alt:lem:swap}
 Let $M$ be a $d\times N$ matrix, $W=\mathrm{diag}(w_j)$ positive, $S$ a set of $d$ columns with $\det M_S\ne0$ and $T_S=\det(M_S)^2\prod_{j\in S}w_j$. Then
@@ -121,47 +96,6 @@ where $S-i+j$ replaces the column $i$ by $j$.
 \begin{proof}
 Write $MWM^T=AA^T+CC^T$ with $A=M_SW_S^{1/2}$ and $C$ the remaining columns scaled likewise. Then $\det(MWM^T)=\det(AA^T)\det(I+XX^T)$ with $X=A^{-1}C$, and $0\le\log\det(I+XX^T)\le\mathrm{tr}\,XX^T$. The entries of $X$ are $(M_S^{-1}M_{\bar S})_{ij}\sqrt{w_j/w_i}$, and by Cramer's rule $(M_S^{-1}M_{\bar S})_{ij}=\det M_{S-i+j}/\det M_S$.
 \end{proof}
-
-So dominance of the top term is certified by $d(N-d)$ minors instead of all $\binom Nd$ terms. In the $6\times9$ and $5\times10$ models the exact swap sums are $1.22083\cdot10^{-10}$ and $2.92998\cdot10^{-13}$, and $\log H-\log T_S$, computed from exact integers, is the same to six digits; the $8\times11$ model gives $1.36424\cdot10^{-10}$ for both.
-
-Next, put the column divisors $\delta_j=\gcd_iM_{ij}$ into the ambient lattice, $\Lambda_{\rm div}=\bigoplus_j\delta_j\mathbb Z$ with the weights $e_j!$, as a stand in for guaranteed divisibility. This raises $\operatorname{lv}(\Lambda)$ by $2\sum_j\log\delta_j=383.5$, $609.4$ and $489.9$ nats, and the reduced complement bound becomes $\operatorname{lv}(P)=807.1$, $1332.1$ and $945.7$ in the three models, with defects $0.008$, $0.016$ and $0.207$; about $30$ percent ($30.4$, $29.9$, $31.1$) of what was index has moved into the volume.
-
-\begin{proposition}[Hybrid identity]\label{alt:prop:hybrid}
-Let the rows of an integral $d\times N$ matrix $M$ over $\mathcal O_F$ be independent, $P$ the saturation of their span in $\Lambda$ and $\mathfrak g$ the ideal generated by the $d\times d$ minors of $M$ in the coordinates of $\Lambda$. Then
-\[
-\sum_\sigma\log H_\sigma=\operatorname{lv}(P)+2\log\mathrm{Nm}\,\mathfrak g,
-\]
-and $v_{\mathfrak l}(\mathfrak g)=\min_Sv_{\mathfrak l}(\det M_S)\ge\min_S\mathrm{trop}_{\mathfrak l}\det M_S$ at every prime ideal.
-\end{proposition}
-
-\begin{proof}
-The index of the row module in its saturation is the product of the invariant factors, which is the ideal of maximal minors (Smith form over the localisations of $\mathcal O_F$), and the covolume of a sublattice is that of the lattice times the norm of the index. The tropical bound is that of \eqref{otc:eq:trop}, applied to each minor.
-\end{proof}
-
-The lower bound therefore has an archimedean half $\operatorname{lv}(P)$, bounded from the outside, and a finite half $\log\mathrm{Nm}\,\mathfrak g$, bounded from the inside by tropical valuations; neither involves a denominator. The proof of Theorem~\ref{alt:thm:outside} used only the index matrices, which for an integral family amount to $\mathrm{Nm}\,\mathfrak g\ge1$, so Input Q may be weakened by the tropical term $2\sum_{\mathfrak l}\min_S\mathrm{trop}_{\mathfrak l}\det M_S\log\mathrm{Nm}\,\mathfrak l$ added to the right side.
-
-Take the wide model $d=6$, $N=16$ with the column divisors built in. The top block already carries $\log H=2778.33$ (Lemma~\ref{alt:lem:swap}). Enlarging the block to $d+k$ coordinates gives, with $P_B$ the saturation inside the block (rows sum to $2778.33$ in every line):
-
-\begin{center}
-\small
-\begin{tabular}{rrrrr}
-\toprule
-$k$ & $\operatorname{lv}(P_B)$ & $2\log[P_B:\text{rows}]$ & LLL defect & $k\log(1+k/4)$\\
-\midrule
-0 & 1913.6 & 864.7 & 0 & 0\\
-1 & 2403.4 & 374.9 & 0.00 & 0.22\\
-4 & 2409.7 & 368.7 & 0.87 & 2.77\\
-8 & 2423.2 & 355.1 & 0.81 & 8.79\\
-10 & 2464.2 & 314.2 & 0.81 & 12.53\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-One extra coordinate adds about $490$ nats and ten add about $551$. The reduced complement stays within $0.87$ nats of the truth (the defect at $k=4$ depends on the reduction algorithm), far inside the allowance of Proposition~\ref{alt:prop:converse}. With the divisor matrix of the model, the gcd $g'$ of its $8008$ maximal minors has $\log g'=157.08$ and tropical value $63.48$. At $k=10$, $\operatorname{lv}(\Lambda_B)-\sum\log|b|^2=2463.36$, and adding the tropical term $2\times63.48$ gives the hybrid bound $2590.3$ of $2778.3$, that is $93.2$ percent. The remaining $188.0$ nats are the defect $0.8$ of the complement plus $2\times93.6$, twice the part of $\log g'$ that the tropical bound does not see. Prime by prime, (true valuation of $g'$, tropical bound):
-\begin{gather*}
-2:(76,30),\ 3:(25,19),\ 5:(21,0),\ 7:(6,6),\\ 11:(3,3),\ 13:(5,0),\ 17:(3,0),\ 19:(1,1),
-\end{gather*}
-and no other prime divides $g'$. At the inert primes $7$, $11$, $19$ the tropical bound is exact, and at the inert prime $3$ it is not ($25$ against $19$, the structural excess of Lemma~\ref{otc:lem:initial}). The rest of the loss sits at $2$ and at the split primes $5$, $13$, $17$, where no entry of the matrix is divisible by the prime but the minors are. It has the helpful sign, so a lower bound may drop it, and it matters only if the main term is taken to include it. We do not explain it.
 
 \subsection{The complement of a Hankel strip}\label{alt:sub:hankel}
 
@@ -189,60 +123,4 @@ The integrality and the minor are the complementary minor duality used in (ii). 
 
 The hypothesis cannot be dropped: for the Gaussian moments, $k=1$, $N=2$ and weights $(1,2)$, one has $I_{1,1}=0$ and $\operatorname{lv}(P)=0$. For the lemniscate shifts it holds for every $k,s$: by Proposition~\ref{exc:prop:stieltjes} the moments $|A_{4m+1}|$ are those of a positive measure with infinite support, so the shifted Hankel form is $\int t^sq(t)^2\,d\mathsf m(t)>0$ and, restoring the signs, $(-1)^{ks}\Delta_k^{(s)}>0$.
 
-For the models $(k,N)=(6,9),(8,11),(5,10),(6,16)$ the theorem was checked in exact arithmetic: the Smith index is $|\Delta_k|$, the recurrence coefficients are integers, the two forms of $\operatorname{lv}(P)$ agree ($669.7031$, $1046.1615$, $859.8802$, $2326.7179$), and $\log|I_{k,s}|$ is $177.0$, $258.5$, $250.4$, $704.8$, with $\epsilon$ equal to the swap sum and below $2\times10^{-10}$. So in a Hankel model the content of the lower bound beyond $\sum_{j\ge s}\log w_j$ is the size of one integer, which has its own cofactor: primes above $10^6$ carry $0$, $21$, $19$ and $35$ percent of its logarithm, and the primes $p\equiv3\pmod4$ (with $p=3$, without $2$) carry $65.5$, $53.9$, $64.6$ and $54.6$ percent. In $\Lambda=\mathbb Z^N$ the index of the rows in their saturation is exactly $|\Delta_k|$; the hybrid index above is computed with the column divisors built in, is a proper divisor ($\log g'=157.08$ against $\log|\Delta_6|=225.80$ in the $6\times16$ model), and is not this index.
 
-The orthogonal polynomial basis is not short: its Hadamard defect in the dual metric is $62.7$, $65.6$, $241.8$ and $1375.5$ nats, whereas an LLL reduced basis has defect $0.002$, $0.0005$ and $0.22$ in the first three models and $2.1$ in the last. If $\alpha_n,\beta_n$ are not integral, the $p_n$ must be cleared of denominators, and the index in (ii) is $|\Delta_k|$ divided by the minor of a basis of $R$ in the coordinates $k,\dots,N-1$.
-
-For the $d=23$ curve of Section~\ref{alt:sec:d23} and $\mu_m=\tau_{1+2m}$ over $\mathbb Q(\alpha)$, $\alpha^3=\alpha+1$, the Hankel determinants $\Delta_n$ ($n\le8$) are algebraic integers and $\alpha_1$ is integral, but $\alpha_2,\dots,\alpha_7$ are not; the denominator of $\alpha_2$ is $11^2\cdot17^2$ and that of $\alpha_3$ is $(2239331\cdot90210283)^2$, and every prime above $2\times10^7$ in the factorisations of $\mathrm{Nm}\,\Delta_n$ has exponent one. So Theorem~\ref{alt:thm:op} does not apply to this curve. The index was computed in one case, the strip $k=3$, $N=6$ viewed as a $\mathbb Z$ lattice: it equals $|\mathrm{Nm}\,\Delta_3|/202010683240673$, where $202010683240673=2239331\cdot90210283$ is the denominator of $\beta_2$.
-
-\subsection{Where a short complement could come from}
-
-Input Q asks for integral vectors whose projections away from the lifts are short at the level of the main term. We see three sources, of increasing strength, and prove none of them for the edition's data. Coordinate vectors in the idle directions, projected away from the lifts, are the first candidates; in the models they recover $69$ to $93$ percent of $\operatorname{lv}(P)$ and fall short of exact. Restriction to a block of monomials is the second: the orthogonal projection onto a block does not increase Gram determinants, so a lower bound for the restricted lifts is one for $H$, and the block size $d+k$ trades the Minkowski loss $k\log(1+k/4)$ against the room of the complement. The third would use Theorem A for the complement: if the orthogonal complement of the image of a theta lift is spanned by forms that are lifts from the other member of a seesaw pair, if Theorem A holds for them with their own main term, and if a volume identity splitting $\operatorname{lv}(\Lambda)$ between image and complement holds with an error of at most $d\,fa\log^{O(1)}b$ in total, then Input Q would follow. We do not know whether it holds.
-
-Finally, Bost's slope inequality \cite{Bost95} bounds a covolume from below for an injective map of Hermitian lattices, through the norms of the map at all places, so finite places and their denominators enter. The present route uses the equality case, additivity of the degree in an exact sequence, so no norm of a map at a finite place enters; the cost is an archimedean statement, that the complement is short. How it compares with the argument of \cite{Alp26} we have not checked. The shortened proof is described in \cite{Rub26b}.
-
-\section{The class number three model}\label{alt:sec:d23}
-
-This section rebuilds, in exact arithmetic, the class number three model of Appendices A.3 and A.4 of Rubinstein's outline of the shortened proof, as described in \cite{Rub26b} (unpublished, unrefereed), and proves a factorisation of its Gram determinants. The values taken from the outline are reported from it; nothing here proves Theorem A, B or C. The proof of RH and of GRH for Dirichlet $L$ functions by Alp\"oge and Claude is formally verified in Lean 4, not refereed, and no human readable proof exists yet \cite{Alp26,LeanFRO26}. Let $K=\mathbb Q(\sqrt{-23})$, of class number $3$, and let $E$ be the CM curve over $\mathbb Q(\alpha)$, $\alpha^3=\alpha+1$, with complex multiplication by $\mathcal O_K$; its three conjugates are the lattices of the three classes, and the $\mathbb Q$ characteristic polynomial of its $j$ invariant is the class polynomial $H_{-23}(x)=x^3+3491750x^2-5151296875x+12771880859375$ (real root $-3493225.69997$). Write $\tau_n=t^{(n)}(0)\in\mathbb Q(\alpha)$ for $t=-2\wp/\wp'$, and $\tau_n(c)$, $c\in\mathbb Z/3$, for its image under the embedding of the class $c$ (real for the principal class, the complex pair for the others; the labelling of the complex pair is a convention). For example $\tau_5=83877120\alpha^2+111144960\alpha+63452160=-48A$, where $y^2=x^3+Ax+B$ is the curve.
-
-The first lift is the class sum with matrices $M_n=\frac12\big(\tau_n(c-b)\big)_{c,b}$. The nine source forms $\varphi_{b,i}$, $b\in\mathbb Z/3$, $i\in\{0,1,2\}$, give
-\[
-v_{b,i}(c)(z)=\sum_{n\in\{25,27,29\}}\tfrac12\tau_{n+2i}(c-b)\frac{z^n}{n!},\qquad\langle v,w\rangle=\sum_c\tfrac12\langle v(c),w(c)\rangle,
-\]
-with the Gaussian norm $\|z^n\|^2=n!$, and $H_1$ is their Gram determinant. Further lifts multiply by $\Pi=M_{25}^*M_{25}/25!+M_{27}^*M_{27}/27!$, and $H_m=H_1(\det\Pi)^{3(m-1)}$ (outline, (A.23), used here as an input). Exact computation gives $\log H_1=2546.0961$ and $3\log\det\Pi=2326.1353$ (the outline reports $2546.10$ and $2326.14$).
-
-\begin{theorem}[Factorisation over the class group]\label{alt:thm:fourier}
-Let $\omega=e^{2\pi i/3}$ and, for $\chi\in\{0,1,2\}$, $\lambda_\chi(n)=\frac12\sum_{k\in\mathbb Z/3}\omega^{\chi k}\tau_n(k)$. Then
-\begin{gather*}
-\det\Pi=\prod_\chi\mu_\chi,\qquad\mu_\chi=\sum_{n\in\{25,27\}}\frac{|\lambda_\chi(n)|^2}{n!},\\ H_1=2^{-9}\prod_\chi\det G_\chi,\qquad G_\chi=\Big(\sum_{n\in\{25,27,29\}}\frac{\lambda_\chi(n+2i)\overline{\lambda_\chi(n+2j)}}{n!}\Big)_{i,j},
-\end{gather*}
-and therefore $H_m=2^{-9}\prod_\chi\det G_\chi\,\mu_\chi^{3(m-1)}$. The untwisted factors $\mu_0$ and $\det G_0$ are rational, with $\lambda_0(n)=\frac12\mathrm{Tr}_{\mathbb Q(\alpha)/\mathbb Q}\tau_n$, and so are the products $\mu_1\mu_2$ and $\det G_1\det G_2$.
-\end{theorem}
-
-\begin{proof}
-Each $M_n$ is a circulant matrix on $\mathbb Z/3$, so the characters diagonalise it, with eigenvalue $\lambda_\chi(n)$ on $\chi$ (up to the convention $\chi\leftrightarrow\bar\chi$, which permutes the factors). Hence $\Pi$ is diagonal in the same basis with eigenvalues $\mu_\chi$ and $\det\Pi=\prod_\chi\mu_\chi$. The Gram matrix of the nine vectors is block circulant in $b$ with $3\times3$ blocks indexed by $(i,j)$; the discrete Fourier transform in $b$ is unitary, so it preserves the determinant and makes the matrix block diagonal with blocks $\frac12G_\chi$. The constant $2^{-9}$ is the class weight $\frac12$, once for each of the nine rows. The formula for $H_m$ follows from (A.23). Each $\lambda_\chi(n)$ is real, since complex conjugation fixes $\frac12(a+\omega b+\omega^2\bar b)$, so $|\lambda_\chi|^2=\lambda_\chi^2$. For the rationality, a generator of $\mathrm{Gal}(K(\alpha,\omega)/K(\omega))$ ($K(\alpha)$ is the Hilbert class field of $K$), which permutes the three embeddings cyclically, fixes $\lambda_0$ and multiplies $\lambda_1$ and $\lambda_2$ by $\omega^2$ and $\omega$, which fixes $\mu_1\mu_2$ and $\det G_1\det G_2$ (each entry of $G_\chi$ is multiplied by a root of unity whose three fold product in the determinant is $1$), while the automorphisms that fix $\omega$ and act on $K(\alpha)$ as complex conjugation, or fix $K(\alpha)$ and send $\omega$ to $\omega^2$, exchange the indices $1$ and $2$ (with the generator they generate $\mathrm{Gal}(K(\alpha,\omega)/\mathbb Q)$); the untwisted factors are rational by the trace formula.
-\end{proof}
-
-We verified numerically to $1500$ digits that $H_1/\prod_\chi\det G_\chi=1/512$, that $\prod_\chi\mu_\chi=\det\Pi$, that the two labellings of the complex classes give the same values, and that the products $\mu_1\mu_2$, $\det G_1\det G_2$ are rational (integral after clearing the factorial denominators).
-
-The outline attributes the exactness of (A.23) to the nine vectors forming a full orbit. They span the whole nine dimensional space, so each lift multiplies the Gram determinant by $(\det\Pi)^3$; the diagonalisation refines this into a product over characters, which is an analogue in miniature of the evaluation of first lifts through Rallis' formula (Proposition~\ref{thc:in:rallis}) in Theorem~\ref{thc:thm:C}, the chain of lifts being reduced to first lifts in Section~\ref{thc:sec:triangle}. At these orders the principal class dominates: $|\tau_n(1)/\tau_n(0)|$ is $1.1\cdot10^{-21}$ at $n=25$ and $3.5\cdot10^{-25}$ at $n=29$, so $\log\mu_\chi-\log\mu_0$ is of the order $10^{-22}$ for $\chi=1,2$, and its sign depends on the labelling of the complex classes ($-3.9\cdot10^{-23}$ for one, $+9.3\cdot10^{-23}$ for the other).
-
-The prime content of the four factors, in nats of the logarithm of the rational number (numerator less denominator), for the primes below $2\cdot10^5$, with the inert primes of $K$ beginning $5,7,11,17,19$ and the split primes $3,13,29,31,41$ (the prime $2$ splits):
-
-\begin{center}
-\footnotesize
-\begin{tabular}{lrrrrrr}
-\toprule
-factor & $\log$ & $p=2$ & $p=3$ & inert & other split & large\\
-\midrule
-$\mu_0$ & 258.46 & 49.9 & 41.7 & 26.7 & $-2.6$ & 139.5\\
-$\mu_1\mu_2$ & 516.92 & 99.8 & 83.5 & 45.7 & $-5.1$ & 293.0\\
-$\det G_0$ & 850.78 & 180.2 & 145.0 & 84.7 & $-16.2$ & 447.6\\
-$\det G_1\det G_2$ & 1701.56 & 343.8 & 290.0 & $+171.7$ & $-32.4$ & 928.5\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-The remainders are the ramified prime $23$ (valuations $+1,0,+3,0$ in the four rows). Primes above $2\cdot10^5$ carry $54.0$, $56.7$, $52.6$ and $54.6$ percent of the four logarithms, so the exact factorisation does not remove the cofactor: it moves it inside the resolvents, the analogue of the $L$ values. No prime of the form $x^2+xy+6y^2$ (the principal split primes $59$, $101$, $167$, $173$ and so on) divides any of the four numerators below $2\cdot10^5$. The twisted rows are about twice the untwisted ones ($171.7$ against $2\times84.7=169.4$ for the inert primes of the Gram factor, $290.0$ against $2\times145.0$ at $3$, and $45.7$ against $2\times26.7=53.4$ for $\mu_1\mu_2$, a small loss), so the model gives no evidence that the twist moves the inert divisibility. It confirms only that the twisted resolvents carry no more structure at the small primes than the untwisted ones at these orders.
-
-The model is a full orbit, so the covolume of the span of the lifts is given exactly by Theorem~\ref{alt:thm:fourier} and there is no deficit for a complement to fill: it cannot test Input Q (Definition~\ref{alt:hyp:Q}). A test would need families that are not full orbits, such as the Gelfand and Graev model of Section~\ref{abc:sec:cover}.
